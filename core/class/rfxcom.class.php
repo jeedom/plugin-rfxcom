@@ -134,12 +134,18 @@ class rfxcom extends eqLogic {
         if (file_exists($rfxcom_path . '/trigger.xml')) {
             unlink($rfxcom_path . '/trigger.xml');
         }
+        if (file_exists($rfxcom_path . '/trigger.xml')) {
+            throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/trigger.xml', 'cantWriteTriggerFile');
+        }
         file_put_contents($rfxcom_path . '/trigger.xml', str_replace('#path#', $rfxcom_path . '/../../core/php/jeeRfxcom.php', $trigger));
 
         //Initialisation du fichier protocol
         $protocol = file_get_contents($rfxcom_path . '/protocol_tmpl.xml');
         if (file_exists($rfxcom_path . '/protocol.xml')) {
             unlink($rfxcom_path . '/protocol.xml');
+        }
+        if (file_exists($rfxcom_path . '/protocol.xml')) {
+            throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
         }
         $protocol_replace = array();
         for ($i = 0; $i < 24; $i++) {
@@ -356,6 +362,7 @@ class rfxcomCmd extends cmd {
     /*     * *********************Methode d'instance************************* */
 
     public function execute($_options = null) {
+        log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
         if ($this->getType() == 'action') {
             $logicalId = $this->getEqlogic()->getLogicalId();
             $value = trim(str_replace("#ID#", $logicalId, $this->getLogicalId()));
@@ -386,6 +393,7 @@ class rfxcomCmd extends cmd {
                     socket_close($socket);
                 }
             }
+            log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
         }
     }
 
