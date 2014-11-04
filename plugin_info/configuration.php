@@ -1,0 +1,123 @@
+<?php
+/* This file is part of Jeedom.
+ *
+ * Jeedom is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Jeedom is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
+include_file('core', 'authentification', 'php');
+if (!isConnect()) {
+    include_file('desktop', '404', 'php');
+    die();
+}
+$port = config::byKey('port', 'rfxcom');
+$deamonRunning = rfxcom::deamonRunning();
+?>
+
+
+<form class="form-horizontal">
+    <fieldset>
+        <?php
+        if ($port != 'none') {
+            if (!$deamonRunning) {
+                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port (' . $port . ' : ' . jeedom::getUsbMapping($port) . ', si vous venez de l\'arreter il redemarrera automatiquement dans 1 minute)</div>';
+            } else {
+                echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
+            }
+        }
+        ?>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Port RFXcom</label>
+            <div class="col-lg-4">
+                <select class="configKey form-control" data-l1key="port">
+                    <option value="none">Aucun</option>
+                    <?php
+                    foreach (jeedom::getUsbMapping() as $name => $value) {
+                        echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
+                    }
+                    ?>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)</label>
+            <div class="col-lg-4">
+                <input type="checkbox" class="configKey" data-l1key="enableLogging" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Créer automatiquement les nouveaux équipements</label>
+            <div class="col-lg-4">
+                <input type="checkbox" class="configKey" data-l1key="autoDiscoverEqLogic" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Bannir les IDs</label>
+            <div class="col-lg-8">
+                <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Vitesse du port</label>
+            <div class="col-lg-2">
+                <select class="configKey form-control" data-l1key="serial_rate" >
+                    <option value="38400">38400</option>
+                    <option value="4800">4800</option>
+                </select>    
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Arrêt/Redémarrage</label>
+            <div class="col-lg-2">
+                <a class="btn btn-warning" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter/Redemarrer le démon</a> 
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Protocoles</label>
+            <div class="col-lg-2">
+                <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> Gestion des protocoles RFXCOM</a>
+            </div>
+        </div>
+    </fieldset>
+</form>
+
+
+<script>
+    $('#bt_stopRfxcomDeamon').on('click', function () {
+        $.ajax({// fonction permettant de faire de l'ajax
+            type: "POST", // methode de transmission des données au fichier php
+            url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+            data: {
+                action: "stopDeamon",
+            },
+            dataType: 'json',
+            error: function (request, status, error) {
+                handleAjaxError(request, status, error);
+            },
+            success: function (data) { // si l'appel a bien fonctionné
+                if (data.state != 'ok') {
+                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                    return;
+                }
+                $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
+                $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
+            }
+        });
+    });
+
+    $('#bt_manageRfxComProtocole').on('click', function () {
+        $('#md_modal').dialog({title: "Gestion des protocoles RFXCOM"});
+        $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
+    });
+</script>
