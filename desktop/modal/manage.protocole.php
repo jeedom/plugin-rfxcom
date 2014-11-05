@@ -49,42 +49,42 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
         </tr>
         <tr>
             <td>2</td>
-            <td>Byron SX</td>
+            <td>ByronSX	(Byron SXchime)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::2" /></td>
         </tr>
         <tr>
             <td>3</td>
-            <td>RSL</td>
+            <td>RSL (Conrad RSL2/Revolt NC5461)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::3" /></td>
         </tr>
         <tr>
             <td>4</td>
-            <td>Lightning4</td>
+            <td>Lighting4 (Brennenstuhl/ELRO AB400/Flamingo/Phenix/RisingSun/Sartano)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::4" /></td>
         </tr>
         <tr>
             <td>5</td>
-            <td>FineOffset / Viking</td>
+            <td>FineOffset (Viking- 02035, 02038, 02811/WT0122 pool sensor)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::5" /></td>
         </tr>
         <tr>
             <td>6</td>
-            <td>Rubicson</td>
+            <td>Rubicson (RUBiCSON stektermometer 48659, 48695)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::6" /></td>
         </tr>
         <tr>
             <td>7</td>
-            <td>AE Blyss</td>
+            <td>AE (Blyss lighting)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::7" /></td>
         </tr>
         <tr>
             <td>8</td>
-            <td>Blinds T1/T2/T3/T4</td>
+            <td>BlindsT1 (A-OK blind motors/Ematronic/Hasta old blind motors/RAEX blind motor (YR1326 controlled))</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::8" /></td>
         </tr>
         <tr>
             <td>9</td>
-            <td>Blinds T0</td>
+            <td>BlindsT0 (BOFU blind motors/Hasta new blind motors/RollerTrol blind motors)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::9" /></td>
         </tr>
         <tr>
@@ -99,7 +99,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
         </tr>
         <tr>
             <td>12</td>
-            <td>La Crosse</td>
+            <td>LaCrosse (Alecto – WS1200/La Crosse- TX2, TX3, TX3P, TX4, TX7, TX17, WS2300/Opus XT300 /Imagintronix Soil sensor)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::12" /></td>
         </tr>
         <tr>
@@ -109,17 +109,17 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
         </tr>
         <tr>
             <td>14</td>
-            <td>AD Lightwave RF</td>
+            <td>AD (LightwaveRF/RGB LED strip driver dx.com/Siemens (UK))</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::14" /></td>
         </tr>
         <tr>
             <td>15</td>
-            <td>Mertik</td>
+            <td>Mertik (Mertik Maxitrol Fire Place controllers- G6R-H4T1, G6R-H4T ,G6R-H4TB, G6R-H4T21-Z22)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::15" /></td>
         </tr>
         <tr>
             <td>16</td>
-            <td>Visonic</td>
+            <td>Visonic	(Visonic PowerCode)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::16" /></td>
         </tr>
         <tr>
@@ -129,32 +129,32 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
         </tr>
         <tr>
             <td>18</td>
-            <td>Oregon Scientific</td>
+            <td>Oregon (Alecto - SA30 smoke detector/Electrisave/cent-a-meter/Oregon Scientific / Huger BBQ and weather sensors,AW129, AW131, BTHGN129, BTHR918, BTHR918N, BTHR968,EW109, PCR800, RGR126, RGR682, RGR918, RGR928, RTGN318,RTGR328N, RTGR328N, RTGR368N, RTGR383, RTHN318, STR918,STR928,TGHN800, TGHN801, THC138, THC238, THC268,THGN122NX, THGN123N, THGN132ES, THGN132N, THGN500,THGR122(N/NX), THGR228(N/NF), THGR238, THGR268, THGR328N,THGR810, THGR918, THGR928, THGRN228NX, THN122N, THN132N,THR128, THR138, THR288(N/NF), THRN122N, THWR288A, THWR800,UV138, UVN128, UVN800, UVR128, WGR800, WGR918, WTGR800,WTGR800/Oregon Scientific weighting scales- BWR101, BWR102, GR101/OWL- CM113, CM180, CM119, CM160, CM180, CM180i)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::18" /></td>
         </tr>
         <tr>
             <td>19</td>
-            <td>Meiantech</td>
+            <td>Meiantech (Aidebao security/Atlantic security/Meiantech security)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::19" /></td>
         </tr>
         <tr>
             <td>20</td>
-            <td>HomeEasy EU</td>
+            <td>HE EU (HomeEasy EU )</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::20" /></td>
         </tr>
         <tr>
             <td>21</td>
-            <td>AC</td>
+            <td>AC (ANSLUT /HomeEasy UK /Intertechno /Chacon/Coco/DIO /KlikAanKlikUit /NEXA )</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::21" /></td>
         </tr>
         <tr>
             <td>22</td>
-            <td>ARC</td>
+            <td>ARC (ByeByeStandBy/ELRO AB600/HomeEasy UK /Chacon/Coco/DIO/DomiaLite /KlikAanKlikUit /NEXA )</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::22" /></td>
         </tr>
         <tr>
             <td>23</td>
-            <td>X10</td>
+            <td>X10 (Digimax/Ebode/Prego P-8426/RFXSensor/RFXMeter/Sunvic TLX1206/Sunvic TLX7506/X10 Ninja/Robocam/X10 PC REMOTE/X10 RTS10/X10 RFS10/X10 lighting/X10 security)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::23" /></td>
         </tr>
     </tbody>
