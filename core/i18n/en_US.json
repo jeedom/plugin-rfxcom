@@ -1,37 +1,32 @@
 {
     "plugins\/rfxcom\/core\/php\/jeeRfxcom.php": {
-        "Evenement : ": "Evenement : "
+        "Evènement : ": "Event : ",
+        "Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeZwave)":"Invalid API key, you are not allowed to do this action (jeeZwave)"
     },
     "plugins\/rfxcom\/core\/class\/rfxcom.class.php": {
-        "Lancement du démon RFXcom": "Lancement du démon RFXcom",
-        "Démon RFXcom lancé": "Démon RFXcom lancé",
-        "Impossible de lancer le démon RFXcom": "Impossible de lancer le démon RFXcom"
+        "Lancement du démon RFXcom": "Launching of RFXcom deamon",
+        "Démon RFXcom lancé": "RFXcom deamon launched",
+        "Impossible de lancer le démon RFXcom": "Not possible to launch RFXcom deamon"
     },
     "plugins\/rfxcom\/desktop\/php\/rfxcom.php": {
-        "Le démon est démarrer. Forcer l'arret du démon RFXcom": "Le démon est démarrer. Forcer l'arret du démon RFXcom",
-        "Liste équipements RFXcom": "Liste équipements RFXcom",
-        "Rechercher\" style=\"width: 100%\"\/><\/li>\r\n                <li class=\"cursor li_eqLogic\" data-eqLogic_id=\"312\"><a>[Salle de bain][Hydrometrie]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"366\"><a>[Frigo][Hydrometrie]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"317\"><a>[Chambre][Lampe Tetris]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"313\"><a>[Appartement][Télécommande]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"319\"><a>[Balcon][UV]<\/a><\/li>            <\/ul>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"col-lg-10 eqLogic\" style=\"border-left: solid 1px #EEE; padding-left: 25px;display: none;\">\r\n        <div class=\"row\">\r\n            <div class=\"col-lg-6\">\r\n                <form class=\"form-horizontal\">\r\n                    <fieldset>\r\n                        <legend>{{Général": "Rechercher\" style=\"width: 100%\"\/><\/li>\r\n                <li class=\"cursor li_eqLogic\" data-eqLogic_id=\"312\"><a>[Salle de bain][Hydrometrie]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"366\"><a>[Frigo][Hydrometrie]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"317\"><a>[Chambre][Lampe Tetris]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"313\"><a>[Appartement][Télécommande]<\/a><\/li><li class=\"cursor li_eqLogic\" data-eqLogic_id=\"319\"><a>[Balcon][UV]<\/a><\/li>            <\/ul>\r\n        <\/div>\r\n    <\/div>\r\n\r\n    <div class=\"col-lg-10 eqLogic\" style=\"border-left: solid 1px #EEE; padding-left: 25px;display: none;\">\r\n        <div class=\"row\">\r\n            <div class=\"col-lg-6\">\r\n                <form class=\"form-horizontal\">\r\n                    <fieldset>\r\n                        <legend>{{Général",
-        "Nom de l'équipement RFXcom<": "Nom de l'équipement RFXcom<",
-        "Nom de l'équipement RFXcom": "Nom de l'équipement RFXcom",
+        "Liste équipements RFXcom": "List of RFXcom devices",
+        "Nom de l'équipement RFXcom": "Name of RFXcom< device",
         "ID": "ID",
-        "Logical ID\"\/>\r\n                            <\/div>\r\n                        <\/div>\r\n                        <div class=\"form-group\">\r\n                            <label class=\"col-lg-3 control-label\">{{Activer": "Logical ID\"\/>\r\n                            <\/div>\r\n                        <\/div>\r\n                        <div class=\"form-group\">\r\n                            <label class=\"col-lg-3 control-label\">{{Activer",
-        "Equipement": "Equipement",
-        "Ajouter une commande": "Ajouter une commande",
-        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) ou Commande brute (action)",
-        "Paramètres": "Paramètres",
-        "Le démon RFXcom ne tourne pas vérifier le port (si vous venez de l'arreter il redemarrera automatiquement dans 1 minute)": "Le démon RFXcom ne tourne pas vérifier le port (si vous venez de l'arreter il redemarrera automatiquement dans 1 minute)",
-        "Le démon semble arrêter. Forcer l'arret du démon RFXcom": "Le démon semble arrêter. Forcer l'arret du démon RFXcom"
+        "Equipement": "Device",
+        "Ajouter une commande": "Add command",
+        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) or Raw command (action)",
+        "Paramètres": "Parameters",
     },
     "plugins\/rfxcom\/desktop\/js\/rfxcom.js": {
-        "Le démon a été correctement arreté il se relancera automatiquement dans 1 minute": "Le démon a été correctement arreté il se relancera automatiquement dans 1 minute",
-        "La valeur de la commande vaut par defaut la commande": "La valeur de la commande vaut par defaut la commande",
-        "Aucune": "Aucune",
-        "Historiser": "Historiser",
-        "Afficher": "Afficher",
-        "Evénement": "Evénement",
-        "Inverser": "Inverser",
+        "Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute": "The deamon have been correctly stopped : it will be automatically relaunched in 1 minute",
+        "La valeur de la commande vaut par defaut la commande": "The command value is the command by default",
+        "Aucune": "None",
+        "Historiser": "History",
+        "Afficher": "Display",
+        "Evénement": "Event",
+        "Inverser": "Reverse",
         "Lifetime cache": "Lifetime cache",
-        "Unité": "Unité",
-        "Tester": "Tester"
+        "Unité": "Unite",
+        "Tester": "Test"
     }
 }
