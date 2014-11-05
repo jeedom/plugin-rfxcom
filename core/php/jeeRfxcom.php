@@ -21,7 +21,7 @@ require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
 if (php_sapi_name() != 'cli' || isset($_SERVER['REQUEST_METHOD']) || !isset($_SERVER['argc'])) {
     if (config::byKey('api') != init('apikey') && init('apikey') != '') {
         connection::failed();
-        echo 'Clef API non valide, vous n\'etes pas autorisé à effectuer cette action (jeeZwave)';
+        echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeZwave)';
         die();
     }
 }
@@ -45,7 +45,7 @@ $plugin = plugin::byId('rfxcom');
 if ($plugin->isActive() == 0) {
     die();
 }
-log::add('rfxcom', 'event', 'Evenement : ' . print_r($_GET, true));
+log::add('rfxcom', 'event', 'Evènement : ' . print_r($_GET, true));
 
 $rfxcom = rfxcom::byLogicalId($_GET['id'], 'rfxcom');
 if (!is_object($rfxcom)) {
