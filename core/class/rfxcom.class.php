@@ -138,6 +138,9 @@ class rfxcom extends eqLogic {
             throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/trigger.xml', 'cantWriteTriggerFile');
         }
         file_put_contents($rfxcom_path . '/trigger.xml', str_replace('#path#', $rfxcom_path . '/../../core/php/jeeRfxcom.php', $trigger));
+        if (!file_exists($rfxcom_path . '/trigger.xml')) {
+            throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/trigger.xml', 'cantWriteTriggerFile');
+        }
 
         //Initialisation du fichier protocol
         $protocol = file_get_contents($rfxcom_path . '/protocol_tmpl.xml');
@@ -152,6 +155,9 @@ class rfxcom extends eqLogic {
             $protocol_replace['#state' . $i . '#'] = config::byKey('protocol::' . $i, 'rfxcom', 0);
         }
         file_put_contents($rfxcom_path . '/protocol.xml', str_replace(array_keys($protocol_replace), array_values($protocol_replace), $protocol));
+        if (!file_exists($rfxcom_path . '/protocol.xml')) {
+            throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
+        }
 
         if (file_exists($rfxcom_path . '/config.xml')) {
             unlink($rfxcom_path . '/config.xml');
