@@ -85,10 +85,16 @@ sendVarToJS('eqType', 'rfxcom');
 
                             </div>
                         </div>
-                          <div class="form-group expertModeVisible">
-                            <label class="col-lg-4 control-label">{{Ne pas verifier la batterie}}</label>
+                        <div class="form-group expertModeVisible">
+                            <label class="col-lg-3 control-label">{{Ne pas verifier la batterie}}</label>
                             <div class="col-lg-1">
                                 <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-lg-3 control-label">{{Commentaire}}</label>
+                            <div class="col-lg-8">
+                                <textarea class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="commentaire" ></textarea>
                             </div>
                         </div>
                     </fieldset> 
