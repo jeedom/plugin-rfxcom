@@ -1,0 +1,39 @@
+{
+    "100": {
+        "name": "Prise",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "On",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0B110000#ID#09010F90",
+                        "updateCmdId": "Etat",
+                        "updateCmdToValue": "1"
+                    },
+                    {
+                        "name": "Off",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0B110000#ID#09000090",
+                        "updateCmdId": "Etat",
+                        "updateCmdToValue": "0"
+                    },
+                    {
+                        "name": "Etat",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1
+                    }
+                ]
+            }
+        }
+    }
+}

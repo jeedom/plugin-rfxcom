@@ -1,0 +1,82 @@
+{
+    "5C": {
+        "name": "Courant",
+        "subtype": {
+            "01": {
+                "name": "Capteur de puissance",
+                "commands": [
+                    {
+                        "name": "Facteur de puissance",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "powerfactor"
+                    },
+                    {
+                        "name": "Frequence",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "hz",
+                        "eventOnly": 1,
+                        "logicalId": "frequency"
+                    },
+                    {
+                        "name": "Voltage",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "V",
+                        "eventOnly": 1,
+                        "logicalId": "voltage"
+                    },
+                    {
+                        "name": "Courant",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "A",
+                        "eventOnly": 1,
+                        "logicalId": "current"
+                    },
+                    {
+                        "name": "Puissance",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "W",
+                        "eventOnly": 1,
+                        "logicalId": "instantpower"
+                    },
+                    {
+                        "name": "Consommation",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "kWh",
+                        "eventOnly": 1,
+                        "logicalId": "totalusage"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            }
+        }
+    }
+}

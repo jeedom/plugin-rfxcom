@@ -1,0 +1,40 @@
+{
+    "101": {
+        "name": "RTS Store Somfy",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "Programme",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0C1A0000#ID#0700000000"
+                    },
+                    {
+                        "name": "Monter",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#0100000000"
+                    },
+                    {
+                        "name": "Descendre",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#0300000000"
+                    },
+                    {
+                        "name": "Stop",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#0000000000"
+                    }
+                ]
+            }
+        }
+    }
+}

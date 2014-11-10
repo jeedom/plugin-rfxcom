@@ -1,0 +1,62 @@
+{
+    "54": {
+        "name": "Temperature, Humidité et Pression",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "Température",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "°C",
+                        "eventOnly": 1,
+                        "logicalId": "temperature"
+                    },
+                    {
+                        "name": "Humidité",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "%",
+                        "eventOnly": 1,
+                        "logicalId": "humidity"
+                    },
+                    {
+                        "name": "Pression",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "Pa",
+                        "eventOnly": 1,
+                        "logicalId": "barometric"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            }
+        }
+    }
+}

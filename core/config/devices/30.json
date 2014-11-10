@@ -1,0 +1,32 @@
+{
+    "30": {
+        "name": "Thermostat 2",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "Commande",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "°C",
+                        "eventOnly": 1,
+                        "logicalId": "command"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            }
+        }
+    }
+}

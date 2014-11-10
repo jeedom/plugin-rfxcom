@@ -25,9 +25,20 @@ $('#bt_logRfxMessage').on('click', function () {
     $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
 });
 
-$('#bt_manageRfxComProtocole').on('click', function () {
-    $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
-    $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
+$('body').delegate('#bt_getFromMarket', 'click', function () {
+    $('#md_modal').dialog({title: "{{Partager sur le market}}"});
+    $('#md_modal').load('index.php?v=d&modal=market.list&type=rfxcom').dialog('open');
+});
+
+$('body').delegate('#bt_shareOnMarket', 'click', function () {
+    var logicalId = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').value();
+    if (logicalId == '') {
+        $('#div_alert').showAlert({message: '{{Vous devez d\'abord sélectionner une configuration à partager}}', level: 'danger'});
+        return;
+    }
+    $('#md_modal').dialog({title: "{{Partager sur le market}}"});
+
+    $('#md_modal').load('index.php?v=d&modal=market.send&type=rfxcom&logicalId=' + encodeURI(logicalId.split("::")[0]) + '&name=' + encodeURI($('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').text())).dialog('open');
 });
 
 $("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});

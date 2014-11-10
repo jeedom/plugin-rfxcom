@@ -1,0 +1,68 @@
+{
+    "105": {
+        "name": "Prise Rising Sun C",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "On C1",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061043010100"
+                    },
+                    {
+                        "name": "Off C1",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061043010000"
+                    },
+                    {
+                        "name": "On C2",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061043020100"
+                    },
+                    {
+                        "name": "Off C2",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061043020000"
+                    },
+                    {
+                        "name": "On C3",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061043030100"
+                    },
+                    {
+                        "name": "Off C3",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061043030000"
+                    },
+                    {
+                        "name": "On C4",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061043040100"
+                    },
+                    {
+                        "name": "Off C4",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061043040000"
+                    }
+                ]
+            }
+        }
+    }
+}

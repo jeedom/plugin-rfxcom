@@ -1,0 +1,68 @@
+{
+    "103": {
+        "name": "Prise Rising Sun A",
+        "subtype": {
+            "01": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "On A1",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061041010100"
+                    },
+                    {
+                        "name": "Off A1",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061041010000"
+                    },
+                    {
+                        "name": "On A2",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061041020100"
+                    },
+                    {
+                        "name": "Off A2",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061041020000"
+                    },
+                    {
+                        "name": "On A3",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061041030100"
+                    },
+                    {
+                        "name": "Off A3",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061041030000"
+                    },
+                    {
+                        "name": "On A4",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0710061041040100"
+                    },
+                    {
+                        "name": "Off A4",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0710061041040000"
+                    }
+                ]
+            }
+        }
+    }
+}

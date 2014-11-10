@@ -9,8 +9,8 @@ sendVarToJS('eqType', 'rfxcom');
     <div class="col-lg-2">
         <div class="bs-sidebar">
             <ul id="ul_eqLogic" class="nav nav-list bs-sidenav">
-                <center>
-                    <a class="btn btn-default btn-sm tooltips expertModeVisible" id="bt_manageRfxComProtocole" title="{{Gestion des protocoles RFXCOM}}" style="display: inline-block;"><i class="fa fa-cogs"></i></a>
+                <center style="margin-bottom: 5px;">
+                    <a class="btn btn-default btn-sm tooltips" id="bt_getFromMarket" title="{{Récupérer du market}}" style="display: inline-block;"><i class="fa fa-shopping-cart"></i> <span class="expertModeHidden">{{Market}}</span></a>
                     <a class="btn btn-default btn-sm tooltips expertModeVisible" id="bt_logRfxMessage" title="{{Log des messages RFXCOM}}" style="display: inline-block;"><i class="fa fa-file-o"></i></a>
                 </center>
                 <a class="btn btn-default eqLogicAction" style="width : 100%;margin-top : 5px;margin-bottom: 5px;" data-action="add"><i class="fa fa-plus-circle"></i> {{Ajouter}}</a>
@@ -105,8 +105,8 @@ sendVarToJS('eqType', 'rfxcom');
                     <fieldset>
                         <legend>Informations</legend>
                         <div class="form-group">
-                            <label class="col-lg-4 control-label">Equipement</label>
-                            <div class="col-lg-8">
+                            <label class="col-lg-3 control-label">Equipement</label>
+                            <div class="col-lg-6">
                                 <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
                                     <option value="">Aucun</option>
                                     <?php
@@ -118,9 +118,18 @@ sendVarToJS('eqType', 'rfxcom');
                                     ?>
                                 </select>
                             </div>
+                            <div class="col-lg-3">
+                                <a class="btn btn-warning" id="bt_shareOnMarket"><i class="fa fa-cloud-upload"></i> {{Partager}}</a>
+                            </div>
                         </div>
                         <div class="form-group expertModeVisible">
-                            <label class="col-lg-4 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
+                            <label class="col-lg-3 control-label">{{Envoyer une configuration}}</label>
+                            <div class="col-lg-5">
+                                <input id="bt_uploadConfEnocean" type="file" name="file" data-url="plugins/enocean/core/ajax/rfxcom.ajax.php?action=uploadConfRfxcom">
+                            </div>
+                        </div>
+                        <div class="form-group expertModeVisible">
+                            <label class="col-lg-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
                             <div class="col-lg-4">
                                 <input class="eqLogicAttr form-control" data-l1key="timeout" />
                             </div>

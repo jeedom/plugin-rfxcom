@@ -1,0 +1,52 @@
+{
+    "55": {
+        "name": "Pluie",
+        "subtype": {
+            "02": {
+                "name": "Defaut",
+                "commands": [
+                    {
+                        "name": "Rainrate",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "mm\/h",
+                        "eventOnly": 1,
+                        "logicalId": "rainrate"
+                    },
+                    {
+                        "name": "Pluie_totale",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "mm",
+                        "eventOnly": 1,
+                        "logicalId": "raintotal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            }
+        }
+    }
+}

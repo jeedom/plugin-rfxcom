@@ -67,20 +67,34 @@ class rfxcom extends eqLogic {
     public static function devicesParameters($_device = '') {
         $path = dirname(__FILE__) . '/../config/devices';
         if (isset($_device) && $_device != '') {
-            $files = ls($path, $_device . '.php', false, array('files', 'quiet'));
+            $files = ls($path, $_device . '.json', false, array('files', 'quiet'));
             if (count($files) == 1) {
-                global $deviceConfiguration;
-                require_once($path . '/' . $files[0]);
-                return $deviceConfiguration[$_device];
+                try {
+                    $content = file_get_contents($path . '/' . $files[0]);
+                    if (is_json($content)) {
+                        $deviceConfiguration = json_decode($content, true);
+                        return $deviceConfiguration[$_device];
+                    }
+                    return array();
+                } catch (Exception $e) {
+                    return array();
+                }
             }
         }
-        $files = ls($path, '*.php', false, array('files', 'quiet'));
+        $files = ls($path, '*.json', false, array('files', 'quiet'));
+
         $return = array();
         foreach ($files as $file) {
-            global $deviceConfiguration;
-            require_once($path . '/' . $file);
-            $return = $return + $deviceConfiguration;
+            try {
+                $content = file_get_contents($path . '/' . $file);
+                if (is_json($content)) {
+                    $return += json_decode($content, true);
+                }
+            } catch (Exception $e) {
+                
+            }
         }
+
         if (isset($_device) && $_device != '') {
             if (isset($return[$_device])) {
                 return $return[$_device];
@@ -238,6 +252,65 @@ class rfxcom extends eqLogic {
             exec('kill -9 ' . $pid);
         }
         return self::deamonRunning();
+    }
+
+    /*     * *************************MARKET**************************************** */
+
+    public static function shareOnMarket(&$market) {
+        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+        if (!file_exists($moduleFile)) {
+            throw new Exception('Impossible de trouver le fichier de conf ' . $moduleFile);
+        }
+        $tmp = dirname(__FILE__) . '/../../../../tmp/' . $market->getLogicalId() . '.zip';
+        if (file_exists($tmp)) {
+            if (!unlink($tmp)) {
+                throw new Exception(__('Impossible de supprimer : ', __FILE__) . $tmp . __('. Vérifiez les droits', __FILE__));
+            }
+        }
+        if (!create_zip($moduleFile, $tmp)) {
+            throw new Exception(__('Echec de création du zip. Répertoire source : ', __FILE__) . $moduleFile . __(' / Répertoire cible : ', __FILE__) . $tmp);
+        }
+        return $tmp;
+    }
+
+    public static function getFromMarket(&$market, $_path) {
+        $cibDir = dirname(__FILE__) . '/../config/devices/';
+        if (!file_exists($cibDir)) {
+            throw new Exception(__('Impossible d\'installer la configuration du module le repertoire n\éxiste pas : ', __FILE__) . $cibDir);
+        }
+        $zip = new ZipArchive;
+        if ($zip->open($_path) === TRUE) {
+            $zip->extractTo($cibDir . '/');
+            $zip->close();
+        } else {
+            throw new Exception('Impossible de décompresser le zip : ' . $_path);
+        }
+        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+        if (!file_exists($moduleFile)) {
+            throw new Exception(__('Echec de l\'installation. Impossible de trouver le module ', __FILE__) . $moduleFile);
+        }
+
+        foreach (eqLogic::byTypeAndSearhConfiguration('zwave', $market->getLogicalId()) as $eqLogic) {
+            $eqLogic->applyModuleConfiguration();
+        }
+    }
+
+    public static function removeFromMarket(&$market) {
+        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+        if (!file_exists($moduleFile)) {
+            throw new Exception(__('Echec lors de la suppression. Impossible de trouver le module ', __FILE__) . $moduleFile);
+        }
+        if (!unlink($moduleFile)) {
+            throw new Exception(__('Impossible de supprimer le fichier :  ', __FILE__) . $moduleFile . '. Veuillez vérifier les droits');
+        }
+    }
+
+    public static function listMarketObject() {
+        $return = array();
+        foreach (zwave::devicesParameters() as $logical_id => $name) {
+            $return[] = $logical_id;
+        }
+        return $return;
     }
 
     /*     * *********************Methode d'instance************************* */
