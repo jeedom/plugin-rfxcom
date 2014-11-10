@@ -29,6 +29,16 @@ try {
         ajax::success();
     }
 
+    if (init('action') == 'launchInDebug') {
+        rfxcom::stopDeamon();
+        if (rfxcom::deamonRunning()) {
+            throw new Exception(__('Impossible d\'arrêter le démon',__FILE__));
+        }
+        log::clear('rfxcmd');
+        rfxcom::runDeamon(true);
+        ajax::success();
+    }
+
     if (init('action') == 'uploadConfRfxcom') {
         $uploaddir = dirname(__FILE__) . '/../config';
         if (!file_exists($uploaddir)) {

@@ -131,7 +131,7 @@ class rfxcom extends eqLogic {
         }
     }
 
-    public static function runDeamon() {
+    public static function runDeamon($_debug = false) {
         log::add('rfxcom', 'info', 'Lancement du démon RFXcom');
         $port = jeedom::getUsbMapping(config::byKey('port', 'rfxcom'));
         if (!file_exists($port)) {
@@ -200,6 +200,9 @@ class rfxcom extends eqLogic {
         chmod($rfxcom_path . '/config.xml', 0777);
 
         $cmd = 'nice -n 19 /usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o ' . $rfxcom_path . '/config.xml';
+        if ($_debug) {
+            $cmd .= ' -D';
+        }
         log::add('rfxcmd', 'info', 'Lancement démon rfxcmd : ' . $cmd);
         $result = exec($cmd . ' >> ' . log::getPathToLog('rfxcmd') . ' 2>&1 &');
         if (strpos(strtolower($result), 'error') !== false || strpos(strtolower($result), 'traceback') !== false) {
