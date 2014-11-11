@@ -295,7 +295,7 @@ class rfxcom extends eqLogic {
             throw new Exception(__('Echec de l\'installation. Impossible de trouver le module ', __FILE__) . $moduleFile);
         }
 
-        foreach (eqLogic::byTypeAndSearhConfiguration('zwave', $market->getLogicalId()) as $eqLogic) {
+        foreach (eqLogic::byTypeAndSearhConfiguration('rfxcom', $market->getLogicalId()) as $eqLogic) {
             $eqLogic->applyModuleConfiguration();
         }
     }
@@ -312,7 +312,7 @@ class rfxcom extends eqLogic {
 
     public static function listMarketObject() {
         $return = array();
-        foreach (zwave::devicesParameters() as $logical_id => $name) {
+        foreach (rfxcom::devicesParameters() as $logical_id => $name) {
             $return[] = $logical_id;
         }
         return $return;
