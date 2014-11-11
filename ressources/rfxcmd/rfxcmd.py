@@ -3685,6 +3685,14 @@ def read_socket():
                                 print "Date/Time\t\t= " + timestamp
                                 print "Packet Length\t\t= " + ByteToHex( message.decode('hex')[0] )
 
+                        try:
+                                logger.debug("Decode message")
+                                decodePacket( message.decode('hex') )
+                        except KeyError:
+                                logger.error("Unrecognizable packet. Line: " + _line())
+                                if cmdarg.printout_complete == True:
+                                        print "Error: unrecognizable packet"
+
                         if config.serial_active:
                                 logger.debug("Write message to serial port")
                                 serial_param.port.write( message.decode('hex') )
