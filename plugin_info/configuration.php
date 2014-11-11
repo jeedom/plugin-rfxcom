@@ -128,7 +128,7 @@ $deamonRunning = rfxcom::deamonRunning();
     });
 
     $('#bt_launchRfxcomInDebug').on('click', function () {
-        bootbox.confirm('Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas de le relancer en mode normale une fois terminé', function (result) {
+        bootbox.confirm('Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas d\arrêter/redemarrer le démon une fois terminé', function (result) {
             if (result) {
                 $('#md_modal').dialog({title: "RFXCOM en mode debug"});
                 $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug').dialog('open');
