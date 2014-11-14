@@ -167,6 +167,9 @@ class rfxcom extends eqLogic {
         $protocol_replace = array();
         for ($i = 0; $i < 24; $i++) {
             $protocol_replace['#state' . $i . '#'] = config::byKey('protocol::' . $i, 'rfxcom', 0);
+            if ($protocol_replace['#state' . $i . '#'] === '') {
+                $protocol_replace['#state' . $i . '#'] = 0;
+            }
         }
         file_put_contents($rfxcom_path . '/protocol.xml', str_replace(array_keys($protocol_replace), array_values($protocol_replace), $protocol));
         if (!file_exists($rfxcom_path . '/protocol.xml')) {
