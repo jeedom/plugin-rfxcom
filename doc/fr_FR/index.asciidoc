@@ -1,0 +1,10 @@
+== Rfxcom
+
+=== Description
+Plugin permetant d'utiliser une clef rfxcom
+
+=== Configuration
+include::configuration.asciidoc[]
+
+=== Changelog
+include::changelog.asciidoc[]
