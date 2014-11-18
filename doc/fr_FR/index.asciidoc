@@ -6,5 +6,11 @@ Plugin permetant d'utiliser une clef rfxcom
 === Configuration
 include::configuration.asciidoc[]
 
+=== Ajouter une prise
+include::addOutlet.asciidoc[]
+
+=== Ajouter un store somfy
+include::addSomfy.asciidoc[]
+
 === Changelog
 include::changelog.asciidoc[]
