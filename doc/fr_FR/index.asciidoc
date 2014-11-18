@@ -6,6 +6,9 @@ Plugin permetant d'utiliser une clef rfxcom
 === Configuration
 include::configuration.asciidoc[]
 
+=== Liste des modules connus
+link:https://jeedom.fr/liste_module_rfxcom.php[ici]
+
 === Ajouter une prise
 include::addOutlet.asciidoc[]
 
