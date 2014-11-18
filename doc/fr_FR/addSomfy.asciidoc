@@ -2,24 +2,24 @@ Depuis la sortie du nouveau module RFXcom RFXtrx433E, il est désormais possible
 
 Pour ajouter un nouveau périphérique, se rendre dans le menu Plugins > Protocole Domotique > RFXcom
 
-image::../images/rfxcomSomfy.JPG[]
+image::../images/rfxcomSomfy.png[]
 
 Cliquez sur le bouton +Ajouter et donner un nom à votre périphérique. Ex : « Volet Véranda ».
 
-image::../images/rfxcomSomfy1.JPG[]
+image::../images/rfxcomSomfy1.png[]
 
 Se rendre sur le nouveau Périphérique créé, et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Defaut » , en profiter pour lui définir un objet parent, une catégorie si vous le souhaitez et cliquer sur enregistrer.
 
-image::../images/rfxcomSomfy2.JPG[]
+image::../images/rfxcomSomfy2.png[]
 
 Les commandes utiles pour gérer le volet roulant sont automatiquement générées. Il ne reste plus qu’à appairer le volet avec ce périphérique Jeedom.
 Pour cela, appuyez sur le bouton d’appairage de la télécommande du volet que vous souhaitez commander pendant 2 à 3 secondes, jusqu’à ce que le volet fasse un léger aller/retour.
 
-image::../images/rfxcomSomfy3.JPG[]
+image::../images/rfxcomSomfy3.png[]
  
 Une fois que le volet a signifié qu’il est en attente de commande pour l’appairage, cliquer sur le bouton Tester correspondant à la commande Programme dans Jeedom.
 
-image::../images/rfxcomSomfy4.JPG[]
+image::../images/rfxcomSomfy4.png[]
 
 Pour valider l’apprentissage de la nouvelle commande, le volet va alors faire de nouveau un bref aller/retour.
 
@@ -27,6 +27,6 @@ Afin de tester tout de suite, vous pouvez cliquer sur les boutons Tester corresp
 
 Activez et Rendez Visible le périphérique avec les cases à cocher correspondantes afin de pouvoir le visualiser et l’utiliser dans le dashboard.
 
-image::../images/rfxcomSomfy5.JPG[]
+image::../images/rfxcomSomfy5.png[]
 
 Vous pouvez désormais commander votre volet Somfy RTS avec Jeedom.
