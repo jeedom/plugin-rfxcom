@@ -202,7 +202,7 @@ class rfxcom extends eqLogic {
         chmod($rfxcom_path . '/trigger.xml', 0777);
         chmod($rfxcom_path . '/config.xml', 0777);
 
-        $cmd = 'nice -n 19 /usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o ' . $rfxcom_path . '/config.xml';
+        $cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o ' . $rfxcom_path . '/config.xml';
         if ($_debug) {
             $cmd .= ' -D';
         }
