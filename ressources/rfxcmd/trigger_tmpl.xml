@@ -125,7 +125,7 @@
     </trigger>
     <trigger>
         <message>..71</message>
-        <action>nice -n 19 /usr/bin/php #path# packettype=$packettype$ subtype=$subtype$ id=$id$</action>
+        <action>nice -n 19 /usr/bin/php #path# packettype=$packettype$ subtype=$subtype$ id=$id$ power=$power$</action>
     </trigger>
     <trigger>
         <message>..72</message>
