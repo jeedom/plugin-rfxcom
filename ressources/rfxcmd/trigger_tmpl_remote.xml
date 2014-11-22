@@ -125,7 +125,7 @@
     </trigger>
     <trigger>
         <message>..71</message>
-        <action>curl -L -s "http://#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;id=$id$"</action>
+        <action>curl -L -s "http://#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;id=$id$&amp;power=$power$"</action>
     </trigger>
     <trigger>
         <message>..72</message>
