@@ -3568,7 +3568,7 @@ def decodePacket(message):
 		if cmdarg.printout_complete == True:
 			print "Subtype\t\t\t= " + rfx.rfx_subtype_71[subtype]
 			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + id1
+			print "Id\t\t\t= " + sensor_id
 			print "Power\t\t\t= " + str(sensor_power)
 			
 		# TRIGGER
@@ -3584,7 +3584,7 @@ def decodePacket(message):
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", id1 )
+					action = action.replace("$id$", sensor_id )
 					action = action.replace("$power$", str(sensor_power) )
 					logger.debug("Execute shell")
 					command = Command(action)
