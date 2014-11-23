@@ -6,7 +6,7 @@ sendVarToJS('eqType', 'rfxcom');
 ?>
 
 <div class="row row-overflow">
-    <div class="col-lg-2">
+    <div class="col-lg-2 col-md-3 col-sm-4">
         <div class="bs-sidebar">
             <ul id="ul_eqLogic" class="nav nav-list bs-sidenav">
                 <center style="margin-bottom: 5px;">
@@ -24,44 +24,44 @@ sendVarToJS('eqType', 'rfxcom');
         </div>
     </div>
 
-    <div class="col-lg-10 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px;display: none;">
+    <div class="col-lg-10 col-md-9 col-sm-8 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px;display: none;">
         <div class="row">
-            <div class="col-lg-6">
+            <div class="col-sm-6">
                 <form class="form-horizontal">
                     <fieldset>
                         <legend>Général
                             <a class="btn btn-xs btn-default pull-right eqLogicAction" data-action="copy"><i class="fa fa-files-o"></i> {{Dupliquer}}</a>
                         </legend>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">Nom de l'équipement RFXcom</label>
-                            <div class="col-lg-4">
+                            <label class="col-sm-3 control-label">Nom de l'équipement RFXcom</label>
+                            <div class="col-sm-4">
                                 <input type="text" class="eqLogicAttr form-control" data-l1key="id" style="display : none;" />
                                 <input type="text" class="eqLogicAttr form-control" data-l1key="name" placeholder="Nom de l'équipement RFXcom"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">ID</label>
-                            <div class="col-lg-4">
+                            <label class="col-sm-3 control-label">ID</label>
+                            <div class="col-sm-4">
                                 <input type="text" class="eqLogicAttr form-control" data-l1key="logicalId" placeholder="Logical ID"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label"></label>
-                            <div class="col-lg-1">
+                            <label class="col-sm-3 control-label"></label>
+                            <div class="col-sm-1">
                                 <label class="checkbox-inline">
                                     <input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked/> Activer 
                                 </label>
                             </div>
-                            <label class="col-lg-1 control-label"></label>
-                            <div class="col-lg-1">
+                            <label class="col-sm-1 control-label"></label>
+                            <div class="col-sm-1">
                                 <label class="checkbox-inline">
                                     <input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked/> Visible 
                                 </label>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label" >Objet parent</label>
-                            <div class="col-lg-4">
+                            <label class="col-sm-3 control-label" >Objet parent</label>
+                            <div class="col-sm-4">
                                 <select class="eqLogicAttr form-control" data-l1key="object_id">
                                     <option value="">Aucun</option>
                                     <?php
@@ -73,8 +73,8 @@ sendVarToJS('eqType', 'rfxcom');
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">Catégorie</label>
-                            <div class="col-lg-9">
+                            <label class="col-sm-3 control-label">Catégorie</label>
+                            <div class="col-sm-9">
                                 <?php
                                 foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                                     echo '<label class="checkbox-inline">';
@@ -86,27 +86,27 @@ sendVarToJS('eqType', 'rfxcom');
                             </div>
                         </div>
                         <div class="form-group expertModeVisible">
-                            <label class="col-lg-3 control-label">{{Ne pas verifier la batterie}}</label>
-                            <div class="col-lg-1">
+                            <label class="col-sm-3 control-label">{{Ne pas verifier la batterie}}</label>
+                            <div class="col-sm-1">
                                 <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">{{Commentaire}}</label>
-                            <div class="col-lg-8">
+                            <label class="col-sm-3 control-label">{{Commentaire}}</label>
+                            <div class="col-sm-8">
                                 <textarea class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="commentaire" ></textarea>
                             </div>
                         </div>
                     </fieldset> 
                 </form>
             </div>
-            <div class="col-lg-6">
+            <div class="col-sm-6">
                 <form class="form-horizontal">
                     <fieldset>
                         <legend>Informations</legend>
                         <div class="form-group">
-                            <label class="col-lg-3 control-label">Equipement</label>
-                            <div class="col-lg-6">
+                            <label class="col-sm-3 control-label">Equipement</label>
+                            <div class="col-sm-6">
                                 <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
                                     <option value="">Aucun</option>
                                     <?php
@@ -118,19 +118,19 @@ sendVarToJS('eqType', 'rfxcom');
                                     ?>
                                 </select>
                             </div>
-                            <div class="col-lg-3">
+                            <div class="col-sm-3">
                                 <a class="btn btn-warning" id="bt_shareOnMarket"><i class="fa fa-cloud-upload"></i> {{Partager}}</a>
                             </div>
                         </div>
                         <div class="form-group expertModeVisible">
-                            <label class="col-lg-3 control-label">{{Envoyer une configuration}}</label>
-                            <div class="col-lg-5">
+                            <label class="col-sm-3 control-label">{{Envoyer une configuration}}</label>
+                            <div class="col-sm-5">
                                 <input id="bt_uploadConfEnocean" type="file" name="file" data-url="plugins/enocean/core/ajax/rfxcom.ajax.php?action=uploadConfRfxcom">
                             </div>
                         </div>
                         <div class="form-group expertModeVisible">
-                            <label class="col-lg-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
-                            <div class="col-lg-4">
+                            <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
+                            <div class="col-sm-4">
                                 <input class="eqLogicAttr form-control" data-l1key="timeout" />
                             </div>
                         </div>
