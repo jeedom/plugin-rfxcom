@@ -104,7 +104,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
         </tr>
         <tr>
             <td>13</td>
-            <td>Hideki / UPM</td>
+            <td>Hideki / UPM (Lexibook SM 1600)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::13" /></td>
         </tr>
         <tr>
