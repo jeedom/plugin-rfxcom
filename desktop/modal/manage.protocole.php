@@ -26,7 +26,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
 <div id='div_rfxProtocoleAlert' style="display: none;"></div>
 <a class="btn btn-success btn-xs pull-right" id="bt_saveRfxProtocole"><i class="fa fa-check-circle"></i> Enregistrer</a><br/><br/>
 
-<div class="alert alert-info">{{Attention à ne pas activer tous les protocoles en même, certain sont incompatible entre ou peuvent diminuer les performances d'autres protocoles}}</div>
+<div class="alert alert-info">{{Attention à ne pas activer tous les protocoles en même temps, certains sont incompatible entre eux ou peuvent diminuer les performances d'autres protocoles}}</div>
 
 <table id="table_rfxcomProtocole" class="table table-bordered table-condensed tablesorter">
     <thead>
