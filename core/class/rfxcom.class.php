@@ -183,6 +183,9 @@ class rfxcom extends eqLogic {
         if (config::byKey('enableLogging', 'rfxcom', 0) == 1) {
             $enable_logging = 'yes';
         }
+        if (file_exists(log::getPathToLog('rfxcmd') . '.message')) {
+            unlink(log::getPathToLog('rfxcmd') . '.message');
+        }
         $replace_config = array(
             '#device#' => $port,
             '#serial_rate#' => config::byKey('serial_rate', 38400),
@@ -257,7 +260,7 @@ class rfxcom extends eqLogic {
         }
         if (self::deamonRunning()) {
             sleep(1);
-            exec('kill -9 ' . $pid.' > /dev/null 2&1');
+            exec('kill -9 ' . $pid . ' > /dev/null 2&1');
         } else {
             unlink($pid_file);
         }
