@@ -67,10 +67,10 @@ $convert = array(
 if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17) {
     $logicalId = ($_GET['command'] == 'Group') ? 'gr' : 'bt';
     $logicalId .= $_GET['unitcode'];
-    if (isset($_GET['dimlevel'])) {
-        $value = $_GET['dimlevel'];
+    if ($_GET['command'] == 'On') {
+        $value = (isset($_GET['dimlevel'])) ? $_GET['dimlevel'] : 1;
     } else {
-        $value = ($_GET['command'] == 'On') ? 1 : 0;
+        $value = 0;
     }
     $cmd = $rfxcom->getCmd('info', $logicalId);
     if (!is_object($cmd)) {

@@ -21,3 +21,9 @@ Cela veut dire que le demon est demarrer mais que Jeedom n'arrive pas à le stop
 --
 Assurez vous d'avoir bien coché la case pour la creation automatique des équipements, verifez que le demon est bien marche. Vous pouvez aussi le redemarrer en debug pour voir s'il recoit bien les messages de vos sondes
 --
+
+[panel,danger]
+.Quand je clique sur le widget depuis jeedom, l'état de ma lampe/prise n'est pas mis à jour alors que depuis la télécommande c'est bon
+--
+Lors de la création de la commande Off ou On vous n'etes pas passé par la configuration prise dans Jeedom. Voici le code (à mettre dans "Logical ID (info) ou Commande brute (action)")  On : 0B110000#ID#09010F90 et le code Off : 0B110000#ID#00000090
+--

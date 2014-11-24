@@ -179,10 +179,7 @@ class rfxcom extends eqLogic {
         if (file_exists($rfxcom_path . '/config.xml')) {
             unlink($rfxcom_path . '/config.xml');
         }
-        $enable_logging = 'no';
-        if (config::byKey('enableLogging', 'rfxcom', 0) == 1) {
-            $enable_logging = 'yes';
-        }
+        $enable_logging = (config::byKey('enableLogging', 'rfxcom', 0) == 1) ? 'yes' : 'no';
         if (file_exists(log::getPathToLog('rfxcmd') . '.message')) {
             unlink(log::getPathToLog('rfxcmd') . '.message');
         }
