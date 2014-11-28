@@ -195,7 +195,7 @@ class rfxcom extends eqLogic {
         if (config::byKey('jeeNetwork::mode') == 'slave') {
             $replace_config['#sockethost#'] = getIpFromString(config::byKey('internalAddr', 'core', 'localhost'));
         } else {
-            $replace_config['#sockethost#'] = 'localhost';
+            $replace_config['#sockethost#'] = '127.0.0.1';
         }
         $config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
         file_put_contents($rfxcom_path . '/config.xml', $config);
