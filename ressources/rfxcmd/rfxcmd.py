@@ -4069,8 +4069,8 @@ def option_listen():
 			serversocket = RFXcmdSocketAdapter(config.sockethost,int(config.socketport))
 		except Exception as err:
 			logger.error("Error starting socket server. Line: " + _line())
-                        logger.error("Error: %s" % str(err)
-			print("Error: can not start server socket, another instance already running?")
+                        logger.error("Error: %s" % str(err))
+			print "Error: can not start server socket, another instance already running?"
 			exit(1)
 		if serversocket.netAdapterRegistered:
 			logger.debug("Socket interface started")
