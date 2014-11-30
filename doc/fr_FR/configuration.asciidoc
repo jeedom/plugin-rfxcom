@@ -8,7 +8,7 @@ Une fois configuré, on accède à la page du plugin RFXCOM.
 
 A gauche, la liste des modules RFXCOM, et au centre les onglets Général, Information et Commandes.
 
-image::../images/rfxcom.JPG[]
+image::../images/rfxcom_screenshot1.JPG[]
 
 Le menu à gauche présente l'ensemble des modules RFXCOM détectés et configurés sur son installation domotique. La plupart des modules RFXCOM sont automatiquement reconnus et configurés, il n'y a pas d'inclusion à faire. Quelques rares équipements ont besoin d'être initialisés (voir la documentation de l'équipement).
 
@@ -23,7 +23,7 @@ image::../images/rfxcom3.png[]
 
 Le premier bouton du milieu permet de visualiser tous les dialogues du module RFXCOM.
 
-image::../images/rfxcom4.png[] 
+image::../images/rfxcom_screenshot2.png[] 
 
 L'onglet Information précise le type de l'équipement, dans la plupart des cas le type est automatiquement rempli.
 
