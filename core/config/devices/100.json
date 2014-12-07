@@ -19,7 +19,7 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 1,
-                        "logicalId": "0B110000#ID#00000090",
+                        "logicalId": "0B110000#ID#09000090",
                         "updateCmdId": "Etat",
                         "updateCmdToValue": "0"
                     },
