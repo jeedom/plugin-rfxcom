@@ -51,6 +51,7 @@ $rfxcom = rfxcom::byLogicalId($_GET['id'], 'rfxcom');
 if (!is_object($rfxcom)) {
     $rfxcom = rfxcom::createFromDef($_GET);
     if (!is_object($rfxcom)) {
+        log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . $_GET['id']);
         return;
     }
 }
@@ -76,6 +77,7 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
             $value = 0;
         }
     }
+    log::add('rfxcom', 'debug', 'Affectation de  : ' . $logicalId . ' => ' . $value);
     $cmd = $rfxcom->getCmd('info', $logicalId);
     if (!is_object($cmd)) {
         $cmd = new rfxcomCmd();
