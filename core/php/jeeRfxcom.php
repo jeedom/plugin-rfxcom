@@ -114,6 +114,9 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
             }
         } else {
             $value = trim($_GET[$logicalId]);
+            if ($value == '$') {
+                continue;
+            }
             if (isset($convert[strtolower($value)])) {
                 $value = $convert[strtolower($value)];
             }
