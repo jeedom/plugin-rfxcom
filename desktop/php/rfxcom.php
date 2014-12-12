@@ -39,7 +39,7 @@ $eqLogics = eqLogic::byType('rfxcom');
                 foreach ($eqLogics as $eqLogic) {
                     echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
                     echo "<center>";
-                     $urlPath = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '.jpg';
+                    $urlPath = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '.jpg';
                     $urlPath2 = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '_icon.png';
                     $urlPath3 = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '_icon.jpg';
                     echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" data-original3="' . $urlPath3 . '" data-original2="' . $urlPath2 . '" data-original="' . $urlPath . '" height="105" width="95" />';
