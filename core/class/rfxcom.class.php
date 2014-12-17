@@ -31,6 +31,15 @@ class rfxcom extends eqLogic {
         self::stopDeamon();
     }
 
+    public static function cronDaily() {
+        if (self::deamonRunning()) {
+            self::stopDeamon();
+            if (!self::deamonRunning()) {
+                self::runDeamon();
+            }
+        }
+    }
+
     public static function createFromDef($_def) {
         if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
             return false;
