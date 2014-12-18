@@ -101,8 +101,6 @@ except ImportError:
 try:
 	import lib.rfx_sensors
 	import lib.rfx_decode as rfxdecode
-	import lib.rfx_rrd as rfxrrd
-	import lib.rfx_xplcom as xpl
 	import lib.rfx_protocols as protocol
 except ImportError as err:
 	print("Error: %s " % str(err))
@@ -110,24 +108,6 @@ except ImportError as err:
 
 # 3rd party modules
 # These might not be needed, depended on usage
-
-# SQLite
-try:
-	import sqlite3
-except ImportError:
-	pass
-
-# MySQL
-try:
-	import MySQLdb
-except ImportError:
-	pass
-
-# PgSQL
-try:
-	import psycopg2
-except ImportError:
-	pass
 
 # Serial
 try:
@@ -146,35 +126,13 @@ class config_data:
 		serial_device = None,
 		serial_rate = 38400,
 		serial_timeout = 9,
-		mysql_active = False,
-		mysql_server = '',
-		mysql_database = '',
-		mysql_username = "",
-		mysql_password = "",
 		trigger_active = False,
 		trigger_onematch = False,
 		trigger_file = "",
 		trigger_timeout = 10,
-		sqlite_active = False,
-		sqlite_database = "",
-		sqlite_table = "",
-		pgsql_active = False,
-		pgsql_server = '',
-		pgsql_database = '',
-		pgsql_port = '',
-		pgsql_username = '',
-		pgsql_password = '',
-		pgsql_table = '',
 		loglevel = "info",
 		logfile = "rfxcmd.log",
-		graphite_active = False,
-		graphite_server = "",
-		graphite_port = "",
 		program_path = "",
-		xpl_active = False,
-		xpl_host = "",
-		xpl_sourcename = "rfxcmd-",
-		xpl_includehostname = True,
 		socketserver = False,
 		sockethost = "",
 		socketport = "",
@@ -183,10 +141,6 @@ class config_data:
 		daemon_active = False,
 		daemon_pidfile = "rfxcmd.pid",
 		process_rfxmsg = True,
-		weewx_active = False,
-		weewx_config = "weewx.xml",
-		rrd_active = False,
-		rrd_path = "",
 		barometric = 0,
 		log_msg = False,
 		log_msgfile = "",
@@ -198,35 +152,13 @@ class config_data:
 		self.serial_device = serial_device
 		self.serial_rate = serial_rate
 		self.serial_timeout = serial_timeout
-		self.mysql_active = mysql_active
-		self.mysql_server = mysql_server
-		self.mysql_database = mysql_database
-		self.mysql_username = mysql_username
-		self.mysql_password = mysql_password
-		self.pgsql_active = pgsql_active
-		self.pgsql_server = pgsql_server
-		self.pgsql_database = pgsql_database
-		self.pgsql_port = pgsql_port
-		self.pgsql_username = pgsql_username
-		self.pgsql_password = pgsql_password
-		self.pgsql_table = pgsql_table
 		self.trigger_active = trigger_active
 		self.trigger_onematch = trigger_onematch
 		self.trigger_file = trigger_file
 		self.trigger_timeout = trigger_timeout
-		self.sqlite_active = sqlite_active
-		self.sqlite_database = sqlite_database
-		self.sqlite_table = sqlite_table
 		self.loglevel = loglevel
 		self.logfile = logfile
-		self.graphite_active = graphite_active
-		self.graphite_server = graphite_server
-		self.graphite_port = graphite_port
 		self.program_path = program_path
-		self.xpl_active = xpl_active
-		self.xpl_host = xpl_host
-		self.xpl_sourcename = xpl_sourcename
-		self.xpl_includehostname = xpl_includehostname
 		self.socketserver = socketserver
 		self.sockethost = sockethost
 		self.socketport = socketport
@@ -235,10 +167,6 @@ class config_data:
 		self.daemon_active = daemon_active
 		self.daemon_pidfile = daemon_pidfile
 		self.process_rfxmsg = process_rfxmsg
-		self.weewx_active = weewx_active
-		self.weewx_config = weewx_config
-		self.rrd_active = rrd_active
-		self.rrd_path = rrd_path
 		self.barometric = barometric
 		self.log_msg = log_msg
 		self.log_msgfile = log_msgfile
@@ -255,7 +183,6 @@ class cmdarg_data:
 		createpid = False,
 		pidfile = "",
 		printout_complete = True,
-		printout_csv = False
 		):
 
 		self.configfile = configfile
@@ -265,7 +192,6 @@ class cmdarg_data:
 		self.createpid = createpid
 		self.pidfile = pidfile
 		self.printout_complete = printout_complete
-		self.printout_csv = printout_csv
 
 class rfxcmd_data:
 	def __init__(
@@ -302,15 +228,6 @@ class trigger_data:
 
 # Store the whitelist data from xml file
 class whitelist_data:
-	def __init__(
-		self,
-		data = ""
-		):
-
-		self.data = data
-
-# Store the sensor id that should be received by WeeWx
-class weewx_data:
 	def __init__(
 		self,
 		data = ""
@@ -385,37 +302,6 @@ def _line():
 
 # ----------------------------------------------------------------------------
 
-def send_graphite(CARBON_SERVER, CARBON_PORT, lines):
-	"""
-	Send data to graphite
-	Credit: Frédéric Pégé
-	"""	
-	sock = None
-	for res in socket.getaddrinfo(CARBON_SERVER,int(CARBON_PORT), socket.AF_UNSPEC, socket.SOCK_STREAM):
-		af, socktype, proto, canonname, sa = res
-		try:
-			sock = socket.socket(af, socktype, proto)
-		except socket.error as msg:
-			sock = None
-			continue
-		try:
-			sock.connect(sa)
-		except socket.error as msg:
-			sock.close()
-			sock = None
-			continue
-		break
-
-	if sock is None:
-		print 'could not open socket'
-		sys.exit(1)
-	
-	message = '\n'.join(lines) + '\n' #all lines must end in a newline
-	sock.sendall(message)
-	sock.close()
-
-# ----------------------------------------------------------------------------
-
 def readbytes(number):
 	"""
 	Read x amount of bytes from serial port. 
@@ -432,155 +318,6 @@ def readbytes(number):
 		buf += byte
 
 	return buf
-
-# ----------------------------------------------------------------------------
-
-def insert_database(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3,
-        data4, data5, data6, data7, data8, data9, data10, data11, data12, data13):
-	"""
-	Choose in which database insert datas
-	"""
-	
-	logger.debug('insert_database')
-	
-	# MYSQL
-	if config.mysql_active:
-		logger.debug('-> MySQL')
-		insert_mysql(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3,
-		data4, data5, data6, data7, data8, data9, data10, data11, data12, data13)
-
-	# SQLITE
-	if config.sqlite_active:
-		logger.debug('-> SqLite')
-		insert_sqlite(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3,
-		data4, data5, data6, data7, data8, data9, data10, data11, data12, data13)
-
-	# PGSQL
-	if config.pgsql_active:
-		logger.debug('-> PGSql')
-		insert_pgsql(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3,
-		data4, data5, data6, data7, data8, data9, data10, data11, data12, data13)
-
-# ----------------------------------------------------------------------------
-
-def insert_mysql(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3, 
-	data4, data5, data6, data7, data8, data9, data10, data11, data12, data13):
-	"""
-	Insert data to MySQL.
-	"""
-
-	db = None
-
-	try:
-
-		if data13 == 0:
-			data13 = "0000-00-00 00:00:00"
-
-		db = MySQLdb.connect(config.mysql_server, config.mysql_username, config.mysql_password, config.mysql_database)
-		cursor = db.cursor()
-		sql = """
-			INSERT INTO rfxcmd (datetime, unixtime, packettype, subtype, seqnbr, battery, rssi, processed, data1, data2, data3, data4,
-				data5, data6, data7, data8, data9, data10, data11, data12, data13)
-			VALUES ('%s','%s','%s','%s','%s','%s','%s',0,'%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s')
-			""" % (timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3, data4, data5, data6, data7, 
-				data8, data9, data10, data11, data12, data13)
-		
-		cursor.execute(sql)
-		db.commit()
-
-	except MySQLdb.Error, e:
-
-		logger.error("Line: " + _line())
-		logger.error("SqLite error: %d: %s" % (e.args[0], e.args[1]))
-		print "MySQL error %d: %s" % (e.args[0], e.args[1])
-		sys.exit(1)
-
-	finally:
-		if db:
-			db.close()
-
-# ----------------------------------------------------------------------------
-
-def insert_sqlite(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3, 
-	data4, data5, data6, data7, data8, data9, data10, data11, data12, data13):
-	"""
-	Insert data to SqLite.
-	"""
-
-	cx = None
-
-	try:
-
-		cx = sqlite3.connect(config.sqlite_database)
-		cu = cx.cursor()
-		sql = """
-			INSERT INTO '%s' (datetime, unixtime, packettype, subtype, seqnbr, battery, rssi, processed, data1, data2, data3, data4,
-				data5, data6, data7, data8, data9, data10, data11, data12, data13)
-			VALUES('%s','%s','%s','%s','%s','%s','%s',0,'%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s')
-			""" % (config.sqlite_table, timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3, 
-				data4, data5, data6, data7, data8, data9, data10, data11, data12, data13)
-
-		cu.executescript(sql)
-		cx.commit()
-				
-	except sqlite3.Error, e:
-
-		if cx:
-			cx.rollback()
-			
-		logger.error("Line: " + _line())
-		logger.error("SqLite error: %s" % e.args[0])
-		print "SqLite error: %s" % e.args[0]
-		sys.exit(1)
-			
-	finally:
-		if cx:
-			cx.close()
-
-# ----------------------------------------------------------------------------
-
-def insert_pgsql(timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3,
-        data4, data5, data6, data7, data8, data9, data10, data11, data12, data13):
-	"""
-	Insert data to PgSQL
-	Credits: Pierre-Yves
-	"""
-
-	db = None
-
-	dsn = "dbname='%s' user='%s' host='%s' port=%s password=%s" \
-			% (config.pgsql_database, config.pgsql_username, config.pgsql_server, config.pgsql_port, config.pgsql_password)
-	
-	try:
-		if data13 == 0:
-			data13 = "NULL"
-		
-		db = psycopg2.connect(dsn)
-		cursor = db.cursor()
-		
-		sql = """
-				INSERT INTO %s (datetime, unixtime, packettype, subtype, seqnbr, battery, rssi, processed, data1, data2, data3, data4,
-				data5, data6, data7, data8, data9, data10, data11, data12, data13)
-				VALUES ('%s','%s','%s','%s','%s','%s','%s',0,'%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s','%s', '%s UTC')
-				""" % (config.pgsql_table, timestamp, unixtime, packettype, subtype, seqnbr, battery, signal, data1, data2, data3, data4, data5, data6, data7,
-				data8, data9, data10, data11, data12, data13)
-		
-		logger.debug("SQL: %s" % str(sql))
-		
-		cursor.execute(sql)
-		db.commit()
-		
-	except psycopg2.DatabaseError, e:
-		logger.error("Line: " + _line())
-		logger.error("PgSQL error: %s" % e)
-		print "Error : (PgSQL Query) : %s " % e
-		sys.exit(1)
-	
-	finally:
-		if db:
-			db.close() 
-
-# ----------------------------------------------------------------------------
 
 def decodePacket(message):
 	"""
@@ -628,17 +365,7 @@ def decodePacket(message):
 	if cmdarg.printout_complete:
 		print "Packettype\t\t= " + rfx.rfx_packettype[packettype]
 	
-	# ---------------------------------------
-	# Check if the packet is a special WeeWx packet
-	# 0A1100FF001100FF001100
-	# ---------------------------------------
-	if raw_message == "0A1100FF001100FF001100":
-		logger.debug("Incoming WeeWx packet, do not decode")
-		if cmdarg.printout_complete:
-			print("Info\t\t\t= Incoming WeeWx packet")
-		decoded = True
-		return
-		
+	
 	# ---------------------------------------
 	# Verify correct length on packets
 	# ---------------------------------------
@@ -1074,21 +801,6 @@ def decodePacket(message):
 			if subtype == '01':
 				print "Message\t\t\t= " + rfx.rfx_subtype_02_msg1[id1]
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			if subtype == '00':
-				sys.stdout.write("%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr ) )
-			else:
-				sys.stdout.write("%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, id1 ) )
-			sys.stdout.flush()
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			if subtype == '00':
-				insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-			else:
-				insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, 255, str(id1), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1111,11 +823,6 @@ def decodePacket(message):
 			print "Subtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
 			print "Seqnbr\t\t\t= " + seqnbr
 			print "Message\t\t\t= " + indata
-		
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, indata ))
-			sys.stdout.flush()
 			
 		# TRIGGER
 		if config.trigger_active:
@@ -1126,21 +833,17 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					action = action.replace("$message$", indata )
 					logger.debug("Execute shell")
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, 255, indata, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1185,11 +888,6 @@ def decodePacket(message):
 			print("Unitcode\t\t= %s" % str(unitcode))
 			print("Command\t\t\t= %s" % str(command))
 			print("Signal level\t\t= %s" % str(signal))
-
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), housecode, command, str(unitcode) ))
-			sys.stdout.flush()
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -1200,7 +898,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1208,22 +905,14 @@ def decodePacket(message):
 					action = action.replace("$unitcode$", str(unitcode) )
 					action = action.replace("$command$", command )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, housecode, 0, command, unitcode, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Lightning.'+housecode+str(unitcode)+'\ntype=command\ncurrent='+command+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Lightning.'+housecode+str(unitcode)+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1249,11 +938,6 @@ def decodePacket(message):
 			print "Command\t\t\t= " + command
 			print "Dim level\t\t= " + dimlevel + "%"
 			print "Signal level\t\t= " + str(signal)
-		
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), sensor_id, command, str(unitcode), dimlevel ))
-			sys.stdout.flush()
 
 		# TRIGGER
 		if config.trigger_active:
@@ -1264,7 +948,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1272,22 +955,14 @@ def decodePacket(message):
 					action = action.replace("$unitcode$", str(unitcode) )
 					action = action.replace("$command$", command )
 					action = action.replace("$dimlevel$", dimlevel )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, sensor_id, 0, command, unitcode, int(dimlevel), 0, 0, 0, 0, 0, 0, 0, 0)
 
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=command\ncurrent='+command+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1337,11 +1012,6 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV 
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;\n" %(timestamp, packettype, subtype, seqnbr, str(battery), str(signal), str(system), command, str(channel) ))
-			sys.stdout.flush()
-
 		# TRIGGER
 		if config.trigger_active:
 			for trigger in triggerlist.data:
@@ -1351,7 +1021,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1359,22 +1028,14 @@ def decodePacket(message):
 					action = action.replace("$channel$", str(channel) )
 					action = action.replace("$command$", command )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, str(system), 0, command, str(channel), 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Lightning.'+str(channel)+'\ntype=command\ncurrent='+command+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Lightning.'+str(channel)+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1402,11 +1063,6 @@ def decodePacket(message):
 			print "Pulse\t\t\t= " + str(pulse) + " usec"
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, code, code_bin, str(pulse), str(signal) ))
-			sys.stdout.flush()
-
 		# TRIGGER
 		if config.trigger_active:
 			for trigger in triggerlist.data:
@@ -1416,24 +1072,20 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					action = action.replace("$code$", code_bin )
 					action = action.replace("$pulse$", str(pulse) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 0, signal, 0, 0, str(code_bin), pulse, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1503,14 +1155,6 @@ def decodePacket(message):
 				print "Level\t\t\t= " + level
 			
 			print "Signal level\t\t= " + str(signal)
-	
-		# CSV
-		if cmdarg.printout_csv:
-			if subtype == '00':
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(unitcode), command, level, str(signal) ))
-			else:
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(unitcode), command, str(signal) ))
-			sys.stdout.flush()
 
 		# TRIGGER
 		if config.trigger_active:
@@ -1521,7 +1165,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1531,22 +1174,14 @@ def decodePacket(message):
 					if subtype == '00':			
 						action = action.replace("$level$", level )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 0, signal, sensor_id, 0, command, str(unitcode), level, 0, 0, 0, 0, 0, 0, 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=command\ncurrent='+command+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
+	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1577,11 +1212,6 @@ def decodePacket(message):
 			print "Command seqnbr\t\t= " + command_seqnbr
 			print("Seqnbr2\t\t\t= %s" % str(seqnbr2))
 			print "Signal level\t\t= " + str(signal)
-
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(signal), groupcode, command, str(unitcode), str(command_seqnbr) ))
-			sys.stdout.flush()
 			
 		# TRIGGER
 		if config.trigger_active:
@@ -1592,7 +1222,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1601,6 +1230,7 @@ def decodePacket(message):
 					action = action.replace("$unitcode$", str(unitcode) )
 					action = action.replace("$command$", command )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -1608,15 +1238,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, sensor_id, groupcode, command, unitcode, command_seqnbr, 0, 0, 0, 0, 0, 0, 0, 0)
-
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=command\ncurrent='+command+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Lightning.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
 	# ---------------------------------------
@@ -1656,7 +1277,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1665,17 +1285,13 @@ def decodePacket(message):
                                         action = action.replace("$command$", command )
                                         action = action.replace("$signal$", str(signal) )
 					action = action.replace("$sound$", sound )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			logger.error("Database not supported yet for this sensor 0x16")
-			#insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1702,21 +1318,17 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					logger.debug("Execute shell")
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		#if config.mysql_active or config.sqlite_active or config.pgsql_active:
-		#	insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
 	# ---------------------------------------
@@ -1741,10 +1353,10 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -1752,10 +1364,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 
-		# DATABASE
-		#if config.mysql_active or config.sqlite_active or config.pgsql_active:
-		#	insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1781,9 +1389,9 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -1791,10 +1399,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 
-		# DATABASE
-		#if config.mysql_active or config.sqlite_active or config.pgsql_active:
-		#	insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
 	# ---------------------------------------
@@ -1843,11 +1447,6 @@ def decodePacket(message):
 			print("Command\t\t\t= %s" % command_str)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(battery), str(signal), sensor_id, unitcode_str, command_str ) )
-			sys.stdout.flush()
-		
 		# TRIGGER
 		if config.trigger_active:
 			for trigger in triggerlist.data:
@@ -1857,21 +1456,17 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", str(subtype) )
 					action = action.replace("$unitcode$", str(unitcode) )
 					action = action.replace("$command$", str(command) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		#if config.mysql_active or config.sqlite_active or config.pgsql_active:
-		#	insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1898,10 +1493,6 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV
-		if cmdarg.printout_csv:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(battery), str(signal), sensor_id, status ) )
-			sys.stdout.flush()
 
 		# TRIGGER
 		if config.trigger_active:
@@ -1912,7 +1503,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -1920,16 +1510,13 @@ def decodePacket(message):
 					action = action.replace("$status$", status )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-			
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, status, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1956,10 +1543,10 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -1967,10 +1554,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 
-		# DATABASE
-		#if config.mysql_active or config.sqlite_active or config.pgsql_active:
-		#	insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -2023,15 +1606,6 @@ def decodePacket(message):
 			if subtype == '04':
 				print "CommandType\t= " + cmndtype
 			print "Signal level\t\t= " + str(signal)
-		
-		# CSV 
-		if cmdarg.printout_csv:
-			logger.debug("CSV Output")
-			if subtype == '00' or subtype == '02':
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), id1, command))
-			elif subtype == '04' or subtype == '01' or subtype == '03':
-				command = "Not implemented in RFXCMD"
-			sys.stdout.flush()
 
 		# TRIGGER
 		if config.trigger_active:
@@ -2042,7 +1616,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2052,6 +1625,7 @@ def decodePacket(message):
 						action = action.replace("$toggle$", toggle )
 						action = action.replace("$command$", cmndtype )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2059,12 +1633,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			if subtype == '00' or subtype == '02':
-				insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 0, signal, id1, 0, command, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-			elif subtype == '04' or subtype == '01' or subtype == '03':
-				command = "Not implemented in RFXCMD"
+		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2099,11 +1668,7 @@ def decodePacket(message):
 			print "Status\t\t\t= " + status
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV 
-		if cmdarg.printout_csv:
-			logger.debug("CSV Output")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), mode, status, str(temperature_set), str(temperature) ))
-			sys.stdout.flush()
+		
 	
 		# TRIGGER
 		if config.trigger_active:
@@ -2114,7 +1679,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2124,6 +1688,7 @@ def decodePacket(message):
 					action = action.replace("$mode$", mode )
 					action = action.replace("$status$", status )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2131,18 +1696,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, sensor_id, mode, status, 0, 0, 0, temperature_set, temperature, 0, 0, 0, 0, 0)
-
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=temperature\ncurrent='+temperature+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=temperature_set\ncurrent='+temperature_set+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=mode\ncurrent='+mode+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=status\ncurrent='+mode+'\n', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2168,10 +1721,10 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2218,11 +1771,7 @@ def decodePacket(message):
 			print "Command\t\t\t= " + command
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV 
-		if cmdarg.printout_csv:
-			logger.debug("Output in CSV")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s\n" %(timestamp, packettype, subtype, seqnbr, str(signal), unitcode, command))
-			sys.stdout.flush()
+		
 
 		# TRIGGER
 		if config.trigger_active:
@@ -2234,13 +1783,13 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					action = action.replace("$unitcode$", unitcode )
 					action = action.replace("$command$", command )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2248,14 +1797,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, unitcode, 0, command, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Thermostat.'+unitcode+'\ntype=command\ncurrent='+command+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Thermostat.'+unitcode+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2281,12 +1822,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 
-		# CSV
-		if cmdarg.printout_csv:
-			logger.debug("CSV Output")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, sensor_id, str(battery), str(signal), temperature ))
-			sys.stdout.flush()
-			
+		
 		# TRIGGER
 		if config.trigger_active:
 			logger.debug("Check trigger")
@@ -2297,7 +1833,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2305,6 +1840,7 @@ def decodePacket(message):
 					action = action.replace("$temperature$", str(temperature) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2314,37 +1850,7 @@ def decodePacket(message):
 				else:
 					logger.debug("No trigger match")
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.temperature %s %d" % ( 'rfxcmd', sensor_id, temperature,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, 0, 0, 0, 0, float(temperature), 0, 0, 0, 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Temp.'+sensor_id+'\ntype=temp\ncurrent='+temperature+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Temp.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Temp.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x51_temp = temperature
-					wwx.wwx_0x51_batt = battery
-					wwx.wwx_0x51_rssi = signal
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2372,12 +1878,6 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv:
-			logger.debug("CSV Output")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							(timestamp, unixtime_utc, packettype, subtype, seqnbr, sensor_id, humidity_status, str(humidity), str(battery), str(signal)) )
-			sys.stdout.flush()
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -2389,7 +1889,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2397,43 +1896,14 @@ def decodePacket(message):
 					action = action.replace("$humidity$", str(humidity) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.humidity %s %d" % ( 'rfxcmd', sensor_id, humidity,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, humidity_status, humidity, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Hum.'+sensor_id+'\ntype=humidity\ncurrent='+str(humidity)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Hum.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Hum.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x51_hum = humidity
-					wwx.wwx_0x51_batt = battery
-					wwx.wwx_0x51_rssi = signal
+	
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2464,13 +1934,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			logger.debug("CSV Output")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							(timestamp, unixtime_utc, packettype, subtype, seqnbr, sensor_id, humidity_status,
-							temperature, str(humidity), str(battery), str(signal)) )
-			sys.stdout.flush()
+		
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -2482,7 +1946,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2491,6 +1954,7 @@ def decodePacket(message):
 					action = action.replace("$humidity$", str(humidity) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2498,45 +1962,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.temperature %s %d" % ( 'rfxcmd', sensor_id, temperature,now))
-			linesg.append("%s.%s.humidity %s %d" % ( 'rfxcmd', sensor_id, humidity,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, humidity_status, humidity, 0, 0, 0, float(temperature), 0, 0, 0, 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			logger.debug("Send to xPL")
-			xpl.send(config.xpl_host, 'device=HumTemp.'+sensor_id+'\ntype=temp\ncurrent='+temperature+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTemp.'+sensor_id+'\ntype=humidity\ncurrent='+str(humidity)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTemp.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTemp.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# RRD
-		if config.rrd_active == True:
-			rfxrrd.rrd2Metrics(packettype, sensor_id, temperature, humidity, config.rrd_path)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x52_temp = temperature
-					wwx.wwx_0x52_hum = humidity
-					wwx.wwx_0x52_batt = battery
-					wwx.wwx_0x52_rssi = signal
 			
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2588,13 +2014,6 @@ def decodePacket(message):
 			print("Signal level\t\t= %s " % str(signal))
 			print("Battery\t\t\t= %s " % str(battery))
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			logger.debug("CSV")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							(timestamp, unixtime_utc, packettype, subtype, seqnbr, str(battery), str(signal), sensor_id,
-							forecast, humidity_status, str(humidity), str(barometric), str(temperature)))
-			sys.stdout.flush()
 		
 		# TRIGGER
 		if config.trigger_active:	
@@ -2606,7 +2025,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2616,6 +2034,7 @@ def decodePacket(message):
 					action = action.replace("$barometric$", str(barometric) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2623,43 +2042,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.temperature %s %d" % ( 'rfxcmd', sensor_id, temperature,now))
-			linesg.append("%s.%s.humidity %s %d" % ( 'rfxcmd', sensor_id, humidity,now))
-			linesg.append("%s.%s.barometric %s %d" % ( 'rfxcmd', sensor_id, barometric,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, forecast, humidity_status, humidity, barometric, 0, 0, float(temperature), 0, 0, 0, 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=HumTempBaro.'+sensor_id+'\ntype=temp\ncurrent='+temperature+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTempBaro.'+sensor_id+'\ntype=humidity\ncurrent='+str(humidity)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTempBaro.'+sensor_id+'\ntype=humidity\ncurrent='+str(barometric)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTempBaro.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=HumTempBaro.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x54_temp = temperature
-					wwx.wwx_0x54_hum = humidity
-					wwx.wwx_0x54_baro = barometric
-					wwx.wwx_0x54_batt = battery
-					wwx.wwx_0x54_rssi = signal
 		 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2707,13 +2090,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							( timestamp, unixtime_utc, packettype, subtype, seqnbr, id1, id2,
-							str(rainrate), str(int(raintotal1,16)), 
-							str(battery), str(signal) ) )
-			sys.stdout.flush()
+		
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -2724,7 +2101,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2733,6 +2109,7 @@ def decodePacket(message):
 					action = action.replace("$raintotal$", str(raintotal) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2740,33 +2117,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.rainrate %s %d" % ( 'rfxcmd', sensor_id, rainrate,now))
-			linesg.append("%s.%s.raintotal %s %d" % ( 'rfxcmd', sensor_id, raintotal,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, 0, 0, 0, 0, float(rainrate), float(raintotal), 0, 0, 0, 0)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x55_rainrate = rainrate
-					wwx.wwx_0x55_raintotal = raintotal
-					wwx.wwx_0x55_batt = battery
-					wwx.wwx_0x55_rssi = signal
+	
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2811,11 +2162,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							(timestamp, unixtime_utc, packettype, subtype, seqnbr, str(battery), str(signal), sensor_id, str(temperature), str(av_speed), str(gust), str(direction), str(windchill) ) )
-			sys.stdout.flush()
+		
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -2826,7 +2173,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2840,6 +2186,7 @@ def decodePacket(message):
 					action = action.replace("$windgust$", str(gust) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -2847,64 +2194,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Send to Graphite")
-			now = int( time.time() )
-			linesg=[]
-			linesg.append("%s.%s.direction %s %d" % ( 'rfxcmd', sensor_id, direction,now))
-			if subtype <> "05":
-				linesg.append("%s.%s.average %s %d" % ( 'rfxcmd', sensor_id, av_speed,now))
-			if subtype == "04":
-				linesg.append("%s.%s.chill %s %d" % ( 'rfxcmd', sensor_id, windchill,now))
-				linesg.append("%s.%s.temperature %s %d" % ( 'rfxcmd', sensor_id, temperature,now))
-			linesg.append("%s.%s.gust %s %d" % ( 'rfxcmd', sensor_id, gust, now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery, now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal, now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, 0, 0, 0, 0, float(temperature), av_speed, gust, direction, float(windchill), 0)
-		
-		# xPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=direction\ncurrent='+str(direction)+'\nunits=Degrees', config.xpl_sourcename, config.xpl_includehostname)
-			
-			if subtype <> "05":
-				xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=Averagewind\ncurrent='+str(av_speed)+'\nunits=mtr/sec', config.xpl_sourcename, config.xpl_includehostname)
-			
-			if subtype == "04":
-				xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=temperature\ncurrent='+str(temperature)+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-				xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=windchill\ncurrent='+str(windchill)+'\nunits=C', config.xpl_sourcename, config.xpl_includehostname)
-			
-			xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=windgust\ncurrent='+str(gust)+'\nunits=mtr/sec', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Wind.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x56_direction = direction
-					if subtype <> "05":
-						wwx.wwx_0x56_avspeed = av_speed
-					else:
-						wwx.wwx_0x56_avspeed = "None"
-					if subtype == "04":
-						wwx.wwx_0x56_temp = temperature
-						wwx.wwx_0x56_chill = windchill
-					else:
-						wwx.wwx_0x56_temp = "None"
-						wwx.wwx_0x56_chill = "None"
-					wwx.wwx_0x56_gust = gust
-					wwx.wwx_0x56_batt = battery
-					wwx.wwx_0x56_rssi = signal
-			
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
 	# ---------------------------------------
@@ -2933,14 +2223,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv:
-			logger.debug("CSVout action")
-			if subtype == '03':
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(uv), temperature, str(battery), str(signal) ) )
-			else:
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(uv), str(battery), str(signal) ) )
-			sys.stdout.flush()
+		
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -2952,7 +2235,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -2963,52 +2245,14 @@ def decodePacket(message):
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
 					logger.debug("Execute shell")
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# GRAPHITE
-		if config.graphite_active == True:
-			logger.debug("Graphite action")
-			now = int( time.time() )
-			linesg=[]
-			if subtype == "03":
-				linesg.append("%s.%s.temperature %s %d" % ( 'rfxcmd', sensor_id, temperature,now))
-			linesg.append("%s.%s.uv %s %d" % ( 'rfxcmd', sensor_id, uv,now))
-			linesg.append("%s.%s.battery %s %d" % ( 'rfxcmd', sensor_id, battery,now))
-			linesg.append("%s.%s.signal %s %d"% ( 'rfxcmd', sensor_id, signal,now))
-			send_graphite(config.graphite_server, config.graphite_port, linesg)
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			logger.debug("Database action")
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, str(uv), 0, 0, 0, float(temperature), 0, 0, 0, 0, 0)
-		
-		# xPL
-		if config.xpl_active:
-			logger.debug("xPL action")
-			xpl.send(config.xpl_host, 'device=UV.'+sensor_id+'\ntype=uv\ncurrent='+str(uv)+'\nunits=Index', config.xpl_sourcename, config.xpl_includehostname)
-			if subtype == "03":
-				xpl.send(config.xpl_host, 'device=UV.'+sensor_id+'\ntype=Temperature\ncurrent='+str(temperature)+'\nunits=Celsius', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# WEEWX
-		if config.weewx_active:
-			for sensor in weewxlist.data:
-				type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-				id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-				sensor_type = packettype + subtype
-				if type == sensor_type and id == sensor_id:
-					logger.debug("Weewx action, Sensor type: %s, id: %s" % (str(type), str(id)))
-					wwx.wwx_0x57_uv = uv
-					if subtype == "03":
-						wwx.wwx_0x57_temp = temperature
-					else:
-						wwx.wwx_0x57_temp = "None"
-					wwx.wwx_0x57_batt = battery
-					wwx.wwx_0x57_rssi = signal
-			
+	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
 	# ---------------------------------------
@@ -3046,12 +2290,6 @@ def decodePacket(message):
 			print("Battery\t\t\t= %s" % str(battery))
 			print("Signal level\t\t= %s" % str(signal))
 		
-		# CSV
-		if cmdarg.printout_csv:
-			logger.debug("CSVout action")
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, packettype, subtype, seqnbr, sensor_id, str(time_string), str(date_string), str(date_dow), str(battery), str(signal) ) )
-			sys.stdout.flush()
-		
 		# TRIGGER
 		if config.trigger_active:
 			logger.debug("Trigger action")
@@ -3062,7 +2300,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3072,19 +2309,14 @@ def decodePacket(message):
 					action = action.replace("$dow$", str(date_dow) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			logger.debug("Database action")
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, str(date_dow), 0, 0, 0, 0, 0, 0, 0, 0, str(datetime_string))
-		
-		
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
 	# ---------------------------------------
@@ -3125,7 +2357,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3137,6 +2368,7 @@ def decodePacket(message):
                                         action = action.replace("$total$", str(total) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3144,13 +2376,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel1\ncurrent='+str(channel1)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel2\ncurrent='+str(channel2)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel3\ncurrent='+str(channel3)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -3181,12 +2406,7 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		# CSV
-		if cmdarg.printout_csv == True:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s;%s;%s\n" %
-							(timestamp, unixtime_utc, packettype, subtype, seqnbr, sensor_id,
-							str(instant), str(usage), str(battery), str(signal)) )
-			sys.stdout.flush()
+		
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -3197,7 +2417,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3207,6 +2426,7 @@ def decodePacket(message):
 					action = action.replace("$total$", str(usage) )
 					action = action.replace("$battery$", str(battery) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3214,20 +2434,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, count, 0, 0, 0, float(instant), 0, 0,float(usage), 0, 0)
 		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Energy.'+sensor_id+'\ntype=instant_usage\ncurrent='+str(instant)+'\nunits=W', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Energy.'+sensor_id+'\ntype=total_usage\ncurrent='+str(usage)+'\nunits=Wh', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Energy.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Energy.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-		
-		# RRD
-		if config.rrd_active == True:
-			rfxrrd.rrd1Metric(packettype, sensor_id, instant, config.rrd_path)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -3275,7 +2482,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3297,6 +2503,7 @@ def decodePacket(message):
 						action = action.replace("$totalW$", str(totalW) )
                                         if totalW == 0:
 						action = action.replace("$totalW$", "" )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3304,19 +2511,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, count, 0, 0, 0, float(channel1), float(channel2), float(channel3), float(total), 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel1\ncurrent='+str(channel1)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel2\ncurrent='+str(channel2)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=channel3\ncurrent='+str(channel3)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			if total <> 0:
-				xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=total\ncurrent='+str(total)+'\nunits=Wh', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=battery\ncurrent='+str(battery*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -3359,7 +2553,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3371,6 +2564,7 @@ def decodePacket(message):
 					action = action.replace("$powerfactor$", str(powerfactor) )
 					action = action.replace("$frequency$", str(freq) )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3378,19 +2572,6 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 		
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, battery, signal, sensor_id, 0, 0, 0, 0, voltage, freq, float(instantpower), float(current), float(powerfactor), float(totalusage), 0, 0)
-		
-		# XPL
-		if config.xpl_active:
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=voltage\ncurrent='+str(channel1)+'\nunits=V', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=current\ncurrent='+str(channel2)+'\nunits=A', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=instantpower\ncurrent='+str(channel3)+'\nunits=Watt', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=totalusage\ncurrent='+str(channel3)+'\nunits=kWh', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=powerfactor\ncurrent='+str(channel3)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=frequency\ncurrent='+str(channel3)+'\nunits=Hz', config.xpl_sourcename, config.xpl_includehostname)
-			xpl.send(config.xpl_host, 'device=Current.'+sensor_id+'\ntype=signal\ncurrent='+str(signal*10)+'\nunits=%', config.xpl_sourcename, config.xpl_includehostname)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -3416,11 +2597,11 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					logger.debug("Execute shell")
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
@@ -3451,10 +2632,10 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3505,13 +2686,7 @@ def decodePacket(message):
 			
 			print "Signal level\t\t= " + str(signal)
 			
-		# CSV
-		if cmdarg.printout_csv == True:
-			if subtype == '00':
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), id1, str(temperature)))
-			if subtype == '01' or subtype == '02':
-				sys.stdout.write("%s;%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, str(signal), id1, str(voltage)))
-			sys.stdout.flush()
+	
 		
 		# TRIGGER
 		if config.trigger_active:
@@ -3522,7 +2697,6 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
@@ -3534,17 +2708,14 @@ def decodePacket(message):
 					if subtype == '03':
 						action = action.replace("$message$", sensor_message )
 					action = action.replace("$signal$", str(signal) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
 					if config.trigger_onematch:
 						logger.debug("Trigger onematch active, exit trigger")
 						return
-					
-		# DATABASE
-		if config.mysql_active or config.sqlite_active or config.pgsql_active:
-			insert_database(timestamp, unixtime_utc, packettype, subtype, seqnbr, 255, signal, id1, ByteToHex(message[5]), ByteToHex(message[6]), 0, 0, 0, voltage, float(temperature), 0, 0, 0, 0, 0)
-		
+	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -3580,12 +2751,12 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
 					action = action.replace("$id$", sensor_id )
 					action = action.replace("$power$", str(sensor_power) )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3593,10 +2764,7 @@ def decodePacket(message):
 						logger.debug("Trigger onematch active, exit trigger")
 						return
 			
-		# CSV
-		if cmdarg.printout_csv == True:
-			sys.stdout.write("%s;%s;%s;%s;%s;%s;%s\n" % (timestamp, unixtime_utc, packettype, subtype, seqnbr, id1 + id2, str(sensor_power)))
-			sys.stdout.flush()
+		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -3622,10 +2790,10 @@ def decodePacket(message):
 				rawcmd = rawcmd.replace(' ', '')
 				if re.match(trigger_message, rawcmd):
 					logger.debug("Trigger match")
-					logger.debug("Message: " + trigger_message + ", Action: " + action)
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
@@ -3664,11 +2832,7 @@ def read_socket():
 		logger.debug("Message received in socket messageQueue")
 		message = stripped(messageQueue.get())
 		
-		if message[0:5] == "WEEWX":
-			logger.debug("Message from WEEWX [v2]")
-		
-		elif test_rfx( message ):
-		
+		if test_rfx( message ):
 			if config.serial_active:
 				# Flush buffer
 				serial_param.port.flushOutput()
@@ -3945,25 +3109,6 @@ def read_triggerfile():
 		message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
 		action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
 		logger.debug("Message: " + message + ", Action: " + action)
-
-# ----------------------------------------------------------------------------
-
-def read_weewxfile():
- 	"""
- 	Read weewx file to list
- 	"""
-	try:
-		xmldoc = minidom.parse( config.weewx_config )
-	except:
-		print "Error in " + config.weewx_config + " file"
-		sys.exit(1)
-
-	weewxlist.data = xmldoc.documentElement.getElementsByTagName('sensor')
-
-	for sensor in weewxlist.data:
-		type = sensor.getElementsByTagName('type')[0].childNodes[0].nodeValue
-		id = sensor.getElementsByTagName('id')[0].childNodes[0].nodeValue
-		logger.debug("Type: " + type + ", id: " + id)
 
 # ----------------------------------------------------------------------------
 
@@ -4313,17 +3458,6 @@ def read_configfile():
 		logger.debug("Process RFXmsg: " + str(config.process_rfxmsg))
 		
 		# ----------------------
-		# MySQL
-		if (read_config(cmdarg.configfile, "mysql_active") == "yes"):
-			config.mysql_active = True
-		else:
-			config.mysql_active = False
-		config.mysql_server = read_config( cmdarg.configfile, "mysql_server")
-		config.mysql_database = read_config( cmdarg.configfile, "mysql_database")
-		config.mysql_username = read_config( cmdarg.configfile, "mysql_username")
-		config.mysql_password = read_config( cmdarg.configfile, "mysql_password")
-	
-		# ----------------------
 		# TRIGGER
 		if (read_config( cmdarg.configfile, "trigger_active") == "yes"):
 			config.trigger_active = True
@@ -4337,50 +3471,6 @@ def read_configfile():
 
 		config.trigger_file = read_config( cmdarg.configfile, "trigger_file")
 		config.trigger_timeout = read_config( cmdarg.configfile, "trigger_timeout")
-
-		# ----------------------
-		# SQLITE
-		if (read_config(cmdarg.configfile, "sqlite_active") == "yes"):
-			config.sqlite_active = True
-		else:
-			config.sqlite_active = False		
-		config.sqlite_database = read_config(cmdarg.configfile, "sqlite_database")
-		config.sqlite_table = read_config(cmdarg.configfile, "sqlite_table")
-
-		# ----------------------
-		# PGSQL
-		if (read_config(cmdarg.configfile, "pgsql_active") == "yes"):
-			config.pgsql_active = True
-		else:
-			config.pgsql_active = False
-		config.pgsql_server = read_config(cmdarg.configfile, "pgsql_server")
-		config.pgsql_database = read_config(cmdarg.configfile, "pgsql_database")
-		config.pgsql_port = read_config(cmdarg.configfile, "pgsql_port")
-		config.pgsql_username = read_config(cmdarg.configfile, "pgsql_username")
-		config.pgsql_password = read_config(cmdarg.configfile, "pgsql_password")
-		config.pgsql_table = read_config(cmdarg.configfile, "pgsql_table")
-
-		# ----------------------
-		# GRAPHITE
-		if (read_config(cmdarg.configfile, "graphite_active") == "yes"):
-			config.graphite_active = True
-		else:
-			config.graphite_active = False
-		config.graphite_server = read_config(cmdarg.configfile, "graphite_server")
-		config.graphite_port = read_config(cmdarg.configfile, "graphite_port")
-
-		# ----------------------
-		# XPL
-		if (read_config(cmdarg.configfile, "xpl_active") == "yes"):
-			config.xpl_active = True
-			config.xpl_host = read_config(cmdarg.configfile, "xpl_host")
-			config.xpl_sourcename = read_config(cmdarg.configfile, "xpl_sourcename")
-			if (read_config(cmdarg.configfile, "xpl_includehostname") == "yes"):
-				config.xpl_includehostname = True
-			else:
-				config.xpl_includehostname = False
-		else:
-			config.xpl_active = False
 
 		# ----------------------
 		# SOCKET SERVER
@@ -4413,29 +3503,7 @@ def read_configfile():
 		config.daemon_pidfile = read_config( cmdarg.configfile, "daemon_pidfile")
 		logger.debug("Daemon_active: " + str(config.daemon_active))
 		logger.debug("Daemon_pidfile: " + str(config.daemon_pidfile))
-		
-		# -----------------------
-		# WEEWX
-		if (read_config(cmdarg.configfile, "weewx_active") == "yes"):
-			config.weewx_active = True
-		else:
-			config.weewx_active = False
-		config.weewx_config = read_config( cmdarg.configfile, "weewx_config")
-		logger.debug("WeeWx_active: " + str(config.weewx_active))
-		logger.debug("WeeWx_config: " + str(config.weewx_config))
-		
-		# ------------------------
-		# RRD
-		if (read_config(cmdarg.configfile, "rrd_active") == "yes"):
-			config.rrd_active = True
-		else:
-			config.rrd_active = False
-		
-		# If RRD path is empty, then use the script path
-		config.rrd_path = read_config( cmdarg.configfile, "rrd_path")
-		if not config.rrd_path:
-			config.rrd_path = os.path.dirname(os.path.realpath(__file__))
-		
+
 		# ------------------------
 		# BAROMETRIC
 		config.barometric = read_config(cmdarg.configfile, "barometric")
@@ -4602,7 +3670,6 @@ def main():
 	parser.add_option("-f", "--rfxstatus", action="store_true", dest="rfxstatus", help="Get RFX device status")
 	parser.add_option("-o", "--config", action="store", type="string", dest="config", help="Specify the configuration file")
 	parser.add_option("-v", "--verbose", action="store_true", dest="verbose", default=False, help="Output all messages to stdout")
-	parser.add_option("-c", "--csv", action="store_true", dest="csv", default=False, help="Output all messages to stdout in CSV format")
 	parser.add_option("-V", "--version", action="store_true", dest="version", help="Print rfxcmd version information")
 	parser.add_option("-D", "--debug", action="store_true", dest="debug", default=False, help="Debug printout on stdout")
 	parser.add_option("--listprotocol", action="store_true", dest="listprotocol", default=False, help="List protocol settings")
@@ -4647,12 +3714,7 @@ def main():
 		cmdarg.printout_complete = False
 
 	# ----------------------------------------------------------
-	# CSV OUTPUT
-	if options.csv:
-		logger.debug("CSV printout")
-		cmdarg.printout_csv = True
-	else:
-		cmdarg.printout_csv = False
+	
 	
 	# ----------------------------------------------------------
 	# Print protocol list
@@ -4671,64 +3733,7 @@ def main():
 	if config.trigger_active:
 		logger.debug("Read triggerlist file")
 		read_triggerfile()
-
-	# ----------------------------------------------------------
-	# WEEWXLIST
-	if config.weewx_active:
-		logger.debug("Read WeeWxlist file")
-		read_weewxfile()
-
-	# ----------------------------------------------------------
-	# MYSQL
-	if config.mysql_active:
-		logger.debug("MySQL active, Check MySQL")
-		try:
-			import MySQLdb
-		except ImportError:
-			print "Error: You need to install MySQL extension for Python"
-			logger.error("Error: Could not find MySQL extension for Python. Line: " + _line())
-			logger.debug("Exit 1")
-			sys.exit(1)		
-
-	# ----------------------------------------------------------
-	# SQLITE
-	if config.sqlite_active:
-		logger.debug("SqLite active, Check sqlite3 version")
-		try:
-			logger.debug("SQLite3 version: " + sqlite3.sqlite_version)
-		except ImportError:
-			print "Error: You need to install SQLite extension for Python"
-			logger.error("Error: Could not find MySQL extension for Python. " + _line())
-			logger.debug("Exit 1")
-			sys.exit(1)
 	
-	# ----------------------------------------------------------
-	# PGSQL
-	if config.pgsql_active:
-		logger.debug("pgSQL active, Check pgSQL")
-		try:
-			import psycopg2
-		except ImportError:
-			print "Error: You need to install pg extension for Python"
-			logger.error("Error: Could not find pgSQL extension for Python. Line: " + _line())
-			logger.debug("Exit 1")
-			sys.exit(1)
-
-	# ----------------------------------------------------------
-	# XPL
-	if config.xpl_active:
-		logger.debug("XPL active")
-
-	# ----------------------------------------------------------
-	# GRAPHITE
-	if config.graphite_active:
-		logger.debug("Graphite active")
-
-	# ----------------------------------------------------------
-	# RRD
-	if config.rrd_active:
-		logger.debug("RRD active")
-
 	# ----------------------------------------------------------
 	# SERIAL
 	if options.device:
@@ -4831,9 +3836,6 @@ if __name__ == '__main__':
 	
 	# Whitelist
 	whitelist = whitelist_data()
-
-	# WeeWxlist
-	weewxlist = weewx_data()
 
 	# Check python version
 	check_pythonversion()
