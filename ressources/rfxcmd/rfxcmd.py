@@ -558,7 +558,7 @@ def decodePacket(message):
 			data = str(ByteToHex(message))
 			data = data.replace(' ', '')
 			file = open(config.log_msgfile,"a+")
-			file.write(data + "\n")
+			file.write(time.strftime("%Y-%m-%d %H:%M:%S")+' : '+data + "\n")
 			file.close()
 		except Exception, e:
 			logger.error("Error when trying to write message log")
