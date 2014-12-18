@@ -136,8 +136,6 @@ class config_data:
 		socketserver = False,
 		sockethost = "",
 		socketport = "",
-		whitelist_active = False,
-		whitelist_file = "",
 		daemon_active = False,
 		daemon_pidfile = "rfxcmd.pid",
 		process_rfxmsg = True,
@@ -162,8 +160,6 @@ class config_data:
 		self.socketserver = socketserver
 		self.sockethost = sockethost
 		self.socketport = socketport
-		self.whitelist_active = whitelist_active
-		self.whitelist_file = whitelist_file
 		self.daemon_active = daemon_active
 		self.daemon_pidfile = daemon_pidfile
 		self.process_rfxmsg = process_rfxmsg
@@ -219,15 +215,6 @@ class serial_data:
 
 # Store the trigger data from xml file
 class trigger_data:
-	def __init__(
-		self,
-		data = ""
-		):
-
-		self.data = data
-
-# Store the whitelist data from xml file
-class whitelist_data:
 	def __init__(
 		self,
 		data = ""
@@ -2974,30 +2961,7 @@ def read_rfx():
 				# Verify length
 				logger.debug("Verify length")
 				if (len(message) - 1) == ord(message[0]):
-				
 					logger.debug("Length OK")
-					
-					# Whitelist
-					if config.whitelist_active:
-					
-						logger.debug("Check whitelist")
-						whitelist_match = False
-						for sensor in whitelist.data:
-							sensor = sensor.childNodes[0].nodeValue
-							logger.debug("Tag: " + sensor)
-							rawcmd = ByteToHex ( message )
-							rawcmd = rawcmd.replace(' ', '')
-							if re.match(sensor, rawcmd):
-								logger.debug("Whitelist match")
-								whitelist_match = True
-								pass
-					
-						if whitelist_match == False:
-							if cmdarg.printout_complete:
-								print("Sensor not included in whitelist")
-							logger.debug("No match in whitelist, no process")
-							return rawcmd
-					
 					if cmdarg.printout_complete == True:
 						print("------------------------------------------------")
 						print("Received\t\t= " + ByteToHex( message ))
@@ -3076,23 +3040,6 @@ def read_config( configFile, configItem):
 
 # ----------------------------------------------------------------------------
 
-def read_whitelistfile():
- 	"""
- 	Read whitelist file to list
- 	"""
-	try:
-		xmldoc = minidom.parse( config.whitelist_file )
-	except:
-		print "Error in " + config.whitelist_file + " file"
-		sys.exit(1)
-
-	whitelist.data = xmldoc.documentElement.getElementsByTagName('sensor')
-
-	for sensor in whitelist.data:
-		logger.debug("Tags: " + sensor.childNodes[0].nodeValue)
-		
-# ----------------------------------------------------------------------------
-
 def read_triggerfile():
  	"""
  	Read trigger file to list
@@ -3152,25 +3099,6 @@ def option_simulate(indata):
 		sys.exit(1)
 	
 	timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
-
-	# Whitelist
-	if config.whitelist_active:
-		logger.debug("Check whitelist")
-		whitelist_match = False
-		for sensor in whitelist.data:
-			sensor = sensor.getElementsByTagName('sensor')[0].childNodes[0].nodeValue
-			logger.debug("Sensor: " + sensor)
-			rawcmd = ByteToHex ( message )
-			rawcmd = rawcmd.replace(' ', '')
-			if re.match(sensor, rawcmd):
-				whitelist_match = True
-		
-		if whitelist_match == False:
-			if cmdarg.printout_complete:
-				print("Sensor not included in whitelist")
-			logger.debug("No match in whitelist")
-			logger.debug("Exit 0")
-			sys.exit(0)
 
 	# Printout
 	if cmdarg.printout_complete:
@@ -3264,7 +3192,7 @@ def option_listen():
 		while 1:
 			# Let it breath
 			# Without this sleep it will cause 100% CPU in windows
-			time.sleep(0.01)
+			time.sleep(0.05)
 			
 			if config.serial_active:
 				# Read serial port
@@ -3483,16 +3411,6 @@ def read_configfile():
 		logger.debug("SocketServer: " + str(config.socketserver))
 		logger.debug("SocketHost: " + str(config.sockethost))
 		logger.debug("SocketPort: " + str(config.socketport))
-		
-		# -----------------------
-		# WHITELIST
-		if (read_config(cmdarg.configfile, "whitelist_active") == "yes"):
-			config.whitelist_active = True
-		else:
-			config.whitelist_active = False			
-		config.whitelist_file = read_config( cmdarg.configfile, "whitelist_file")
-		logger.debug("Whitelist_active: " + str(config.whitelist_active))
-		logger.debug("Whitelist_file: " + str(config.whitelist_file))
 
 		# -----------------------
 		# DAEMON
@@ -3721,12 +3639,6 @@ def main():
 	if options.listprotocol:
 		logger.debug("List protocol file to screen")
 		protocol.print_protocolfile(config.protocol_file)
-	
-	# ----------------------------------------------------------
-	# WHITELIST
-	if config.whitelist_active:
-		logger.debug("Read whitelist file")
-		read_whitelistfile()
 
 	# ----------------------------------------------------------
 	# Triggerlist
@@ -3834,9 +3746,6 @@ if __name__ == '__main__':
 	# Triggerlist
 	triggerlist = trigger_data()
 	
-	# Whitelist
-	whitelist = whitelist_data()
-
 	# Check python version
 	check_pythonversion()
 	
