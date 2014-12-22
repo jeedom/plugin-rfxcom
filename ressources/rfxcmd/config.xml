@@ -66,16 +66,6 @@
     <sockethost>localhost</sockethost>
     <socketport>55000</socketport>
 
-    <!-- Whitelist -->
-    <whitelist_active>no</whitelist_active>
-    <whitelist_file>whitelist.xml</whitelist_file>
-
-    <!-- Weewx -->
-    <weewx_active>no</weewx_active>
-
-    <!-- RRD -->
-    <rrd_active>no</rrd_active>
-    <rrd_path></rrd_path>
 
     <!-- Barometric adjustemnt, only 0x54 -->
     <barometric>0</barometric>

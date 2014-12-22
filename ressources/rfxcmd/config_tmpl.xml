@@ -34,7 +34,7 @@
     <!-- Socket server -->
     <socketserver>yes</socketserver>
     <sockethost>#sockethost#</sockethost>
-    <socketport>55000</socketport>
+    <socketport>#socketport#</socketport>
 
     <!-- Barometric adjustemnt, only 0x54 -->
     <barometric>0</barometric>

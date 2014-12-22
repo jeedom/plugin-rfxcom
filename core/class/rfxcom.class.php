@@ -194,7 +194,8 @@ class rfxcom extends eqLogic {
         }
         $replace_config = array(
             '#device#' => $port,
-            '#serial_rate#' => config::byKey('serial_rate', 38400),
+            '#serial_rate#' => config::byKey('serial_rate', 'rfxcom', 38400),
+            '#socketport#' => config::byKey('socketport', 'rfxcom', 55000),
             '#log_path#' => log::getPathToLog('rfxcmd'),
             '#enable_log#' => $enable_logging,
             '#trigger_path#' => $rfxcom_path,
@@ -479,7 +480,7 @@ class rfxcomCmd extends cmd {
                 foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
                     foreach ($values as $value) {
                         $socket = socket_create(AF_INET, SOCK_STREAM, 0);
-                        socket_connect($socket, $jeeNetwork->getRealIp(), 55000);
+                        socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
                         socket_write($socket, trim($value), strlen(trim($value)));
                         socket_close($socket);
                     }
@@ -488,7 +489,7 @@ class rfxcomCmd extends cmd {
             if (config::byKey('port', 'rfxcom', 'none') != 'none') {
                 foreach ($values as $value) {
                     $socket = socket_create(AF_INET, SOCK_STREAM, 0);
-                    socket_connect($socket, '127.0.0.1', 55000);
+                    socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
                     socket_write($socket, trim($value), strlen(trim($value)));
                     socket_close($socket);
                 }
