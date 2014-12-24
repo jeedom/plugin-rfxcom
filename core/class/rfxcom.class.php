@@ -224,7 +224,7 @@ class rfxcom extends eqLogic {
         }
         sleep(2);
         if (!self::deamonRunning()) {
-            sleep(10);
+            sleep(20);
             if (!self::deamonRunning()) {
                 log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
                 return false;
