@@ -211,7 +211,13 @@ class rfxcom extends eqLogic {
         file_put_contents($rfxcom_path . '/config.xml', $config);
         chmod($rfxcom_path . '/trigger.xml', 0777);
         chmod($rfxcom_path . '/config.xml', 0777);
-
+        if (!file_exists($rfxcom_path . '/config.xml')) {
+            file_put_contents($rfxcom_path . '/config.xml', $config);
+            chmod($rfxcom_path . '/config.xml', 0777);
+        }
+        if (!file_exists($rfxcom_path . '/config.xml')) {
+            throw new Exception(__('Impossible de créer : ', __FILE__) . $rfxcom_path . '/config.xml');
+        }
         $cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o ' . $rfxcom_path . '/config.xml';
         if ($_debug) {
             $cmd .= ' -D';
@@ -266,6 +272,8 @@ class rfxcom extends eqLogic {
             $retry++;
         }
         if (self::deamonRunning()) {
+            sleep(1);
+            exec('kill -9 ' . $pid . ' > /dev/null 2&1');
             sleep(1);
             exec('kill -9 ' . $pid . ' > /dev/null 2&1');
         } else {
