@@ -63,6 +63,8 @@ $convert = array(
     'normal' => 0,
     'no motion' => 0,
     'no' => 0,
+    'arm' => 1,
+    'disarm' => 0,
 );
 
 if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17) {
