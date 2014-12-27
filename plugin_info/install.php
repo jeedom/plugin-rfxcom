@@ -19,19 +19,17 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 function rfxcom_install() {
-    rfxcom::stopDeamon();
-    @exec("sudo usermod -G dialout www-data");
+	rfxcom::stopDeamon();
+	rfxcom::runDeamon();
 }
 
 function rfxcom_update() {
-    rfxcom::stopDeamon();
-    @exec("sudo usermod -G dialout www-data");
+	rfxcom::stopDeamon();
+	rfxcom::runDeamon();
 }
 
 function rfxcom_remove() {
-    if (rfxcom::deamonRunning()) {
-        rfxcom::stopDeamon();
-    }
+	rfxcom::stopDeamon();
 }
 
 ?>

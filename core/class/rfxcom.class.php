@@ -31,6 +31,20 @@ class rfxcom extends eqLogic {
         self::stopDeamon();
     }
 
+    public static function start(){
+        $port = config::byKey('port', 'rfxcom', 'none');
+        if ($port != 'none') {
+            if (file_exists(jeedom::getUsbMapping($port))) {
+                if (!self::deamonRunning()) {
+                    self::runDeamon();
+                }
+                message::removeAll('rfxcom', 'noSMSComPort');
+            } else {
+                log::add('rfxcom', 'error', __('Le port du SMS est vide ou n\'éxiste pas', __FILE__), 'noSMSComPort');
+            }
+        }
+    }
+
     public static function cronDaily() {
         if (self::deamonRunning()) {
             self::stopDeamon();
