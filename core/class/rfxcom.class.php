@@ -38,7 +38,33 @@ class rfxcom extends eqLogic {
                 self::runDeamon();
             }
         }
+        foreach (self::byType('rfxcom') as $eqLogic) {
+            if ($eqLogic->getConfiguration('noBatterieCheck') != 1) {
+                $cmd = $eqLogic->getCmd(null, 'battery');
+                if (is_object($cmd)) {
+                    $battery = $cmd->execCmd();
+                    if (is_numeric($battery) && $battery !== '') {
+                        $eqLogic->batteryStatus($battery);
+                    }
+                }
+            }
+        }
     }
+
+    public static function cronHourly() {
+        $port = config::byKey('port', 'rfxcom', 'none');
+        if ($port != 'none') {
+            if (file_exists(jeedom::getUsbMapping($port))) {
+                if (!self::deamonRunning()) {
+                    self::runDeamon();
+                }
+                message::removeAll('rfxcom', 'noRfxComPort');
+            } else {
+                log::add('rfxcom', 'error', __('Le port du RFXcom est vide ou n\'existe pas', __FILE__), 'noRfxComPort');
+            }
+        }
+    }
+
 
     public static function createFromDef($_def) {
         if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
@@ -100,7 +126,7 @@ class rfxcom extends eqLogic {
                     $return += json_decode($content, true);
                 }
             } catch (Exception $e) {
-                
+
             }
         }
 
@@ -111,33 +137,6 @@ class rfxcom extends eqLogic {
             return array();
         }
         return $return;
-    }
-
-    public static function cron() {
-        if (date('H:i') == '00:00') {
-            foreach (self::byType('rfxcom') as $eqLogic) {
-                if ($eqLogic->getConfiguration('noBatterieCheck') != 1) {
-                    $cmd = $eqLogic->getCmd(null, 'battery');
-                    if (is_object($cmd)) {
-                        $battery = $cmd->execCmd();
-                        if (is_numeric($battery) && $battery !== '') {
-                            $eqLogic->batteryStatus($battery);
-                        }
-                    }
-                }
-            }
-        }
-        $port = config::byKey('port', 'rfxcom', 'none');
-        if ($port != 'none') {
-            if (file_exists(jeedom::getUsbMapping($port))) {
-                if (!self::deamonRunning()) {
-                    self::runDeamon();
-                }
-                message::removeAll('rfxcom', 'noRfxComPort');
-            } else {
-                log::add('rfxcom', 'error', __('Le port du RFXcom est vide ou n\'existe pas', __FILE__), 'noRfxComPort');
-            }
-        }
     }
 
     public static function runDeamon($_debug = false) {
@@ -201,7 +200,7 @@ class rfxcom extends eqLogic {
             '#trigger_path#' => $rfxcom_path,
             '#protocol_path#' => $rfxcom_path,
             '#pid_path#' => realpath(dirname(__FILE__) . '/../../../../tmp') . '/rfxcom.pid'
-        );
+            );
         if (config::byKey('jeeNetwork::mode') == 'slave') {
             $replace_config['#sockethost#'] = getIpFromString(config::byKey('internalAddr', 'core', '127.0.0.1'));
         } else {
@@ -248,9 +247,7 @@ class rfxcom extends eqLogic {
         if (posix_getsid(trim(file_get_contents($pid_file)))) {
             return true;
         } else {
-            if (file_exists($pid_file)) {
-                unlink($pid_file);
-            }
+            unlink($pid_file);
             return false;
         }
     }
@@ -424,7 +421,7 @@ class rfxcom extends eqLogic {
                 }
                 $cmd_order++;
             } catch (Exception $exc) {
-                
+
             }
         }
 
@@ -477,11 +474,11 @@ class rfxcomCmd extends cmd {
             $value = trim(str_replace("#ID#", $logicalId, $this->getLogicalId()));
             switch ($this->getSubType()) {
                 case 'slider':
-                    $value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
-                    break;
+                $value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
+                break;
                 case 'color':
-                    $value = str_replace('#color#', $_options['color'], $value);
-                    break;
+                $value = str_replace('#color#', $_options['color'], $value);
+                break;
             }
             $values = explode('&&', $value);
             if (config::byKey('jeeNetwork::mode') == 'master') {

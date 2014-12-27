@@ -31,7 +31,7 @@ $deamonRunning = rfxcom::deamonRunning();
         <?php
         if ($port != 'none') {
             if (!$deamonRunning) {
-                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port (' . $port . ' : ' . jeedom::getUsbMapping($port) . ', si vous venez de l\'arreter il redemarrera automatiquement dans 1 minute)</div>';
+                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port (' . $port . ' : ' . jeedom::getUsbMapping($port) . ')</div>';
             } else {
                 echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
             }
@@ -87,7 +87,7 @@ $deamonRunning = rfxcom::deamonRunning();
             </div>
         </div>
         <div class="form-group">
-            <label class="col-lg-4 control-label">Arrêt/Redémarrage</label>
+            <label class="col-lg-4 control-label">Arrêt/Relance</label>
             <div class="col-lg-2">
                 <a class="btn btn-warning" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter/Redemarrer le démon</a> 
             </div>
@@ -114,7 +114,7 @@ $deamonRunning = rfxcom::deamonRunning();
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
             data: {
-                action: "stopDeamon",
+                action: "stopRestartDeamon",
             },
             dataType: 'json',
             error: function (request, status, error) {

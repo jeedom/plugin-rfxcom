@@ -24,18 +24,13 @@ try {
         throw new Exception('401 Unauthorized');
     }
 
-    if (init('action') == 'stopDeamon') {
-        rfxcom::stopDeamon();
-        ajax::success();
-    }
-
-    if (init('action') == 'launchInDebug') {
+    if (init('action') == 'stopRestartDeamon') {
         rfxcom::stopDeamon();
         if (rfxcom::deamonRunning()) {
             throw new Exception(__('Impossible d\'arrêter le démon',__FILE__));
         }
         log::clear('rfxcmd');
-        rfxcom::runDeamon(true);
+        rfxcom::runDeamon(init('debug',0));
         ajax::success();
     }
 

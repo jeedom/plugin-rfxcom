@@ -30,7 +30,8 @@ echo '<div class="alert alert-warning">{{Attention le lancement en mode debug es
         type: 'POST',
         url: 'plugins/rfxcom/core/ajax/rfxcom.ajax.php',
         data: {
-            action: 'launchInDebug',
+            action: 'stopRestartDeamon',
+            debug : 1
         },
         dataType: 'json',
         error: function (request, status, error) {
