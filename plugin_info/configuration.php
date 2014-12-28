@@ -31,7 +31,7 @@ $deamonRunning = rfxcom::deamonRunning();
         <?php
         if ($port != 'none') {
             if (!$deamonRunning) {
-                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port (' . $port . ' : ' . jeedom::getUsbMapping($port) . ')</div>';
+                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port</div>';
             } else {
                 echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
             }
@@ -121,14 +121,14 @@ $deamonRunning = rfxcom::deamonRunning();
                 handleAjaxError(request, status, error);
             },
             success: function (data) { // si l'appel a bien fonctionné
-                if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
-                    return;
-                }
-                $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
-                $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
+            if (data.state != 'ok') {
+                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                return;
             }
-        });
+            $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
+            $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
+        }
+    });
     });
 
     $('#bt_manageRfxComProtocole').on('click', function () {

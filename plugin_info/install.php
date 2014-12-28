@@ -18,14 +18,25 @@
 
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
-function rfxcom_install() {
-	rfxcom::stopDeamon();
-	rfxcom::runDeamon();
-}
-
 function rfxcom_update() {
-	rfxcom::stopDeamon();
-	rfxcom::runDeamon();
+	$pid_file = dirname(__FILE__) .'/../../../tmp/rfxcom.pid';
+	if (file_exists($pid_file)) {
+		$pid = intval(trim(file_get_contents($pid_file)));
+		$kill = posix_kill($pid, 15);
+		$retry = 0;
+		while (!$kill && $retry < 5) {
+			sleep(1);
+			$kill = posix_kill($pid, 9);
+			$retry++;
+		}
+		unlink($pid_file);
+	}
+	try {
+		rfxcom::stopDeamon();
+		rfxcom::runDeamon();
+	} catch (Exception  $e) {
+
+	}
 }
 
 function rfxcom_remove() {

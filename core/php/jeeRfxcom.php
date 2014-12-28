@@ -16,14 +16,12 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
+$startLoadTime = getmicrotime();
 
-
-if (php_sapi_name() != 'cli' || isset($_SERVER['REQUEST_METHOD']) || !isset($_SERVER['argc'])) {
-    if (config::byKey('api') != init('apikey') && init('apikey') != '') {
-        connection::failed();
-        echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeZwave)';
-        die();
-    }
+if ((php_sapi_name() != 'cli' || isset($_SERVER['REQUEST_METHOD']) || !isset($_SERVER['argc'])) && (config::byKey('api') != init('apikey') && init('apikey') != '') ) {
+    connection::failed();
+    echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeZwave)';
+    die();
 }
 
 if (isset($argv)) {
@@ -41,21 +39,14 @@ if (!isset($_GET['id'])) {
         die();
     }
 }
-$plugin = plugin::byId('rfxcom');
-if ($plugin->isActive() == 0) {
-    die();
-}
-log::add('rfxcom', 'event', 'Evènement : ' . print_r($_GET, true));
-
 $rfxcom = rfxcom::byLogicalId($_GET['id'], 'rfxcom');
 if (!is_object($rfxcom)) {
     $rfxcom = rfxcom::createFromDef($_GET);
     if (!is_object($rfxcom)) {
         log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . $_GET['id']);
-        return;
+        die();
     }
 }
-
 $convert = array(
     'panic' => 1,
     'alarm' => 1,
@@ -65,7 +56,7 @@ $convert = array(
     'no' => 0,
     'arm' => 1,
     'disarm' => 0,
-);
+    );
 
 if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17) {
     $logicalId = ($_GET['command'] == 'Group') ? 'gr' : 'bt';
@@ -79,7 +70,6 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
             $value = 0;
         }
     }
-    log::add('rfxcom', 'debug', 'Affectation de  : ' . $logicalId . ' => ' . $value);
     $cmd = $rfxcom->getCmd('info', $logicalId);
     if (!is_object($cmd)) {
         $cmd = new rfxcomCmd();
@@ -92,14 +82,13 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
             'unite' => '',
             'eventOnly' => 1,
             'logicalId' => $logicalId
-        );
+            );
         $cmd->setEqLogic_id($rfxcom->getId());
         utils::a2o($cmd, $config);
         $cmd->save();
     }
     $cmd->event($value);
 }
-
 
 foreach ($rfxcom->getCmd('info') as $cmd) {
     $logicalId = $cmd->getLogicalId();
@@ -125,5 +114,5 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
             $cmd->event($value);
         }
     }
-}
-    
+} 
+echo "\nTOTAL TIME : ".(getmicrotime() - $startLoadTime);

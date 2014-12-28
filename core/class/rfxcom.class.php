@@ -29,6 +29,7 @@ class rfxcom extends eqLogic {
 
     public static function slaveReload() {
         self::stopDeamon();
+        self::runDeamon();
     }
 
     public static function start(){
@@ -157,7 +158,7 @@ class rfxcom extends eqLogic {
         log::add('rfxcom', 'info', 'Lancement du démon RFXcom');
         $port = jeedom::getUsbMapping(config::byKey('port', 'rfxcom'));
         if (!file_exists($port)) {
-            throw new Exception(__('Le port : ', __FILE__) . $port . __(' n\'éxiste pas', __FILE__), 'noRfxComPort');
+            throw new Exception(__('Le port : ', __FILE__) . print_r($port,true) . __(' n\'éxiste pas', __FILE__));
         }
         $rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
 
