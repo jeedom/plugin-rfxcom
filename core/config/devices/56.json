@@ -58,7 +58,62 @@
                 ]
             },
             "02": {
-                "name": "Defaut",
+                "name": "Defaut 2",
+                "commands": [
+                    {
+                        "name": "Moyenne",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "Km\/h",
+                        "eventOnly": 1,
+                        "logicalId": "average"
+                    },
+                    {
+                        "name": "Rafales",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "Km\/h",
+                        "eventOnly": 1,
+                        "logicalId": "windgust"
+                    },
+                    {
+                        "name": "Direction",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "°",
+                        "eventOnly": 1,
+                        "logicalId": "direction"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            },
+              "03": {
+                "name": "Defaut 3",
                 "commands": [
                     {
                         "name": "Moyenne",
