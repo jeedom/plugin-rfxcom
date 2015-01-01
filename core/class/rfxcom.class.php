@@ -289,7 +289,7 @@ class rfxcom extends eqLogic {
             sleep(1);
             exec('kill -9 ' . $pid . ' > /dev/null 2&1');
         } else {
-            if (file_exists($pid_file)) {
+            if (file_exists($pid_file) && !self::deamonRunning()) {
                 unlink($pid_file);
             }
         }
