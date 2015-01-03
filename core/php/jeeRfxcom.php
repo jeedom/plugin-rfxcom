@@ -16,7 +16,6 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
-$startLoadTime = getmicrotime();
 
 if ((php_sapi_name() != 'cli' || isset($_SERVER['REQUEST_METHOD']) || !isset($_SERVER['argc'])) && (config::byKey('api') != init('apikey') && init('apikey') != '') ) {
     connection::failed();
@@ -115,4 +114,3 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
         }
     }
 } 
-echo "\nTOTAL TIME : ".(getmicrotime() - $startLoadTime);
