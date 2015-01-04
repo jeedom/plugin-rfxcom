@@ -132,7 +132,6 @@ class rfxcom extends eqLogic {
             }
         }
         $files = ls($path, '*.json', false, array('files', 'quiet'));
-
         $return = array();
         foreach ($files as $file) {
             try {
