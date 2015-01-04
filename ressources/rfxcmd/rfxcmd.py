@@ -1165,9 +1165,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1221,9 +1218,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1276,9 +1270,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1312,9 +1303,6 @@ def decodePacket(message):
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1347,9 +1335,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1360,12 +1345,17 @@ def decodePacket(message):
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 
 		decoded = True
+
+		sensor_id = id1 + id2 + ByteToHex(message[6])
+		signal = rfxdecode.decodeSignal(message[9])
+		command = ByteToHex(message[8])
 		
 		# PRINTOUT
 		if cmdarg.printout_complete:
 			print "Subtype\t\t\t= " + rfx.rfx_subtype_19[subtype]
+			print "ID\t\t\t= " + sensor_id
 			print "Seqnbr\t\t\t= " + seqnbr
-			print "This sensor is not completed, please send printout to sebastian.sjoholm@gmail.com"
+			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
 		if config.trigger_active:
@@ -1378,13 +1368,13 @@ def decodePacket(message):
 					logger.debug("Trigger match")
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
+					action = action.replace("$id$", str(sensor_id) )
+					action = action.replace("$signal$", str(signal) )
+					action = action.replace("$command$", str(command) )
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1451,9 +1441,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1501,9 +1488,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1537,9 +1521,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1616,9 +1597,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		
 		
@@ -1679,9 +1657,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
@@ -1715,9 +1690,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1780,9 +1752,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
@@ -1831,13 +1800,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-				else:
-					logger.debug("No trigger match")
-		
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1887,9 +1849,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 	
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
@@ -1945,12 +1904,7 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
-		
-			
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -2025,11 +1979,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
-		
 		 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2100,11 +2049,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
-	
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2177,10 +2121,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2235,10 +2175,6 @@ def decodePacket(message):
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2300,9 +2236,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2359,10 +2292,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2417,11 +2346,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2494,10 +2418,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2555,10 +2475,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2591,9 +2507,6 @@ def decodePacket(message):
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2626,9 +2539,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2699,9 +2609,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2747,11 +2654,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-			
-		
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2784,9 +2686,6 @@ def decodePacket(message):
 					logger.debug("Execute shell")
 					command = Command(action)
 					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
