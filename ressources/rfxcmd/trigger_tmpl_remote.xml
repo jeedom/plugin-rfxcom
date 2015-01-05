@@ -41,7 +41,7 @@
     </trigger>
     <trigger>
         <message>..19</message>
-        <action>curl -L -s "#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;unitcode=$unitcode$"</action>
+        <action>curl -L -s "#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;unitcode=$unitcode$&amp;command=On"</action>
     </trigger>
      <trigger>
         <message>..1A</message>
