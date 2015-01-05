@@ -133,6 +133,12 @@ $eqLogics = eqLogic::byType('rfxcom');
                 <form class="form-horizontal">
                     <fieldset>
                         <legend>Informations</legend>
+                         <div class="form-group expertModeVisible">
+                            <label class="col-sm-3 control-label">{{Date de création}}</label>
+                            <div class="col-sm-5">
+                                <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="createtime"></span>
+                            </div>
+                        </div>
                         <div class="form-group">
                             <label class="col-sm-3 control-label">Equipement</label>
                             <div class="col-sm-6">
