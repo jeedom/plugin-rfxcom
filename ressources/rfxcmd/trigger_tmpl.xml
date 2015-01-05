@@ -41,7 +41,7 @@
     </trigger>
     <trigger>
         <message>..19</message>
-        <action>/usr/bin/php #path# packettype=$packettype$ subtype=$subtype$</action>
+        <action>/usr/bin/php #path# packettype=$packettype$ subtype=$subtype$ unitcode=$unitcode$ command=On</action>
     </trigger>
     <trigger>
         <message>..1A</message>

@@ -57,7 +57,7 @@ $convert = array(
     'disarm' => 0,
     );
 
-if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17) {
+if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17 || $_GET['packettype'] == 19) {
     $logicalId = ($_GET['command'] == 'Group') ? 'gr' : 'bt';
     $logicalId .= $_GET['unitcode'];
     if ($_GET['command'] == 'Group') {

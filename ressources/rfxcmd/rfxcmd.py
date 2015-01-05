@@ -1348,7 +1348,7 @@ def decodePacket(message):
 
 		sensor_id = id1 + id2 + ByteToHex(message[6])
 		signal = rfxdecode.decodeSignal(message[9])
-		command = ByteToHex(message[8])
+		unitcode = ByteToHex(message[8])
 		
 		# PRINTOUT
 		if cmdarg.printout_complete:
@@ -1370,7 +1370,7 @@ def decodePacket(message):
 					action = action.replace("$subtype$", subtype )
 					action = action.replace("$id$", str(sensor_id) )
 					action = action.replace("$signal$", str(signal) )
-					action = action.replace("$command$", str(command) )
+					action = action.replace("$unitcode$", str(unitcode) )
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)
 					logger.debug("Execute shell")
 					command = Command(action)
