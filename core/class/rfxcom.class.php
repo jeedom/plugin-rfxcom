@@ -156,7 +156,7 @@ class rfxcom extends eqLogic {
     public static function runDeamon($_debug = false) {
         log::add('rfxcom', 'info', 'Lancement du démon RFXcom');
         $port = jeedom::getUsbMapping(config::byKey('port', 'rfxcom'));
-        if (!file_exists($port)) {
+        if (@!file_exists($port)) {
             throw new Exception(__('Le port : ', __FILE__) . print_r($port,true) . __(' n\'éxiste pas', __FILE__));
         }
         $rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
@@ -258,15 +258,15 @@ class rfxcom extends eqLogic {
         $rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd/rfxcmd.py');
         if (!file_exists($pid_file)) {
           if(jeedom::checkOngoingThread($rfxcom_path) > 0){
-            exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2&1");
-            exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
-            exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
+            exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
+            exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
+            exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
         }
         return false;
     }
     $pid = trim(file_get_contents($pid_file));
     if(count(explode("\n", $pid)) != 1){
-        exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2&1");
+        exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
         unlink($pid_file);
         return false;
     }
@@ -293,10 +293,10 @@ public static function stopDeamon() {
     }
     if (self::deamonRunning()) {
         sleep(1);
-        exec('kill -9 ' . $pid . ' > /dev/null 2&1');
+        exec('kill -9 ' . $pid . ' > /dev/null 2>&1');
     }
-    exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
-    exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
+    exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
+    exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
     return self::deamonRunning();
 }
 
