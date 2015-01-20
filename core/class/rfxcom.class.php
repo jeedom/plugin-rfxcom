@@ -259,6 +259,8 @@ class rfxcom extends eqLogic {
         if (!file_exists($pid_file)) {
           if(jeedom::checkOngoingThread($rfxcom_path) > 0){
             exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2&1");
+            exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
+            exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
         }
         return false;
     }
@@ -293,6 +295,8 @@ public static function stopDeamon() {
         sleep(1);
         exec('kill -9 ' . $pid . ' > /dev/null 2&1');
     }
+    exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
+    exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2&1');
     return self::deamonRunning();
 }
 
