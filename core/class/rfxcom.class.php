@@ -66,7 +66,7 @@ class rfxcom extends eqLogic {
         }
     }
 
-    public static function cronHourly() {
+    public static function cron() {
         $port = config::byKey('port', 'rfxcom', 'none');
         if ($port != 'none') {
             if (file_exists(jeedom::getUsbMapping($port))) {
@@ -504,6 +504,7 @@ class rfxcomCmd extends cmd {
                         socket_write($socket, trim($value), strlen(trim($value)));
                         socket_close($socket);
                     }
+                    sleep(1);
                 }
             }
             if (config::byKey('port', 'rfxcom', 'none') != 'none') {

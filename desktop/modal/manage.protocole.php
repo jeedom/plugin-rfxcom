@@ -190,15 +190,15 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
                     type: "POST", // methode de transmission des données au fichier php
                     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
                     data: {
-                        action: "stopDeamon",
+                        action: "stopRestartDeamon",
                     },
                     dataType: 'json',
                     error: function (request, status, error) {
-                        handleAjaxError(request, status, error);
+                        handleAjaxError(request, status, error,$('#div_rfxProtocoleAlert'));
                     },
                     success: function (data) { // si l'appel a bien fonctionné
                         if (data.state != 'ok') {
-                            $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                            $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
                             return;
                         }
                     }
@@ -207,7 +207,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
                     configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
                     plugin: 'rfxcom',
                     error: function (error) {
-                        $('#div_alert').showAlert({message: error.message, level: 'danger'});
+                        $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
                     },
                     success: function (data) {
                         $('#table_rfxcomProtocole').setValues(data, '.configKey');
