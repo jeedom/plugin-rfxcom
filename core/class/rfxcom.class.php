@@ -216,7 +216,7 @@ class rfxcom extends eqLogic {
             '#pid_path#' => '/tmp/rfxcom.pid'
             );
         if (config::byKey('jeeNetwork::mode') == 'slave') {
-            $replace_config['#sockethost#'] = config::byKey('internalAddr', 'core', '127.0.0.1');
+            $replace_config['#sockethost#'] = getIpFromString(config::byKey('internalAddr', 'core', '127.0.0.1'));
         } else {
             $replace_config['#sockethost#'] = '127.0.0.1';
         }
@@ -257,223 +257,225 @@ class rfxcom extends eqLogic {
         $pid_file = '/tmp/rfxcom.pid';
         $rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd/rfxcmd.py');
         if (!file_exists($pid_file)) {
+          if(jeedom::checkOngoingThread($rfxcom_path) > 0){
             exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
             exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
             exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
-            return false;
         }
-        $pid = trim(file_get_contents($pid_file));
-        if(count(explode("\n", $pid)) != 1){
-            exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
-            unlink($pid_file);
-            return false;
-        }
-        if (posix_getsid($pid)) {
-            return true;
-        } 
+        return false;
+    }
+    $pid = trim(file_get_contents($pid_file));
+    if(count(explode("\n", $pid)) != 1){
+        exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
         unlink($pid_file);
         return false;
     }
+    if (posix_getsid($pid)) {
+        return true;
+    } 
+    unlink($pid_file);
+    return false;
+}
 
-    public static function stopDeamon() {
-        if (!self::deamonRunning()) {
+public static function stopDeamon() {
+    if (!self::deamonRunning()) {
+        return true;
+    }
+    $pid_file = '/tmp/rfxcom.pid';
+    if (!file_exists($pid_file)) {
+        return true;
+    }
+    $pid = intval(trim(file_get_contents($pid_file)));
+    posix_kill($pid, 15);
+    if (self::deamonRunning()) {
+        sleep(1);
+        posix_kill($pid, 9);
+    }
+    if (self::deamonRunning()) {
+        sleep(1);
+        exec('kill -9 ' . $pid . ' > /dev/null 2>&1');
+    }
+    exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
+    exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
+    return self::deamonRunning();
+}
+
+/*     * *************************MARKET**************************************** */
+
+public static function shareOnMarket(&$market) {
+    $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+    if (!file_exists($moduleFile)) {
+        throw new Exception('Impossible de trouver le fichier de conf ' . $moduleFile);
+    }
+    $tmp = dirname(__FILE__) . '/../../../../tmp/' . $market->getLogicalId() . '.zip';
+    if (file_exists($tmp)) {
+        if (!unlink($tmp)) {
+            throw new Exception(__('Impossible de supprimer : ', __FILE__) . $tmp . __('. Vérifiez les droits', __FILE__));
+        }
+    }
+    if (!create_zip($moduleFile, $tmp)) {
+        throw new Exception(__('Echec de création du zip. Répertoire source : ', __FILE__) . $moduleFile . __(' / Répertoire cible : ', __FILE__) . $tmp);
+    }
+    return $tmp;
+}
+
+public static function getFromMarket(&$market, $_path) {
+    $cibDir = dirname(__FILE__) . '/../config/devices/';
+    if (!file_exists($cibDir)) {
+        throw new Exception(__('Impossible d\'installer la configuration du module le repertoire n\éxiste pas : ', __FILE__) . $cibDir);
+    }
+    $zip = new ZipArchive;
+    if ($zip->open($_path) === TRUE) {
+        $zip->extractTo($cibDir . '/');
+        $zip->close();
+    } else {
+        throw new Exception('Impossible de décompresser le zip : ' . $_path);
+    }
+    $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+    if (!file_exists($moduleFile)) {
+        throw new Exception(__('Echec de l\'installation. Impossible de trouver le module ', __FILE__) . $moduleFile);
+    }
+
+    foreach (eqLogic::byTypeAndSearhConfiguration('rfxcom', $market->getLogicalId()) as $eqLogic) {
+        $eqLogic->applyModuleConfiguration();
+    }
+}
+
+public static function removeFromMarket(&$market) {
+    $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
+    if (!file_exists($moduleFile)) {
+        throw new Exception(__('Echec lors de la suppression. Impossible de trouver le module ', __FILE__) . $moduleFile);
+    }
+    if (!unlink($moduleFile)) {
+        throw new Exception(__('Impossible de supprimer le fichier :  ', __FILE__) . $moduleFile . '. Veuillez vérifier les droits');
+    }
+}
+
+public static function listMarketObject() {
+    $return = array();
+    foreach (rfxcom::devicesParameters() as $logical_id => $name) {
+        $return[] = $logical_id;
+    }
+    return $return;
+}
+
+/*     * *********************Methode d'instance************************* */
+
+public function preInsert() {
+    if ($this->getLogicalId() == '') {
+        for ($i = 0; $i < 20; $i++) {
+            $logicalId = strtoupper(str_pad(dechex(mt_rand()), 8, '0', STR_PAD_LEFT));
+            $result = eqLogic::byLogicalId($logicalId, 'rfxcom');
+            if (!is_object($result)) {
+                $this->setLogicalId($logicalId);
+                break;
+            }
+        }
+    }
+}
+
+public function postSave() {
+    if ($this->getConfiguration('applyDevice') != $this->getConfiguration('device')) {
+        $this->applyModuleConfiguration();
+    }
+}
+
+public function applyModuleConfiguration() {
+    $this->setConfiguration('applyDevice', $this->getConfiguration('device'));
+    $this->save();
+    if ($this->getConfiguration('device') == '') {
+        return true;
+    }
+    $device_type = explode('::', $this->getConfiguration('device'));
+    $packettype = $device_type[0];
+    $subtype = $device_type[1];
+    $device = self::devicesParameters($packettype);
+    if (!is_array($device)) {
+        return true;
+    }
+    if (!isset($device['subtype'][$subtype])) {
+        if (count($device['subtype']) != 1) {
             return true;
         }
-        $pid_file = '/tmp/rfxcom.pid';
-        if (!file_exists($pid_file)) {
-            return true;
-        }
-        $pid = intval(trim(file_get_contents($pid_file)));
-        posix_kill($pid, 15);
-        if (self::deamonRunning()) {
-            sleep(1);
-            posix_kill($pid, 9);
-        }
-        if (self::deamonRunning()) {
-            sleep(1);
-            exec('kill -9 ' . $pid . ' > /dev/null 2>&1');
-        }
-        exec('fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
-        exec('sudo fuser -k '.config::byKey('socketport', 'rfxcom', 55000).'/tcp > /dev/null 2>&1');
-        return self::deamonRunning();
+        $device = reset($device['subtype']);
+    } else {
+        $device = $device['subtype'][$subtype];
     }
-
-    /*     * *************************MARKET**************************************** */
-
-    public static function shareOnMarket(&$market) {
-        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
-        if (!file_exists($moduleFile)) {
-            throw new Exception('Impossible de trouver le fichier de conf ' . $moduleFile);
+    if (isset($device['configuration'])) {
+        foreach ($device['configuration'] as $key => $value) {
+            $this->setConfiguration($key, $value);
         }
-        $tmp = dirname(__FILE__) . '/../../../../tmp/' . $market->getLogicalId() . '.zip';
-        if (file_exists($tmp)) {
-            if (!unlink($tmp)) {
-                throw new Exception(__('Impossible de supprimer : ', __FILE__) . $tmp . __('. Vérifiez les droits', __FILE__));
+    }
+    if (isset($device['category'])) {
+        foreach ($device['category'] as $key => $value) {
+            $this->setCategory($key, $value);
+        }
+    }
+    $cmd_order = 0;
+    $link_cmds = array();
+    $link_actions = array();
+    foreach ($device['commands'] as $command) {
+        $cmd = null;
+        foreach ($this->getCmd() as $liste_cmd) {
+            if ($liste_cmd->getLogicalId() == $command['logicalId']) {
+                $cmd = $liste_cmd;
+                break;
             }
         }
-        if (!create_zip($moduleFile, $tmp)) {
-            throw new Exception(__('Echec de création du zip. Répertoire source : ', __FILE__) . $moduleFile . __(' / Répertoire cible : ', __FILE__) . $tmp);
-        }
-        return $tmp;
-    }
+        try {
+            if ($cmd == null || !is_object($cmd)) {
+                $cmd = new rfxcomCmd();
+                $cmd->setOrder($cmd_order);
+                $cmd->setEqLogic_id($this->getId());
+            } else {
+                $command['name'] = $cmd->getName();
+            }
+            utils::a2o($cmd, $command);
+            $cmd->save();
+            if (isset($command['value'])) {
+                $link_cmds[$cmd->getId()] = $command['value'];
+            }
+            if (isset($command['configuration']) && isset($command['configuration']['updateCmdId'])) {
+                $link_actions[$cmd->getId()] = $command['configuration']['updateCmdId'];
+            }
+            $cmd_order++;
+        } catch (Exception $exc) {
 
-    public static function getFromMarket(&$market, $_path) {
-        $cibDir = dirname(__FILE__) . '/../config/devices/';
-        if (!file_exists($cibDir)) {
-            throw new Exception(__('Impossible d\'installer la configuration du module le repertoire n\éxiste pas : ', __FILE__) . $cibDir);
-        }
-        $zip = new ZipArchive;
-        if ($zip->open($_path) === TRUE) {
-            $zip->extractTo($cibDir . '/');
-            $zip->close();
-        } else {
-            throw new Exception('Impossible de décompresser le zip : ' . $_path);
-        }
-        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
-        if (!file_exists($moduleFile)) {
-            throw new Exception(__('Echec de l\'installation. Impossible de trouver le module ', __FILE__) . $moduleFile);
-        }
-
-        foreach (eqLogic::byTypeAndSearhConfiguration('rfxcom', $market->getLogicalId()) as $eqLogic) {
-            $eqLogic->applyModuleConfiguration();
         }
     }
 
-    public static function removeFromMarket(&$market) {
-        $moduleFile = dirname(__FILE__) . '/../config/devices/' . $market->getLogicalId() . '.json';
-        if (!file_exists($moduleFile)) {
-            throw new Exception(__('Echec lors de la suppression. Impossible de trouver le module ', __FILE__) . $moduleFile);
-        }
-        if (!unlink($moduleFile)) {
-            throw new Exception(__('Impossible de supprimer le fichier :  ', __FILE__) . $moduleFile . '. Veuillez vérifier les droits');
-        }
-    }
-
-    public static function listMarketObject() {
-        $return = array();
-        foreach (rfxcom::devicesParameters() as $logical_id => $name) {
-            $return[] = $logical_id;
-        }
-        return $return;
-    }
-
-    /*     * *********************Methode d'instance************************* */
-
-    public function preInsert() {
-        if ($this->getLogicalId() == '') {
-            for ($i = 0; $i < 20; $i++) {
-                $logicalId = strtoupper(str_pad(dechex(mt_rand()), 8, '0', STR_PAD_LEFT));
-                $result = eqLogic::byLogicalId($logicalId, 'rfxcom');
-                if (!is_object($result)) {
-                    $this->setLogicalId($logicalId);
-                    break;
-                }
-            }
-        }
-    }
-
-    public function postSave() {
-        if ($this->getConfiguration('applyDevice') != $this->getConfiguration('device')) {
-            $this->applyModuleConfiguration();
-        }
-    }
-
-    public function applyModuleConfiguration() {
-        $this->setConfiguration('applyDevice', $this->getConfiguration('device'));
-        $this->save();
-        if ($this->getConfiguration('device') == '') {
-            return true;
-        }
-        $device_type = explode('::', $this->getConfiguration('device'));
-        $packettype = $device_type[0];
-        $subtype = $device_type[1];
-        $device = self::devicesParameters($packettype);
-        if (!is_array($device)) {
-            return true;
-        }
-        if (!isset($device['subtype'][$subtype])) {
-            if (count($device['subtype']) != 1) {
-                return true;
-            }
-            $device = reset($device['subtype']);
-        } else {
-            $device = $device['subtype'][$subtype];
-        }
-        if (isset($device['configuration'])) {
-            foreach ($device['configuration'] as $key => $value) {
-                $this->setConfiguration($key, $value);
-            }
-        }
-        if (isset($device['category'])) {
-            foreach ($device['category'] as $key => $value) {
-                $this->setCategory($key, $value);
-            }
-        }
-        $cmd_order = 0;
-        $link_cmds = array();
-        $link_actions = array();
-        foreach ($device['commands'] as $command) {
-            $cmd = null;
-            foreach ($this->getCmd() as $liste_cmd) {
-                if ($liste_cmd->getLogicalId() == $command['logicalId']) {
-                    $cmd = $liste_cmd;
-                    break;
-                }
-            }
-            try {
-                if ($cmd == null || !is_object($cmd)) {
-                    $cmd = new rfxcomCmd();
-                    $cmd->setOrder($cmd_order);
-                    $cmd->setEqLogic_id($this->getId());
-                } else {
-                    $command['name'] = $cmd->getName();
-                }
-                utils::a2o($cmd, $command);
-                $cmd->save();
-                if (isset($command['value'])) {
-                    $link_cmds[$cmd->getId()] = $command['value'];
-                }
-                if (isset($command['configuration']) && isset($command['configuration']['updateCmdId'])) {
-                    $link_actions[$cmd->getId()] = $command['configuration']['updateCmdId'];
-                }
-                $cmd_order++;
-            } catch (Exception $exc) {
-
-            }
-        }
-
-        if (count($link_cmds) > 0) {
-            foreach ($this->getCmd() as $eqLogic_cmd) {
-                foreach ($link_cmds as $cmd_id => $link_cmd) {
-                    if ($link_cmd == $eqLogic_cmd->getName()) {
-                        $cmd = cmd::byId($cmd_id);
-                        if (is_object($cmd)) {
-                            $cmd->setValue($eqLogic_cmd->getId());
-                            $cmd->save();
-                        }
+    if (count($link_cmds) > 0) {
+        foreach ($this->getCmd() as $eqLogic_cmd) {
+            foreach ($link_cmds as $cmd_id => $link_cmd) {
+                if ($link_cmd == $eqLogic_cmd->getName()) {
+                    $cmd = cmd::byId($cmd_id);
+                    if (is_object($cmd)) {
+                        $cmd->setValue($eqLogic_cmd->getId());
+                        $cmd->save();
                     }
                 }
             }
         }
-        if (count($link_actions) > 0) {
-            foreach ($this->getCmd() as $eqLogic_cmd) {
-                foreach ($link_actions as $cmd_id => $link_action) {
-                    if ($link_action == $eqLogic_cmd->getName()) {
-                        $cmd = cmd::byId($cmd_id);
-                        if (is_object($cmd)) {
-                            $cmd->setConfiguration('updateCmdId', $eqLogic_cmd->getId());
-                            $cmd->save();
-                        }
+    }
+    if (count($link_actions) > 0) {
+        foreach ($this->getCmd() as $eqLogic_cmd) {
+            foreach ($link_actions as $cmd_id => $link_action) {
+                if ($link_action == $eqLogic_cmd->getName()) {
+                    $cmd = cmd::byId($cmd_id);
+                    if (is_object($cmd)) {
+                        $cmd->setConfiguration('updateCmdId', $eqLogic_cmd->getId());
+                        $cmd->save();
                     }
                 }
             }
         }
-
-
-        $this->save();
     }
 
-    /*     * **********************Getteur Setteur*************************** */
+
+    $this->save();
+}
+
+/*     * **********************Getteur Setteur*************************** */
 }
 
 class rfxcomCmd extends cmd {
