@@ -272,7 +272,7 @@ class rfxcom extends eqLogic {
     }
     if (posix_getsid($pid)) {
         return true;
-    } 
+    }
     unlink($pid_file);
     return false;
 }
