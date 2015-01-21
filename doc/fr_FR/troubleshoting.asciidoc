@@ -17,6 +17,12 @@ Cela veut dire que le demon est demarrer mais que Jeedom n'arrive pas à le stop
 --
 
 [panel,danger]
+.Lors du démarrage en mode debug j'ai : can not bind socket address
+--
+Cela provient probablement d'une mauvaise addresse IP rentrée dans Générale -> Configuration puis partie "Configuration réseaux" puis "Accès interne" et Adresse URL ou IP
+--
+
+[panel,danger]
 .Mes sondes ne sont pas vues
 --
 Assurez vous d'avoir bien coché la case pour la creation automatique des équipements, verifez que le demon est bien marche. Vous pouvez aussi le redemarrer en debug pour voir s'il recoit bien les messages de vos sondes. Vérifiez aussi que vous avez activé les bon protocoles (attention à ne pas en activer trop sinon ca ne marchera pas non plus)
