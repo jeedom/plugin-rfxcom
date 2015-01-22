@@ -240,16 +240,22 @@ public static function runDeamon($_debug = false) {
         log::add('rfxcom', 'error', $result);
         return false;
     }
-    sleep(2);
-    if (!self::deamonRunning()) {
-        sleep(20);
-        if (!self::deamonRunning()) {
-            log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
-            return false;
+
+    $i = 0;
+    while($i<30){
+        if (self::deamonRunning()) {
+            break;
         }
+        sleep(1);
+        $i++;
     }
-    message::removeAll('rfxcom', 'unableStartDeamon');
-    log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+    if($i>=30){
+       log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+       return false;
+   }
+   message::removeAll('rfxcom', 'unableStartDeamon');
+   log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+   return true;
 }
 
 public static function deamonRunning() {
