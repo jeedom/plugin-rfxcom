@@ -34,6 +34,16 @@
                         "unite": "",
                         "eventOnly": 1,
                         "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
                     }
                 ]
             },
@@ -69,6 +79,16 @@
                         "unite": "",
                         "eventOnly": 1,
                         "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
                     }
                 ]
             },
@@ -104,6 +124,16 @@
                         "unite": "",
                         "eventOnly": 1,
                         "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
                     }
                 ]
             },
@@ -139,6 +169,16 @@
                         "unite": "",
                         "eventOnly": 1,
                         "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
                     }
                 ]
             },
@@ -186,6 +226,16 @@
                         "display": {
                             "icon": "icon jeedom-alerte2"
                         }
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
                     }
                 ]
             }

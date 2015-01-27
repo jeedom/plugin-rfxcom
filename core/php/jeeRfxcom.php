@@ -89,6 +89,17 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
     $cmd->event($value);
 }
 
+if(isset($_GET['status']) && strpos($_GET['status'], 'Batlow') !== false){
+    $cmd = $rfxcom->getCmd('info','battery');
+    if(is_object($cmd)){
+        $cmd->event(0);
+        if ($rfxcom->getConfiguration('noBatterieCheck') != 1) {
+            $rfxcom->batteryStatus(0);
+        }
+    }
+    die();
+}
+
 foreach ($rfxcom->getCmd('info') as $cmd) {
     $logicalId = $cmd->getLogicalId();
     if (isset($_GET[$logicalId])) {

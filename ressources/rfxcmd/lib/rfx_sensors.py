@@ -84,7 +84,7 @@ class rfx_data(dict):
 				"28":"Camera1",
 				"30":"Remote control and IR",
 				"40":"Thermostat1",
-				"41":"Thermostat2 (Receive not implemented)",
+				"41":"Thermostat2",
 				"42":"Thermostat3",
 				"50":"Temperature sensors",
 				"51":"Humidity sensors",
@@ -111,8 +111,8 @@ class rfx_data(dict):
 
 	rfx_subtype_01_msg1 = {"50":"310MHz",
 							"51":"315MHz",
-							"52":"433.92MHz (Receiver only)",
-							"53":"433.92MHz (Transceiver)",
+							"52":"433.92MHz",
+							"53":"433.92MHz",
 							"55":"868.00MHz",
 							"56":"868.00MHz FSK",
 							"57":"868.30MHz",
@@ -283,9 +283,9 @@ class rfx_data(dict):
 							"0A":"Unlock",
 							"0B":"Lock",
 							"0C":"All lock",
-							"0D":"Close (inline relay)",
-							"0E":"Stop (inline relay)",
-							"0F":"Open (inline relay)",
+							"0D":"Close",
+							"0E":"Stop",
+							"0F":"Open",
 							"10":"Set level"}
 
 	# 0x01 EMW100 GAO/Everflourish
@@ -377,31 +377,31 @@ class rfx_data(dict):
 						"07":"BlindsT7 / Forest"}
 
 	rfx_subtype_1A = {"00":"RTS",
-						"01":"RTS ext (not yet fully implemented)"}
+						"01":"RTS ext"}
 	
 	rfx_subtype_1A_cmnd = {"00":"Stop",
 							"01":"Up",
-							"02":"Up+Stop (Set upper limit)",
+							"02":"Up+Stop",
 							"03":"Down",
-							"04":"Down+Stop (Set lower limit)",
+							"04":"Down+Stop",
 							"05":"Up+Down (Connect motor)",
 							"07":"Program",
 							"08":"Program > 2 seconds",
 							"09":"Program > 7 seconds",
-							"0A":"Stop > 2 seconds (Set position / Change direction)",
-							"0B":"Stop > 5 seconds (Set middle position)",
-							"0C":"Up+Down > 5 seconds (Change upper position)",
+							"0A":"Stop > 2 seconds",
+							"0B":"Stop > 5 seconds",
+							"0C":"Up+Down > 5 seconds",
 							"0D":"Erase this RTS remote from RFXtrx",
 							"0E":"Erase all RTS remotes from the RFXtrx"}
 
 	rfx_subtype_20 = {"00":"X10 security door/window sensor",
 						"01":"X10 security motion sensor",
-						"02":"X10 security remote (no alive packets)",
-						"03":"KD101 (no alive packets)",
-						"04":"Visonic PowerCode door/window sensor - Primary contact (with alive packets)",
-						"05":"Visonic PowerCode motion sensor (with alive packets)",
-						"06":"Visonic CodeSecure (no alive packets)",
-						"07":"Visonic PowerCode door/window sensor - auxiliary contact (no alive packets)",
+						"02":"X10 security remote",
+						"03":"KD101",
+						"04":"Visonic PowerCode door/window sensor - Primary contact",
+						"05":"Visonic PowerCode motion sensor",
+						"06":"Visonic CodeSecure",
+						"07":"Visonic PowerCode door/window sensor - auxiliary contact",
 						"08":"Meiantech",
 						"09":"SA30"}
 
@@ -425,8 +425,8 @@ class rfx_data(dict):
 							"13":"Light 2 on",
 							"14":"Dark detected",
 							"15":"Light detected",
-							"16":"Batlow (SD18, CO18)",
-							"17":"Pair (KD101)",
+							"16":"Batlow",
+							"17":"Pair",
 							"80":"Normal + tamper",
 							"81":"Normal delayed + tamper",
 							"82":"Alarm + tamper",
@@ -440,7 +440,7 @@ class rfx_data(dict):
 						"01":"ATI Remote Wonder Plus",
 						"02":"Medion Remote",
 						"03":"X10 PC Remote",
-						"04":"ATI Remote Wonder II (receive only)"}
+						"04":"ATI Remote Wonder II"}
 
 	rfx_subtype_30_atiremotewonder = {"00":"A",
 									"01":"B",
@@ -583,7 +583,7 @@ class rfx_data(dict):
 							"7D":"X-End"}
 
 	rfx_subtype_40 = {"00":"Digimax",
-						"01":"Digimax with short format (no set point)"}
+						"01":"Digimax with short format"}
 
 	rfx_subtype_40_status = {"0":"No status available",
 							"1":"Demand",

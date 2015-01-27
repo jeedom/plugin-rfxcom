@@ -52,17 +52,6 @@ class rfxcom extends eqLogic {
      if (file_exists(jeedom::getUsbMapping($port))) {
         self::runDeamon();
     }
-    foreach (self::byType('rfxcom') as $eqLogic) {
-        if ($eqLogic->getConfiguration('noBatterieCheck') != 1) {
-            $cmd = $eqLogic->getCmd(null, 'battery');
-            if (is_object($cmd)) {
-                $battery = $cmd->execCmd();
-                if (is_numeric($battery) && $battery !== '') {
-                    $eqLogic->batteryStatus($battery);
-                }
-            }
-        }
-    }
 }
 
 public static function cron() {
