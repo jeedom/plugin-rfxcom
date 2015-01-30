@@ -29,12 +29,10 @@ $deamonRunning = rfxcom::deamonRunning();
 <form class="form-horizontal">
     <fieldset>
         <?php
-        if ($port != 'none') {
-            if (!$deamonRunning) {
-                echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas vérifier le port</div>';
-            } else {
-                echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
-            }
+        if (!$deamonRunning) {
+            echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas</div>';
+        } else {
+            echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
         }
         ?>
         <div class="form-group">
@@ -87,21 +85,17 @@ $deamonRunning = rfxcom::deamonRunning();
             </div>
         </div>
         <div class="form-group">
-            <label class="col-lg-4 control-label">Arrêt/Relance</label>
-            <div class="col-lg-2">
-                <a class="btn btn-warning" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter/Redemarrer le démon</a> 
-            </div>
-        </div>
-        <div class="form-group">
             <label class="col-lg-4 control-label">Protocoles</label>
             <div class="col-lg-2">
                 <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> Gestion des protocoles RFXCOM</a>
             </div>
         </div>
-        <div class="form-group expertModeVisible">
-            <label class="col-lg-4 control-label">Lancer en debug</label>
-            <div class="col-lg-2">
-                <a class="btn btn-danger" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a> 
+        <div class="form-group">
+            <label class="col-lg-4 control-label">Gestion du démon</label>
+            <div class="col-lg-8">
+            <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a> 
+                <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter</a> 
+                <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a> 
             </div>
         </div>
     </fieldset>
@@ -109,12 +103,12 @@ $deamonRunning = rfxcom::deamonRunning();
 
 
 <script>
-    $('#bt_stopRfxcomDeamon').on('click', function () {
+    $('#bt_restartRfxcomDeamon').on('click', function () {
         $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
             data: {
-                action: "stopRestartDeamon",
+                action: "restartDeamon",
             },
             dataType: 'json',
             error: function (request, status, error) {
@@ -125,7 +119,29 @@ $deamonRunning = rfxcom::deamonRunning();
                 $('#div_alert').showAlert({message: data.result, level: 'danger'});
                 return;
             }
-            $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
+            $('#div_alert').showAlert({message: 'Le démon a été correctement (re)démarré', level: 'success'});
+            $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
+        }
+    });
+    });
+
+     $('#bt_stopRfxcomDeamon').on('click', function () {
+        $.ajax({// fonction permettant de faire de l'ajax
+            type: "POST", // methode de transmission des données au fichier php
+            url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+            data: {
+                action: "stopDeamon",
+            },
+            dataType: 'json',
+            error: function (request, status, error) {
+                handleAjaxError(request, status, error);
+            },
+            success: function (data) { // si l'appel a bien fonctionné
+            if (data.state != 'ok') {
+                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                return;
+            }
+            $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté', level: 'success'});
             $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
         }
     });

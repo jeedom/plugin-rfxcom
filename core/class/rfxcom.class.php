@@ -47,10 +47,21 @@ class rfxcom extends eqLogic {
     }
 
     public static function cronDaily() {
-     sleep(180);
-     $port = config::byKey('port', 'rfxcom', 'none');
-     if (file_exists(jeedom::getUsbMapping($port))) {
+       sleep(180);
+       $port = config::byKey('port', 'rfxcom', 'none');
+       if (file_exists(jeedom::getUsbMapping($port))) {
         self::runDeamon();
+    }
+    foreach (self::byType('rfxcom') as $eqLogic) {
+        if ($eqLogic->getConfiguration('noBatterieCheck') != 1) {
+            $cmd = $eqLogic->getCmd(null, 'battery');
+            if (is_object($cmd)) {
+                $battery = $cmd->execCmd();
+                if (is_numeric($battery) && $battery !== '') {
+                    $eqLogic->batteryStatus($battery);
+                }
+            }
+        }
     }
 }
 
@@ -239,12 +250,12 @@ public static function runDeamon($_debug = false) {
         $i++;
     }
     if($i>=30){
-       log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
-       return false;
-   }
-   message::removeAll('rfxcom', 'unableStartDeamon');
-   log::add('rfxcom', 'info', 'Démon RFXcom lancé');
-   return true;
+     log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+     return false;
+ }
+ message::removeAll('rfxcom', 'unableStartDeamon');
+ log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+ return true;
 }
 
 public static function deamonRunning() {
@@ -263,9 +274,9 @@ public static function deamonRunning() {
 public static function stopDeamon() {
     $pid_file = '/tmp/rfxcom.pid';
     if (file_exists($pid_file)) {
-       $pid = intval(trim(file_get_contents($pid_file)));
-       posix_kill($pid, 15);
-       if (self::deamonRunning()) {
+     $pid = intval(trim(file_get_contents($pid_file)));
+     posix_kill($pid, 15);
+     if (self::deamonRunning()) {
         sleep(1);
         posix_kill($pid, 9);
     }
