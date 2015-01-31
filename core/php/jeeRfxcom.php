@@ -31,6 +31,7 @@ if (isset($argv)) {
         }
     }
 }
+
 if (!isset($_GET['id'])) {
     if (isset($_GET['housecode']) && isset($_GET['unitcode'])) {
         $_GET['id'] = $_GET['housecode'] . $_GET['unitcode'];
@@ -38,6 +39,7 @@ if (!isset($_GET['id'])) {
         die();
     }
 }
+
 $rfxcom = rfxcom::byLogicalId($_GET['id'], 'rfxcom');
 if (!is_object($rfxcom)) {
     $rfxcom = rfxcom::createFromDef($_GET);
@@ -46,6 +48,9 @@ if (!is_object($rfxcom)) {
         die();
     }
 }
+
+
+
 $convert = array(
     'panic' => 1,
     'alarm' => 1,

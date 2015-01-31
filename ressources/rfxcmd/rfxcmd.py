@@ -1033,11 +1033,7 @@ def decodePacket(message):
 		decoded = True
 
 		# DATA
-		code = ByteToHex(message[4]) + ByteToHex(message[5]) + ByteToHex(message[6])
-		code1 = dec2bin(int(ByteToHex(message[4]),16))
-		code2 = dec2bin(int(ByteToHex(message[5]),16))
-		code3 = dec2bin(int(ByteToHex(message[6]),16))
-		code_bin = code1 + " " + code2 + " " + code3
+		sensor_id = ByteToHex(message[4]) + ByteToHex(message[5]) + ByteToHex(message[6])
 		pulse = ((int(ByteToHex(message[7]),16) * 256) + int(ByteToHex(message[8]),16))
 		signal = rfxdecode.decodeSignal(message[9])		
 		
@@ -1045,8 +1041,7 @@ def decodePacket(message):
 		if cmdarg.printout_complete:
 			print "Subtype\t\t\t= " + rfx.rfx_subtype_13[subtype]
 			print "Seqnbr\t\t\t= " + seqnbr
-			print "Code\t\t\t= " + code
-			print "S1-S24\t\t\t= "  + code_bin
+			print "Id\t\t\t= " + sensor_id
 			print "Pulse\t\t\t= " + str(pulse) + " usec"
 			print "Signal level\t\t= " + str(signal)
 
@@ -1062,7 +1057,7 @@ def decodePacket(message):
 					action = action.replace("$raw$", raw_message )
 					action = action.replace("$packettype$", packettype )
 					action = action.replace("$subtype$", subtype )
-					action = action.replace("$code$", code_bin )
+					action = action.replace("$id$", str(sensor_id) )
 					action = action.replace("$pulse$", str(pulse) )
 					action = action.replace("$signal$", str(signal) )
                                         logger.debug("Message: " + trigger_message + ", Action: " + action)

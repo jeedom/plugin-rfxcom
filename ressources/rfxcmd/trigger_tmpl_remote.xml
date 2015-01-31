@@ -21,7 +21,7 @@
     </trigger>
     <trigger>
         <message>..13</message>
-        <action>curl -L -s "#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;code=$code$&amp;pulse=$pulse$&amp;signal=$signal$"</action>
+        <action>curl -L -s "#ip_master#/plugins/rfxcom/core/php/jeeRfxcom.php?apikey=#apikey#&amp;packettype=$packettype$&amp;subtype=$subtype$&amp;id=$id$&amp;pulse=$pulse$&amp;signal=$signal$"</action>
     </trigger>
     <trigger>
         <message>..14</message>

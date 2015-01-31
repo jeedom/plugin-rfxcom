@@ -21,7 +21,7 @@
     </trigger>
     <trigger>
         <message>..13</message>
-        <action>/usr/bin/php #path# packettype=$packettype$ subtype=$subtype$ code=$code$ pulse=$pulse$ signal=$signal$</action>
+        <action>/usr/bin/php #path# packettype=$packettype$ subtype=$subtype$ id=$id$ pulse=$pulse$ signal=$signal$</action>
     </trigger>
     <trigger>
         <message>..14</message>
