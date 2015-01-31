@@ -70,7 +70,7 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
         }
     }
     $cmd = $rfxcom->getCmd('info', $logicalId);
-    if (!is_object($cmd)) {
+    if (!is_object($cmd) && config::byKey('autoDiscoverEqLogic', 'rfxcom') != 0) {
         $cmd = new rfxcomCmd();
         $config = array(
             'name' => $logicalId,
@@ -86,7 +86,9 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
         utils::a2o($cmd, $config);
         $cmd->save();
     }
-    $cmd->event($value);
+    if (is_object($cmd)){
+        $cmd->event($value);
+    }
 }
 
 if(isset($_GET['status']) && strpos($_GET['status'], 'Batlow') !== false){
