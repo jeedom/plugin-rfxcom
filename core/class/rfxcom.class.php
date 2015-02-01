@@ -39,9 +39,9 @@ class rfxcom extends eqLogic {
                 if (!self::deamonRunning()) {
                     self::runDeamon();
                 }
-                message::removeAll('rfxcom', 'noSMSComPort');
+                message::removeAll('rfxcom', 'noRfxcomComPort');
             } else {
-                log::add('rfxcom', 'error', __('Le port du SMS est vide ou n\'éxiste pas', __FILE__), 'noSMSComPort');
+                log::add('rfxcom', 'error', __('Le port du SMS est vide ou n\'éxiste pas', __FILE__), 'noRfxcomComPort');
             }
         }
     }
