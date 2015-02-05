@@ -47,9 +47,9 @@ class rfxcom extends eqLogic {
     }
 
     public static function cronDaily() {
-       sleep(180);
-       $port = config::byKey('port', 'rfxcom', 'none');
-       if (file_exists(jeedom::getUsbMapping($port))) {
+     sleep(180);
+     $port = config::byKey('port', 'rfxcom', 'none');
+     if (file_exists(jeedom::getUsbMapping($port))) {
         self::runDeamon();
     }
     foreach (self::byType('rfxcom') as $eqLogic) {
@@ -160,24 +160,7 @@ public static function runDeamon($_debug = false) {
     }
     $rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
 
-        //Initialisation du fichier trigger
-    if (config::byKey('jeeNetwork::mode') == 'slave') {
-        $trigger = str_replace(array('#ip_master#', '#apikey#'), array(config::byKey('jeeNetwork::master::ip'), config::byKey('jeeNetwork::master::apikey')), file_get_contents($rfxcom_path . '/trigger_tmpl_remote.xml'));
-    } else {
-        $trigger = file_get_contents($rfxcom_path . '/trigger_tmpl.xml');
-    }
-    if (file_exists($rfxcom_path . '/trigger.xml')) {
-        unlink($rfxcom_path . '/trigger.xml');
-    }
-    if (file_exists($rfxcom_path . '/trigger.xml')) {
-        throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/trigger.xml', 'cantWriteTriggerFile');
-    }
-    file_put_contents($rfxcom_path . '/trigger.xml', str_replace('#path#', $rfxcom_path . '/../../core/php/jeeRfxcom.php', $trigger));
-    if (!file_exists($rfxcom_path . '/trigger.xml')) {
-        throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/trigger.xml', 'cantWriteTriggerFile');
-    }
-
-        //Initialisation du fichier protocol
+    //Initialisation du fichier protocol
     $protocol = file_get_contents($rfxcom_path . '/protocol_tmpl.xml');
     if (file_exists($rfxcom_path . '/protocol.xml')) {
         unlink($rfxcom_path . '/protocol.xml');
@@ -210,13 +193,17 @@ public static function runDeamon($_debug = false) {
         '#socketport#' => config::byKey('socketport', 'rfxcom', 55000),
         '#log_path#' => log::getPathToLog('rfxcmd'),
         '#enable_log#' => $enable_logging,
-        '#trigger_path#' => $rfxcom_path,
         '#protocol_path#' => $rfxcom_path,
         '#pid_path#' => '/tmp/rfxcom.pid'
         );
     if (config::byKey('jeeNetwork::mode') == 'slave') {
+        $replace_config['#trigger#'] = '/bin/bash '.$rfxcom_path . '/remote.sh';
+        $remote = str_replace(array('#ip_master#', '#apikey#'), array(config::byKey('jeeNetwork::master::ip'), config::byKey('jeeNetwork::master::apikey')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
+        file_put_contents($rfxcom_path . '/remote.sh', $remote);
+        chmod($enocean_path . '/remote.sh', 0775);
         $replace_config['#sockethost#'] = config::byKey('internalAddr', 'core', '127.0.0.1');
     } else {
+        $replace_config['#trigger#'] = "/usr/bin/php ".$rfxcom_path."/../../core/php/jeeRfxcom.php";
         $replace_config['#sockethost#'] = '127.0.0.1';
     }
     $config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
@@ -246,16 +233,16 @@ public static function runDeamon($_debug = false) {
         if (self::deamonRunning()) {
             break;
         }
-        sleep(1);
+       // sleep(1);
         $i++;
     }
     if($i>=30){
-     log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
-     return false;
- }
- message::removeAll('rfxcom', 'unableStartDeamon');
- log::add('rfxcom', 'info', 'Démon RFXcom lancé');
- return true;
+       log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+       return false;
+   }
+   message::removeAll('rfxcom', 'unableStartDeamon');
+   log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+   return true;
 }
 
 public static function deamonRunning() {
@@ -274,9 +261,9 @@ public static function deamonRunning() {
 public static function stopDeamon() {
     $pid_file = '/tmp/rfxcom.pid';
     if (file_exists($pid_file)) {
-     $pid = intval(trim(file_get_contents($pid_file)));
-     posix_kill($pid, 15);
-     if (self::deamonRunning()) {
+       $pid = intval(trim(file_get_contents($pid_file)));
+       posix_kill($pid, 15);
+       if (self::deamonRunning()) {
         sleep(1);
         posix_kill($pid, 9);
     }

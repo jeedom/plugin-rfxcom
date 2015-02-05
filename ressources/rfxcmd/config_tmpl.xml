@@ -15,9 +15,7 @@
     <daemon_pidfile>#pid_path#</daemon_pidfile>
 
     <!-- Trigger -->
-    <trigger_active>yes</trigger_active>
-    <trigger_onematch>no</trigger_onematch>
-    <trigger_file>#trigger_path#/trigger.xml</trigger_file>
+    <trigger>#trigger#</trigger>
     <trigger_timeout>10</trigger_timeout>
     
     

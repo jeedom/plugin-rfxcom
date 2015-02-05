@@ -48,7 +48,7 @@ class Command(object):
 	
 	def run(self, timeout):
 		def target():
-			logger.debug("Thread started, timeout = " + str(timeout))
+			logger.debug("Thread started, timeout = " + str(timeout)+", command : "+str(self.cmd))
 			self.process = subprocess.Popen(self.cmd, shell=True)
 			self.process.communicate()
 			logger.debug("Return code: " + str(self.process.returncode))

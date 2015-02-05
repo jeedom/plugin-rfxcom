@@ -150,9 +150,6 @@ class config_data:
 		self.serial_device = serial_device
 		self.serial_rate = serial_rate
 		self.serial_timeout = serial_timeout
-		self.trigger_active = trigger_active
-		self.trigger_onematch = trigger_onematch
-		self.trigger_file = trigger_file
 		self.trigger_timeout = trigger_timeout
 		self.loglevel = loglevel
 		self.logfile = logfile
@@ -168,6 +165,8 @@ class config_data:
 		self.log_msgfile = log_msgfile
 		self.protocol_startup = protocol_startup
 		self.protocol_file = protocol_file
+		self.trigger_file = trigger_file
+		self.trigger_timeout = trigger_timeout
 
 class cmdarg_data:
 	def __init__(
@@ -331,6 +330,7 @@ def decodePacket(message):
 	raw_message = raw_message.replace(' ', '')
 	
 	packettype = ByteToHex(message[1])
+	subtype = 0
 	logger.debug("PacketType: %s" % str(packettype))
 	
 	if len(message) > 2:
@@ -546,6 +546,11 @@ def decodePacket(message):
 		logger.error("Packet has wrong length, discarding")
 		decoded = True
 		packettype = None
+
+
+	action = config.trigger
+	action += ' packettype='+str(packettype)
+	action += ' subtype='+str(subtype)	
 	
 	# ---------------------------------------
 	# If packet is OK and the log_msg is active
@@ -564,6 +569,9 @@ def decodePacket(message):
 			logger.error("Error when trying to write message log")
 			logger.error("Exception: %s" % str(e))
 			pass
+
+
+	
 		
 	# ---------------------------------------
 	# 0x0 - Interface Control
@@ -812,26 +820,10 @@ def decodePacket(message):
 			print "Message\t\t\t= " + indata
 			
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$message$", indata )
-					logger.debug("Execute shell")
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
-		
+		action += ' message='+str(indata)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -877,28 +869,12 @@ def decodePacket(message):
 			print("Signal level\t\t= %s" % str(signal))
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$housecode$", str(housecode) )
-					action = action.replace("$unitcode$", str(unitcode) )
-					action = action.replace("$command$", command )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
+		action += ' housecode='+str(housecode)
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -927,28 +903,12 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$unitcode$", str(unitcode) )
-					action = action.replace("$command$", command )
-					action = action.replace("$dimlevel$", dimlevel )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
+		action += ' id='+str(sensor_id)
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		action += ' dimlevel='+str(dimlevel)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1000,28 +960,13 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$system$", str(system) )
-					action = action.replace("$channel$", str(channel) )
-					action = action.replace("$command$", command )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
+		action += ' system='+str(system)
+		action += ' command='+str(command)
+		action += ' channel='+str(channel)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1046,27 +991,11 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$pulse$", str(pulse) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-					if config.trigger_onematch:
-						logger.debug("Trigger onematch active, exit trigger")
-						return
+		action += ' id='+str(sensor_id)
+		action += ' pulse='+str(pulse)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1139,27 +1068,14 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$unitcode$", str(unitcode) )
-					action = action.replace("$command$", command )
-					if subtype == '00':			
-						action = action.replace("$level$", level )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		action += ' signal='+str(signal)
+		if subtype == '00':			
+			action += ' level='+str(level)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1193,26 +1109,13 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 			
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$groupcode$", groupcode )
-					action = action.replace("$unitcode$", str(unitcode) )
-					action = action.replace("$command$", command )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' groupcode='+str(groupcode)
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1245,94 +1148,15 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        #Add by L.Gevrey
-                                        action = action.replace("$id$", sensor_id )
-                                        action = action.replace("$command$", command )
-                                        action = action.replace("$signal$", str(signal) )
-					action = action.replace("$sound$", sound )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' sound='+str(sound)
+		action += ' command='+str(command)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-		
-	
-	# ---------------------------------------
-	# 0x17 Fan (Transmitter only)
-	# ---------------------------------------
-	if packettype == '17':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_18[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "This sensor is not completed, please send printout to sebastian.sjoholm@gmail.com"
 
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					logger.debug("Execute shell")
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-	
-	# ---------------------------------------
-	# 0x18 Curtain1 (Transmitter only)
-	# ---------------------------------------
-	if packettype == '18':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		decoded = True
-		
-		# PRINTOUT		
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_18[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "This sensor is not completed, please send printout to sebastian.sjoholm@gmail.com"
-
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-		
 	# ---------------------------------------
 	# 0x19 Blinds1
 	# ---------------------------------------
@@ -1353,23 +1177,11 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$signal$", str(signal) )
-					action = action.replace("$unitcode$", str(unitcode) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' unitcode='+str(unitcode)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1420,22 +1232,11 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", str(subtype) )
-					action = action.replace("$unitcode$", str(unitcode) )
-					action = action.replace("$command$", str(command) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -1464,61 +1265,16 @@ def decodePacket(message):
 
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$status$", status )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' status='+str(status)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
-	# ---------------------------------------
-	# 0x28 Camera1
-	# ---------------------------------------
-	if packettype == '28':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-	
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_28[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "This sensor is not completed, please send printout to sebastian.sjoholm@gmail.com"
-		
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
 
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-		
 	# ---------------------------------------
 	# 0x30 Remote control and IR
 	# ---------------------------------------
@@ -1571,29 +1327,15 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", id1 )
-					action = action.replace("$command$", command )
-					if subtype == '04':
-						action = action.replace("$toggle$", toggle )
-						action = action.replace("$command$", cmndtype )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
-		
+		action += ' id='+str(id1)
+		action += ' signal='+str(signal)
+		if subtype == '04':
+			action += ' toggle='+str(toggle)
+			action += ' command='+str(cmndtype)
+		else :
+			action += ' command='+str(command)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1626,65 +1368,17 @@ def decodePacket(message):
 			print "Temperature set\t\t= " + str(temperature_set) + " C"
 			print "Mode\t\t\t= " + mode
 			print "Status\t\t\t= " + status
-			print "Signal level\t\t= " + str(signal)
-
-		
+			print "Signal level\t\t= " + str(signal)	
 	
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$temperature$", str(temperature) )
-					action = action.replace("$temperatureset$", str(temperature_set) )
-					action = action.replace("$mode$", mode )
-					action = action.replace("$status$", status )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
-		
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-		
-	# ---------------------------------------
-	# 0x41 Thermostat2
-	# ---------------------------------------
-	if packettype == '41':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_41[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			# TODO
-		
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' temperature='+str(temperature)
+		action += ' temperatureset='+str(temperatureset)
+		action += ' status='+str(status)
+		action += ' mode='+str(mode)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1725,29 +1419,12 @@ def decodePacket(message):
 			print "Command\t\t\t= " + command
 			print "Signal level\t\t= " + str(signal)
 
-		
-
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Check trigger")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$unitcode$", unitcode )
-					action = action.replace("$command$", command )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
+		action += ' unitcode='+str(unitcode)
+		action += ' command='+str(command)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -1775,26 +1452,12 @@ def decodePacket(message):
 
 		
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Check trigger")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$temperature$", str(temperature) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' temperature='+str(temperature)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1824,27 +1487,12 @@ def decodePacket(message):
 		
 		
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Check trigger")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$humidity$", str(humidity) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-	
+		action += ' id='+str(sensor_id)
+		action += ' humidity='+str(humidity)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -1873,33 +1521,17 @@ def decodePacket(message):
 			print "Humidity\t\t= " + str(humidity) + "%"
 			print "Humidity Status\t\t= " + humidity_status
 			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
-		
-		
+			print "Signal level\t\t= " + str(signal)	
 		
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Check trigger")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$temperature$", str(temperature) )
-					action = action.replace("$humidity$", str(humidity) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
+		action += ' id='+str(sensor_id)
+		action += ' temperature='+str(temperature)
+		action += ' humidity='+str(humidity)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -1952,28 +1584,14 @@ def decodePacket(message):
 		
 		
 		# TRIGGER
-		if config.trigger_active:	
-			logger.debug("Trigger")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$temperature$", str(temperature) )
-					action = action.replace("$humidity$", str(humidity) )
-					action = action.replace("$barometric$", str(barometric) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' temperature='+str(temperature)
+		action += ' humidity='+str(humidity)
+		action += ' barometric='+str(barometric)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2020,30 +1638,15 @@ def decodePacket(message):
 			
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
-		
-		
-		
+
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$rainrate$", str(rainrate) )
-					action = action.replace("$raintotal$", str(raintotal) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' rainrate='+str(rainrate)
+		action += ' raintotal='+str(raintotal)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2091,31 +1694,19 @@ def decodePacket(message):
 		
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$direction$", str(direction) )
-					if subtype <> "05":
-						action = action.replace("$average$", str(av_speed) )
-					if subtype == "04":
-						action = action.replace("$temperature$", str(temperature) )
-						action = action.replace("$windchill$", str(windchill) )
-					action = action.replace("$windgust$", str(gust) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' direction='+str(direction)
+		action += ' windgust='+str(windgust)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		if subtype <> "05":
+			action += ' average='+str(av_speed)
+		if subtype == "04":
+			action += ' temperature='+str(temperature)
+			action += ' windchill='+str(windchill)
+
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2146,30 +1737,15 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 		
 		
-		
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Trigger action")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$uv$", str(uv) )
-					if subtype == '03':
-						action = action.replace("$temperature$", str(temperature) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-					logger.debug("Execute shell")
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' uv='+str(uv)
+		if subtype == '03':
+			action += ' temperature='+str(temperature)
+		action += ' signal='+str(signal)
+		action += ' battery='+str(battery)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
@@ -2209,28 +1785,14 @@ def decodePacket(message):
 			print("Signal level\t\t= %s" % str(signal))
 		
 		# TRIGGER
-		if config.trigger_active:
-			logger.debug("Trigger action")
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$date$", str(date_string) )
-					action = action.replace("$time$", str(time_string) )
-					action = action.replace("$dow$", str(date_dow) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' date='+str(date_string)
+		action += ' time='+str(time_string)
+		action += ' dow='+str(date_dow)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2264,30 +1826,17 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$counter$", str(count) )
-					action = action.replace("$channel1$", str(channel1) )
-					action = action.replace("$channel2$", str(channel2) )
-					action = action.replace("$channel3$", str(channel3) )
-                                        action = action.replace("$total$", str(total) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
+		action += ' id='+str(sensor_id)
+		action += ' counter='+str(counter)
+		action += ' channel1='+str(channel1)
+		action += ' channel2='+str(channel2)
+		action += ' channel3='+str(channel3)
+		action += ' total='+str(total)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 
 	# ---------------------------------------
@@ -2317,31 +1866,16 @@ def decodePacket(message):
 			print "Battery\t\t\t= " + str(battery)
 			print "Signal level\t\t= " + str(signal)
 		
-		
-		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$count$", str(count) )
-					action = action.replace("$instant$", str(instant) )
-					action = action.replace("$total$", str(usage) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
+		action += ' id='+str(sensor_id)
+		action += ' count='+str(count)
+		action += ' instant='+str(instant)
+		action += ' total='+str(usage)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -2380,39 +1914,22 @@ def decodePacket(message):
 			print "Signal level\t\t= " + str(signal)
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$counter$", str(count) )
-					action = action.replace("$channel1$", str(channel1) )
-					action = action.replace("$channel2$", str(channel2) )
-					action = action.replace("$channel3$", str(channel3) )
-					action = action.replace("$battery$", str(battery) )
-					action = action.replace("$signal$", str(signal) )
-                                        action = action.replace("$power1$", str(power1) )
-                                        action = action.replace("$power2$", str(power2) )
-                                        action = action.replace("$power3$", str(power3) )
-					if total <> 0:
-						action = action.replace("$total$", str(total) )
-                                        if total == 0:
-						action = action.replace("$total$", "" )
-                                        if totalW <> 0:
-						action = action.replace("$totalW$", str(totalW) )
-                                        if totalW == 0:
-						action = action.replace("$totalW$", "" )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' counter='+str(counter)
+		action += ' channel1='+str(channel1)
+		action += ' channel2='+str(channel2)
+		action += ' channel3='+str(channel3)
+		action += ' power1='+str(power1)
+		action += ' power2='+str(power2)
+		action += ' power3='+str(power3)
+		if total <> 0:
+			action += ' total='+str(total)
+		if totalW <> 0:
+			action += ' totalW='+str(total)
+		action += ' battery='+str(battery)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2447,94 +1964,17 @@ def decodePacket(message):
 			print("Signal level\t\t= %s" % str(signal))
 			
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", str(sensor_id) )
-					action = action.replace("$voltage$", str(voltage) )
-					action = action.replace("$current$", str(current) )
-					action = action.replace("$instantpower$", str(instantpower) )
-					action = action.replace("$totalusage$", str(totalusage) )
-					action = action.replace("$powerfactor$", str(powerfactor) )
-					action = action.replace("$frequency$", str(freq) )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-	
-	# ---------------------------------------
-	# 0x5E Gas Usage Sensor
-	# ---------------------------------------
-	if packettype == '5E':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_5E[subtype]
-			print "Not implemented in RFXCMD, please send sensor data to sebastian.sjoholm@gmail.com"
-		
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					logger.debug("Execute shell")
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-	
-	# ---------------------------------------
-	# 0x5F Water Usage Sensor
-	# ---------------------------------------
-	if packettype == '5F':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_5F[subtype]
-			print "Not implemented in RFXCMD, please send sensor data to sebastian.sjoholm@gmail.com"
-		
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
+		action += ' id='+str(sensor_id)
+		action += ' voltage='+str(voltage)
+		action += ' current='+str(current)
+		action += ' instantpower='+str(instantpower)
+		action += ' totalusage='+str(totalusage)
+		action += ' powerfactor='+str(powerfactor)
+		action += ' frequency='+str(frequency)
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
 	# ---------------------------------------
@@ -2581,29 +2021,19 @@ def decodePacket(message):
 	
 		
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", id1 )
-					if subtype == '00':
-						action = action.replace("$temperature$", str(temperature) )
-					if subtype == '01' or subtype == '02':
-						action = action.replace("$voltage$", str(voltage) )
-					if subtype == '03':
-						action = action.replace("$message$", sensor_message )
-					action = action.replace("$signal$", str(signal) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(id1)
+		if subtype == '00':
+			action += ' temperature='+str(temperature)
+
+		if subtype == '01' or subtype == '02':
+			action += ' voltage='+str(voltage)
+		
+		if subtype == '03':
+			action += ' message='+str(sensor_message)
+
+		action += ' signal='+str(signal)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 	
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -2632,55 +2062,10 @@ def decodePacket(message):
 			print "Power\t\t\t= " + str(sensor_power)
 			
 		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-					action = action.replace("$id$", sensor_id )
-					action = action.replace("$power$", str(sensor_power) )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
-		
-		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-	
-	# ---------------------------------------
-	# 0x72 FS20
-	# ---------------------------------------
-	if packettype == '72':
-		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		
-		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_72[subtype]
-			print "Not implemented in RFXCMD, please send sensor data to sebastian.sjoholm@gmail.com"
-		
-		# TRIGGER
-		if config.trigger_active:
-			for trigger in triggerlist.data:
-				trigger_message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-				action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-				rawcmd = ByteToHex ( message )
-				rawcmd = rawcmd.replace(' ', '')
-				if re.match(trigger_message, rawcmd):
-					logger.debug("Trigger match")
-					action = action.replace("$raw$", raw_message )
-					action = action.replace("$packettype$", packettype )
-					action = action.replace("$subtype$", subtype )
-                                        logger.debug("Message: " + trigger_message + ", Action: " + action)
-					logger.debug("Execute shell")
-					command = Command(action)
-					command.run(timeout=config.trigger_timeout)
+		action += ' id='+str(sensor_id)
+		action += ' power='+str(sensor_power)
+		command = Command(action)
+		command.run(timeout=config.trigger_timeout)
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 	
@@ -2931,25 +2316,6 @@ def read_config( configFile, configItem):
  		logger.error("Error: Config file does not exists. Line: " + _line())
  		
 	return xmlData
-
-# ----------------------------------------------------------------------------
-
-def read_triggerfile():
- 	"""
- 	Read trigger file to list
- 	"""
-	try:
-		xmldoc = minidom.parse( config.trigger_file )
-	except:
-		print "Error in " + config.trigger_file + " file"
-		sys.exit(1)
-
-	triggerlist.data = xmldoc.documentElement.getElementsByTagName('trigger')
-
-	for trigger in triggerlist.data:
-		message = trigger.getElementsByTagName('message')[0].childNodes[0].nodeValue
-		action = trigger.getElementsByTagName('action')[0].childNodes[0].nodeValue
-		logger.debug("Message: " + message + ", Action: " + action)
 
 # ----------------------------------------------------------------------------
 
@@ -3271,35 +2637,15 @@ def read_configfile():
 		logger.debug("Serial rate: " + str(config.serial_rate))
 		logger.debug("Serial timeout: " + str(config.serial_timeout))
 
-		# ----------------------
-		# Process
-		if (read_config(cmdarg.configfile, "process_rfxmsg") == "yes"):
-			config.process_rfxmsg = True
-		else:
-			config.process_rfxmsg = False
-		logger.debug("Process RFXmsg: " + str(config.process_rfxmsg))
+		config.process_rfxmsg = True
+		config.socketserver = True
 		
 		# ----------------------
 		# TRIGGER
-		if (read_config( cmdarg.configfile, "trigger_active") == "yes"):
-			config.trigger_active = True
-		else:
-			config.trigger_active = False
-
-		if (read_config( cmdarg.configfile, "trigger_onematch") == "yes"):
-			config.trigger_onematch = True
-		else:
-			config.trigger_onematch = False
-
-		config.trigger_file = read_config( cmdarg.configfile, "trigger_file")
+		config.trigger = read_config( cmdarg.configfile, "trigger").replace('&quot;', '"').replace('&amp;', '&')
 		config.trigger_timeout = read_config( cmdarg.configfile, "trigger_timeout")
 
 		# ----------------------
-		# SOCKET SERVER
-		if (read_config(cmdarg.configfile, "socketserver") == "yes"):
-			config.socketserver = True
-		else:
-			config.socketserver = False
 		config.sockethost = read_config( cmdarg.configfile, "sockethost")
 		config.socketport = read_config( cmdarg.configfile, "socketport")
 		logger.debug("SocketServer: " + str(config.socketserver))
@@ -3533,12 +2879,6 @@ def main():
 	if options.listprotocol:
 		logger.debug("List protocol file to screen")
 		protocol.print_protocolfile(config.protocol_file)
-
-	# ----------------------------------------------------------
-	# Triggerlist
-	if config.trigger_active:
-		logger.debug("Read triggerlist file")
-		read_triggerfile()
 	
 	# ----------------------------------------------------------
 	# SERIAL

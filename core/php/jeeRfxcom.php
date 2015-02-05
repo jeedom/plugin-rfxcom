@@ -49,8 +49,6 @@ if (!is_object($rfxcom)) {
     }
 }
 
-
-
 $convert = array(
     'panic' => 1,
     'alarm' => 1,
