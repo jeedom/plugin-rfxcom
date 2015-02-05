@@ -310,6 +310,7 @@ def decodePacket(message):
 	Decode incoming RFXtrx message.
 	"""
 	
+	global current_sensor_data
 	timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
 	unixtime_utc = int(time.time())
 
@@ -1742,8 +1743,18 @@ def decodePacket(message):
 		action += ' uv='+str(uv)
 		if subtype == '03':
 			action += ' temperature='+str(temperature)
-		action += ' signal='+str(signal)
-		action += ' battery='+str(battery)
+
+		if sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['battery'] <> battery:
+				action += ' battery='+str(battery)
+			if current_sensor_data[sensor_id]['signal'] <> signal:
+				action += ' signal='+str(signal)
+		else :
+			action += ' signal='+str(signal)
+			action += ' battery='+str(battery)
+			
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+
 		command = Command(action)
 		command.run(timeout=config.trigger_timeout)
 	
@@ -2976,10 +2987,7 @@ if __name__ == '__main__':
 	rfx = lib.rfx_sensors.rfx_data()
 	rfxcmd = rfxcmd_data()
 	serial_param = serial_data()
-	
-	# Triggerlist
-	triggerlist = trigger_data()
-	
+	current_sensor_data = {}
 	# Check python version
 	check_pythonversion()
 	
