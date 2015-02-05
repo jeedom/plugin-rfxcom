@@ -206,7 +206,7 @@ public static function runDeamon($_debug = false) {
         $replace_config['#trigger#'] = "/usr/bin/php ".$rfxcom_path."/../../core/php/jeeRfxcom.php";
         $replace_config['#sockethost#'] = '127.0.0.1';
     }
-    if(config::byKey('doNotProcessRepeatMessage',0) == 1){
+    if(config::byKey('doNotProcessRepeatMessage','rfxcom',0) == 1){
         $replace_config['#process_repeat_message#'] = 'no';
     }else{
         $replace_config['#process_repeat_message#'] = 'yes';
