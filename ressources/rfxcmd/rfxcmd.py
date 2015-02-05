@@ -126,9 +126,7 @@ class config_data:
 		serial_device = None,
 		serial_rate = 38400,
 		serial_timeout = 9,
-		trigger_active = False,
-		trigger_onematch = False,
-		trigger_file = "",
+		trigger = "",
 		trigger_timeout = 10,
 		loglevel = "info",
 		logfile = "rfxcmd.log",
@@ -143,7 +141,8 @@ class config_data:
 		log_msg = False,
 		log_msgfile = "",
 		protocol_startup = False,
-		protocol_file = "protocol.xml"
+		protocol_file = "protocol.xml",
+		process_repeat_message = True
 		):
 
 		self.serial_active = serial_active
@@ -165,8 +164,9 @@ class config_data:
 		self.log_msgfile = log_msgfile
 		self.protocol_startup = protocol_startup
 		self.protocol_file = protocol_file
-		self.trigger_file = trigger_file
+		self.trigger = trigger
 		self.trigger_timeout = trigger_timeout
+		self.process_repeat_message = process_repeat_message
 
 class cmdarg_data:
 	def __init__(
@@ -2881,6 +2881,14 @@ def read_configfile():
 		else:
 			config.log_msg = False
 		config.log_msgfile = read_config(cmdarg.configfile, "log_msgfile")
+
+		# ------------------------
+		# Process repaet message
+		if (read_config(cmdarg.configfile, "process_repeat_message") == "yes"):
+			config.process_repeat_message = True
+		else:
+			config.process_repeat_message = False
+		config.log_msgfile = read_config(cmdarg.configfile, "process_repeat_message")
 		
 		# ------------------------
 		# PROTOCOLS

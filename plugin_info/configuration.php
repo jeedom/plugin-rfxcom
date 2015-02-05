@@ -91,6 +91,12 @@ $deamonRunning = rfxcom::deamonRunning();
             </div>
         </div>
         <div class="form-group">
+            <label class="col-lg-4 control-label">Ne pas traiter la repetition des messages</label>
+            <div class="col-lg-2">
+                <input type="checkbox" class="configKey" data-l1key="doNotProcessRepeatMessage" />
+            </div>
+        </div>
+        <div class="form-group">
             <label class="col-lg-4 control-label">Gestion du démon</label>
             <div class="col-lg-8">
             <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a> 

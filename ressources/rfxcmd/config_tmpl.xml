@@ -10,6 +10,9 @@
     <!-- Process -->
     <process_rfxmsg>yes</process_rfxmsg>
 
+    <!-- Process -->
+    <process_repeat_message>#process_repeat_message#</process_repeat_message>
+
     <!-- Daemon -->
     <daemon_active>yes</daemon_active>
     <daemon_pidfile>#pid_path#</daemon_pidfile>

@@ -4,7 +4,7 @@
     <!-- Serial -->
     <serial_active>yes</serial_active>
     <serial_device>/dev/ttyUSB3</serial_device>
-    <serial_rate>#serial_rate#</serial_rate>
+    <serial_rate>38400</serial_rate>
     <serial_timeout>9</serial_timeout>
 
     <!-- Process -->
@@ -12,65 +12,33 @@
 
     <!-- Daemon -->
     <daemon_active>yes</daemon_active>
-    <daemon_pidfile>/var/www/vhosts/darkserver.fr/jeedom.darkserver.fr/tmp/rfxcom.pid</daemon_pidfile>
-
-    <!-- MySQL -->
-    <mysql_active>no</mysql_active>
-    <mysql_server>localhost</mysql_server>
-    <mysql_database>rfxcmd</mysql_database>
-    <mysql_username>user</mysql_username>
-    <mysql_password>password</mysql_password>
-
-    <!-- PgSQL -->
-    <pgsql_active>no</pgsql_active>
-    <pgsql_server>localhost</pgsql_server>
-    <pgsql_database>rfxcmd</pgsql_database>
-    <pgsql_port>5432</pgsql_port>
-    <pgsql_username>user</pgsql_username>
-    <pgsql_password>password</pgsql_password>
-    <pgsql_table>rfxcmd</pgsql_table>
+    <daemon_pidfile>/tmp/rfxcom.pid</daemon_pidfile>
 
     <!-- Trigger -->
-    <trigger_active>yes</trigger_active>
-    <trigger_onematch>no</trigger_onematch>
-    <trigger_file>/var/www/vhosts/darkserver.fr/jeedom.darkserver.fr/plugins/rfxcom/ressources/rfxcmd/trigger.xml</trigger_file>
+    <trigger>/usr/bin/php /usr/share/nginx/www/jeedom/plugins/rfxcom/ressources/rfxcmd/../../core/php/jeeRfxcom.php</trigger>
     <trigger_timeout>10</trigger_timeout>
     
     
     <!-- Log messages -->
     <log_msg>no</log_msg>
-    <log_msgfile>/var/www/vhosts/darkserver.fr/jeedom.darkserver.fr/core/class/../../log/rfxcmd.message</log_msgfile>
+    <log_msgfile>/usr/share/nginx/www/jeedom/core/class/../../log/rfxcmd.message</log_msgfile>
 
-    <!-- Sqlite -->
-    <sqlite_active>no</sqlite_active>
-    <sqlite_database>sqlite.db</sqlite_database>
-    <sqlite_table>rfxcmd</sqlite_table>
-
+   
     <!-- Logging -->
     <loglevel>error</loglevel>
-    <logfile>/var/www/vhosts/darkserver.fr/jeedom.darkserver.fr/core/class/../../log/rfxcmd.error</logfile>
+    <logfile>/usr/share/nginx/www/jeedom/core/class/../../log/rfxcmd.error</logfile>
 
-    <!-- Graphite -->
-    <graphite_active>no</graphite_active>
-    <graphite_server>127.0.0.1</graphite_server>
-    <graphite_port>2003</graphite_port>
-
-    <!-- xPL -->
-    <xpl_active>no</xpl_active>
-    <xpl_host>127.0.0.1</xpl_host>
-    <xpl_sourcename>rfxcmd-</xpl_sourcename>
-    <xpl_includehostname>yes</xpl_includehostname>
-
+  
     <!-- Socket server -->
     <socketserver>yes</socketserver>
-    <sockethost>localhost</sockethost>
+    <sockethost>127.0.0.1</sockethost>
     <socketport>55000</socketport>
-
 
     <!-- Barometric adjustemnt, only 0x54 -->
     <barometric>0</barometric>
     
+    
     <protocol_startup>yes</protocol_startup>
-    <protocol_file>/var/www/vhosts/darkserver.fr/jeedom.darkserver.fr/plugins/rfxcom/ressources/rfxcmd/protocol.xml</protocol_file>
+    <protocol_file>/usr/share/nginx/www/jeedom/plugins/rfxcom/ressources/rfxcmd/protocol.xml</protocol_file>
 
 </config>

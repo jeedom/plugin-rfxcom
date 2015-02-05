@@ -47,9 +47,9 @@ class rfxcom extends eqLogic {
     }
 
     public static function cronDaily() {
-     sleep(180);
-     $port = config::byKey('port', 'rfxcom', 'none');
-     if (file_exists(jeedom::getUsbMapping($port))) {
+       sleep(180);
+       $port = config::byKey('port', 'rfxcom', 'none');
+       if (file_exists(jeedom::getUsbMapping($port))) {
         self::runDeamon();
     }
     foreach (self::byType('rfxcom') as $eqLogic) {
@@ -206,6 +206,11 @@ public static function runDeamon($_debug = false) {
         $replace_config['#trigger#'] = "/usr/bin/php ".$rfxcom_path."/../../core/php/jeeRfxcom.php";
         $replace_config['#sockethost#'] = '127.0.0.1';
     }
+    if(config::byKey('doNotProcessRepeatMessage',0) == 1){
+        $replace_config['#process_repeat_message#'] = 'no';
+    }else{
+        $replace_config['#process_repeat_message#'] = 'yes';
+    }
     $config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
     file_put_contents($rfxcom_path . '/config.xml', $config);
     chmod($rfxcom_path . '/trigger.xml', 0777);
@@ -233,16 +238,16 @@ public static function runDeamon($_debug = false) {
         if (self::deamonRunning()) {
             break;
         }
-        sleep(1);
+       // sleep(1);
         $i++;
     }
     if($i>=30){
-       log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
-       return false;
-   }
-   message::removeAll('rfxcom', 'unableStartDeamon');
-   log::add('rfxcom', 'info', 'Démon RFXcom lancé');
-   return true;
+     log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+     return false;
+ }
+ message::removeAll('rfxcom', 'unableStartDeamon');
+ log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+ return true;
 }
 
 public static function deamonRunning() {
@@ -261,9 +266,9 @@ public static function deamonRunning() {
 public static function stopDeamon() {
     $pid_file = '/tmp/rfxcom.pid';
     if (file_exists($pid_file)) {
-       $pid = intval(trim(file_get_contents($pid_file)));
-       posix_kill($pid, 15);
-       if (self::deamonRunning()) {
+     $pid = intval(trim(file_get_contents($pid_file)));
+     posix_kill($pid, 15);
+     if (self::deamonRunning()) {
         sleep(1);
         posix_kill($pid, 9);
     }
