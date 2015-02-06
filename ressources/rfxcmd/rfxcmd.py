@@ -875,14 +875,6 @@ def decodePacket(message):
 		data_action += ' unitcode='+str(unitcode)
 		data_action += ' command='+str(command)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
-				data_action += ' signal='+str(signal)
-		else :
-			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
-
 		command = Command(action+data_action)
 		command.run(timeout=config.trigger_timeout)
 
