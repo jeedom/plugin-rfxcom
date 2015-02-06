@@ -1933,7 +1933,6 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			logger.debug("Diff time : " + str(config.repeat_message_time)+'>'+str((unixtime_utc - current_sensor_data[sensor_id]['updateTime'])))
 			if current_sensor_data[sensor_id]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
 			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '03':
@@ -1954,7 +1953,6 @@ def decodePacket(message):
 		
 		if data_action <> "":
 			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
-			logger.debug("Debug : " + str(current_sensor_data[sensor_id]))
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
