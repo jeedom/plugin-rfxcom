@@ -206,10 +206,10 @@ public static function runDeamon($_debug = false) {
         $replace_config['#trigger#'] = "/usr/bin/php ".$rfxcom_path."/../../core/php/jeeRfxcom.php";
         $replace_config['#sockethost#'] = '127.0.0.1';
     }
-    if(config::byKey('doNotProcessRepeatMessage','rfxcom',0) == 1){
-        $replace_config['#process_repeat_message#'] = 'no';
-    }else{
+    if(config::byKey('processRepeatMessage','rfxcom',0) == 1){
         $replace_config['#process_repeat_message#'] = 'yes';
+    }else{
+        $replace_config['#process_repeat_message#'] = 'no';
     }
     $config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
     file_put_contents($rfxcom_path . '/config.xml', $config);
