@@ -1550,7 +1550,13 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' temperature='+str(temperature)
+		
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+				data_action += ' temperature='+str(temperature)
+		else:
+			data_action += ' temperature='+str(temperature)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -1561,7 +1567,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1596,16 +1602,23 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' humidity='+str(humidity)
-		data_action += ' battery='+str(battery)
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+				data_action += ' humidity='+str(humidity)
+		else:
+			data_action += ' humidity='+str(humidity)
 
 		if sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['battery'] <> battery:
+				data_action += ' battery='+str(battery)
 			if current_sensor_data[sensor_id]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
+			data_action += ' battery='+str(battery)
 
-		current_sensor_data[sensor_id] = {'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1642,8 +1655,15 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' temperature='+str(temperature)
-		data_action += ' humidity='+str(humidity)
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+				data_action += ' temperature='+str(temperature)
+			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+				data_action += ' humidity='+str(humidity)
+		else:
+			data_action += ' temperature='+str(temperature)
+			data_action += ' humidity='+str(humidity)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -1654,7 +1674,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1713,9 +1733,19 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' temperature='+str(temperature)
-		data_action += ' humidity='+str(humidity)
-		data_action += ' barometric='+str(barometric)
+		
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+				data_action += ' temperature='+str(temperature)
+			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+				data_action += ' humidity='+str(humidity)
+			if current_sensor_data[sensor_id]['barometric'] <> barometric:
+				data_action += ' barometric='+str(barometric)
+		else:
+			data_action += ' temperature='+str(temperature)
+			data_action += ' humidity='+str(humidity)
+			data_action += ' barometric='+str(barometric)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -1726,7 +1756,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1780,8 +1810,14 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' rainrate='+str(rainrate)
-		data_action += ' raintotal='+str(raintotal)
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['rainrate'] <> rainrate:
+				data_action += ' rainrate='+str(rainrate)
+			if current_sensor_data[sensor_id]['raintotal'] <> raintotal:
+				data_action += ' raintotal='+str(raintotal)
+		else:
+			data_action += ' rainrate='+str(rainrate)
+			data_action += ' raintotal='+str(raintotal)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -1792,7 +1828,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1845,14 +1881,25 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' direction='+str(direction)
-		data_action += ' windgust='+str(windgust)
-		if subtype <> "05":
-			data_action += ' average='+str(av_speed)
-		if subtype == "04":
-			data_action += ' temperature='+str(temperature)
-			data_action += ' windchill='+str(windchill)
-
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['direction'] <> direction:
+				data_action += ' direction='+str(direction)
+			if current_sensor_data[sensor_id]['windgust'] <> windgust:
+				data_action += ' windgust='+str(windgust)
+			if current_sensor_data[sensor_id]['average'] <> average and subtype == '05':
+				data_action += ' average='+str(average)
+			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '05':
+				data_action += ' temperature='+str(temperature)
+			if current_sensor_data[sensor_id]['windchill'] <> windchill and subtype == '05':
+				data_action += ' windchill='+str(windchill)
+		else:
+			data_action += ' direction='+str(direction)
+			data_action += ' windgust='+str(windgust)
+			if subtype <> "05":
+				data_action += ' average='+str(av_speed)
+			if subtype == "04":
+				data_action += ' temperature='+str(temperature)
+				data_action += ' windchill='+str(windchill)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -1863,7 +1910,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : average,'temperature' : temperature,'windchill' : windchill}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -1904,7 +1951,7 @@ def decodePacket(message):
 		if not config.process_repeat_message and sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
-			if current_sensor_data[sensor_id]['uv'] <> uv and subtype == '03':
+			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '03':
 				data_action += ' temperature='+str(temperature)
 		else:
 			data_action += ' uv='+str(uv)
@@ -2069,9 +2116,19 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' count='+str(count)
-		data_action += ' instant='+str(instant)
-		data_action += ' total='+str(usage)
+		
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['count'] <> count:
+				data_action += ' count='+str(count)
+			if current_sensor_data[sensor_id]['instant'] <> instant:
+				data_action += ' instant='+str(instant)
+			if current_sensor_data[sensor_id]['total'] <> total:
+				data_action += ' total='+str(total)
+		else:
+			data_action += ' count='+str(count)
+			data_action += ' instant='+str(instant)
+			data_action += ' total='+str(usage)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -2082,7 +2139,7 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : total,'instant' : instant,'count' : count}
 
 		if data_action <> "":
 			command = Command(action+data_action)
@@ -2127,17 +2184,38 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' counter='+str(counter)
-		data_action += ' channel1='+str(channel1)
-		data_action += ' channel2='+str(channel2)
-		data_action += ' channel3='+str(channel3)
-		data_action += ' power1='+str(power1)
-		data_action += ' power2='+str(power2)
-		data_action += ' power3='+str(power3)
-		if total <> 0:
-			data_action += ' total='+str(total)
-		if totalW <> 0:
-			data_action += ' totalW='+str(total)
+		if not config.process_repeat_message and sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['counter'] <> counter:
+				data_action += ' counter='+str(counter)
+			if current_sensor_data[sensor_id]['channel1'] <> channel1:
+				data_action += ' channel1='+str(channel1)
+			if current_sensor_data[sensor_id]['channel2'] <> channel2:
+				data_action += ' channel2='+str(channel2)
+			if current_sensor_data[sensor_id]['channel3'] <> channel3:
+				data_action += ' channel3='+str(channel3)
+			if current_sensor_data[sensor_id]['power1'] <> power1:
+				data_action += ' power1='+str(power1)
+			if current_sensor_data[sensor_id]['power2'] <> power2:
+				data_action += ' power2='+str(power2)
+			if current_sensor_data[sensor_id]['power3'] <> power3:
+				data_action += ' power3='+str(power3)
+			if current_sensor_data[sensor_id]['total'] <> total and total <> 0:
+				data_action += ' total='+str(total)
+			if current_sensor_data[sensor_id]['totalW'] <> totalW and totalW <> 0:
+				data_action += ' totalW='+str(totalW)
+		else:
+			data_action += ' counter='+str(counter)
+			data_action += ' channel1='+str(channel1)
+			data_action += ' channel2='+str(channel2)
+			data_action += ' channel3='+str(channel3)
+			data_action += ' power1='+str(power1)
+			data_action += ' power2='+str(power2)
+			data_action += ' power3='+str(power3)
+			if total <> 0:
+				data_action += ' total='+str(total)
+			if totalW <> 0:
+				data_action += ' totalW='+str(totalW)
+
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
