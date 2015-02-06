@@ -1546,7 +1546,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 		else:
@@ -1596,7 +1596,7 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
@@ -1648,7 +1648,7 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
@@ -1668,16 +1668,10 @@ def decodePacket(message):
 
 		if data_action <> "":
 			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
-			logger.debug("Debug : " + str(current_sensor_data[sensor_id]))
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
-		
-	# ---------------------------------------
-	# 0x53 - Barometric
-	# RESERVED FOR FUTURE
-	# ---------------------------------------
 
 	# ---------------------------------------
 	# 0x54 - Temperature, humidity and barometric sensors
@@ -1727,7 +1721,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
@@ -1801,7 +1795,7 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['rainrate'] <> rainrate:
 				data_action += ' rainrate='+str(rainrate)
 			if current_sensor_data[sensor_id]['raintotal'] <> raintotal:
@@ -1871,7 +1865,7 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['direction'] <> direction:
 				data_action += ' direction='+str(direction)
 			if current_sensor_data[sensor_id]['windgust'] <> windgust:
@@ -1918,7 +1912,8 @@ def decodePacket(message):
 		temperature = 0
 		sensor_id = id1 + id2
 		uv = int(ByteToHex(message[6]), 16) * 10
-		temperature = rfxdecode.decodeTemperature(message[6], message[8])
+		if subtype == '03':
+			temperature = rfxdecode.decodeTemperature(message[6], message[8])
 		signal = rfxdecode.decodeSignal(message[9])
 		battery = rfxdecode.decodeBattery(message[9])
 			
@@ -1937,7 +1932,8 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+			logger.debug("Diff time : " + str(config.repeat_message_time)+'>'+str((unixtime_utc - current_sensor_data[sensor_id]['updateTime'])))
 			if current_sensor_data[sensor_id]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
 			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '03':
@@ -1958,6 +1954,7 @@ def decodePacket(message):
 		
 		if data_action <> "":
 			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
+			logger.debug("Debug : " + str(current_sensor_data[sensor_id]))
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -2052,7 +2049,7 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['counter'] <> counter:
 				data_action += ' counter='+str(counter)
 			if current_sensor_data[sensor_id]['channel1'] <> channel1:
@@ -2117,7 +2114,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['count'] <> count:
 				data_action += ' count='+str(count)
 			if current_sensor_data[sensor_id]['instant'] <> instant:
@@ -2182,7 +2179,7 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['counter'] <> counter:
 				data_action += ' counter='+str(counter)
 			if current_sensor_data[sensor_id]['channel1'] <> channel1:
@@ -2996,7 +2993,7 @@ def read_configfile():
 		config.log_msgfile = read_config(cmdarg.configfile, "process_repeat_message")
 
 
-		config.repeat_message_time = read_config(cmdarg.configfile, "repeat_message_time")
+		config.repeat_message_time = int(read_config(cmdarg.configfile, "repeat_message_time"))
 		config.log_msgfile = read_config(cmdarg.configfile, "repeat_message_time")
 		
 		# ------------------------
