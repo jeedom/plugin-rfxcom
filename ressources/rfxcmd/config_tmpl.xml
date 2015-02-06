@@ -12,6 +12,7 @@
 
     <!-- Process -->
     <process_repeat_message>#process_repeat_message#</process_repeat_message>
+    <repeat_message_time>#repeat_message_time#</repeat_message_time>
 
     <!-- Daemon -->
     <daemon_active>yes</daemon_active>

@@ -142,7 +142,8 @@ class config_data:
 		log_msgfile = "",
 		protocol_startup = False,
 		protocol_file = "protocol.xml",
-		process_repeat_message = True
+		process_repeat_message = True,
+		repeat_message_time = 999999999
 		):
 
 		self.serial_active = serial_active
@@ -167,6 +168,7 @@ class config_data:
 		self.trigger = trigger
 		self.trigger_timeout = trigger_timeout
 		self.process_repeat_message = process_repeat_message
+		self.repeat_message_time = repeat_message_time
 
 class cmdarg_data:
 	def __init__(
@@ -976,9 +978,8 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
-
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1013,10 +1014,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1100,12 +1100,12 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if subtype == '00':			
 			data_action += ' level='+str(level)
+
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -1153,7 +1153,6 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			
 		current_sensor_data[sensor_id] = {'signal' : signal}
-
 		command = Command(action+data_action)
 		command.run(timeout=config.trigger_timeout)
 
@@ -1197,10 +1196,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1235,9 +1233,8 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			
-		current_sensor_data[sensor_id] = {'signal' : signal}
-
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1335,10 +1332,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1398,13 +1394,21 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(id1)
-		data_action += ' signal='+str(signal)
+
 		if subtype == '04':
 			data_action += ' toggle='+str(toggle)
 			data_action += ' command='+str(cmndtype)
 		else :
 			data_action += ' command='+str(command)
+
+		if sensor_id in current_sensor_data:
+			if current_sensor_data[sensor_id]['signal'] <> signal:
+				data_action += ' signal='+str(signal)
+		else :
+			data_action += ' signal='+str(signal)
+
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1453,10 +1457,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1508,10 +1511,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1544,7 +1546,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 		else:
@@ -1558,10 +1560,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1595,7 +1596,7 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
@@ -1610,9 +1611,8 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity}
-
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1648,7 +1648,7 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
@@ -1665,10 +1665,10 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
+			logger.debug("Debug : " + str(current_sensor_data[sensor_id]))
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1727,7 +1727,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[sensor_id]['humidity'] <> humidity:
@@ -1747,10 +1747,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		 
@@ -1802,7 +1801,7 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['rainrate'] <> rainrate:
 				data_action += ' rainrate='+str(rainrate)
 			if current_sensor_data[sensor_id]['raintotal'] <> raintotal:
@@ -1819,10 +1818,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1873,7 +1871,7 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['direction'] <> direction:
 				data_action += ' direction='+str(direction)
 			if current_sensor_data[sensor_id]['windgust'] <> windgust:
@@ -1901,10 +1899,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill}
-
+		
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1940,7 +1937,7 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
 			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '03':
@@ -1958,10 +1955,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv}
-
+		
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -2016,10 +2012,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2038,7 +2033,7 @@ def decodePacket(message):
 		channel1 = (int(ByteToHex(message[7]),16) * 0x100 + int(ByteToHex(message[8]),16)) * 0.1
 		channel2 = (int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16)) * 0.1
 		channel3 = (int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 0.1
-                total = float ((int(ByteToHex(message[7]), 16) * 0x10000000000 + int(ByteToHex(message[8]), 16) * 0x100000000 +int(ByteToHex(message[9]), 16) * 0x1000000 + int(ByteToHex(message[10]), 16) * 0x10000 + int(ByteToHex(message[11]), 16) * 0x100 + int(ByteToHex(message[12]), 16) ) / 230)
+		total = float ((int(ByteToHex(message[7]), 16) * 0x10000000000 + int(ByteToHex(message[8]), 16) * 0x100000000 +int(ByteToHex(message[9]), 16) * 0x1000000 + int(ByteToHex(message[10]), 16) * 0x10000 + int(ByteToHex(message[11]), 16) * 0x100 + int(ByteToHex(message[12]), 16) ) / 230)
 		signal = rfxdecode.decodeSignal(message[13])
 		battery = rfxdecode.decodeBattery(message[13])
 	
@@ -2056,11 +2051,24 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' counter='+str(counter)
-		data_action += ' channel1='+str(channel1)
-		data_action += ' channel2='+str(channel2)
-		data_action += ' channel3='+str(channel3)
-		data_action += ' total='+str(total)
+
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
+			if current_sensor_data[sensor_id]['counter'] <> counter:
+				data_action += ' counter='+str(counter)
+			if current_sensor_data[sensor_id]['channel1'] <> channel1:
+				data_action += ' channel1='+str(channel1)
+			if current_sensor_data[sensor_id]['channel2'] <> channel2:
+				data_action += ' channel2='+str(channel2)
+			if current_sensor_data[sensor_id]['channel3'] <> channel3:
+				data_action += ' channel3='+str(channel3)
+			if current_sensor_data[sensor_id]['total'] <> total:
+				data_action += ' total='+str(total)
+		else:
+			data_action += ' counter='+str(counter)
+			data_action += ' channel1='+str(channel1)
+			data_action += ' channel2='+str(channel2)
+			data_action += ' channel3='+str(channel3)
+			data_action += ' total='+str(total)
 
 		if sensor_id in current_sensor_data:
 			if current_sensor_data[sensor_id]['battery'] <> battery:
@@ -2070,10 +2078,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'counter' : counter,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2110,7 +2117,7 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['count'] <> count:
 				data_action += ' count='+str(count)
 			if current_sensor_data[sensor_id]['instant'] <> instant:
@@ -2129,11 +2136,10 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : total,'instant' : instant,'count' : count}
+			data_action += ' battery='+str(battery)		
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : total,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2176,7 +2182,7 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time < (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
 			if current_sensor_data[sensor_id]['counter'] <> counter:
 				data_action += ' counter='+str(counter)
 			if current_sensor_data[sensor_id]['channel1'] <> channel1:
@@ -2217,10 +2223,9 @@ def decodePacket(message):
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
-			
-		current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -2270,10 +2275,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2338,10 +2342,9 @@ def decodePacket(message):
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
-			
-		current_sensor_data[sensor_id] = {'signal' : signal}
 
 		if data_action <> "":
+			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -2991,6 +2994,10 @@ def read_configfile():
 		else:
 			config.process_repeat_message = False
 		config.log_msgfile = read_config(cmdarg.configfile, "process_repeat_message")
+
+
+		config.repeat_message_time = read_config(cmdarg.configfile, "repeat_message_time")
+		config.log_msgfile = read_config(cmdarg.configfile, "repeat_message_time")
 		
 		# ------------------------
 		# PROTOCOLS

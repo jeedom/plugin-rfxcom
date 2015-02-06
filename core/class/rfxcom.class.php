@@ -194,7 +194,8 @@ public static function runDeamon($_debug = false) {
         '#log_path#' => log::getPathToLog('rfxcmd'),
         '#enable_log#' => $enable_logging,
         '#protocol_path#' => $rfxcom_path,
-        '#pid_path#' => '/tmp/rfxcom.pid'
+        '#pid_path#' => '/tmp/rfxcom.pid',
+        '#repeat_message_time#' => config::byKey('repeatMessageTime','rfxcom',9999999) * 60 
         );
     if (config::byKey('jeeNetwork::mode') == 'slave') {
         $replace_config['#trigger#'] = '/bin/bash '.$rfxcom_path . '/remote.sh';

@@ -91,9 +91,15 @@ $deamonRunning = rfxcom::deamonRunning();
             </div>
         </div>
         <div class="form-group">
-            <label class="col-lg-4 control-label">Traiter la repetition des messages</label>
+            <label class="col-lg-4 control-label">Traiter la répétition des messages</label>
             <div class="col-lg-2">
                 <input type="checkbox" class="configKey" data-l1key="processRepeatMessage" />
+            </div>
+        </div>
+         <div class="form-group">
+            <label class="col-lg-4 control-label">Forcer la répétition des messages toutes les (min)</label>
+            <div class="col-lg-2">
+                <input class="configKey form-control" data-l1key="repeatMessageTime" />
             </div>
         </div>
         <div class="form-group">
