@@ -201,7 +201,7 @@ public static function runDeamon($_debug = false) {
         $replace_config['#trigger#'] = '/bin/bash '.$rfxcom_path . '/remote.sh';
         $remote = str_replace(array('#ip_master#', '#apikey#'), array(config::byKey('jeeNetwork::master::ip'), config::byKey('jeeNetwork::master::apikey')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
         file_put_contents($rfxcom_path . '/remote.sh', $remote);
-        chmod($enocean_path . '/remote.sh', 0775);
+        chmod($rfxcom_path . '/remote.sh', 0775);
         $replace_config['#sockethost#'] = config::byKey('internalAddr', 'core', '127.0.0.1');
     } else {
         $replace_config['#trigger#'] = "/usr/bin/php ".$rfxcom_path."/../../core/php/jeeRfxcom.php";
