@@ -33,3 +33,9 @@ Assurez vous d'avoir bien coché la case pour la creation automatique des équip
 --
 Lors de la création de la commande Off ou On vous n'etes pas passé par la configuration prise dans Jeedom. Voici le code (à mettre dans "Logical ID (info) ou Commande brute (action)")  On : 0B110000#ID#09010F90 et le code Off : 0B110000#ID#00000090
 --
+
+[panel,danger]
+.J'ai un message m'indiquant que le port n'existe pas
+--
+Verifiez que vous avez bien choisi le port et cliqué sur enregistrer (il faut sauvegarder avant sinon la modification n'est pas prise en compte)
+--
