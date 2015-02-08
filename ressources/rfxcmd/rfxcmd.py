@@ -2134,7 +2134,7 @@ def decodePacket(message):
 			data_action += ' battery='+str(battery)		
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : total,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
