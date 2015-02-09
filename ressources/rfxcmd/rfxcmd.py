@@ -562,7 +562,7 @@ def decodePacket(message):
 	# file on disk
 	# ---------------------------------------
 	if config.log_msg == True:
-		logger.debug("Save packet to log_msgfile")
+		logger.debug("Save packet to log_msgfile : "+str(ByteToHex(message))+' => '+str(config.log_msgfile))
 		try:
 			data = str(ByteToHex(message))
 			data = data.replace(' ', '')
@@ -2988,11 +2988,8 @@ def read_configfile():
 			config.process_repeat_message = True
 		else:
 			config.process_repeat_message = False
-		config.log_msgfile = read_config(cmdarg.configfile, "process_repeat_message")
-
 
 		config.repeat_message_time = int(read_config(cmdarg.configfile, "repeat_message_time"))
-		config.log_msgfile = read_config(cmdarg.configfile, "repeat_message_time")
 		
 		# ------------------------
 		# PROTOCOLS
