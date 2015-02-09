@@ -66,7 +66,7 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
     if ($_GET['command'] == 'Group') {
         $value = $_GET['dimlevel'];
     } else {
-        if ($_GET['command'] == 'On') {
+        if ($_GET['command'] == 'On' || $_GET['command'] == 'Group_On') {
             $value = (isset($_GET['dimlevel'])) ? $_GET['dimlevel'] : 1;
         } else {
             $value = 0;

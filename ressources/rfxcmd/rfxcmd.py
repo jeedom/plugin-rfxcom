@@ -2111,8 +2111,8 @@ def decodePacket(message):
 				data_action += ' count='+str(count)
 			if current_sensor_data[sensor_id]['instant'] <> instant:
 				data_action += ' instant='+str(instant)
-			if current_sensor_data[sensor_id]['total'] <> total:
-				data_action += ' total='+str(total)
+			if current_sensor_data[sensor_id]['total'] <> usage:
+				data_action += ' total='+str(usage)
 		else:
 			data_action += ' count='+str(count)
 			data_action += ' instant='+str(instant)

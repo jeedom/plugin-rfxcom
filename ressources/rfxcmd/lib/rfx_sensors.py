@@ -209,8 +209,8 @@ class rfx_data(dict):
 							"01":"On",
 							"02":"Dim",
 							"03":"Bright",
-							"05":"All/Group Off",
-							"06":"All/Group On",
+							"05":"All/Group_Off",
+							"06":"All/Group_On",
 							"07":"Chime",
 							"FF":"Illegal cmnd received"}
 
@@ -221,9 +221,9 @@ class rfx_data(dict):
 	rfx_subtype_11_cmnd = {"00":"Off",
 							"01":"On",
 							"02":"Set level",
-							"03":"Group Off",
-							"04":"Group On",
-							"05":"Set Group Level"}
+							"03":"Group_Off",
+							"04":"Group_On",
+							"05":"Set Group_Level"}
 
 	rfx_subtype_11_dimlevel = {"00":"0",
 								"01":"6",
@@ -272,7 +272,7 @@ class rfx_data(dict):
 	# 0x00 LightwaveRF, Siemens
 	rfx_subtype_14_cmnd0 = {"00":"Off",
 							"01":"On",
-							"02":"Group off",
+							"02":"Group_off",
 							"03":"Mood1",
 							"04":"Mood2",
 							"05":"Mood3",
@@ -296,8 +296,8 @@ class rfx_data(dict):
 	# 0x02 BBSB new types
 	rfx_subtype_14_cmnd2 = {"00":"Off",
 							"01":"On",
-							"02":"Group Off",
-							"03":"Group On"}
+							"02":"Group_Off",
+							"03":"Group_On"}
 
 	# 0x03 MDREMOTE LED dimmer
 	rfx_subtype_14_cmnd3 = {"00":"Power",
@@ -315,11 +315,11 @@ class rfx_data(dict):
 	# 0x04 Conrad RSL2
 	rfx_subtype_14_cmnd4 = {"00":"Off",
 							"01":"On",
-							"02":"Group Off",
-							"03":"Group On"}
+							"02":"Group_Off",
+							"03":"Group_On"}
 	
 	# 0x05 Livolo
-	rfx_subtype_14_cmnd5 = {"00":"Group Off",
+	rfx_subtype_14_cmnd5 = {"00":"Group_Off",
 							"01":"On/Off dimmer or gang1",
 							"02":"Dim+ or gang2 on/off",
 							"03":"Dim- or gang3 on/off"}
@@ -346,8 +346,8 @@ class rfx_data(dict):
 
 	rfx_subtype_15_cmnd = {"00":"On",
 							"01":"Off",
-							"02":"group On",
-							"03":"group Off"}
+							"02":"Group_On",
+							"03":"Group_Off"}
 	
 	rfx_subtype_16 = {"00":"Byron SX"}
         #Add by L.Gevrey
