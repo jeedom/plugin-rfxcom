@@ -561,7 +561,7 @@ def decodePacket(message):
 	# then save the packet to log_msgfile designated
 	# file on disk
 	# ---------------------------------------
-	if decoded == False and config.log_msg == True:
+	if config.log_msg == True:
 		logger.debug("Save packet to log_msgfile")
 		try:
 			data = str(ByteToHex(message))

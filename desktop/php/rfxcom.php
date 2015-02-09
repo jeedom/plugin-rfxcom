@@ -12,7 +12,6 @@ $eqLogics = eqLogic::byType('rfxcom');
             <ul id="ul_eqLogic" class="nav nav-list bs-sidenav">
                 <center style="margin-bottom: 5px;">
                     <a class="btn btn-default btn-sm tooltips" id="bt_getFromMarket" title="{{Récupérer du market}}" style="display: inline-block;"><i class="fa fa-shopping-cart"></i> <span class="expertModeHidden">{{Market}}</span></a>
-                    <a class="btn btn-default btn-sm tooltips expertModeVisible" id="bt_logRfxMessage" title="{{Log des messages RFXCOM}}" style="display: inline-block;"><i class="fa fa-file-o"></i></a>
                 </center>
                 <a class="btn btn-default eqLogicAction" style="width : 100%;margin-top : 5px;margin-bottom: 5px;" data-action="add"><i class="fa fa-plus-circle"></i> {{Ajouter}}</a>
                 <li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="Rechercher" style="width: 100%"/></li>
@@ -24,7 +23,6 @@ $eqLogics = eqLogic::byType('rfxcom');
             </ul>
         </div>
     </div>
-
 
     <div class="col-lg-10 col-md-9 col-sm-8 eqLogicThumbnailDisplay" style="border-left: solid 1px #EEE; padding-left: 25px;">
         <legend>{{Mes équipement RFXcom}}

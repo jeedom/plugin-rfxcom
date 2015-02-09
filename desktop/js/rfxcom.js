@@ -20,11 +20,6 @@ $('#bt_stopRFXcomDemon').on('click', function () {
     stopRFXcomDeamon();
 });
 
-$('#bt_logRfxMessage').on('click', function () {
-    $('#md_modal').dialog({title: "{{Log des messages rfxcom}}"});
-    $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
-});
-
 $('body').delegate('#bt_getFromMarket', 'click', function () {
     $('#md_modal').dialog({title: "{{Partager sur le market}}"});
     $('#md_modal').load('index.php?v=d&modal=market.list&type=rfxcom').dialog('open');

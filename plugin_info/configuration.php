@@ -53,8 +53,11 @@ $deamonRunning = rfxcom::deamonRunning();
         </div>
         <div class="form-group">
             <label class="col-lg-4 control-label">Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)</label>
-            <div class="col-lg-4">
+            <div class="col-lg-1">
                 <input type="checkbox" class="configKey" data-l1key="enableLogging" />
+            </div>
+            <div class="col-lg-7">
+                <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> Voir les messages</a>
             </div>
         </div>
         <div class="form-group">
@@ -96,7 +99,7 @@ $deamonRunning = rfxcom::deamonRunning();
                 <input type="checkbox" class="configKey" data-l1key="processRepeatMessage" />
             </div>
         </div>
-         <div class="form-group">
+        <div class="form-group">
             <label class="col-lg-4 control-label">Forcer la répétition des messages toutes les (min)</label>
             <div class="col-lg-2">
                 <input class="configKey form-control" data-l1key="repeatMessageTime" />
@@ -105,7 +108,7 @@ $deamonRunning = rfxcom::deamonRunning();
         <div class="form-group">
             <label class="col-lg-4 control-label">Gestion du démon</label>
             <div class="col-lg-8">
-            <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a> 
+                <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a> 
                 <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter</a> 
                 <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a> 
             </div>
@@ -137,7 +140,7 @@ $deamonRunning = rfxcom::deamonRunning();
     });
     });
 
-     $('#bt_stopRfxcomDeamon').on('click', function () {
+    $('#bt_stopRfxcomDeamon').on('click', function () {
         $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -164,6 +167,11 @@ $deamonRunning = rfxcom::deamonRunning();
         $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
     });
 
+    $('#bt_logRfxMessage').on('click', function () {
+        $('#md_modal').dialog({title: "Log des messages rfxcom"});
+        $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
+    });
+
     $('#bt_launchRfxcomInDebug').on('click', function () {
         bootbox.confirm('Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas d\arrêter/redemarrer le démon une fois terminé', function (result) {
             if (result) {
@@ -173,7 +181,7 @@ $deamonRunning = rfxcom::deamonRunning();
         });
     });
 
-     function rfxcom_postSaveConfiguration(){
+    function rfxcom_postSaveConfiguration(){
              $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -193,4 +201,4 @@ $deamonRunning = rfxcom::deamonRunning();
         }
     });
          }
-</script>
+     </script>
