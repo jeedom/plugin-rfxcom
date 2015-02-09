@@ -1167,14 +1167,9 @@ def decodePacket(message):
 		
 		# DATA
 		sensor_id = id1 + id2
-                #Add by L.Gevrey
-                command = rfx.rfx_subtype_16_cmnd[ByteToHex(message[6])]
+		#Add by L.Gevrey
+		command = rfx.rfx_subtype_16_cmnd[ByteToHex(message[6])]
 		signal = rfxdecode.decodeSignal(message[6])
-		try:
-			sound = rfx.rfx_subtype_16_sound[ByteToHex(message[6])]
-		except Exception as err:
-			logger.error("Unknown sound for sensor 0x16")
-			sound = "Unknown"
 		
 		signal = rfxdecode.decodeSignal(message[7])
 		
@@ -1183,12 +1178,10 @@ def decodePacket(message):
 			print "Subtype\t\t\t= " + rfx.rfx_subtype_16[subtype]
 			print "Seqnbr\t\t\t= " + seqnbr
 			print "ID\t\t\t= "  + sensor_id
-			print "Sound\t\t\t= " + sound
 			print "Signal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' sound='+str(sound)
 		data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
@@ -1268,6 +1261,7 @@ def decodePacket(message):
 			unitcode_str = str(unitcode)
 		
 		command = ByteToHex(message[7])
+		
 		try:
 			command_str = rfx.rfx_subtype_1A_cmnd[command]
 		except Exception as err:
@@ -1288,8 +1282,8 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		data_action += ' unitcode='+str(unitcode)
-		data_action += ' command='+str(command)
+		data_action += ' unitcode='+str(unitcode_str)
+		data_action += ' command='+str(command_str)
 		if data_action <> "":
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)

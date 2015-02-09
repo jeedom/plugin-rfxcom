@@ -62,7 +62,7 @@ $convert = array(
 
 if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17 || $_GET['packettype'] == 19) {
     $logicalId = ($_GET['command'] == 'Group') ? 'gr' : 'bt';
-    $logicalId .= $_GET['unitcode'];
+    $logicalId .= (isset($_GET['unitcode'])) ? $_GET['unitcode'] : '1';
     if ($_GET['command'] == 'Group') {
         $value = $_GET['dimlevel'];
     } else {
