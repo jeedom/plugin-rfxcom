@@ -190,7 +190,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
                     type: "POST", // methode de transmission des données au fichier php
                     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
                     data: {
-                        action: "stopRestartDeamon",
+                        action: "restartDeamon",
                     },
                     dataType: 'json',
                     error: function (request, status, error) {
