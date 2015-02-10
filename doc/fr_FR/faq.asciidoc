@@ -1,1 +1,6 @@
+[panel,primary]
+.Pourquoi l'association d'un prise est plus complexe sur Jeedom que sur d'autre solution domotique ?
+--
+Sur les autres solution domotique il suffit souvent juste de cliquer sur les boutons de la télécommande pour pouvoir piloter la prise que la télécommande pilote, pourquoi ce n'est pas le cas sous Jeedom ? Jeedom dissocie la télécommande de la prise, avec la méthode precedente vos boutons sont obligé de piloter la prise et si vous cassez l'association entre la prise et la télécommande la solution domotique ne peut plus piloter la prise. Sous Jeedom c'est different, l'association est plus complexe mais la télécommande n'ai pas obligé d'avoir X boutons monopolisé par la commande de la prise et il peuvent servir a piloter un groupe de prise mixant plusieurs technologie (zwave, enocean et rfxcom par exemple).
+--
 
