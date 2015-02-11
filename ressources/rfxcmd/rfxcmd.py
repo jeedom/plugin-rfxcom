@@ -77,6 +77,7 @@ from optparse import OptionParser
 import socket
 import select
 import inspect
+from os.path import join
 
 # RFXCMD modules
 try:
@@ -123,7 +124,7 @@ class config_data:
 	def __init__(
 		self,
 		serial_active = True,
-		serial_device = None,
+		serial_device = "auto",
 		serial_rate = 38400,
 		serial_timeout = 9,
 		trigger = "",
@@ -2877,6 +2878,8 @@ def read_configfile():
 		else:
 			config.serial_active = False
 		config.serial_device = read_config( cmdarg.configfile, "serial_device")
+		if config.serial_device == 'auto':
+			config.serial_device = find_tty_usb('0403','6001')
 		config.serial_rate = read_config( cmdarg.configfile, "serial_rate")
 		config.serial_timeout = read_config( cmdarg.configfile, "serial_timeout")
 
@@ -2998,6 +3001,29 @@ def close_serialport():
 		print "Error: Failed to close the port " + device
 		logger.debug("Exit 1")
 		sys.exit(1)
+
+# ----------------------------------------------------------------------------
+
+def find_tty_usb(idVendor, idProduct):
+    """find_tty_usb('067b', '2302') -> '/dev/ttyUSB0'"""
+    # Note: if searching for a lot of pairs, it would be much faster to search
+    # for the enitre lot at once instead of going over all the usb devices
+    # each time.
+    for dnbase in os.listdir('/sys/bus/usb/devices'):
+        dn = join('/sys/bus/usb/devices', dnbase)
+        if not os.path.exists(join(dn, 'idVendor')):
+            continue
+        idv = open(join(dn, 'idVendor')).read().strip()
+        if idv != idVendor:
+            continue
+        idp = open(join(dn, 'idProduct')).read().strip()
+        if idp != idProduct:
+            continue
+        for subdir in os.listdir(dn):
+            if subdir.startswith(dnbase+':'):
+                for subsubdir in os.listdir(join(dn, subdir)):
+                    if subsubdir.startswith('ttyUSB'):
+                        return join('/dev', subsubdir)
 
 # ----------------------------------------------------------------------------
 

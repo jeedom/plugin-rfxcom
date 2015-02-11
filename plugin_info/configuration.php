@@ -18,8 +18,8 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 include_file('core', 'authentification', 'php');
 if (!isConnect()) {
-    include_file('desktop', '404', 'php');
-    die();
+	include_file('desktop', '404', 'php');
+	die();
 }
 $port = config::byKey('port', 'rfxcom');
 $deamonRunning = rfxcom::deamonRunning();
@@ -29,25 +29,26 @@ $deamonRunning = rfxcom::deamonRunning();
 <form class="form-horizontal">
     <fieldset>
         <?php
-        if (!$deamonRunning) {
-            echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas</div>';
-        } else {
-            echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
-        }
-        ?>
+if (!$deamonRunning) {
+	echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas</div>';
+} else {
+	echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
+}
+?>
         <div class="form-group">
             <label class="col-lg-4 control-label">Port RFXcom</label>
             <div class="col-lg-4">
                 <select class="configKey form-control" data-l1key="port">
                     <option value="none">Aucun</option>
+                    <option value="auto">Auto</option>
                     <?php
-                    foreach (jeedom::getUsbMapping() as $name => $value) {
-                        echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
-                    }
-                    foreach (ls('/dev/', 'tty*') as $value) {
-                        echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
-                    }
-                    ?>
+foreach (jeedom::getUsbMapping() as $name => $value) {
+	echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
+}
+foreach (ls('/dev/', 'tty*') as $value) {
+	echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
+}
+?>
                 </select>
             </div>
         </div>
@@ -78,7 +79,7 @@ $deamonRunning = rfxcom::deamonRunning();
                 <select class="configKey form-control" data-l1key="serial_rate" >
                     <option value="38400">38400</option>
                     <option value="4800">4800</option>
-                </select>    
+                </select>
             </div>
         </div>
         <div class="form-group expertModeVisible">
@@ -108,9 +109,9 @@ $deamonRunning = rfxcom::deamonRunning();
         <div class="form-group">
             <label class="col-lg-4 control-label">Gestion du démon</label>
             <div class="col-lg-8">
-                <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a> 
-                <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter</a> 
-                <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a> 
+                <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a>
+                <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter</a>
+                <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a>
             </div>
         </div>
     </fieldset>

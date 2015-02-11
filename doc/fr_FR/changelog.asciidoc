@@ -1,6 +1,7 @@
 ==== 11/02/2015
 
 - Amélioration du systeme de log de tous les message, maintenant il y a aussi le resultat du decodage de la trame
+- Possibilité de reclef le port sur auto (pour detection automatique du bon port)
 
 ==== 07/02/2015
 

@@ -10,6 +10,10 @@
     <!-- Process -->
     <process_rfxmsg>yes</process_rfxmsg>
 
+    <!-- Process -->
+    <process_repeat_message>no</process_repeat_message>
+    <repeat_message_time>900</repeat_message_time>
+
     <!-- Daemon -->
     <daemon_active>yes</daemon_active>
     <daemon_pidfile>/tmp/rfxcom.pid</daemon_pidfile>
@@ -20,7 +24,7 @@
     
     
     <!-- Log messages -->
-    <log_msg>no</log_msg>
+    <log_msg>yes</log_msg>
     <log_msgfile>/usr/share/nginx/www/jeedom/core/class/../../log/rfxcmd.message</log_msgfile>
 
    
