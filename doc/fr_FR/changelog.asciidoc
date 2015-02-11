@@ -1,3 +1,7 @@
+==== 11/02/2015
+
+- Amélioration du systeme de log de tous les message, maintenant il y a aussi le resultat du decodage de la trame
+
 ==== 07/02/2015
 
 - Refonte du demon pour alleger la charge (en particulier sur les mini avec plus de 4 sondes oregon)

@@ -555,27 +555,8 @@ def decodePacket(message):
 	action += ' packettype='+str(packettype)
 	action += ' subtype='+str(subtype)	
 	data_action = ''
-	
-	# ---------------------------------------
-	# If packet is OK and the log_msg is active
-	# then save the packet to log_msgfile designated
-	# file on disk
-	# ---------------------------------------
-	if config.log_msg == True:
-		logger.debug("Save packet to log_msgfile : "+str(ByteToHex(message))+' => '+str(config.log_msgfile))
-		try:
-			data = str(ByteToHex(message))
-			data = data.replace(' ', '')
-			file = open(config.log_msgfile,"a+")
-			file.write(time.strftime("%Y-%m-%d %H:%M:%S")+' : '+data + "\n")
-			file.close()
-		except Exception, e:
-			logger.error("Error when trying to write message log")
-			logger.error("Exception: %s" % str(e))
-			pass
 
-
-	
+	decode_string = '';
 		
 	# ---------------------------------------
 	# 0x0 - Interface Control
@@ -791,14 +772,11 @@ def decodePacket(message):
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		
 		decoded = True
-		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_02[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_02[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
 
-			if subtype == '01':
-				print "Message\t\t\t= " + rfx.rfx_subtype_02_msg1[id1]
+		if subtype == '01':
+			decode_string += "\nMessage\t\t\t= " + rfx.rfx_subtype_02_msg1[id1]
 		
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -817,11 +795,9 @@ def decodePacket(message):
 		
 		indata = indata[4:]
 		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Message\t\t\t= " + indata
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nMessage\t\t\t= " + indata
 			
 		# TRIGGER
 		data_action += ' message='+str(indata)
@@ -863,14 +839,12 @@ def decodePacket(message):
 			logger.error("Unknown subtype received, %s" % str(err))
 			pass
 		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print("Subtype\t\t\t= %s" % subtype_str)
-			print("Seqnbr\t\t\t= %s" % str(seqnbr))
-			print("Housecode\t\t= %s" % str(housecode))
-			print("Unitcode\t\t= %s" % str(unitcode))
-			print("Command\t\t\t= %s" % str(command))
-			print("Signal level\t\t= %s" % str(signal))
+		decode_string +="\nSubtype\t\t\t= %s" % subtype_str
+		decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
+		decode_string +="\nHousecode\t\t= %s" % str(housecode)
+		decode_string +="\nUnitcode\t\t= %s" % str(unitcode)
+		decode_string +="\nCommand\t\t\t= %s" % str(command)
+		decode_string +="\nSignal level\t\t= %s" % str(signal)
 		
 		# TRIGGER
 		data_action += ' housecode='+str(housecode)
@@ -896,15 +870,13 @@ def decodePacket(message):
 		dimlevel = rfx.rfx_subtype_11_dimlevel[ByteToHex(message[10])]
 		signal = rfxdecode.decodeSignal(message[11])
 
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_11[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Unitcode\t\t= " + str(unitcode)
-			print "Command\t\t\t= " + command
-			print "Dim level\t\t= " + dimlevel + "%"
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_11[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nUnitcode\t\t= " + str(unitcode)
+		decode_string += "\nCommand\t\t\t= " + command
+		decode_string += "\nDim level\t\t= " + dimlevel + "%"
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -954,15 +926,13 @@ def decodePacket(message):
 		battery = rfxdecode.decodeBattery(message[8])
 		signal = rfxdecode.decodeSignal(message[8])
 
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_12[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "System\t\t\t= " + system
-			print "Channel\t\t\t= " + str(channel)
-			print "Command\t\t\t= " + command
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_12[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nSystem\t\t\t= " + system
+		decode_string += "\nChannel\t\t\t= " + str(channel)
+		decode_string += "\nCommand\t\t\t= " + command
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		data_action += ' system='+str(system)
@@ -997,13 +967,11 @@ def decodePacket(message):
 		pulse = ((int(ByteToHex(message[7]),16) * 256) + int(ByteToHex(message[8]),16))
 		signal = rfxdecode.decodeSignal(message[9])		
 		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_13[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Pulse\t\t\t= " + str(pulse) + " usec"
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_13[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nPulse\t\t\t= " + str(pulse) + " usec"
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1071,24 +1039,22 @@ def decodePacket(message):
 			subtype_str = "Unknown"
 			pass
 			
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print("Subtype\t\t\t= %s" % subtype_str)
-			print("Seqnbr\t\t\t= %s" % str(seqnbr))
-			print("Id\t\t\t= %s" % str(sensor_id))
-			
-			if subtype <> '03' and subtype <> '05':
-				print "Unitcode\t\t= Not used"
-				unitcode = 0
-			else:
-				print "Unitcode\t\t= " + str(unitcode)
-			
-			print "Command\t\t\t= " + command
-			
-			if subtype == '00':
-				print "Level\t\t\t= " + level
-			
-			print "Signal level\t\t= " + str(signal)
+		decode_string +=("\nSubtype\t\t\t= %s" % subtype_str)
+		decode_string +=("\nSeqnbr\t\t\t= %s" % str(seqnbr))
+		decode_string +=("\nId\t\t\t= %s" % str(sensor_id))
+		
+		if subtype <> '03' and subtype <> '05':
+			decode_string += "Unitcode\t\t= Not used"
+			unitcode = 0
+		else:
+			decode_string += "Unitcode\t\t= " + str(unitcode)
+		
+		print "Command\t\t\t= " + command
+		
+		if subtype == '00':
+			decode_string += "Level\t\t\t= " + level
+		
+		decode_string += "Signal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1128,17 +1094,15 @@ def decodePacket(message):
 		seqnbr2 = ByteToHex(message[10])
 		signal = rfxdecode.decodeSignal(message[11])
 
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_15[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "ID\t\t\t= "  + sensor_id
-			print "Groupcode\t\t= " + groupcode
-			print "Unitcode\t\t= " + str(unitcode)
-			print "Command\t\t\t= " + command
-			print "Command seqnbr\t\t= " + command_seqnbr
-			print("Seqnbr2\t\t\t= %s" % str(seqnbr2))
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_15[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nID\t\t\t= "  + sensor_id
+		decode_string += "\nGroupcode\t\t= " + groupcode
+		decode_string += "\nUnitcode\t\t= " + str(unitcode)
+		decode_string += "\nCommand\t\t\t= " + command
+		decode_string += "\nCommand seqnbr\t\t= " + command_seqnbr
+		decode_string += "\nSeqnbr2\t\t\t= %s" % str(seqnbr2)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 			
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1172,13 +1136,11 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[6])
 		
 		signal = rfxdecode.decodeSignal(message[7])
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_16[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "ID\t\t\t= "  + sensor_id
-			print "Signal level\t\t= " + str(signal)
+
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_16[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nID\t\t\t= "  + sensor_id
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1208,13 +1170,11 @@ def decodePacket(message):
 		sensor_id = id1 + id2 + ByteToHex(message[6])
 		signal = rfxdecode.decodeSignal(message[9])
 		unitcode = ByteToHex(message[8])
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_19[subtype]
-			print "ID\t\t\t= " + sensor_id
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Signal level\t\t= " + str(signal)
+
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_19[subtype]
+		decode_string += "\nID\t\t\t= " + sensor_id
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1270,15 +1230,13 @@ def decodePacket(message):
 			pass
 		
 		signal = rfxdecode.decodeSignal(message[8])
-		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print("Subtype\t\t\t= %s" % str(subtype_str))
-			print("Seqnbr\t\t\t= %s" % str(seqnbr))
-			print("Id1-3\t\t\t= %s" % str(sensor_id))
-			print("Unitcode\t\t= %s" % unitcode_str)
-			print("Command\t\t\t= %s" % command_str)
-			print "Signal level\t\t= " + str(signal)
+
+		decode_string +="\nSubtype\t\t\t= %s" % str(subtype_str)
+		decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
+		decode_string +="\nId1-3\t\t\t= %s" % str(sensor_id)
+		decode_string +="\nUnitcode\t\t= %s" % unitcode_str
+		decode_string +="\nCommand\t\t\t= %s" % command_str
+		decode_string +="\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1304,14 +1262,12 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[8])
 		battery = rfxdecode.decodeBattery(message[8])
 
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_20[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= "  + sensor_id
-			print "Status\t\t\t= " + status
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_20[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= "  + sensor_id
+		decode_string += "\nStatus\t\t\t= " + status
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 
 		# TRIGGER
@@ -1374,17 +1330,15 @@ def decodePacket(message):
 		if subtype == '00' or subtype == '02' or subtype == '03':
 			signal = rfxdecode.decodeSignal(message[6])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_30[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + id1
-			print "Command\t\t\t= " + command
-			if subtype == '04':
-				print "Toggle\t\t\t= " + toggle
-			if subtype == '04':
-				print "CommandType\t= " + cmndtype
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_30[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + id1
+		decode_string += "\nCommand\t\t\t= " + command
+		if subtype == '04':
+			decode_string += "\nToggle\t\t\t= " + toggle
+		if subtype == '04':
+			decode_string += "\nCommandType\t= " + cmndtype
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(id1)
@@ -1428,16 +1382,14 @@ def decodePacket(message):
 			mode = rfx.rfx_subtype_40_mode['0']
 		signal = rfxdecode.decodeSignal(message[9])
 
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_40[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Temperature\t\t= " + str(temperature) + " C"
-			print "Temperature set\t\t= " + str(temperature_set) + " C"
-			print "Mode\t\t\t= " + mode
-			print "Status\t\t\t= " + status
-			print "Signal level\t\t= " + str(signal)	
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_40[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nTemperature\t\t= " + str(temperature) + " C"
+		decode_string += "\nTemperature set\t\t= " + str(temperature_set) + " C"
+		decode_string += "\nMode\t\t\t= " + mode
+		decode_string += "\nStatus\t\t\t= " + status
+		decode_string += "\nSignal level\t\t= " + str(signal)	
 	
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1487,14 +1439,11 @@ def decodePacket(message):
 
 		signal = rfxdecode.decodeSignal(message[8])
 
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			logger.debug("Printout data")
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_42[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Unitcode\t\t= " + unitcode
-			print "Command\t\t\t= " + command
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_42[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nUnitcode\t\t= " + unitcode
+		decode_string += "\nCommand\t\t\t= " + command
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		data_action += ' unitcode='+str(unitcode)
@@ -1526,14 +1475,12 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[8])
 		battery = rfxdecode.decodeBattery(message[8])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_50[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Temperature\t\t= " + temperature + " C"
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_50[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nTemperature\t\t= " + temperature + " C"
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		
 		# TRIGGER
@@ -1576,15 +1523,13 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[8])
 		battery = rfxdecode.decodeBattery(message[8])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_51[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Humidity\t\t= " + str(humidity)
-			print "Humidity Status\t\t= " + humidity_status
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_51[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nHumidity\t\t= " + str(humidity)
+		decode_string += "\nHumidity Status\t\t= " + humidity_status
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		
 		# TRIGGER
@@ -1627,17 +1572,14 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[10])
 		battery = rfxdecode.decodeBattery(message[10])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			logger.debug("Print data stdout")
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_52[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Temperature\t\t= " + temperature + " C"
-			print "Humidity\t\t= " + str(humidity) + "%"
-			print "Humidity Status\t\t= " + humidity_status
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)	
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_52[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nTemperature\t\t= " + temperature + " C"
+		decode_string += "\nHumidity\t\t= " + str(humidity) + "%"
+		decode_string += "\nHumidity Status\t\t= " + humidity_status
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)	
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1695,20 +1637,17 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[13])
 		battery = rfxdecode.decodeBattery(message[13])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			logger.debug("Printout")
-			print("Subtype\t\t\t= %s " % str(rfx.rfx_subtype_54[subtype]))
-			print("Seqnbr\t\t\t= %s " % str(seqnbr))
-			print("Id\t\t\t= %s " % str(sensor_id))
-			print("Temperature\t\t= %s C " % str(temperature))
-			print("Humidity\t\t= %s " % str(humidity))
-			if not humidity_status == False:
-				print("Humidity Status\t\t= %s " % str(humidity_status))
-			print("Barometric pressure\t= %s hPa" % str(barometric))
-			print("Forecast Status\t\t= %s " % str(forecast))
-			print("Signal level\t\t= %s " % str(signal))
-			print("Battery\t\t\t= %s " % str(battery))
+		decode_string +=("\nSubtype\t\t\t= %s " % str(rfx.rfx_subtype_54[subtype]))
+		decode_string +=("\nSeqnbr\t\t\t= %s " % str(seqnbr))
+		decode_string +=("\nId\t\t\t= %s " % str(sensor_id))
+		decode_string +=("\nTemperature\t\t= %s C " % str(temperature))
+		decode_string +=("\nHumidity\t\t= %s " % str(humidity))
+		if not humidity_status == False:
+			decode_string +=("\nHumidity Status\t\t= %s " % str(humidity_status))
+		decode_string +=("\nBarometric pressure\t= %s hPa" % str(barometric))
+		decode_string +=("\nForecast Status\t\t= %s " % str(forecast))
+		decode_string +=("\nSignal level\t\t= %s " % str(signal))
+		decode_string +=("\nBattery\t\t\t= %s " % str(battery))
 		
 		
 		# TRIGGER
@@ -1770,22 +1709,20 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[11])
 		battery = rfxdecode.decodeBattery(message[11])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_55[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			
-			if subtype == '01' or subtype == '02':
-				print "Rain rate\t\t= " + str(rainrate) + " mm/hr"
-			
-			if subtype <> '06':
-				print "Raintotal:\t\t= " + str(raintotal) + " mm"
-			else:
-				print "Raintotal:\t\t= Not implemented in rfxcmd, need example data"
-			
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_55[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		
+		if subtype == '01' or subtype == '02':
+			decode_string += "\nRain rate\t\t= " + str(rainrate) + " mm/hr"
+		
+		if subtype <> '06':
+			decode_string += "\nRaintotal:\t\t= " + str(raintotal) + " mm"
+		else:
+			decode_string += "\nRaintotal:\t\t= Not implemented in rfxcmd, need example data"
+		
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -1840,20 +1777,18 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[16])
 		battery = rfxdecode.decodeBattery(message[16])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_56[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Wind direction\t\t= " + str(direction) + " degrees"
-			if subtype <> "05":
-				print "Average wind\t\t= " + str(av_speed) + " mtr/sec"
-			if subtype == "04":
-				print "Temperature\t\t= " + str(temperature) + " C"
-				print "Wind chill\t\t= " + str(windchill) + " C" 
-			print "Windgust\t\t= " + str(gust) + " mtr/sec"
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_56[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nWind direction\t\t= " + str(direction) + " degrees"
+		if subtype <> "05":
+			decode_string += "\nAverage wind\t\t= " + str(av_speed) + " mtr/sec"
+		if subtype == "04":
+			decode_string += "\nTemperature\t\t= " + str(temperature) + " C"
+			decode_string += "\nWind chill\t\t= " + str(windchill) + " C" 
+		decode_string += "\nWindgust\t\t= " + str(gust) + " mtr/sec"
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		
 		
@@ -1910,18 +1845,15 @@ def decodePacket(message):
 			temperature = rfxdecode.decodeTemperature(message[6], message[8])
 		signal = rfxdecode.decodeSignal(message[9])
 		battery = rfxdecode.decodeBattery(message[9])
-			
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			logger.debug("Printout action")
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_57[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "UV\t\t\t= " + str(uv)
-			if subtype == '03':
-				print "Temperature\t\t= " + temperature + " C"
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_57[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nUV\t\t\t= " + str(uv)
+		if subtype == '03':
+			decode_string += "\nTemperature\t\t= " + temperature + " C"
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		
 		# TRIGGER
@@ -1975,17 +1907,14 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[13])
 		battery = rfxdecode.decodeBattery(message[13])
 			
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			logger.debug("Printout action")
-			print("Subtype\t\t\t= %s" % str(rfx.rfx_subtype_58[subtype]))
-			print("Seqnbr\t\t\t= %s" % str(seqnbr))
-			print("Id\t\t\t= %s" % str(sensor_id))
-			print("Time\t\t\t= %s" % str(time_string))
-			print("Date (yy-mm-dd)\t\t= %s" % str(date_string))
-			print("Day of week (1-7)\t= %s" % str(date_dow))
-			print("Battery\t\t\t= %s" % str(battery))
-			print("Signal level\t\t= %s" % str(signal))
+		decode_string +="\nSubtype\t\t\t= %s" % str(rfx.rfx_subtype_58[subtype])
+		decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
+		decode_string +="\nId\t\t\t= %s" % str(sensor_id)
+		decode_string +="\nTime\t\t\t= %s" % str(time_string)
+		decode_string +="\nDate (yy-mm-dd)\t\t= %s" % str(date_string)
+		decode_string +="\nDay of week (1-7)\t= %s" % str(date_dow)
+		decode_string +="\nBattery\t\t\t= %s" % str(battery)
+		decode_string +="\nSignal level\t\t= %s" % str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2026,17 +1955,15 @@ def decodePacket(message):
 		signal = rfxdecode.decodeSignal(message[13])
 		battery = rfxdecode.decodeBattery(message[13])
 	
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_5A[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Counter\t\t\t= " + str(count)
-			print "Channel 1\t\t= " + str(channel1) + "A"
-			print "Channel 2\t\t= " + str(channel2) + "A"
-			print "Channel 3\t\t= " + str(channel3) + "A"
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_5A[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nCounter\t\t\t= " + str(count)
+		decode_string += "\nChannel 1\t\t= " + str(channel1) + "A"
+		decode_string += "\nChannel 2\t\t= " + str(channel2) + "A"
+		decode_string += "\nChannel 3\t\t= " + str(channel3) + "A"
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2090,17 +2017,15 @@ def decodePacket(message):
 		battery = rfxdecode.decodeBattery(message[17])
 		instant = int(ByteToHex(message[7]), 16) * 0x1000000 + int(ByteToHex(message[8]), 16) * 0x10000 + int(ByteToHex(message[9]), 16) * 0x100  + int(ByteToHex(message[10]), 16)
 		usage = int ((int(ByteToHex(message[11]), 16) * 0x10000000000 + int(ByteToHex(message[12]), 16) * 0x100000000 +int(ByteToHex(message[13]), 16) * 0x1000000 + int(ByteToHex(message[14]), 16) * 0x10000 + int(ByteToHex(message[15]), 16) * 0x100 + int(ByteToHex(message[16]), 16) ) / 230)
-		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_5A[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Count\t\t\t= " + str(count)
-			print "Instant usage\t\t= " + str(instant) + " Watt"
-			print "Total usage\t\t= " + str(usage) + " Wh"
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_5A[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nCount\t\t\t= " + str(count)
+		decode_string += "\nInstant usage\t\t= " + str(instant) + " Watt"
+		decode_string += "\nTotal usage\t\t= " + str(usage) + " Wh"
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2148,26 +2073,24 @@ def decodePacket(message):
 		channel2 = (int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16)) * 0.1
 		channel3 = (int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 0.1
 		power1 = int((int(ByteToHex(message[7]),16) * 0x100 + int(ByteToHex(message[8]),16)) * 230) * 0.1
-                power2 = int((int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16)) * 230) * 0.1
-                power3 = int((int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 230) * 0.1
+		power2 = int((int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16)) * 230) * 0.1
+		power3 = int((int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 230) * 0.1
 		total = float ((int(ByteToHex(message[13]), 16) * 0x10000000000 + int(ByteToHex(message[14]), 16) * 0x100000000 +int(ByteToHex(message[15]), 16) * 0x1000000 + int(ByteToHex(message[16]), 16) * 0x10000 + int(ByteToHex(message[17]), 16) * 0x100 + int(ByteToHex(message[18]), 16) ) / 230)
-                totalW = int((int(ByteToHex(message[7]),16) * 0x100 + int(ByteToHex(message[8]),16) + int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 230) * 0.1
-                signal = rfxdecode.decodeSignal(message[19])
+		totalW = int((int(ByteToHex(message[7]),16) * 0x100 + int(ByteToHex(message[8]),16) + int(ByteToHex(message[9]),16) * 0x100 + int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16) * 0x100 + int(ByteToHex(message[12]),16)) * 230) * 0.1
+		signal = rfxdecode.decodeSignal(message[19])
 		battery = rfxdecode.decodeBattery(message[19])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_5B[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Counter\t\t\t= " + str(count)
-			print "Channel 1\t\t= " + str(channel1) + "A"
-			print "Channel 2\t\t= " + str(channel2) + "A"
-			print "Channel 3\t\t= " + str(channel3) + "A"
-			if total <> 0:
-				print("Total\t\t\t= %s Wh" % str(round(total,1)))
-			print "Battery\t\t\t= " + str(battery)
-			print "Signal level\t\t= " + str(signal)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_5B[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nCounter\t\t\t= " + str(count)
+		decode_string += "\nChannel 1\t\t= " + str(channel1) + "A"
+		decode_string += "\nChannel 2\t\t= " + str(channel2) + "A"
+		decode_string += "\nChannel 3\t\t= " + str(channel3) + "A"
+		if total <> 0:
+			decode_string +="\nTotal\t\t\t= %s Wh" % str(round(total,1))
+		decode_string += "\nBattery\t\t\t= " + str(battery)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2237,18 +2160,16 @@ def decodePacket(message):
 		freq = int(ByteToHex(message[14]), 16)
 		signal = rfxdecode.decodeSignal(message[15])
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print("Subtype\t\t\t= %s" % str(rfx.rfx_subtype_5C[subtype]))
-			print("Seqnbr\t\t\t= %s" % str(seqnbr))
-			print("Id\t\t\t= %s" % str(sensor_id))
-			print("Voltage\t\t\t= %s Volt" % (str(voltage)))
-			print("Current\t\t\t= %s Ampere" % str(current))
-			print("Instant power\t\t= %s Watt" % str(power))
-			print("Total usage\t\t= %s kWh" % str(energy))
-			print("Power factor\t\t= %s " % str(powerfactor))
-			print("Frequency\t\t= %s Hz" % str(freq))
-			print("Signal level\t\t= %s" % str(signal))
+		decode_string +="\nSubtype\t\t\t= %s" % str(rfx.rfx_subtype_5C[subtype])
+		decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
+		decode_string +="\nId\t\t\t= %s" % str(sensor_id)
+		decode_string +="\nVoltage\t\t\t= %s Volt" % (str(voltage))
+		decode_string +="\nCurrent\t\t\t= %s Ampere" % str(current)
+		decode_string +="\nInstant power\t\t= %s Watt" % str(power)
+		decode_string +="\nTotal usage\t\t= %s kWh" % str(energy)
+		decode_string +="\nPower factor\t\t= %s " % str(powerfactor)
+		decode_string +="\nFrequency\t\t= %s Hz" % str(freq)
+		decode_string +="\nSignal level\t\t= %s" % str(signal)
 			
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2296,22 +2217,20 @@ def decodePacket(message):
 		if subtype == '03':
 			sensor_message = rfx.rfx_subtype_70_msg03[message[6]]
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_70[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + id1
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_70[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + id1
+	
+		if subtype == '00':
+			decode_string += "\nTemperature\t\t= " + str(temperature) + " C"
 		
-			if subtype == '00':
-				print "Temperature\t\t= " + str(temperature) + " C"
-			
-			if subtype == '01' or subtype == '02':
-				print "Voltage\t\t\t= " + str(voltage) + " mV"
-			
-			if subtype == '03':
-				print "Message\t\t\t= " + sensor_message
-			
-			print "Signal level\t\t= " + str(signal)
+		if subtype == '01' or subtype == '02':
+			decode_string += "\nVoltage\t\t\t= " + str(voltage) + " mV"
+		
+		if subtype == '03':
+			decode_string += "\nMessage\t\t\t= " + sensor_message
+		
+		decode_string += "\nSignal level\t\t= " + str(signal)
 			
 	
 		
@@ -2356,12 +2275,10 @@ def decodePacket(message):
 		except Exception, e:
 			logger.error("Exception: %s" % str(e))
 		
-		# PRINTOUT
-		if cmdarg.printout_complete == True:
-			print "Subtype\t\t\t= " + rfx.rfx_subtype_71[subtype]
-			print "Seqnbr\t\t\t= " + seqnbr
-			print "Id\t\t\t= " + sensor_id
-			print "Power\t\t\t= " + str(sensor_power)
+		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_71[subtype]
+		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
+		decode_string += "\nPower\t\t\t= " + str(sensor_power)
 			
 		# TRIGGER
 		action += ' id='+str(sensor_id)
@@ -2381,7 +2298,35 @@ def decodePacket(message):
 		logger.error("Message: " + ByteToHex(message))
 		print timestamp + " " + ByteToHex(message)
 		print "RFXCMD cannot decode message, see http://code.google.com/p/rfxcmd/wiki/ for more information."
-	
+		if config.log_msg == True:
+			try:
+				data = str(ByteToHex(message))
+				data = data.replace(' ', '')
+				file = open(config.log_msgfile,"a+")
+				file.write("---------------------------------\n")
+				file.write(time.strftime("%Y-%m-%d %H:%M:%S")+' Message not decoded  : '+data + "\n")
+				file.close()
+			except Exception, e:
+				logger.error("Error when trying to write message log")
+				logger.error("Exception: %s" % str(e))
+				pass
+	else:
+		logger.debug("Decode packetType result : "+decode_string)
+		if cmdarg.printout_complete:
+			print decode_string
+		if config.log_msg == True:
+			try:
+				data = str(ByteToHex(message))
+				data = data.replace(' ', '')
+				file = open(config.log_msgfile,"a+")
+				file.write("---------------------------------\n")
+				file.write(time.strftime("%Y-%m-%d %H:%M:%S")+' Message : '+data+decode_string + "\n")
+				file.close()
+			except Exception, e:
+				logger.error("Error when trying to write message log")
+				logger.error("Exception: %s" % str(e))
+				pass
+
 	# decodePackage END
 	return
 
