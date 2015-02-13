@@ -1,0 +1,62 @@
+{
+    "58": {
+        "name": "Date et heure",
+        "subtype": {
+            "RTGR328N": {
+                "name": "Defaut 1",
+                "commands": [
+                    {
+                        "name": "Heure",
+                        "type": "info",
+                        "subtype": "string",
+                        "isVisible": 1,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "time"
+                    },
+                    {
+                        "name": "Date",
+                        "type": "info",
+                        "subtype": "string",
+                        "isVisible": 1,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "date"
+                    },
+                    {
+                        "name": "Jour de la semaine",
+                        "type": "info",
+                        "subtype": "string",
+                        "isVisible": 1,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "dow"
+                    },
+                     {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    }
+                ]
+            }
+        }
+    }
+}
