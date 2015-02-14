@@ -2825,46 +2825,6 @@ def option_send():
 
 # ----------------------------------------------------------------------------
 
-def option_bsend():
-	"""
-	Send command when rfxcmd is running
-	Input: none
-	
-	NOTE! Will be depricated in v0.3 and removed in v0.31
-	
-	"""
-	
-	print "BSEND action is DEPRICATED, will be removed really soon..."
-	
-	logger.debug('Action: bsend')
-	
-	# Remove any whitespaces
-	cmdarg.rawcmd = cmdarg.rawcmd.replace(' ', '')
-	logger.debug('rawcmd: ' + cmdarg.rawcmd)
-	
-	# Test the string if it is hex format
-	try:
-		int(cmdarg.rawcmd,16)
-	except ValueError:
-		print "Error: invalid rawcmd, not hex format"
-		sys.exit(1)		
-	
-	# Check that first byte is not 00
-	if ByteToHex(cmdarg.rawcmd.decode('hex')[0]) == "00":
-		print "Error: invalid rawcmd, first byte is zero"
-		sys.exit(1)
-	
-	# Check if string is the length that it reports to be
-	cmd_len = int( ByteToHex( cmdarg.rawcmd.decode('hex')[0]),16 )
-	if not len(cmdarg.rawcmd.decode('hex')) == (cmd_len + 1):
-		print "Error: invalid rawcmd, invalid length"
-		sys.exit(1)
-
-	if cmdarg.rawcmd:
-		serial_param.port.write(cmdarg.rawcmd.decode('hex'))
-
-# ----------------------------------------------------------------------------
-
 def read_configfile():
 	"""
 	Read items from the configuration file
