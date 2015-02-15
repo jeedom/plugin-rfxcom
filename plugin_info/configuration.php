@@ -29,92 +29,92 @@ $deamonRunning = rfxcom::deamonRunning();
 <form class="form-horizontal">
     <fieldset>
         <?php
-if (!$deamonRunning) {
-	echo '<div class="alert alert-danger">Le démon RFXcom ne tourne pas</div>';
-} else {
-	echo '<div class="alert alert-success">Le démon RFXcom est en marche</div>';
-}
-?>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Port RFXcom</label>
-            <div class="col-lg-4">
-                <select class="configKey form-control" data-l1key="port">
-                    <option value="none">Aucun</option>
-                    <option value="auto">Auto</option>
-                    <?php
-foreach (jeedom::getUsbMapping() as $name => $value) {
-	echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
-}
-foreach (ls('/dev/', 'tty*') as $value) {
-	echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
-}
-?>
-                </select>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)</label>
-            <div class="col-lg-1">
-                <input type="checkbox" class="configKey" data-l1key="enableLogging" />
-            </div>
-            <div class="col-lg-7">
-                <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> Voir les messages</a>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Créer automatiquement les nouveaux équipements</label>
-            <div class="col-lg-4">
-                <input type="checkbox" class="configKey" data-l1key="autoDiscoverEqLogic" />
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Bannir les IDs</label>
-            <div class="col-lg-8">
-                <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Vitesse du port</label>
-            <div class="col-lg-2">
-                <select class="configKey form-control" data-l1key="serial_rate" >
-                    <option value="38400">38400</option>
-                    <option value="4800">4800</option>
-                </select>
-            </div>
-        </div>
-        <div class="form-group expertModeVisible">
-            <label class="col-lg-4 control-label">Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)</label>
-            <div class="col-lg-2">
-                <input class="configKey form-control" data-l1key="socketport" value='55000' />
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Protocoles</label>
-            <div class="col-lg-2">
-                <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> Gestion des protocoles RFXCOM</a>
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Traiter la répétition des messages</label>
-            <div class="col-lg-2">
-                <input type="checkbox" class="configKey" data-l1key="processRepeatMessage" />
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Forcer la répétition des messages toutes les (min)</label>
-            <div class="col-lg-2">
-                <input class="configKey form-control" data-l1key="repeatMessageTime" />
-            </div>
-        </div>
-        <div class="form-group">
-            <label class="col-lg-4 control-label">Gestion du démon</label>
-            <div class="col-lg-8">
-                <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> (Re)démarrer</a>
-                <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> Arrêter</a>
-                <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> Lancer en mode debug</a>
-            </div>
-        </div>
-    </fieldset>
+        if (!$deamonRunning) {
+            echo '<div class="alert alert-danger">{{Le démon RFXcom ne tourne pas}}</div>';
+       } else {
+           echo '<div class="alert alert-success">{{Le démon RFXcom est en marche}}</div>';
+       }
+       ?>
+       <div class="form-group">
+        <label class="col-lg-4 control-label">{{Port RFXcom}}</label>
+        <div class="col-lg-4">
+            <select class="configKey form-control" data-l1key="port">
+                <option value="none">{{Aucun}}</option>
+                <option value="auto">{{Auto}}</option>
+                <?php
+                foreach (jeedom::getUsbMapping() as $name => $value) {
+                   echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
+               }
+               foreach (ls('/dev/', 'tty*') as $value) {
+                   echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
+               }
+               ?>
+           </select>
+       </div>
+   </div>
+   <div class="form-group">
+    <label class="col-lg-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)}}</label>
+    <div class="col-lg-1">
+        <input type="checkbox" class="configKey" data-l1key="enableLogging" />
+    </div>
+    <div class="col-lg-7">
+        <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> {{Voir les messages}}</a>
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
+    <div class="col-lg-4">
+        <input type="checkbox" class="configKey" data-l1key="autoDiscoverEqLogic" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Bannir les IDs}}</label>
+    <div class="col-lg-8">
+        <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Vitesse du port}}</label>
+    <div class="col-lg-2">
+        <select class="configKey form-control" data-l1key="serial_rate" >
+            <option value="38400">38400</option>
+            <option value="4800">4800</option>
+        </select>
+    </div>
+</div>
+<div class="form-group expertModeVisible">
+    <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)}}</label>
+    <div class="col-lg-2">
+        <input class="configKey form-control" data-l1key="socketport" value='55000' />
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Protocoles}}</label>
+    <div class="col-lg-2">
+        <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> Gestion des protocoles RFXCOM}}</a>
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Traiter la répétition des messages}}</label>
+    <div class="col-lg-2">
+        <input type="checkbox" class="configKey" data-l1key="processRepeatMessage" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Forcer la répétition des messages toutes les (min)}}</label>
+    <div class="col-lg-2">
+        <input class="configKey form-control" data-l1key="repeatMessageTime" />
+    </div>
+</div>
+<div class="form-group">
+    <label class="col-lg-4 control-label">{{Gestion du démon}}</label>
+    <div class="col-lg-8">
+        <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> {{(Re)démarrer}}</a>
+        <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> {{Arrêter}}</a>
+        <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> {{Lancer en mode debug}}</a>
+    </div>
+</div>
+</fieldset>
 </form>
 
 
@@ -135,7 +135,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
                 $('#div_alert').showAlert({message: data.result, level: 'danger'});
                 return;
             }
-            $('#div_alert').showAlert({message: 'Le démon a été correctement (re)démarré', level: 'success'});
+            $('#div_alert').showAlert({message: '{{Le démon a été correctement (re)démarré}}', level: 'success'});
             $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
         }
     });
@@ -157,26 +157,26 @@ foreach (ls('/dev/', 'tty*') as $value) {
                 $('#div_alert').showAlert({message: data.result, level: 'danger'});
                 return;
             }
-            $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté', level: 'success'});
+            $('#div_alert').showAlert({message: '{{Le démon a été correctement arrêté}}', level: 'success'});
             $('#ul_plugin .li_plugin[data-plugin_id=rfxcom]').click();
         }
     });
     });
 
     $('#bt_manageRfxComProtocole').on('click', function () {
-        $('#md_modal').dialog({title: "Gestion des protocoles RFXCOM"});
+        $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
         $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
     });
 
     $('#bt_logRfxMessage').on('click', function () {
-        $('#md_modal').dialog({title: "Log des messages rfxcom"});
+        $('#md_modal').dialog({title: "{{Log des messages rfxcom}}"});
         $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
     });
 
     $('#bt_launchRfxcomInDebug').on('click', function () {
-        bootbox.confirm('Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas d\arrêter/redemarrer le démon une fois terminé', function (result) {
+        bootbox.confirm('{{Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas d\arrêter/redemarrer le démon une fois terminé}}', function (result) {
             if (result) {
-                $('#md_modal').dialog({title: "RFXCOM en mode debug"});
+                $('#md_modal').dialog({title: "{{RFXCOM en mode debug}}"});
                 $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug').dialog('open');
             }
         });
