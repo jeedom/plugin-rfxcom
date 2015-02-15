@@ -32,7 +32,7 @@ class rfxcom extends eqLogic {
 	public static function start() {
 		$port = config::byKey('port', 'rfxcom', 'none');
 		if ($port != 'none') {
-			if (file_exists(jeedom::getUsbMapping($port))) {
+			if ($port == 'auto' || file_exists(jeedom::getUsbMapping($port))) {
 				if (!self::deamonRunning()) {
 					self::runDeamon();
 				}
