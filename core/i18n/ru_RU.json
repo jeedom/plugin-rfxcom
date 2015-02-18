@@ -1,0 +1,22 @@
+{
+    "plugins\/rfxcom\/desktop\/php\/rfxcom.php": {
+        "Récupérer du market": "Récupérer du market",
+        "Market": "Market",
+        "Ajouter": "Ajouter",
+        "Mes équipement RFXcom": "Mes équipement RFXcom",
+        "Général": "Général",
+        "Dupliquer": "Dupliquer",
+        "Ne pas verifier la batterie": "Ne pas verifier la batterie",
+        "Commentaire": "Commentaire",
+        "Date de création": "Date de création",
+        "Partager": "Partager",
+        "Envoyer une configuration": "Envoyer une configuration",
+        "Délai maximum autorisé entre 2 messages (min)": "Délai maximum autorisé entre 2 messages (min)"
+    },
+    "plugins\/rfxcom\/desktop\/js\/rfxcom.js": {
+        "Partager sur le market": "Partager sur le market",
+        "Vous devez d\\'abord sélectionner une configuration à partager": "Vous devez d\\'abord sélectionner une configuration à partager",
+        "Valeur retour d\\'état": "Valeur retour d\\'état",
+        "Durée avant retour d\\'état (min)": "Durée avant retour d\\'état (min)"
+    }
+}

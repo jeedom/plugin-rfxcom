@@ -1,0 +1,41 @@
+{
+    "plugins\/rfxcom\/desktop\/php\/rfxcom.php": {
+        "Récupérer du market": "Récupérer du market",
+        "Market": "Market",
+        "Ajouter": "Ajouter",
+        "Mes équipement RFXcom": "Mes équipement RFXcom",
+        "Général": "Général",
+        "Dupliquer": "Dupliquer",
+        "Ne pas verifier la batterie": "Ne pas verifier la batterie",
+        "Commentaire": "Commentaire",
+        "Date de création": "Date de création",
+        "Partager": "Partager",
+        "Envoyer une configuration": "Envoyer une configuration",
+        "Délai maximum autorisé entre 2 messages (min)": "Délai maximum autorisé entre 2 messages (min)"
+    },
+    "plugins\/rfxcom\/plugin_info\/configuration.php": {
+        "Le démon RFXcom est en marche": "Le démon RFXcom est en marche",
+        "Port RFXcom": "Port RFXcom",
+        "Aucun": "Aucun",
+        "Auto": "Auto",
+        "Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)": "Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)",
+        "Voir les messages": "Voir les messages",
+        "Créer automatiquement les nouveaux équipements": "Créer automatiquement les nouveaux équipements",
+        "Bannir les IDs": "Bannir les IDs",
+        "Vitesse du port": "Vitesse du port",
+        "Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)": "Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)",
+        "Protocoles": "Protocoles",
+        "Traiter la répétition des messages": "Traiter la répétition des messages",
+        "Forcer la répétition des messages toutes les (min)": "Forcer la répétition des messages toutes les (min)",
+        "Gestion du démon": "Gestion du démon",
+        "(Re)démarrer": "(Re)démarrer",
+        "Arrêter": "Arrêter",
+        "Lancer en mode debug": "Lancer en mode debug",
+        "Le démon a été correctement (re)démarré": "Le démon a été correctement (re)démarré",
+        "Le démon a été correctement arrêté": "Le démon a été correctement arrêté",
+        "Gestion des protocoles RFXCOM": "Gestion des protocoles RFXCOM",
+        "Log des messages rfxcom": "Log des messages rfxcom",
+        "Etes-vous sur de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\arrêter\/redemarrer le démon une fois terminé": "Etes-vous sur de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\arrêter\/redemarrer le démon une fois terminé",
+        "RFXCOM en mode debug": "RFXCOM en mode debug"
+    }
+}
