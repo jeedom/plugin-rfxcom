@@ -3,7 +3,7 @@
         "name": "Humidité",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Humidité",
