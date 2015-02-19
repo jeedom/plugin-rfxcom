@@ -3,7 +3,7 @@
         "name": "Thermostat 2",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Commande",
