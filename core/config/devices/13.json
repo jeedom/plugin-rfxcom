@@ -3,10 +3,10 @@
         "name": "Lighting4 (13)",
         "subtype": {
             "00": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                      {
-                        "name": "Presence",
+                        "name": "Présence",
                         "type": "info",
                         "subtype": "binary",
                         "isVisible": 0,
