@@ -25,7 +25,7 @@ $eqLogics = eqLogic::byType('rfxcom');
     </div>
 
     <div class="col-lg-10 col-md-9 col-sm-8 eqLogicThumbnailDisplay" style="border-left: solid 1px #EEE; padding-left: 25px;">
-        <legend>{{Mes équipement RFXcom}}
+        <legend>{{Mes équipements RFXcom}}
         </legend>
         <?php
         if (count($eqLogics) == 0) {
@@ -113,7 +113,7 @@ $eqLogics = eqLogic::byType('rfxcom');
                             </div>
                         </div>
                         <div class="form-group expertModeVisible">
-                            <label class="col-sm-3 control-label">{{Ne pas verifier la batterie}}</label>
+                            <label class="col-sm-3 control-label">{{Ne pas vérifier la batterie}}</label>
                             <div class="col-sm-1">
                                 <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>
                             </div>
