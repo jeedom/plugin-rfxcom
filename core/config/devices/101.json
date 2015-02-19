@@ -3,7 +3,7 @@
         "name": "RTS Store Somfy",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Programme",
