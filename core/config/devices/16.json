@@ -3,7 +3,7 @@
         "name": "Télécommande (16)",
         "subtype": {
             "00": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Signal",
