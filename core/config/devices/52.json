@@ -1,9 +1,9 @@
 {
     "52": {
-        "name": "Temperature et Humidité",
+        "name": "Température et Humidité",
         "subtype": {
             "01": {
-                "name": "Defaut 1",
+                "name": "Défaut 1",
                 "commands": [
                     {
                         "name": "Température",
@@ -48,7 +48,7 @@
                 ]
             },
             "02": {
-                "name": "Defaut 2",
+                "name": "Défaut 2",
                 "commands": [
                     {
                         "name": "Température",
@@ -93,7 +93,7 @@
                 ]
             },
             "03": {
-                "name": "Defaut 3",
+                "name": "Défaut 3",
                 "commands": [
                     {
                         "name": "Température",
@@ -138,7 +138,7 @@
                 ]
             },
             "04": {
-                "name": "Defaut 4",
+                "name": "Défaut 4",
                 "commands": [
                     {
                         "name": "Température",
@@ -183,7 +183,7 @@
                 ]
             },
             "07": {
-                "name": "Defaut 7",
+                "name": "Défaut 7",
                 "commands": [
                     {
                         "name": "Température",
@@ -228,7 +228,7 @@
                 ]
             },
             "08": {
-                "name": "Defaut 8",
+                "name": "Défaut 8",
                 "commands": [
                     {
                         "name": "Température",
