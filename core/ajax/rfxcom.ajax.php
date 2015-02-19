@@ -56,7 +56,7 @@ try {
             throw new Exception(__('Répertoire d\'upload non trouvé : ', __FILE__) . $uploaddir);
         }
         if (!isset($_FILES['file'])) {
-            throw new Exception(__('Aucun fichier trouvé. Vérifié parametre PHP (post size limit)', __FILE__));
+            throw new Exception(__('Aucun fichier trouvé. Vérifier paramètre PHP (post size limit)', __FILE__));
         }
         if (filesize($_FILES['file']['tmp_name']) > 2000000) {
             throw new Exception(__('Le fichier est trop gros (miximum 2mo)', __FILE__));
@@ -70,7 +70,7 @@ try {
         ajax::success();
     }
 
-    throw new Exception('Aucune methode correspondante');
+    throw new Exception('Aucune méthode correspondante');
     /*     * *********Catch exeption*************** */
 } catch (Exception $e) {
     ajax::error(displayExeption($e), $e->getCode());
