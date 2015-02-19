@@ -3,7 +3,7 @@
         "name": "Securité 1",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Etat",
