@@ -83,7 +83,7 @@ $deamonRunning = rfxcom::deamonRunning();
     </div>
 </div>
 <div class="form-group expertModeVisible">
-    <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)}}</label>
+    <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit être le même surtout les esclaves)}}</label>
     <div class="col-lg-2">
         <input class="configKey form-control" data-l1key="socketport" value='55000' />
     </div>
@@ -174,7 +174,7 @@ $deamonRunning = rfxcom::deamonRunning();
     });
 
     $('#bt_launchRfxcomInDebug').on('click', function () {
-        bootbox.confirm('{{Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas d\arrêter/redemarrer le démon une fois terminé}}', function (result) {
+        bootbox.confirm('{{Etes-vous sûr de vouloir lancer le démon en mode debug ? N\'oubliez pas d\'arrêter/redémarrer le démon une fois terminé}}', function (result) {
             if (result) {
                 $('#md_modal').dialog({title: "{{RFXCOM en mode debug}}"});
                 $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug').dialog('open');
