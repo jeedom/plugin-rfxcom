@@ -3,7 +3,7 @@
         "name": "RFXsensor",
         "subtype": {
             "00": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Température",
