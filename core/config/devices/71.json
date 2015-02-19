@@ -3,7 +3,7 @@
         "name": "RFXmeter",
         "subtype": {
             "00": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Puissance",
