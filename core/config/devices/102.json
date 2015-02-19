@@ -3,7 +3,7 @@
         "name": "Prise Blyss",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "On",
