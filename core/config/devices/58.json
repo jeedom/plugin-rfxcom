@@ -3,7 +3,7 @@
         "name": "Date et heure",
         "subtype": {
             "01": {
-                "name": "Defaut 1",
+                "name": "Défaut 1",
                 "commands": [
                     {
                         "name": "Heure",
