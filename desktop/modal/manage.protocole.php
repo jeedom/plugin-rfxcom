@@ -24,7 +24,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
 <div id='div_rfxProtocoleAlert' style="display: none;"></div>
 <a class="btn btn-success btn-xs pull-right" id="bt_saveRfxProtocole"><i class="fa fa-check-circle"></i> Enregistrer</a><br/><br/>
 
-<div class="alert alert-info">{{Attention à ne pas activer tous les protocoles en même temps, certains sont incompatible entre eux ou peuvent diminuer les performances d'autres protocoles}}</div>
+<div class="alert alert-info">{{Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles}}</div>
 
 <table id="table_rfxcomProtocole" class="table table-bordered table-condensed tablesorter">
     <thead>
@@ -183,7 +183,7 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
                 $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
             },
             success: function () {
-                $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va etre relancé}}', level: 'success'});
+                $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
                 $.ajax({// fonction permettant de faire de l'ajax
                     type: "POST", // methode de transmission des données au fichier php
                     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
