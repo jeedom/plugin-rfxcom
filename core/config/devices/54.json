@@ -1,9 +1,9 @@
 {
     "54": {
-        "name": "Temperature, Humidité et Pression",
+        "name": "Température, Humidité et Pression",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Température",
