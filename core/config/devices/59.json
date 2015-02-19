@@ -3,7 +3,7 @@
         "name": "Courant",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Compteur",
