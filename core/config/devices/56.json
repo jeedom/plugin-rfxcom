@@ -3,7 +3,7 @@
         "name": "Vent",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Moyenne",
@@ -58,7 +58,7 @@
                 ]
             },
             "02": {
-                "name": "Defaut 2",
+                "name": "Défaut 2",
                 "commands": [
                     {
                         "name": "Moyenne",
@@ -113,7 +113,7 @@
                 ]
             },
               "03": {
-                "name": "Defaut 3",
+                "name": "Défaut 3",
                 "commands": [
                     {
                         "name": "Moyenne",
