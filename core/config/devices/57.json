@@ -3,7 +3,7 @@
         "name": "UV",
         "subtype": {
             "01": {
-                "name": "Defaut 1",
+                "name": "Défaut 1",
                 "commands": [
                     {
                         "name": "UV",
@@ -38,7 +38,7 @@
                 ]
             },
             "02": {
-                "name": "Defaut 2",
+                "name": "Défaut 2",
                 "commands": [
                     {
                         "name": "UV",
