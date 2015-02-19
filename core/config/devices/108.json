@@ -3,7 +3,7 @@
         "name": "Prise Chacon",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "On",
