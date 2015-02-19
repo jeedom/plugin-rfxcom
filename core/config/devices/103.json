@@ -3,7 +3,7 @@
         "name": "Prise Rising Sun A",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "On A1",
