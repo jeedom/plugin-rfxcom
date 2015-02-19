@@ -3,7 +3,7 @@
         "name": "Télécommande RTS Somfy",
         "subtype": {
             "00": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Signal",
