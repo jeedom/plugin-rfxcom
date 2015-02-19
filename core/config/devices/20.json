@@ -3,7 +3,7 @@
         "name": "Sécurity 1",
         "subtype": {
             "00": {
-                "name": "Securite",
+                "name": "Sécurité",
                 "category": {
                     "security": 1
                 },
@@ -48,7 +48,7 @@
                 ]
             },
             "02": {
-                "name": "Securite",
+                "name": "Sécurité",
                 "category": {
                     "security": 1
                 },
@@ -93,7 +93,7 @@
                 ]
             },
             "03": {
-                "name": "Securite",
+                "name": "Sécurité",
                 "category": {
                     "security": 1
                 },
@@ -138,7 +138,7 @@
                 ]
             },
             "06": {
-                "name": "Securite",
+                "name": "Sécurité",
                 "category": {
                     "security": 1
                 },
@@ -183,7 +183,7 @@
                 ]
             },
             "08": {
-                "name": "Securite",
+                "name": "Sécurité",
                 "category": {
                     "security": 1
                 },
