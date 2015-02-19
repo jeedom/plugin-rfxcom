@@ -16,7 +16,7 @@
                         "logicalId": "powerfactor"
                     },
                     {
-                        "name": "Frequence",
+                        "name": "Fréquence",
                         "type": "info",
                         "subtype": "numeric",
                         "isVisible": 1,
