@@ -38,7 +38,7 @@ class rfxcom extends eqLogic {
 				}
 				message::removeAll('rfxcom', 'noRfxcomComPort');
 			} else {
-				log::add('rfxcom', 'error', __('Le port du RFXCOM est vide ou n\'éxiste pas', __FILE__), 'noRfxcomComPort');
+				log::add('rfxcom', 'error', __('Le port du RFXCOM est vide ou n\'existe pas', __FILE__), 'noRfxcomComPort');
 			}
 		}
 	}
@@ -154,7 +154,7 @@ class rfxcom extends eqLogic {
 		if ($port != 'auto') {
 			$port = jeedom::getUsbMapping($port);
 			if (@!file_exists($port)) {
-				throw new Exception(__('Le port : ', __FILE__) . print_r($port, true) . __(' n\'éxiste pas', __FILE__));
+				throw new Exception(__('Le port : ', __FILE__) . print_r($port, true) . __(' n\'existe pas', __FILE__));
 			}
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
@@ -308,7 +308,7 @@ class rfxcom extends eqLogic {
 	public static function getFromMarket(&$market, $_path) {
 		$cibDir = dirname(__FILE__) . '/../config/devices/';
 		if (!file_exists($cibDir)) {
-			throw new Exception(__('Impossible d\'installer la configuration du module le repertoire n\éxiste pas : ', __FILE__) . $cibDir);
+			throw new Exception(__('Impossible d\'installer la configuration du module le repertoire n\'existe pas : ', __FILE__) . $cibDir);
 		}
 		$zip = new ZipArchive;
 		if ($zip->open($_path) === TRUE) {
