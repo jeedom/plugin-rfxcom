@@ -20,7 +20,7 @@ if (!isConnect('admin')) {
     throw new Exception('401 Unauthorized');
 }
 if (config::byKey('enableLogging', 'rfxcom', 0) == 0) {
-    echo '<div class="alert alert-danger">{{Vous n\'avez pas activé l\'enregistrement de tous les messages : allez dans Générale -> Plugin puis rfxcom et coché la case correspondante}}</div>';
+    echo '<div class="alert alert-danger">{{Vous n\'avez pas activé l\'enregistrement de tous les messages : allez dans Général -> Plugin puis rfxcom et cochez la case correspondante}}</div>';
 }
 ?>
 <div class="alert alert-warning">{{Pensez bien à activer l'écriture de tous les messages dans la configuration du plugin et à redémarrer le démon une fois cela fait (N'oubliez pas de tout désactiver une fois fini)}}</div>
