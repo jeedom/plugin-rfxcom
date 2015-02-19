@@ -3,7 +3,7 @@
         "name": "Volet Ematronic",
         "subtype": {
             "01": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                 {
                     "name": "Monter",
