@@ -3,7 +3,7 @@
         "name": "Pluie",
         "subtype": {
             "02": {
-                "name": "Defaut",
+                "name": "Défaut",
                 "commands": [
                     {
                         "name": "Rainrate",
