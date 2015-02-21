@@ -22,19 +22,38 @@ if (!isConnect()) {
 	die();
 }
 $port = config::byKey('port', 'rfxcom');
-$deamonRunning = rfxcom::deamonRunning();
+$deamonRunningMaster = rfxcom::deamonRunning();
+$deamonRunningSlave = array();
+if (config::byKey('jeeNetwork::mode') == 'master') {
+	foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
+		try {
+			$deamonRunningSlave[$jeeNetwork->getName()] = $jeeNetwork->sendRawRequest('deamonRunning', array('plugin' => 'rfxcom'));
+		} catch (Exception $e) {
+			$deamonRunningSlave[$jeeNetwork->getName()] = false;
+		}
+	}
+}
 ?>
 
 
 <form class="form-horizontal">
     <fieldset>
-        <?php
-        if (!$deamonRunning) {
-            echo '<div class="alert alert-danger">{{Le démon RFXcom ne tourne pas}}</div>';
-       } else {
-           echo '<div class="alert alert-success">{{Le démon RFXcom est en marche}}</div>';
-       }
-       ?>
+         <div class="alert alert-info"><strong style="color : #31708f">{{Statut du démon : }}</strong><br/>
+            <?php
+if (!$deamonRunningMaster) {
+	echo '{{Sur le maitre :}} <strong style="color : #a94442" class="tooltips" title="{{Normale si vous etes en deporté}}">NOK</strong>';
+} else {
+	echo '{{Sur le maitre :}} <strong style="color : #3c763d;">OK</strong>';
+}
+foreach ($deamonRunningSlave as $name => $status) {
+	if (!$status) {
+		echo '<br/>{{Sur l\'esclave}} ' . $name . ' : <strong style="color : #a94442" >NOK</strong>';
+	} else {
+		echo '<br/>{{Sur l\'esclave}} ' . $name . ' : <strong style="color : #3c763d;">OK</strong>';
+	}
+}
+?>
+    </div>
        <div class="form-group">
         <label class="col-lg-4 control-label">{{Port RFXcom}}</label>
         <div class="col-lg-4">
@@ -42,13 +61,13 @@ $deamonRunning = rfxcom::deamonRunning();
                 <option value="none">{{Aucun}}</option>
                 <option value="auto">{{Auto}}</option>
                 <?php
-                foreach (jeedom::getUsbMapping() as $name => $value) {
-                   echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
-               }
-               foreach (ls('/dev/', 'tty*') as $value) {
-                   echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
-               }
-               ?>
+foreach (jeedom::getUsbMapping() as $name => $value) {
+	echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
+}
+foreach (ls('/dev/', 'tty*') as $value) {
+	echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
+}
+?>
            </select>
        </div>
    </div>
