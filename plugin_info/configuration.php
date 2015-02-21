@@ -41,9 +41,9 @@ if (config::byKey('jeeNetwork::mode') == 'master') {
          <div class="alert alert-info"><strong style="color : #31708f">{{Statut du démon : }}</strong><br/>
             <?php
 if (!$deamonRunningMaster) {
-	echo '{{Sur le maitre :}} <strong style="color : #a94442" class="tooltips" title="{{Normale si vous etes en deporté}}">NOK</strong>';
+	echo '{{En local :}} <strong style="color : #a94442" class="tooltips" title="{{Normale si vous etes en deporté}}">NOK</strong>';
 } else {
-	echo '{{Sur le maitre :}} <strong style="color : #3c763d;">OK</strong>';
+	echo '{{En local :}} <strong style="color : #3c763d;">OK</strong>';
 }
 foreach ($deamonRunningSlave as $name => $status) {
 	if (!$status) {
