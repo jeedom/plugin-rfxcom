@@ -36,6 +36,18 @@
         "Gestion des protocoles RFXCOM": "Gestion des protocoles RFXCOM",
         "Log des messages rfxcom": "Log des messages rfxcom",
         "Etes-vous sur de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\arrêter\/redemarrer le démon une fois terminé": "Etes-vous sur de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\arrêter\/redemarrer le démon une fois terminé",
-        "RFXCOM en mode debug": "RFXCOM en mode debug"
+        "RFXCOM en mode debug": "RFXCOM en mode debug",
+        "Port socket interne (modification dangereuse, doit être le même surtout les esclaves)": "Port socket interne (modification dangereuse, doit être le même surtout les esclaves)",
+        "Etes-vous sûr de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\'arrêter\/redémarrer le démon une fois terminé": "Etes-vous sûr de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\'arrêter\/redémarrer le démon une fois terminé",
+        "Le démon RFXcom ne tourne pas": "Le démon RFXcom ne tourne pas",
+        "Status du démon enOcean : ": "Status du démon enOcean : ",
+        "Sur le maitre :": "Sur le maitre :",
+        "Status du démon : ": "Status du démon : ",
+        "Statut du démon : ": "Statut du démon : ",
+        "En local :": "En local :"
+    },
+    "plugins\/rfxcom\/plugin_info\/info.xml": {
+        "Plugin pour utiliser le RFXcom USB": "Plugin pour utiliser le RFXcom USB",
+        "N'oubliez pas d'activer les protocoles dont vous avez besoin (sinon le démon refusera de démarrer)": "N'oubliez pas d'activer les protocoles dont vous avez besoin (sinon le démon refusera de démarrer)"
     }
 }
