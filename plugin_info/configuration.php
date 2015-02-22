@@ -38,25 +38,28 @@ if (config::byKey('jeeNetwork::mode') == 'master') {
 
 <form class="form-horizontal">
     <fieldset>
-         <div class="alert alert-info"><strong style="color : #31708f">{{Statut du démon : }}</strong><br/>
-            <?php
+<?php
+echo '<div class="form-group">';
+echo '<label class="col-sm-4 control-label">{{Démon local}}</label>';
 if (!$deamonRunningMaster) {
-	echo '{{En local :}} <strong style="color : #a94442" class="tooltips" title="{{Normale si vous etes en deporté}}">NOK</strong>';
+	echo '<div class="col-sm-1"><span class="label label-danger tooltips" title="{{Peut être normale si vous etes en deporté}}">NOK</span></div>';
 } else {
-	echo '{{En local :}} <strong style="color : #3c763d;">OK</strong>';
+	echo '<div class="col-sm-1"><span class="label label-success">OK</span></div>';
 }
+echo '</div>';
 foreach ($deamonRunningSlave as $name => $status) {
+	echo ' <div class="form-group"><label class="col-sm-4 control-label">{{Sur l\'esclave}} ' . $name . '</label>';
 	if (!$status) {
-		echo '<br/>{{Sur l\'esclave}} ' . $name . ' : <strong style="color : #a94442" >NOK</strong>';
+		echo '<div class="col-sm-1"><span class="label label-danger">NOK</span></div>';
 	} else {
-		echo '<br/>{{Sur l\'esclave}} ' . $name . ' : <strong style="color : #3c763d;">OK</strong>';
+		echo '<div class="col-sm-1"><span class="label label-success">OK</span></div>';
 	}
+	echo '</div>';
 }
 ?>
-    </div>
        <div class="form-group">
-        <label class="col-lg-4 control-label">{{Port RFXcom}}</label>
-        <div class="col-lg-4">
+        <label class="col-sm-4 control-label">{{Port RFXcom}}</label>
+        <div class="col-sm-4">
             <select class="configKey form-control" data-l1key="port">
                 <option value="none">{{Aucun}}</option>
                 <option value="auto">{{Auto}}</option>
@@ -72,29 +75,29 @@ foreach (ls('/dev/', 'tty*') as $value) {
        </div>
    </div>
    <div class="form-group">
-    <label class="col-lg-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système (tout changement nécéssite un redémarrage du démon rfxcom)}}</label>
-    <div class="col-lg-1">
+    <label class="col-sm-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système}}</label>
+    <div class="col-sm-1">
         <input type="checkbox" class="configKey" data-l1key="enableLogging" />
     </div>
-    <div class="col-lg-7">
+    <div class="col-sm-7">
         <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> {{Voir les messages}}</a>
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
-    <div class="col-lg-4">
+    <label class="col-sm-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
+    <div class="col-sm-4">
         <input type="checkbox" class="configKey" data-l1key="autoDiscoverEqLogic" />
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Bannir les IDs}}</label>
-    <div class="col-lg-8">
+    <label class="col-sm-4 control-label">{{Bannir les IDs}}</label>
+    <div class="col-sm-8">
         <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Vitesse du port}}</label>
-    <div class="col-lg-2">
+    <label class="col-sm-4 control-label">{{Vitesse du port}}</label>
+    <div class="col-sm-2">
         <select class="configKey form-control" data-l1key="serial_rate" >
             <option value="38400">38400</option>
             <option value="4800">4800</option>
@@ -102,32 +105,32 @@ foreach (ls('/dev/', 'tty*') as $value) {
     </div>
 </div>
 <div class="form-group expertModeVisible">
-    <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit être le même surtout les esclaves)}}</label>
-    <div class="col-lg-2">
+    <label class="col-sm-4 control-label">{{Port socket interne (modification dangereuse, doit être le même surtout les esclaves)}}</label>
+    <div class="col-sm-2">
         <input class="configKey form-control" data-l1key="socketport" value='55000' />
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Protocoles}}</label>
-    <div class="col-lg-2">
+    <label class="col-sm-4 control-label">{{Protocoles}}</label>
+    <div class="col-sm-2">
         <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXCOM}}</a>
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Traiter la répétition des messages}}</label>
-    <div class="col-lg-2">
+    <label class="col-sm-4 control-label">{{Traiter la répétition des messages}}</label>
+    <div class="col-sm-2">
         <input type="checkbox" class="configKey" data-l1key="processRepeatMessage" />
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Forcer la répétition des messages toutes les (min)}}</label>
-    <div class="col-lg-2">
+    <label class="col-sm-4 control-label">{{Forcer la répétition des messages toutes les (min)}}</label>
+    <div class="col-sm-2">
         <input class="configKey form-control" data-l1key="repeatMessageTime" />
     </div>
 </div>
 <div class="form-group">
-    <label class="col-lg-4 control-label">{{Gestion du démon}}</label>
-    <div class="col-lg-8">
+    <label class="col-sm-4 control-label">{{Gestion du démon}}</label>
+    <div class="col-sm-8">
         <a class="btn btn-success" id="bt_restartRfxcomDeamon"><i class='fa fa-play'></i> {{(Re)démarrer}}</a>
         <a class="btn btn-danger" id="bt_stopRfxcomDeamon"><i class='fa fa-stop'></i> {{Arrêter}}</a>
         <a class="btn btn-warning" id="bt_launchRfxcomInDebug"><i class="fa fa-exclamation-triangle"></i> {{Lancer en mode debug}}</a>

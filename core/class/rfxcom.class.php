@@ -280,7 +280,6 @@ class rfxcom extends eqLogic {
 			}
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd/rfxcmd.py');
-		exec("kill -9 `ps ax | grep '$rfxcom_path' | awk '{print $1}'` > /dev/null 2>&1");
 		exec('fuser -k ' . config::byKey('socketport', 'rfxcom', 55000) . '/tcp > /dev/null 2>&1');
 		exec('sudo fuser -k ' . config::byKey('socketport', 'rfxcom', 55000) . '/tcp > /dev/null 2>&1');
 		return self::deamonRunning();

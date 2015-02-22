@@ -17,62 +17,66 @@
  */
 
 try {
-    require_once dirname(__FILE__) . '/../../../../core/php/core.inc.php';
-    include_file('core', 'authentification', 'php');
+	require_once dirname(__FILE__) . '/../../../../core/php/core.inc.php';
+	include_file('core', 'authentification', 'php');
 
-    if (!isConnect('admin')) {
-        throw new Exception('401 Unauthorized');
-    }
+	if (!isConnect('admin')) {
+		throw new Exception('401 Unauthorized');
+	}
 
-    if (init('action') == 'restartDeamon') {
-        rfxcom::stopDeamon();
-        if (rfxcom::deamonRunning()) {
-            throw new Exception(__('Impossible d\'arrêter le démon',__FILE__));
-        }
-        log::clear('rfxcmd');
-        rfxcom::runDeamon(init('debug',0));
-        ajax::success();
-    }
+	if (init('action') == 'restartDeamon') {
+		$port = config::byKey('port', 'rfxcom', 'none');
+		if ($port == 'none') {
+			ajax::success();
+		}
+		rfxcom::stopDeamon();
+		if (rfxcom::deamonRunning()) {
+			throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
+		}
+		log::clear('rfxcmd');
+		rfxcom::runDeamon(init('debug', 0));
+		ajax::success();
+	}
 
-    if (init('action') == 'stopDeamon') {
-        rfxcom::stopDeamon();
-        if (rfxcom::deamonRunning()) {
-            throw new Exception(__('Impossible d\'arrêter le démon',__FILE__));
-        }
-        config::save('port','none','rfxcom');
-        ajax::success();
-    }
+	if (init('action') == 'stopDeamon') {
+		rfxcom::stopDeamon();
+		if (rfxcom::deamonRunning()) {
+			throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
+		}
+		config::save('port', 'none', 'rfxcom');
+		ajax::success();
+	}
 
-    if (init('action') == 'uploadConfRfxcom') {
-        $uploaddir = dirname(__FILE__) . '/../config';
-        if (!file_exists($uploaddir)) {
-            mkdir($uploaddir);
-        }
-        $uploaddir .= '/devices/';
-        if (!file_exists($uploaddir)) {
-            mkdir($uploaddir);
-        }
-        if (!file_exists($uploaddir)) {
-            throw new Exception(__('Répertoire d\'upload non trouvé : ', __FILE__) . $uploaddir);
-        }
-        if (!isset($_FILES['file'])) {
-            throw new Exception(__('Aucun fichier trouvé. Vérifier paramètre PHP (post size limit)', __FILE__));
-        }
-        if (filesize($_FILES['file']['tmp_name']) > 2000000) {
-            throw new Exception(__('Le fichier est trop gros (miximum 2mo)', __FILE__));
-        }
-        if (!is_json(file_get_contents($_FILES['file']['tmp_name']))) {
-            throw new Exception(__('Le fichier json est invalide', __FILE__));
-        }
-        if (!move_uploaded_file($_FILES['file']['tmp_name'], $uploaddir . '/' . $_FILES['file']['name'])) {
-            throw new Exception(__('Impossible de déplacer le fichier temporaire', __FILE__));
-        }
-        ajax::success();
-    }
+	if (init('action') == 'uploadConfRfxcom') {
+		$uploaddir = dirname(__FILE__) . '/../config';
+		if (!file_exists($uploaddir)) {
+			mkdir($uploaddir);
+		}
+		$uploaddir .= '/devices/';
+		if (!file_exists($uploaddir)) {
+			mkdir($uploaddir);
+		}
+		if (!file_exists($uploaddir)) {
+			throw new Exception(__('Répertoire d\'upload non trouvé : ', __FILE__) . $uploaddir);
+		}
+		if (!isset($_FILES['file'])) {
+			throw new Exception(__('Aucun fichier trouvé. Vérifier paramètre PHP (post size limit)', __FILE__));
+		}
+		if (filesize($_FILES['file']['tmp_name']) > 2000000) {
+			throw new Exception(__('Le fichier est trop gros (miximum 2mo)', __FILE__));
+		}
+		if (!is_json(file_get_contents($_FILES['file']['tmp_name']))) {
+			throw new Exception(__('Le fichier json est invalide', __FILE__));
+		}
+		if (!move_uploaded_file($_FILES['file']['tmp_name'], $uploaddir . '/' . $_FILES['file']['name'])) {
+			throw new Exception(__('Impossible de déplacer le fichier temporaire', __FILE__));
+		}
+		ajax::success();
+	}
 
-    throw new Exception('Aucune méthode correspondante');
-    /*     * *********Catch exeption*************** */
+	throw new Exception('Aucune méthode correspondante');
+	/*     * *********Catch exeption*************** */
 } catch (Exception $e) {
-    ajax::error(displayExeption($e), $e->getCode());
+	ajax::error(displayExeption($e), $e->getCode());
 }
 ?>
