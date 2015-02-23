@@ -28,5 +28,24 @@ if ($jsonrpc->getMethod() == 'deamonRunning') {
 	$jsonrpc->makeSuccess(rfxcom::deamonRunning());
 }
 
+if ($jsonrpc->getMethod() == 'stopDeamon') {
+	$jsonrpc->makeSuccess(rfxcom::stopDeamon());
+}
+
+if ($jsonrpc->getMethod() == 'restartDeamon') {
+	$port = config::byKey('port', 'rfxcom', 'none');
+	if ($port == 'none') {
+		ajax::success();
+	}
+	rfxcom::stopDeamon();
+	if (rfxcom::deamonRunning()) {
+		throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
+	}
+	log::clear('rfxcomcmd');
+	$params['debug'] = (!isset($params['debug'])) ? 0 : $params['debug'];
+	rfxcom::runDeamon($params['debug']);
+	$jsonrpc->makeSuccess();
+}
+
 throw new Exception(__('Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod(), __FILE__));
 ?>
