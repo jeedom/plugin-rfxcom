@@ -321,14 +321,11 @@ def decodePacket(message):
 	db = ""
 	
 	# Verify incoming message
-	logger.debug("Verify incoming packet")
 	if not test_rfx( ByteToHex(message) ):
 		logger.error("The incoming message is invalid (" + ByteToHex(message) + ") Line: " + _line())
 		if cmdarg.printout_complete == True:
 			print "Error: The incoming message is invalid " + _line()
 			return
-	else:
-		logger.debug("Verified OK")
 	
 	raw_message = ByteToHex(message)
 	raw_message = raw_message.replace(' ', '')
@@ -2256,7 +2253,7 @@ def decodePacket(message):
 			current_sensor_data[sensor_id] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
-	
+
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
@@ -2354,27 +2351,25 @@ def read_socket():
 				serial_param.port.flushInput()
 				logger.debug("SerialPort flush input")
 			
-			timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
+				timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
 					
-                        if cmdarg.printout_complete == True:
-                                print "------------------------------------------------"
-                                print "Incoming message from socket"
-                                print "Send\t\t\t= " + ByteToHex( message.decode('hex') )
-                                print "Date/Time\t\t= " + timestamp
-                                print "Packet Length\t\t= " + ByteToHex( message.decode('hex')[0] )
+				if cmdarg.printout_complete == True:
+					print "------------------------------------------------"
+					print "Incoming message from socket"
+					print "Send\t\t\t= " + ByteToHex( message.decode('hex') )
+					print "Date/Time\t\t= " + timestamp
+					print "Packet Length\t\t= " + ByteToHex( message.decode('hex')[0] )
 
-                        if config.serial_active:
-                                logger.debug("Write message to serial port")
-                                serial_param.port.write( message.decode('hex') )
-                                logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
+					if config.serial_active:
+						logger.debug("Write message to serial port")
+						serial_param.port.write( message.decode('hex') )
+						logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
 
-                        try:
-                                logger.debug("Decode message")
-                                decodePacket( message.decode('hex') )
-                        except KeyError:
-                                logger.error("Unrecognizable packet. Line: " + _line())
-                                if cmdarg.printout_complete == True:
-                                        print "Error: unrecognizable packet"
+					try:
+						logger.debug("Decode message")
+						decodePacket( message.decode('hex') )
+					except KeyError, e:
+						logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
 			
 		else:
 			logger.error("Invalid message from socket. Line: " + _line())
@@ -2450,8 +2445,8 @@ def send_rfx( message ):
 		
 		try:
 			decodePacket( message )
-		except KeyError:
-			print("Error: unrecognizable packet")
+		except KeyError,e :
+			print("Error: unrecognizable packet : "+str(e))
 	
 	serial_param.port.write( message )
 	time.sleep(1)
@@ -2498,10 +2493,8 @@ def read_rfx():
 					logger.debug('Decode packet')
 					try:
 						decodePacket( message )
-					except KeyError:
-						logger.error("Error: unrecognizable packet (" + ByteToHex(message) + ") Line: " + _line())
-						if cmdarg.printout_complete == True:
-							print("Error: unrecognizable packet")
+					except KeyError, e:
+						logger.error("Error: unrecognizable packet (" + ByteToHex(message) + ") Line: " + _line()+' : '+str(e))
 					
 					rawcmd = ByteToHex ( message )
 					rawcmd = rawcmd.replace(' ', '')
@@ -2811,8 +2804,8 @@ def option_send():
 			print "Packet Length\t\t= " + ByteToHex( cmdarg.rawcmd.decode('hex')[0] )
 			try:
 				decodePacket( cmdarg.rawcmd.decode('hex') )
-			except KeyError:
-				print "Error: unrecognizable packet"
+			except KeyError, e:
+				print "Error: unrecognizable packet : "+str(e)
 
 		logger.debug("Send message")
 		serial_param.port.write( cmdarg.rawcmd.decode('hex') )

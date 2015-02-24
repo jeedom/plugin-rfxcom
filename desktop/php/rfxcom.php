@@ -1,6 +1,6 @@
 <?php
 if (!isConnect('admin')) {
-    throw new Exception('Error 401 Unauthorized');
+	throw new Exception('Error 401 Unauthorized');
 }
 sendVarToJS('eqType', 'rfxcom');
 $eqLogics = eqLogic::byType('rfxcom');
@@ -16,10 +16,10 @@ $eqLogics = eqLogic::byType('rfxcom');
                 <a class="btn btn-default eqLogicAction" style="width : 100%;margin-top : 5px;margin-bottom: 5px;" data-action="add"><i class="fa fa-plus-circle"></i> {{Ajouter}}</a>
                 <li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="Rechercher" style="width: 100%"/></li>
                 <?php
-                foreach ($eqLogics as $eqLogic) {
-                    echo '<li class="cursor li_eqLogic" data-eqLogic_id="' . $eqLogic->getId() . '"><a>' . $eqLogic->getHumanName(true) . '</a></li>';
-                }
-                ?>
+foreach ($eqLogics as $eqLogic) {
+	echo '<li class="cursor li_eqLogic" data-eqLogic_id="' . $eqLogic->getId() . '"><a>' . $eqLogic->getHumanName(true) . '</a></li>';
+}
+?>
             </ul>
         </div>
     </div>
@@ -28,26 +28,27 @@ $eqLogics = eqLogic::byType('rfxcom');
         <legend>{{Mes équipements RFXcom}}
         </legend>
         <?php
-        if (count($eqLogics) == 0) {
-            echo "<br/><br/><br/><center><span style='color:#767676;font-size:1.2em;font-weight: bold;'>{{Vous n'avez pas encore d'équipement RFXcom, cliquez sur Ajouter pour commencer}}</span></center>";
-        } else {
-            ?>
+if (count($eqLogics) == 0) {
+	echo "<br/><br/><br/><center><span style='color:#767676;font-size:1.2em;font-weight: bold;'>{{Vous n'avez pas encore d'équipement RFXcom, cliquez sur Ajouter pour commencer}}</span></center>";
+} else {
+	?>
             <div class="eqLogicThumbnailContainer">
                 <?php
-                foreach ($eqLogics as $eqLogic) {
-                    echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
-                    echo "<center>";
-                    $urlPath = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '.jpg';
-                    $urlPath2 = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '_icon.png';
-                    $urlPath3 = config::byKey('market::address') . '/market/rfxcom/images/' . $eqLogic->getConfiguration('device') . '_icon.jpg';
-                    echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" data-original3="' . $urlPath3 . '" data-original2="' . $urlPath2 . '" data-original="' . $urlPath . '" height="105" width="95" />';
-                    echo "</center>";
-                    echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;"><center>' . $eqLogic->getHumanName(true, true) . '</center></span>';
-                    echo '</div>';
-                }
-                ?>
+foreach ($eqLogics as $eqLogic) {
+		$device_id = substr($eqLogic->getConfiguration('device'), 0, 2);
+		echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
+		echo "<center>";
+		$urlPath = config::byKey('market::address') . '/market/rfxcom/images/' . $device_id . '.jpg';
+		$urlPath2 = config::byKey('market::address') . '/market/rfxcom/images/' . $device_id . '_icon.png';
+		$urlPath3 = config::byKey('market::address') . '/market/rfxcom/images/' . $device_id . '_icon.jpg';
+		echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" data-original3="' . $urlPath3 . '" data-original2="' . $urlPath2 . '" data-original="' . $urlPath . '" height="105" width="95" />';
+		echo "</center>";
+		echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;"><center>' . $eqLogic->getHumanName(true, true) . '</center></span>';
+		echo '</div>';
+	}
+	?>
             </div>
-        <?php } ?>
+        <?php }?>
     </div>
 
     <div class="col-lg-10 col-md-9 col-sm-8 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px;display: none;">
@@ -76,13 +77,13 @@ $eqLogics = eqLogic::byType('rfxcom');
                             <label class="col-sm-3 control-label"></label>
                             <div class="col-sm-1">
                                 <label class="checkbox-inline">
-                                    <input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked/> Activer 
+                                    <input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked/> Activer
                                 </label>
                             </div>
                             <label class="col-sm-1 control-label"></label>
                             <div class="col-sm-1">
                                 <label class="checkbox-inline">
-                                    <input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked/> Visible 
+                                    <input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked/> Visible
                                 </label>
                             </div>
                         </div>
@@ -92,10 +93,10 @@ $eqLogics = eqLogic::byType('rfxcom');
                                 <select class="eqLogicAttr form-control" data-l1key="object_id">
                                     <option value="">Aucun</option>
                                     <?php
-                                    foreach (object::all() as $object) {
-                                        echo '<option value="' . $object->getId() . '">' . $object->getName() . '</option>';
-                                    }
-                                    ?>
+foreach (object::all() as $object) {
+	echo '<option value="' . $object->getId() . '">' . $object->getName() . '</option>';
+}
+?>
                                 </select>
                             </div>
                         </div>
@@ -103,12 +104,12 @@ $eqLogics = eqLogic::byType('rfxcom');
                             <label class="col-sm-3 control-label">Catégorie</label>
                             <div class="col-sm-9">
                                 <?php
-                                foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
-                                    echo '<label class="checkbox-inline">';
-                                    echo '<input type="checkbox" class="eqLogicAttr" data-l1key="category" data-l2key="' . $key . '" />' . $value['name'];
-                                    echo '</label>';
-                                }
-                                ?>
+foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
+	echo '<label class="checkbox-inline">';
+	echo '<input type="checkbox" class="eqLogicAttr" data-l1key="category" data-l2key="' . $key . '" />' . $value['name'];
+	echo '</label>';
+}
+?>
 
                             </div>
                         </div>
@@ -124,7 +125,7 @@ $eqLogics = eqLogic::byType('rfxcom');
                                 <textarea class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="commentaire" ></textarea>
                             </div>
                         </div>
-                    </fieldset> 
+                    </fieldset>
                 </form>
             </div>
             <div class="col-sm-6">
@@ -143,12 +144,12 @@ $eqLogics = eqLogic::byType('rfxcom');
                                 <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
                                     <option value="">Aucun</option>
                                     <?php
-                                    foreach (rfxcom::devicesParameters() as $packettype => $info) {
-                                        foreach ($info['subtype'] as $subtype => $subInfo) {
-                                            echo '<option value="' . $packettype . '::' . $subtype . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
-                                        }
-                                    }
-                                    ?>
+foreach (rfxcom::devicesParameters() as $packettype => $info) {
+	foreach ($info['subtype'] as $subtype => $subInfo) {
+		echo '<option value="' . $packettype . '::' . $subtype . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
+	}
+}
+?>
                                 </select>
                             </div>
                             <div class="col-sm-3">
@@ -167,7 +168,7 @@ $eqLogics = eqLogic::byType('rfxcom');
                                 <input class="eqLogicAttr form-control" data-l1key="timeout" />
                             </div>
                         </div>
-                    </fieldset> 
+                    </fieldset>
                 </form>
             </div>
         </div>
@@ -204,5 +205,5 @@ $eqLogics = eqLogic::byType('rfxcom');
     </div>
 </div>
 
-<?php include_file('desktop', 'rfxcom', 'js', 'rfxcom'); ?>
-<?php include_file('core', 'plugin.template', 'js'); ?>
+<?php include_file('desktop', 'rfxcom', 'js', 'rfxcom');?>
+<?php include_file('core', 'plugin.template', 'js');?>
