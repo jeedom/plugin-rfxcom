@@ -180,7 +180,6 @@ class cmdarg_data:
 		device = "",
 		createpid = False,
 		pidfile = "",
-		printout_complete = True,
 		):
 
 		self.configfile = configfile
@@ -189,7 +188,6 @@ class cmdarg_data:
 		self.device = device
 		self.createpid = createpid
 		self.pidfile = pidfile
-		self.printout_complete = printout_complete
 
 class rfxcmd_data:
 	def __init__(
@@ -323,9 +321,6 @@ def decodePacket(message):
 	# Verify incoming message
 	if not test_rfx( ByteToHex(message) ):
 		logger.error("The incoming message is invalid (" + ByteToHex(message) + ") Line: " + _line())
-		if cmdarg.printout_complete == True:
-			print "Error: The incoming message is invalid " + _line()
-			return
 	
 	raw_message = ByteToHex(message)
 	raw_message = raw_message.replace(' ', '')
@@ -349,10 +344,6 @@ def decodePacket(message):
 	if len(message) > 5:
 		id2 = ByteToHex(message[5])
 		logger.debug("Id2: %s" % str(id2))
-	
-	if cmdarg.printout_complete:
-		print "Packettype\t\t= " + rfx.rfx_packettype[packettype]
-	
 	
 	# ---------------------------------------
 	# Verify correct length on packets
@@ -569,197 +560,196 @@ def decodePacket(message):
 	if packettype == '01':
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
+
+		data = {
+		'packetlen' : ByteToHex(message[0]),
+		'packettype' : ByteToHex(message[1]),
+		'subtype' : ByteToHex(message[2]),
+		'seqnbr' : ByteToHex(message[3]),
+		'cmnd' : ByteToHex(message[4]),
+		'msg1' : ByteToHex(message[5]),
+		'msg2' : ByteToHex(message[6]),
+		'msg3' : ByteToHex(message[7]),
+		'msg4' : ByteToHex(message[8]),
+		'msg5' : ByteToHex(message[9]),
+		'msg6' : ByteToHex(message[10]),
+		'msg7' : ByteToHex(message[11]),
+		'msg8' : ByteToHex(message[12]),
+		'msg9' : ByteToHex(message[13])
+		}
 		
-		if cmdarg.printout_complete:
-			data = {
-			'packetlen' : ByteToHex(message[0]),
-			'packettype' : ByteToHex(message[1]),
-			'subtype' : ByteToHex(message[2]),
-			'seqnbr' : ByteToHex(message[3]),
-			'cmnd' : ByteToHex(message[4]),
-			'msg1' : ByteToHex(message[5]),
-			'msg2' : ByteToHex(message[6]),
-			'msg3' : ByteToHex(message[7]),
-			'msg4' : ByteToHex(message[8]),
-			'msg5' : ByteToHex(message[9]),
-			'msg6' : ByteToHex(message[10]),
-			'msg7' : ByteToHex(message[11]),
-			'msg8' : ByteToHex(message[12]),
-			'msg9' : ByteToHex(message[13])
-			}
-			
-			# Subtype
-			if data['subtype'] == '00':
-				print "Subtype\t\t\t= Interface response"
-			else:
-				print "Subtype\t\t\t= Unknown type (" + data['packettype'] + ")"
-			
-			# Seq
-			print "Sequence nbr\t\t= " + data['seqnbr']
-			
-			# Command
-			print "Response on cmnd\t= " + rfx.rfx_cmnd[data['cmnd']]
-			
-			# MSG 1
-			print "Transceiver type\t= " + rfx.rfx_subtype_01_msg1[data['msg1']]
-			
-			# MSG 2
-			print "Firmware version\t= " + str(int(data['msg2'],16))
-			
-			print "Protocols:"
-			
-			# ------------------------------------------------------
-			# MSG 3
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['128'])
-			if testBit(int(data['msg3'],16),7) == 128:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['64'])
-			if testBit(int(data['msg3'],16),6) == 64:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['32'])
-			if testBit(int(data['msg3'],16),5) == 32:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['16'])
-			if testBit(int(data['msg3'],16),4) == 16:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['8'])
-			if testBit(int(data['msg3'],16),3) == 8:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['4'])
-			if testBit(int(data['msg3'],16),2) == 4:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['2'])
-			if testBit(int(data['msg3'],16),1) == 2:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg3['1'])
-			if testBit(int(data['msg3'],16),0) == 1:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			# ------------------------------------------------------
-			# MSG 4
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['128'])
-			if testBit(int(data['msg4'],16),7) == 128:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['64'])
-			if testBit(int(data['msg4'],16),6) == 64:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['32'])
-			if testBit(int(data['msg4'],16),5) == 32:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['16'])
-			if testBit(int(data['msg4'],16),4) == 16:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['8'])
-			if testBit(int(data['msg4'],16),3) == 8:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['4'])
-			if testBit(int(data['msg4'],16),2) == 4:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['2'])
-			if testBit(int(data['msg4'],16),1) == 2:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg4['1'])
-			if testBit(int(data['msg4'],16),0) == 1:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			# ------------------------------------------------------
-			# MSG 5
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['128'])
-			if testBit(int(data['msg5'],16),7) == 128:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['64'])
-			if testBit(int(data['msg5'],16),6) == 64:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['32'])
-			if testBit(int(data['msg5'],16),5) == 32:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['16'])
-			if testBit(int(data['msg5'],16),4) == 16:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['8'])
-			if testBit(int(data['msg5'],16),3) == 8:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['4'])
-			if testBit(int(data['msg5'],16),2) == 4:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['2'])
-			if testBit(int(data['msg5'],16),1) == 2:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
-			
-			protocol = str(rfx.rfx_subtype_01_msg5['1'])
-			if testBit(int(data['msg5'],16),0) == 1:
-				print("%-25s Enabled" % protocol)
-			else:
-				print("%-25s Disabled" % protocol)
+		# Subtype
+		if data['subtype'] == '00':
+			print "Subtype\t\t\t= Interface response"
+		else:
+			print "Subtype\t\t\t= Unknown type (" + data['packettype'] + ")"
+		
+		# Seq
+		print "Sequence nbr\t\t= " + data['seqnbr']
+		
+		# Command
+		print "Response on cmnd\t= " + rfx.rfx_cmnd[data['cmnd']]
+		
+		# MSG 1
+		print "Transceiver type\t= " + rfx.rfx_subtype_01_msg1[data['msg1']]
+		
+		# MSG 2
+		print "Firmware version\t= " + str(int(data['msg2'],16))
+		
+		print "Protocols:"
+		
+		# ------------------------------------------------------
+		# MSG 3
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['128'])
+		if testBit(int(data['msg3'],16),7) == 128:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['64'])
+		if testBit(int(data['msg3'],16),6) == 64:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['32'])
+		if testBit(int(data['msg3'],16),5) == 32:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['16'])
+		if testBit(int(data['msg3'],16),4) == 16:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['8'])
+		if testBit(int(data['msg3'],16),3) == 8:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['4'])
+		if testBit(int(data['msg3'],16),2) == 4:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['2'])
+		if testBit(int(data['msg3'],16),1) == 2:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg3['1'])
+		if testBit(int(data['msg3'],16),0) == 1:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		# ------------------------------------------------------
+		# MSG 4
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['128'])
+		if testBit(int(data['msg4'],16),7) == 128:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['64'])
+		if testBit(int(data['msg4'],16),6) == 64:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['32'])
+		if testBit(int(data['msg4'],16),5) == 32:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['16'])
+		if testBit(int(data['msg4'],16),4) == 16:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['8'])
+		if testBit(int(data['msg4'],16),3) == 8:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['4'])
+		if testBit(int(data['msg4'],16),2) == 4:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['2'])
+		if testBit(int(data['msg4'],16),1) == 2:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg4['1'])
+		if testBit(int(data['msg4'],16),0) == 1:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		# ------------------------------------------------------
+		# MSG 5
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['128'])
+		if testBit(int(data['msg5'],16),7) == 128:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['64'])
+		if testBit(int(data['msg5'],16),6) == 64:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['32'])
+		if testBit(int(data['msg5'],16),5) == 32:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['16'])
+		if testBit(int(data['msg5'],16),4) == 16:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['8'])
+		if testBit(int(data['msg5'],16),3) == 8:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['4'])
+		if testBit(int(data['msg5'],16),2) == 4:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['2'])
+		if testBit(int(data['msg5'],16),1) == 2:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
+		
+		protocol = str(rfx.rfx_subtype_01_msg5['1'])
+		if testBit(int(data['msg5'],16),0) == 1:
+			print("%-25s Enabled" % protocol)
+		else:
+			print("%-25s Disabled" % protocol)
 			
 		logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
@@ -938,16 +928,16 @@ def decodePacket(message):
 		data_action += ' channel='+str(channel)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -976,13 +966,13 @@ def decodePacket(message):
 		data_action += ' pulse='+str(pulse)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1060,7 +1050,7 @@ def decodePacket(message):
 		data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
@@ -1069,7 +1059,7 @@ def decodePacket(message):
 			data_action += ' level='+str(level)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -1109,12 +1099,12 @@ def decodePacket(message):
 		data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			
-		current_sensor_data[sensor_id] = {'signal' : signal}
+		current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 		command = Command(action+data_action)
 		command.run(timeout=config.trigger_timeout)
 
@@ -1145,13 +1135,13 @@ def decodePacket(message):
 		data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1179,13 +1169,13 @@ def decodePacket(message):
 		data_action += ' unitcode='+str(unitcode)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1273,16 +1263,16 @@ def decodePacket(message):
 		data_action += ' status='+str(status)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1348,13 +1338,13 @@ def decodePacket(message):
 			data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1397,13 +1387,13 @@ def decodePacket(message):
 		data_action += ' mode='+str(mode)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1448,13 +1438,13 @@ def decodePacket(message):
 		data_action += ' command='+str(command)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1485,23 +1475,23 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 		else:
 			data_action += ' temperature='+str(temperature)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1533,23 +1523,23 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
 			data_action += ' humidity='+str(humidity)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1582,26 +1572,26 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
 			data_action += ' temperature='+str(temperature)
 			data_action += ' humidity='+str(humidity)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1652,12 +1642,12 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['temperature'] <> temperature:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if current_sensor_data[sensor_id]['humidity'] <> humidity:
+			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
-			if current_sensor_data[sensor_id]['barometric'] <> barometric:
+			if current_sensor_data[sensor_id+packettype]['barometric'] <> barometric:
 				data_action += ' barometric='+str(barometric)
 		else:
 			data_action += ' temperature='+str(temperature)
@@ -1665,16 +1655,16 @@ def decodePacket(message):
 			data_action += ' barometric='+str(barometric)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		 
@@ -1724,26 +1714,26 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['rainrate'] <> rainrate:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['rainrate'] <> rainrate:
 				data_action += ' rainrate='+str(rainrate)
-			if current_sensor_data[sensor_id]['raintotal'] <> raintotal:
+			if current_sensor_data[sensor_id+packettype]['raintotal'] <> raintotal:
 				data_action += ' raintotal='+str(raintotal)
 		else:
 			data_action += ' rainrate='+str(rainrate)
 			data_action += ' raintotal='+str(raintotal)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1792,16 +1782,16 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['direction'] <> direction:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['direction'] <> direction:
 				data_action += ' direction='+str(direction)
-			if current_sensor_data[sensor_id]['windgust'] <> windgust:
+			if current_sensor_data[sensor_id+packettype]['windgust'] <> windgust:
 				data_action += ' windgust='+str(windgust)
-			if  subtype == '05' and current_sensor_data[sensor_id]['average'] <> av_speed:
+			if  subtype == '05' and current_sensor_data[sensor_id+packettype]['average'] <> av_speed:
 				data_action += ' average='+str(av_speed)
-			if subtype == '05' and  current_sensor_data[sensor_id]['temperature'] <> temperature:
+			if subtype == '05' and  current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if subtype == '05' and  current_sensor_data[sensor_id]['windchill'] <> windchill:
+			if subtype == '05' and  current_sensor_data[sensor_id+packettype]['windchill'] <> windchill:
 				data_action += ' windchill='+str(windchill)
 		else:
 			data_action += ' direction='+str(direction)
@@ -1813,16 +1803,16 @@ def decodePacket(message):
 				data_action += ' windchill='+str(windchill)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 		
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1856,10 +1846,10 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['uv'] <> uv:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
-			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '03':
+			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature and subtype == '03':
 				data_action += ' temperature='+str(temperature)
 		else:
 			data_action += ' uv='+str(uv)
@@ -1867,16 +1857,16 @@ def decodePacket(message):
 				data_action += ' temperature='+str(temperature)
 		
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 		
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -1921,16 +1911,16 @@ def decodePacket(message):
 		data_action += ' dow='+str(date_dow)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1966,16 +1956,16 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['counter'] <> count:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['counter'] <> count:
 				data_action += ' counter='+str(count)
-			if current_sensor_data[sensor_id]['channel1'] <> channel1:
+			if current_sensor_data[sensor_id+packettype]['channel1'] <> channel1:
 				data_action += ' channel1='+str(channel1)
-			if current_sensor_data[sensor_id]['channel2'] <> channel2:
+			if current_sensor_data[sensor_id+packettype]['channel2'] <> channel2:
 				data_action += ' channel2='+str(channel2)
-			if current_sensor_data[sensor_id]['channel3'] <> channel3:
+			if current_sensor_data[sensor_id+packettype]['channel3'] <> channel3:
 				data_action += ' channel3='+str(channel3)
-			if current_sensor_data[sensor_id]['total'] <> total:
+			if current_sensor_data[sensor_id+packettype]['total'] <> total:
 				data_action += ' total='+str(total)
 		else:
 			data_action += ' counter='+str(count)
@@ -1985,16 +1975,16 @@ def decodePacket(message):
 			data_action += ' total='+str(total)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2029,12 +2019,12 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['count'] <> count:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['count'] <> count:
 				data_action += ' count='+str(count)
-			if current_sensor_data[sensor_id]['instant'] <> instant:
+			if current_sensor_data[sensor_id+packettype]['instant'] <> instant:
 				data_action += ' instant='+str(instant)
-			if current_sensor_data[sensor_id]['total'] <> usage:
+			if current_sensor_data[sensor_id+packettype]['total'] <> usage:
 				data_action += ' total='+str(usage)
 		else:
 			data_action += ' count='+str(count)
@@ -2042,16 +2032,16 @@ def decodePacket(message):
 			data_action += ' total='+str(usage)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)		
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2092,24 +2082,24 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id]['updateTime']):
-			if current_sensor_data[sensor_id]['counter'] <> count:
+		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
+			if current_sensor_data[sensor_id+packettype]['counter'] <> count:
 				data_action += ' counter='+str(count)
-			if current_sensor_data[sensor_id]['channel1'] <> channel1:
+			if current_sensor_data[sensor_id+packettype]['channel1'] <> channel1:
 				data_action += ' channel1='+str(channel1)
-			if current_sensor_data[sensor_id]['channel2'] <> channel2:
+			if current_sensor_data[sensor_id+packettype]['channel2'] <> channel2:
 				data_action += ' channel2='+str(channel2)
-			if current_sensor_data[sensor_id]['channel3'] <> channel3:
+			if current_sensor_data[sensor_id+packettype]['channel3'] <> channel3:
 				data_action += ' channel3='+str(channel3)
-			if current_sensor_data[sensor_id]['power1'] <> power1:
+			if current_sensor_data[sensor_id+packettype]['power1'] <> power1:
 				data_action += ' power1='+str(power1)
-			if current_sensor_data[sensor_id]['power2'] <> power2:
+			if current_sensor_data[sensor_id+packettype]['power2'] <> power2:
 				data_action += ' power2='+str(power2)
-			if current_sensor_data[sensor_id]['power3'] <> power3:
+			if current_sensor_data[sensor_id+packettype]['power3'] <> power3:
 				data_action += ' power3='+str(power3)
-			if current_sensor_data[sensor_id]['total'] <> total and total <> 0:
+			if current_sensor_data[sensor_id+packettype]['total'] <> total and total <> 0:
 				data_action += ' total='+str(total)
-			if current_sensor_data[sensor_id]['totalW'] <> totalW and totalW <> 0:
+			if current_sensor_data[sensor_id+packettype]['totalW'] <> totalW and totalW <> 0:
 				data_action += ' totalW='+str(totalW)
 		else:
 			data_action += ' counter='+str(count)
@@ -2126,16 +2116,16 @@ def decodePacket(message):
 
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['battery'] <> battery:
+			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
+			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -2179,13 +2169,13 @@ def decodePacket(message):
 		data_action += ' frequency='+str(frequency)
 		
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2244,13 +2234,13 @@ def decodePacket(message):
 			data_action += ' message='+str(sensor_message)
 
 		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id]['signal'] <> signal:
+			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id] = {'signal' : signal}
+			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2288,7 +2278,7 @@ def decodePacket(message):
 	
 	# ---------------------------------------
 	# Not decoded message
-	# ---------------------------------------	
+	# ---------------------------------------
 	
 	# The packet is not decoded, then print it on the screen
 	if decoded == False:
@@ -2310,8 +2300,6 @@ def decodePacket(message):
 				pass
 	else:
 		logger.debug("Decode packetType result : "+decode_string)
-		if cmdarg.printout_complete:
-			print decode_string
 		if config.log_msg == True:
 			try:
 				data = str(ByteToHex(message))
@@ -2350,32 +2338,20 @@ def read_socket():
 				logger.debug("SerialPort flush output")
 				serial_param.port.flushInput()
 				logger.debug("SerialPort flush input")
-			
-				timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
-					
-				if cmdarg.printout_complete == True:
-					print "------------------------------------------------"
-					print "Incoming message from socket"
-					print "Send\t\t\t= " + ByteToHex( message.decode('hex') )
-					print "Date/Time\t\t= " + timestamp
-					print "Packet Length\t\t= " + ByteToHex( message.decode('hex')[0] )
 
-					if config.serial_active:
-						logger.debug("Write message to serial port")
-						serial_param.port.write( message.decode('hex') )
-						logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
+				if config.serial_active:
+					logger.debug("Write message to serial port")
+					serial_param.port.write( message.decode('hex') )
+					logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
 
-					try:
-						logger.debug("Decode message")
-						decodePacket( message.decode('hex') )
-					except Exception, e:
-						logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
+				try:
+					logger.debug("Decode message")
+					decodePacket( message.decode('hex') )
+				except Exception, e:
+					logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
 			
 		else:
 			logger.error("Invalid message from socket. Line: " + _line())
-			if cmdarg.printout_complete == True:
-				print "------------------------------------------------"
-				print "Invalid message from socket"
 
 # ----------------------------------------------------------------------------
 
@@ -2425,8 +2401,6 @@ def test_rfx( message ):
 		logger.debug("Error: Packet length is not valid")
 		return False
 
-	logger.debug("Message OK")
-
 	return True
 			
 # ----------------------------------------------------------------------------
@@ -2434,19 +2408,11 @@ def test_rfx( message ):
 def send_rfx( message ):
 	"""
 	Decode and send raw message to RFX device
-	"""
-	timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-	
-	if cmdarg.printout_complete == True:
-		print "------------------------------------------------"
-		print "Send\t\t\t= " + ByteToHex( message )
-		print "Date/Time\t\t= " + timestamp
-		print "Packet Length\t\t= " + ByteToHex( message[0] )
-		
-		try:
-			decodePacket( message )
-		except Exception,e :
-			print("Error: unrecognizable packet : "+str(e))
+	"""		
+	try:
+		decodePacket( message )
+	except Exception,e :
+		print("Error: unrecognizable packet : "+str(e))
 	
 	serial_param.port.write( message )
 	time.sleep(1)
@@ -2481,16 +2447,8 @@ def read_rfx():
 			if ByteToHex(message[0]) <> "00":
 			
 				# Verify length
-				logger.debug("Verify length")
 				if (len(message) - 1) == ord(message[0]):
-					logger.debug("Length OK")
-					if cmdarg.printout_complete == True:
-						print("------------------------------------------------")
-						print("Received\t\t= " + ByteToHex( message ))
-						print("Date/Time\t\t= " + timestamp)
-						print("Packet Length\t\t= " + ByteToHex( message[0] ))
 					
-					logger.debug('Decode packet')
 					try:
 						decodePacket( message )
 					except Exception, e:
@@ -2503,10 +2461,6 @@ def read_rfx():
 				
 				else:
 					logger.error("Error: Incoming packet not valid length. Line: "  + _line())
-					if cmdarg.printout_complete == True:
-						print("------------------------------------------------")
-						print("Received\t\t= " + ByteToHex( message ))
-						print("Incoming packet not valid, waiting for next...")
 				
 	except OSError, e:
 		logger.error("Error in message: " + str(ByteToHex(message)) + " Line: " + _line())
@@ -2598,14 +2552,6 @@ def option_simulate(indata):
 		logger.error("Error: the input data is not valid. Line: " + _line())
 		print "Error: the input data is not valid"
 		sys.exit(1)
-	
-	timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
-
-	# Printout
-	if cmdarg.printout_complete:
-		print "------------------------------------------------"
-		print "Received\t\t= " + indata
-		print "Date/Time\t\t= " + timestamp
 	
 	# Verify that the incoming value is hex
 	try:
@@ -2796,16 +2742,10 @@ def option_send():
 	serial_param.port.flushInput()
 
 	if cmdarg.rawcmd:
-		timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
-		if cmdarg.printout_complete == True:
-			print "------------------------------------------------"
-			print "Send\t\t\t= " + ByteToHex( cmdarg.rawcmd.decode('hex') )
-			print "Date/Time\t\t= " + timestamp
-			print "Packet Length\t\t= " + ByteToHex( cmdarg.rawcmd.decode('hex')[0] )
-			try:
-				decodePacket( cmdarg.rawcmd.decode('hex') )
-			except Exception, e:
-				print "Error: unrecognizable packet : "+str(e)
+		try:
+			decodePacket( cmdarg.rawcmd.decode('hex') )
+		except Exception, e:
+			print "Error: unrecognizable packet : "+str(e)
 
 		logger.debug("Send message")
 		serial_param.port.write( cmdarg.rawcmd.decode('hex') )
@@ -3098,15 +3038,6 @@ def main():
 	read_configfile()
 
 	# ----------------------------------------------------------
-	# VERBOSE OUTPUT
-	if options.verbose:
-		logger.debug("Verbose printout " + _line())
-		cmdarg.printout_complete = True
-		print "RFXCMD Version " + __version__
-	else:
-		cmdarg.printout_complete = False
-
-	# ----------------------------------------------------------
 	
 	
 	# ----------------------------------------------------------
@@ -3165,9 +3096,6 @@ def main():
 				logger.error("Line: " + _line())
 				logger.error("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
 				raise SystemExit("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
-
-			logger.debug("Deactivate screen printouts")
-			cmdarg.printout_complete = False
 
 			logger.debug("Start daemon")
 			daemonize()
