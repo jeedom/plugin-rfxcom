@@ -1797,11 +1797,11 @@ def decodePacket(message):
 				data_action += ' direction='+str(direction)
 			if current_sensor_data[sensor_id]['windgust'] <> windgust:
 				data_action += ' windgust='+str(windgust)
-			if current_sensor_data[sensor_id]['average'] <> av_speed and subtype == '05':
+			if  subtype == '05' and current_sensor_data[sensor_id]['average'] <> av_speed:
 				data_action += ' average='+str(av_speed)
-			if current_sensor_data[sensor_id]['temperature'] <> temperature and subtype == '05':
+			if subtype == '05' and  current_sensor_data[sensor_id]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if current_sensor_data[sensor_id]['windchill'] <> windchill and subtype == '05':
+			if subtype == '05' and  current_sensor_data[sensor_id]['windchill'] <> windchill:
 				data_action += ' windchill='+str(windchill)
 		else:
 			data_action += ' direction='+str(direction)
@@ -2368,7 +2368,7 @@ def read_socket():
 					try:
 						logger.debug("Decode message")
 						decodePacket( message.decode('hex') )
-					except KeyError, e:
+					except Exception, e:
 						logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
 			
 		else:
@@ -2445,7 +2445,7 @@ def send_rfx( message ):
 		
 		try:
 			decodePacket( message )
-		except KeyError,e :
+		except Exception,e :
 			print("Error: unrecognizable packet : "+str(e))
 	
 	serial_param.port.write( message )
@@ -2493,7 +2493,7 @@ def read_rfx():
 					logger.debug('Decode packet')
 					try:
 						decodePacket( message )
-					except KeyError, e:
+					except Exception, e:
 						logger.error("Error: unrecognizable packet (" + ByteToHex(message) + ") Line: " + _line()+' : '+str(e))
 					
 					rawcmd = ByteToHex ( message )
@@ -2804,7 +2804,7 @@ def option_send():
 			print "Packet Length\t\t= " + ByteToHex( cmdarg.rawcmd.decode('hex')[0] )
 			try:
 				decodePacket( cmdarg.rawcmd.decode('hex') )
-			except KeyError, e:
+			except Exception, e:
 				print "Error: unrecognizable packet : "+str(e)
 
 		logger.debug("Send message")
