@@ -57,7 +57,7 @@ foreach ($deamonRunningSlave as $name => $status) {
 	echo '</div>';
 }
 ?>
-  </fieldset>
+</fieldset>
 </form>
 <form class="form-horizontal">
     <fieldset>
@@ -89,11 +89,19 @@ foreach (ls('/dev/', 'tty*') as $value) {
 	echo '<option value="/dev/' . $value . '">/dev/' . $value . '</option>';
 }
 ?>
-               </select>
-           </div>
-       </div>
-
-       <div class="form-group">
+             </select>
+         </div>
+     </div>
+     <div class="form-group">
+         <label class="col-lg-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système}}</label>
+         <div class="col-lg-1">
+            <input type="checkbox" class="configKey" data-l1key="enableLogging" />
+        </div>
+        <div class="col-lg-7">
+            <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> {{Voir les messages}}</a>
+        </div>
+    </div>
+    <div class="form-group">
         <label class="col-sm-4 control-label">{{Vitesse du port}}</label>
         <div class="col-sm-2">
             <select class="configKey form-control" data-l1key="serial_rate" >
@@ -155,13 +163,28 @@ foreach ($jeeNetwork->sendRawRequest('jeedom::getUsbMapping') as $name => $value
 			echo '<option value="' . $name . '">' . $name . ' (' . $value . ')</option>';
 		}
 		?>
-                     </select>
-                 </div>
-             </div>
-             <div class="form-group expertModeVisible">
+                       </select>
+                   </div>
+               </div>
+               <div class="form-group">
+                 <label class="col-lg-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système}}</label>
+                 <div class="col-lg-1">
+                    <input type="checkbox" class="slaveConfigKey" data-l1key="enableLogging" />
+                </div>
+                <div class="col-lg-7">
+                    <a class="btn btn-default bt_logRfxMessage"><i class="fa fa-file-o"></i> {{Voir les messages}}</a>
+                </div>
+            </div>
+            <div class="form-group expertModeVisible">
                 <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)}}</label>
                 <div class="col-lg-2">
                     <input class="slaveConfigKey form-control" data-l1key="socketport" value='55000' />
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-4 control-label">{{Protocoles}}</label>
+                <div class="col-sm-2">
+                    <a class="btn btn-default bt_manageRfxComProtocole"><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXCOM}}</a>
                 </div>
             </div>
             <div class="form-group">
@@ -226,7 +249,7 @@ foreach ($jeeNetwork->sendRawRequest('jeedom::getUsbMapping') as $name => $value
     });
     });
 
-$('.bt_stopRfxcomDeamon').on('click', function () {
+    $('.bt_stopRfxcomDeamon').on('click', function () {
         $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -249,18 +272,31 @@ $('.bt_stopRfxcomDeamon').on('click', function () {
     });
     });
 
-$('.bt_launchRfxcomInDebug').on('click', function () {
-    var slave_id = $(this).closest('.slaveConfig').attr('data-slave_id');
-    bootbox.confirm('{{Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas de le relancer en mode normale une fois terminé}}', function (result) {
-        if (result) {
-            $('#md_modal').dialog({title: "{{Rfxcom en mode debug}}"});
-            $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug&slave_id='+slave_id).dialog('open');
-        }
+    $('.bt_launchRfxcomInDebug').on('click', function () {
+        var slave_id = $(this).closest('.slaveConfig').attr('data-slave_id');
+        bootbox.confirm('{{Etes-vous sur de vouloir lancer le démon en mode debug ? N\'oubliez pas de le relancer en mode normale une fois terminé}}', function (result) {
+            if (result) {
+                $('#md_modal').dialog({title: "{{Rfxcom en mode debug}}"});
+                $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug&slave_id='+slave_id).dialog('open');
+            }
+        });
     });
-});
 
 
-$('#bt_restartRfxcomDeamon').on('click', function () {
+    $('.bt_logRfxMessage').on('click', function () {
+       var slave_id = $(this).closest('.slaveConfig').attr('data-slave_id');
+       $('#md_modal').dialog({title: "{{Log des messages rfxcom}}"});
+       $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log&slave_id='+slave_id).dialog('open');
+   });
+
+    $('.bt_manageRfxComProtocole').on('click', function () {
+     var slave_id = $(this).closest('.slaveConfig').attr('data-slave_id');
+     $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
+     $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole&slave_id='+slave_id).dialog('open');
+ });
+
+
+    $('#bt_restartRfxcomDeamon').on('click', function () {
         $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -282,7 +318,7 @@ $('#bt_restartRfxcomDeamon').on('click', function () {
     });
     });
 
-$('#bt_stopRfxcomDeamon').on('click', function () {
+    $('#bt_stopRfxcomDeamon').on('click', function () {
         $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -304,26 +340,26 @@ $('#bt_stopRfxcomDeamon').on('click', function () {
     });
     });
 
-$('#bt_manageRfxComProtocole').on('click', function () {
-    $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
-    $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
-});
-
-$('#bt_logRfxMessage').on('click', function () {
-    $('#md_modal').dialog({title: "{{Log des messages rfxcom}}"});
-    $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
-});
-
-$('#bt_launchRfxcomInDebug').on('click', function () {
-    bootbox.confirm('{{Etes-vous sûr de vouloir lancer le démon en mode debug ? N\'oubliez pas d\'arrêter/redémarrer le démon une fois terminé}}', function (result) {
-        if (result) {
-            $('#md_modal').dialog({title: "{{RFXCOM en mode debug}}"});
-            $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug').dialog('open');
-        }
+    $('#bt_manageRfxComProtocole').on('click', function () {
+        $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
+        $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
     });
-});
 
-function rfxcom_postSaveConfiguration(){
+    $('#bt_logRfxMessage').on('click', function () {
+        $('#md_modal').dialog({title: "{{Log des messages rfxcom}}"});
+        $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.log').dialog('open');
+    });
+
+    $('#bt_launchRfxcomInDebug').on('click', function () {
+        bootbox.confirm('{{Etes-vous sûr de vouloir lancer le démon en mode debug ? N\'oubliez pas d\'arrêter/redémarrer le démon une fois terminé}}', function (result) {
+            if (result) {
+                $('#md_modal').dialog({title: "{{RFXCOM en mode debug}}"});
+                $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=show.debug').dialog('open');
+            }
+        });
+    });
+
+    function rfxcom_postSaveConfiguration(){
              $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -345,7 +381,7 @@ function rfxcom_postSaveConfiguration(){
          }
 
 
-           function rfxcom_postSaveSlaveConfiguration(_slave_id){
+         function rfxcom_postSaveSlaveConfiguration(_slave_id){
              $.ajax({// fonction permettant de faire de l'ajax
             type: "POST", // methode de transmission des données au fichier php
             url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php

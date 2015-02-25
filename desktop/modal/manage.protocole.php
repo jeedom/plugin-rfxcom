@@ -15,11 +15,12 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 if (!isConnect('admin')) {
-    throw new Exception('401 Unauthorized');
+	throw new Exception('401 Unauthorized');
 }
 include_file('3rdparty', 'jquery.tablesorter/theme.bootstrap', 'css');
 include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.min', 'js');
 include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'js');
+sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 ?>
 <div id='div_rfxProtocoleAlert' style="display: none;"></div>
 <a class="btn btn-success btn-xs pull-right" id="bt_saveRfxProtocole"><i class="fa fa-check-circle"></i> Enregistrer</a><br/><br/>
@@ -160,30 +161,79 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
 
 <script>
     initTableSorter();
+    if(manageProtocol_slaveId != ''){
+        jeedom.jeeNetwork.loadConfig({
+            configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
+            plugin: 'rfxcom',
+            id: manageProtocol_slaveId,
+            error: function (error) {
+                $('#div_alert').showAlert({message: error.message, level: 'danger'});
+            },
+            success: function (data) {
+                $('#table_rfxcomProtocole').setValues(data, '.configKey');
+                modifyWithoutSave = false;
+            }
+        });
 
-    jeedom.config.load({
+
+        $("#bt_saveRfxProtocole").on('click', function (event) {
+            $.hideAlert();
+            jeedom.jeeNetwork.saveConfig({
+                configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
+                id: manageProtocol_slaveId,
+                plugin: 'rfxcom',
+                error: function (error) {
+                    $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
+                },
+                success: function () {
+                    $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
+ $.ajax({// fonction permettant de faire de l'ajax
+            type: "POST", // methode de transmission des données au fichier php
+            url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+            data: {
+                action: "restartSlaveDeamon",
+                id: manageProtocol_slaveId,
+            },
+            dataType: 'json',
+            error: function (request, status, error) {
+                handleAjaxError(request, status, error,$('#div_rfxProtocoleAlert'));
+            },
+            success: function (data) { // si l'appel a bien fonctionné
+            if (data.state != 'ok') {
+                $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
+                return;
+            }
+        }
+    });
+}
+});
+});
+
+
+}else{
+   jeedom.config.load({
+    configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
+    plugin: 'rfxcom',
+    error: function (error) {
+        $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
+    },
+    success: function (data) {
+        $('#table_rfxcomProtocole').setValues(data, '.configKey');
+        modifyWithoutSave = false;
+    }
+});
+
+
+   $("#bt_saveRfxProtocole").on('click', function (event) {
+    $.hideAlert();
+    jeedom.config.save({
         configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
         plugin: 'rfxcom',
         error: function (error) {
             $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
         },
-        success: function (data) {
-            $('#table_rfxcomProtocole').setValues(data, '.configKey');
-            modifyWithoutSave = false;
-        }
-    });
-
-
-    $("#bt_saveRfxProtocole").on('click', function (event) {
-        $.hideAlert();
-        jeedom.config.save({
-            configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-            plugin: 'rfxcom',
-            error: function (error) {
-                $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-            },
-            success: function () {
-                $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
+        success: function () {
+            $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
                 $.ajax({// fonction permettant de faire de l'ajax
                     type: "POST", // methode de transmission des données au fichier php
                     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
@@ -195,25 +245,17 @@ include_file('3rdparty', 'jquery.tablesorter/jquery.tablesorter.widgets.min', 'j
                         handleAjaxError(request, status, error,$('#div_rfxProtocoleAlert'));
                     },
                     success: function (data) { // si l'appel a bien fonctionné
-                        if (data.state != 'ok') {
-                            $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
-                            return;
-                        }
+                    if (data.state != 'ok') {
+                        $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
+                        return;
                     }
-                });
-                jeedom.config.load({
-                    configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-                    plugin: 'rfxcom',
-                    error: function (error) {
-                        $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-                    },
-                    success: function (data) {
-                        $('#table_rfxcomProtocole').setValues(data, '.configKey');
-                        modifyWithoutSave = false;
-                    }
-                });
+                }
+            });
             }
         });
-    });
+});
+}
+
+
 </script>
 
