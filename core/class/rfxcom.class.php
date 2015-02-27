@@ -402,7 +402,7 @@ class rfxcom extends eqLogic {
 		foreach ($device['commands'] as $command) {
 			$cmd = null;
 			foreach ($this->getCmd() as $liste_cmd) {
-				if ($liste_cmd->getLogicalId() == $command['logicalId']) {
+				if (isset($command['logicalId']) && $liste_cmd->getLogicalId() == $command['logicalId']) {
 					$cmd = $liste_cmd;
 					break;
 				}
