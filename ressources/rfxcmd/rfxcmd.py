@@ -927,17 +927,19 @@ def decodePacket(message):
 		data_action += ' command='+str(command)
 		data_action += ' channel='+str(channel)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		key = sensor_id+packettype
+
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 			
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -965,14 +967,16 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		data_action += ' pulse='+str(pulse)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		key = sensor_id+packettype
+
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1048,9 +1052,10 @@ def decodePacket(message):
 		action += ' id='+str(sensor_id)
 		data_action += ' unitcode='+str(unitcode)
 		data_action += ' command='+str(command)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
@@ -1059,7 +1064,7 @@ def decodePacket(message):
 			data_action += ' level='+str(level)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -1097,14 +1102,15 @@ def decodePacket(message):
 		data_action += ' groupcode='+str(groupcode)
 		data_action += ' unitcode='+str(unitcode)
 		data_action += ' command='+str(command)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			
-		current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+		current_sensor_data[key] = {'signal' : signal}
 		command = Command(action+data_action)
 		command.run(timeout=config.trigger_timeout)
 
@@ -1133,15 +1139,16 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 		data_action += ' command='+str(command)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1167,15 +1174,16 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 		data_action += ' unitcode='+str(unitcode)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1261,18 +1269,19 @@ def decodePacket(message):
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 		data_action += ' status='+str(status)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1337,14 +1346,16 @@ def decodePacket(message):
 		else :
 			data_action += ' command='+str(command)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		key = sensor_id+packettype
+
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1385,15 +1396,16 @@ def decodePacket(message):
 		data_action += ' temperatureset='+str(temperatureset)
 		data_action += ' status='+str(status)
 		data_action += ' mode='+str(mode)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1436,15 +1448,16 @@ def decodePacket(message):
 		# TRIGGER
 		data_action += ' unitcode='+str(unitcode)
 		data_action += ' command='+str(command)
+		key = sensor_id+packettype
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1473,25 +1486,26 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 		else:
 			data_action += ' temperature='+str(temperature)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1522,24 +1536,25 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
 			data_action += ' humidity='+str(humidity)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1571,27 +1586,28 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
+			if current_sensor_data[key]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
 			data_action += ' temperature='+str(temperature)
 			data_action += ' humidity='+str(humidity)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1640,31 +1656,32 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if current_sensor_data[sensor_id+packettype]['humidity'] <> humidity:
+			if current_sensor_data[key]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
-			if current_sensor_data[sensor_id+packettype]['barometric'] <> barometric:
+			if current_sensor_data[key]['barometric'] <> barometric:
 				data_action += ' barometric='+str(barometric)
 		else:
 			data_action += ' temperature='+str(temperature)
 			data_action += ' humidity='+str(humidity)
 			data_action += ' barometric='+str(barometric)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		 
@@ -1714,26 +1731,27 @@ def decodePacket(message):
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['rainrate'] <> rainrate:
+		key = sensor_id+packettype
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['rainrate'] <> rainrate:
 				data_action += ' rainrate='+str(rainrate)
-			if current_sensor_data[sensor_id+packettype]['raintotal'] <> raintotal:
+			if current_sensor_data[key]['raintotal'] <> raintotal:
 				data_action += ' raintotal='+str(raintotal)
 		else:
 			data_action += ' rainrate='+str(rainrate)
 			data_action += ' raintotal='+str(raintotal)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1782,16 +1800,17 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['direction'] <> direction:
+		key = sensor_id+packettype
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['direction'] <> direction:
 				data_action += ' direction='+str(direction)
-			if current_sensor_data[sensor_id+packettype]['windgust'] <> windgust:
+			if current_sensor_data[key]['windgust'] <> windgust:
 				data_action += ' windgust='+str(windgust)
-			if  subtype == '05' and current_sensor_data[sensor_id+packettype]['average'] <> av_speed:
+			if  subtype == '05' and current_sensor_data[key]['average'] <> av_speed:
 				data_action += ' average='+str(av_speed)
-			if subtype == '05' and  current_sensor_data[sensor_id+packettype]['temperature'] <> temperature:
+			if subtype == '05' and  current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if subtype == '05' and  current_sensor_data[sensor_id+packettype]['windchill'] <> windchill:
+			if subtype == '05' and  current_sensor_data[key]['windchill'] <> windchill:
 				data_action += ' windchill='+str(windchill)
 		else:
 			data_action += ' direction='+str(direction)
@@ -1802,17 +1821,17 @@ def decodePacket(message):
 				data_action += ' temperature='+str(temperature)
 				data_action += ' windchill='+str(windchill)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 		
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1846,27 +1865,28 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['uv'] <> uv:
+		key = sensor_id+packettype
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
-			if current_sensor_data[sensor_id+packettype]['temperature'] <> temperature and subtype == '03':
+			if current_sensor_data[key]['temperature'] <> temperature and subtype == '03':
 				data_action += ' temperature='+str(temperature)
 		else:
 			data_action += ' uv='+str(uv)
 			if subtype == '03':
 				data_action += ' temperature='+str(temperature)
 		
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 		
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -1910,17 +1930,18 @@ def decodePacket(message):
 		data_action += ' time='+str(time_string)
 		data_action += ' dow='+str(date_dow)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		key = sensor_id+packettype
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1955,17 +1976,18 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['counter'] <> count:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['counter'] <> count:
 				data_action += ' counter='+str(count)
-			if current_sensor_data[sensor_id+packettype]['channel1'] <> channel1:
+			if current_sensor_data[key]['channel1'] <> channel1:
 				data_action += ' channel1='+str(channel1)
-			if current_sensor_data[sensor_id+packettype]['channel2'] <> channel2:
+			if current_sensor_data[key]['channel2'] <> channel2:
 				data_action += ' channel2='+str(channel2)
-			if current_sensor_data[sensor_id+packettype]['channel3'] <> channel3:
+			if current_sensor_data[key]['channel3'] <> channel3:
 				data_action += ' channel3='+str(channel3)
-			if current_sensor_data[sensor_id+packettype]['total'] <> total:
+			if current_sensor_data[key]['total'] <> total:
 				data_action += ' total='+str(total)
 		else:
 			data_action += ' counter='+str(count)
@@ -1974,17 +1996,17 @@ def decodePacket(message):
 			data_action += ' channel3='+str(channel3)
 			data_action += ' total='+str(total)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2017,31 +2039,32 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
+		key = sensor_id+packettype
 		
 
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['count'] <> count:
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['count'] <> count:
 				data_action += ' count='+str(count)
-			if current_sensor_data[sensor_id+packettype]['instant'] <> instant:
+			if current_sensor_data[key]['instant'] <> instant:
 				data_action += ' instant='+str(instant)
-			if current_sensor_data[sensor_id+packettype]['total'] <> usage:
+			if current_sensor_data[key]['total'] <> usage:
 				data_action += ' total='+str(usage)
 		else:
 			data_action += ' count='+str(count)
 			data_action += ' instant='+str(instant)
 			data_action += ' total='+str(usage)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)		
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2082,24 +2105,25 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
-		if not config.process_repeat_message and sensor_id in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[sensor_id+packettype]['updateTime']):
-			if current_sensor_data[sensor_id+packettype]['counter'] <> count:
+		key = sensor_id+packettype
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+			if current_sensor_data[key]['counter'] <> count:
 				data_action += ' counter='+str(count)
-			if current_sensor_data[sensor_id+packettype]['channel1'] <> channel1:
+			if current_sensor_data[key]['channel1'] <> channel1:
 				data_action += ' channel1='+str(channel1)
-			if current_sensor_data[sensor_id+packettype]['channel2'] <> channel2:
+			if current_sensor_data[key]['channel2'] <> channel2:
 				data_action += ' channel2='+str(channel2)
-			if current_sensor_data[sensor_id+packettype]['channel3'] <> channel3:
+			if current_sensor_data[key]['channel3'] <> channel3:
 				data_action += ' channel3='+str(channel3)
-			if current_sensor_data[sensor_id+packettype]['power1'] <> power1:
+			if current_sensor_data[key]['power1'] <> power1:
 				data_action += ' power1='+str(power1)
-			if current_sensor_data[sensor_id+packettype]['power2'] <> power2:
+			if current_sensor_data[key]['power2'] <> power2:
 				data_action += ' power2='+str(power2)
-			if current_sensor_data[sensor_id+packettype]['power3'] <> power3:
+			if current_sensor_data[key]['power3'] <> power3:
 				data_action += ' power3='+str(power3)
-			if current_sensor_data[sensor_id+packettype]['total'] <> total and total <> 0:
+			if current_sensor_data[key]['total'] <> total and total <> 0:
 				data_action += ' total='+str(total)
-			if current_sensor_data[sensor_id+packettype]['totalW'] <> totalW and totalW <> 0:
+			if current_sensor_data[key]['totalW'] <> totalW and totalW <> 0:
 				data_action += ' totalW='+str(totalW)
 		else:
 			data_action += ' counter='+str(count)
@@ -2114,18 +2138,17 @@ def decodePacket(message):
 			if totalW <> 0:
 				data_action += ' totalW='+str(totalW)
 
-
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['battery'] <> battery:
+		if key in current_sensor_data:
+			if current_sensor_data[key]['battery'] <> battery:
 				data_action += ' battery='+str(battery)
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -2168,14 +2191,15 @@ def decodePacket(message):
 		data_action += ' powerfactor='+str(powerfactor)
 		data_action += ' frequency='+str(frequency)
 		
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		key = sensor_id+packettype
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2233,14 +2257,15 @@ def decodePacket(message):
 		if subtype == '03':
 			data_action += ' message='+str(sensor_message)
 
-		if sensor_id in current_sensor_data:
-			if current_sensor_data[sensor_id+packettype]['signal'] <> signal:
+		key = sensor_id+packettype
+		if key in current_sensor_data:
+			if current_sensor_data[key]['signal'] <> signal:
 				data_action += ' signal='+str(signal)
 		else :
 			data_action += ' signal='+str(signal)
 
 		if data_action <> "":
-			current_sensor_data[sensor_id+packettype] = {'signal' : signal}
+			current_sensor_data[key] = {'signal' : signal}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
