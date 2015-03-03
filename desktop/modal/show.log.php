@@ -25,8 +25,7 @@ sendVarToJs('showLog_slaveId', init('slave_id'));
 
 
 <script>
-   if(showLog_slaveId != ''){
-    getJeedomSlaveLog(1);
+ if(showLog_slaveId != ''){
     function getJeedomSlaveLog(_autoUpdate) {
         $.ajax({
             type: 'POST',
@@ -67,8 +66,9 @@ sendVarToJs('showLog_slaveId', init('slave_id'));
             }
         });
 }
+getJeedomSlaveLog(1);
 }else{
-    getRfxLog(1);
+
     function getRfxLog(_autoUpdate) {
         $.ajax({
             type: 'POST',
@@ -108,5 +108,6 @@ sendVarToJs('showLog_slaveId', init('slave_id'));
             }
         });
 }
+getRfxLog(1);
 }
 </script>
