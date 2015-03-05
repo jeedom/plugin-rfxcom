@@ -1574,6 +1574,8 @@ def decodePacket(message):
 		humidity_status = rfx.rfx_subtype_52_humstatus[ByteToHex(message[9])]
 		signal = rfxdecode.decodeSignal(message[10])
 		battery = rfxdecode.decodeBattery(message[10])
+
+
 		
 		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_52[subtype]
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
