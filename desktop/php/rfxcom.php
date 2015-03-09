@@ -224,6 +224,7 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
     <label class="col-sm-3 control-label">{{Cible}}</label>
     <div class="col-sm-7">
      <select id="sel_eqLogicToId" class="form-control">
+     <option value="">{{Aucune}}</option>
          <?php
 foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 	echo '<option value="' . $eqLogic->getId() . '">' . $eqLogic->getHumanName() . '</option>';

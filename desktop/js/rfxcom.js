@@ -53,6 +53,8 @@
  $('#bt_changeBatteryTo').on('click',function(){
     $('#span_eqLogicFromId').value($('.eqLogicAttr[data-l1key=id]').value());
     $('#span_eqLogicFromName').value($('.eqLogicAttr[data-l1key=name]').value());
+    $('#sel_eqLogicToId option').show();
+    $('#sel_eqLogicToId option[value='+$('.eqLogicAttr[data-l1key=id]').value()+']').hide();
     $("#md_changeBattery").dialog('open');
 });
  

@@ -97,6 +97,9 @@ try {
 	}
 
 	if (init('action') == 'changeBattery') {
+		if (init('from') == init('to')) {
+			throw new Exception(__('La source ne peut etre la cible', __FILE__));
+		}
 		$from = rfxcom::byId(init('from'));
 		if (!is_object($from)) {
 			throw new Exception(__('Equipement source non trouvé', __FILE__));
