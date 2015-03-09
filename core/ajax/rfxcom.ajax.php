@@ -96,6 +96,21 @@ try {
 		ajax::success();
 	}
 
+	if (init('action') == 'changeBattery') {
+		$from = rfxcom::byId(init('from'));
+		if (!is_object($from)) {
+			throw new Exception(__('Equipement source non trouvé', __FILE__));
+		}
+		$to = rfxcom::byId(init('to'));
+		if (!is_object($to)) {
+			throw new Exception(__('Equipement cible non trouvé', __FILE__));
+		}
+		$to->setLogicalId($from->getLogicalId());
+		$to->save();
+		$from->remove();
+		ajax::success();
+	}
+
 	throw new Exception('Aucune méthode correspondante');
 	/*     * *********Catch exeption*************** */
 } catch (Exception $e) {

@@ -16,16 +16,16 @@
  */
 
 
-$('#bt_stopRFXcomDemon').on('click', function () {
+ $('#bt_stopRFXcomDemon').on('click', function () {
     stopRFXcomDeamon();
 });
 
-$('body').delegate('#bt_getFromMarket', 'click', function () {
+ $('body').delegate('#bt_getFromMarket', 'click', function () {
     $('#md_modal').dialog({title: "{{Partager sur le market}}"});
     $('#md_modal').load('index.php?v=d&modal=market.list&type=rfxcom').dialog('open');
 });
 
-$('body').delegate('#bt_shareOnMarket', 'click', function () {
+ $('body').delegate('#bt_shareOnMarket', 'click', function () {
     var logicalId = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').value();
     if (logicalId == '') {
         $('#div_alert').showAlert({message: '{{Vous devez d\'abord sélectionner une configuration à partager}}', level: 'danger'});
@@ -34,6 +34,62 @@ $('body').delegate('#bt_shareOnMarket', 'click', function () {
     $('#md_modal').dialog({title: "{{Partager sur le market}}"});
 
     $('#md_modal').load('index.php?v=d&modal=market.send&type=rfxcom&logicalId=' + encodeURI(logicalId.split("::")[0]) + '&name=' + encodeURI($('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').text())).dialog('open');
+});
+
+ $("#md_changeBattery").dialog({
+    autoOpen: false,
+    modal: true,
+    height: 400,
+    width: 600,
+    position: {my: 'center', at: 'center', of: window},
+    open: function () {
+        $("body").css({overflow: 'hidden'});
+    },
+    beforeClose: function (event, ui) {
+        $("body").css({overflow: 'inherit'});
+    }
+});
+
+ $('#bt_changeBatteryTo').on('click',function(){
+    $('#span_eqLogicFromId').value($('.eqLogicAttr[data-l1key=id]').value());
+    $('#span_eqLogicFromName').value($('.eqLogicAttr[data-l1key=name]').value());
+    $("#md_changeBattery").dialog('open');
+});
+ 
+ $('#bt_cancelChangeBattery').on('click',function(){
+    $("#md_changeBattery").dialog('close');
+});
+
+ $('#bt_valideChangeBattery').on('click',function(){
+    $("#md_changeBattery").dialog('close');
+ $.ajax({// fonction permettant de faire de l'ajax
+        type: "POST", // methode de transmission des données au fichier php
+        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+        data: {
+            action: "changeBattery",
+            from: $('#span_eqLogicFromId').value(),
+            to:  $('#sel_eqLogicToId').value(),
+        },
+        dataType: 'json',
+        error: function (request, status, error) {
+            handleAjaxError(request, status, error);
+        },
+        success: function (data) { // si l'appel a bien fonctionné
+        if (data.state != 'ok') {
+            $('#div_alert').showAlert({message: data.result, level: 'danger'});
+            return;
+        }
+        var vars = getUrlVars();
+        var url = 'index.php?';
+        for (var i in vars) {
+            if (i != 'id' && i != 'saveSuccessFull' && i != 'removeSuccessFull') {
+                url += i + '=' + vars[i].replace('#', '') + '&';
+            }
+        }
+        url += 'id=' +  $('#sel_eqLogicToId').value();
+        window.location.href = url;
+    }
+});
 });
 
 $("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
@@ -50,13 +106,13 @@ function stopRFXcomDeamon() {
             handleAjaxError(request, status, error);
         },
         success: function (data) { // si l'appel a bien fonctionné
-            if (data.state != 'ok') {
-                $('#div_alert').showAlert({message: data.result, level: 'danger'});
-                return;
-            }
-            $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
+        if (data.state != 'ok') {
+            $('#div_alert').showAlert({message: data.result, level: 'danger'});
+            return;
         }
-    });
+        $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
+    }
+});
 }
 
 
