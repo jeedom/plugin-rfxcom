@@ -109,15 +109,9 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
 	$logicalId = $cmd->getLogicalId();
 	if (isset($_GET[$logicalId])) {
 		if ($logicalId == 'battery') {
-			if ($cmd->execCmd(null, 2) !== $cmd->formatValue($_GET[$logicalId] * 10)) {
-				$cmd->setCollectDate('');
-				$cmd->event($_GET[$logicalId] * 10);
-			}
+			$cmd->event($_GET[$logicalId] * 10);
 		} elseif ($logicalId == 'signal') {
-			if ($cmd->execCmd(null, 2) !== $cmd->formatValue($_GET[$logicalId])) {
-				$cmd->setCollectDate('');
-				$cmd->event($_GET[$logicalId]);
-			}
+			$cmd->event($_GET[$logicalId]);
 		} else {
 			$value = trim($_GET[$logicalId]);
 			if ($value == '$') {
