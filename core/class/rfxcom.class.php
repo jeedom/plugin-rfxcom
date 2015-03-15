@@ -50,7 +50,7 @@ class rfxcom extends eqLogic {
 			self::runDeamon();
 		}
 		foreach (self::byType('rfxcom') as $eqLogic) {
-			if ($eqLogic->getIsEnable() == 1 && $eqLogic->getConfiguration('noBatterieCheck') != 1) {
+			if ($eqLogic->getIsEnable() == 1 && $eqLogic->getConfiguration('noBatterieCheck', 0) != 1) {
 				$cmd = $eqLogic->getCmd(null, 'battery');
 				if (is_object($cmd)) {
 					$battery = $cmd->execCmd();
