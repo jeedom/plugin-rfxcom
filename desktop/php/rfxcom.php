@@ -143,7 +143,7 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
              <div class="form-group expertModeVisible">
                 <label class="col-sm-3 control-label">{{Délai constaté entre 2 messages}}</label>
                 <div class="col-sm-5">
-                    <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="time_between_message"></span> {{seconde(s)}}
+                    <span class="eqLogicAttr label label-primary tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre 2 messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> {{seconde(s)}}
                 </div>
             </div>
             <div class="form-group">
