@@ -60,6 +60,11 @@ $convert = array(
 	'disarm' => 0,
 );
 
+if (isset($_GET['time_between_message'])) {
+	$rfxcom->setConfiguration('time_between_message', $_GET['time_between_message']);
+	$rfxcom->save();
+}
+
 if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17 || $_GET['packettype'] == 19) {
 	$logicalId = (strpos($_GET['command'], 'Group') !== false) ? 'gr' : 'bt';
 	$logicalId .= (isset($_GET['unitcode'])) ? $_GET['unitcode'] : '1';
@@ -110,6 +115,9 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
 	if (isset($_GET[$logicalId])) {
 		if ($logicalId == 'battery') {
 			$cmd->event($_GET[$logicalId] * 10);
+			if ($rfxcom->getIsEnable() == 1 && $rfxcom->getConfiguration('noBatterieCheck', 0) != 1) {
+				$rfxcom->batteryStatus($_GET[$logicalId] * 10);
+			}
 		} elseif ($logicalId == 'signal') {
 			$cmd->event($_GET[$logicalId]);
 		} else {

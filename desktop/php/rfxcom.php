@@ -140,6 +140,12 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                     <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="createtime"></span>
                 </div>
             </div>
+             <div class="form-group expertModeVisible">
+                <label class="col-sm-3 control-label">{{Délai constaté entre 2 messages}}</label>
+                <div class="col-sm-5">
+                    <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="time_between_message"></span> {{seconde(s)}}
+                </div>
+            </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label">Equipement</label>
                 <div class="col-sm-6">
