@@ -96,16 +96,14 @@
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
     var logicalId = $(this).value();
-
     logicalId = logicalId.substr(0,logicalId.indexOf(":"));
     $('#bt_deviceDocumentation').hide();
-
     $('#img_device').attr('src', 'core/img/no_image.gif');
     $("<img>", {
         src: marketAddr + '/market/rfxcom/images/' + logicalId + '.jpg',
         error: function () {
             $("<img>", {
-                src: marketAddr + '/market/zwave/images/' + logicalId + '_icon.png',
+                src: marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.png',
                 error: function () {
                     $("<img>", {
                         src: marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.jpg',
