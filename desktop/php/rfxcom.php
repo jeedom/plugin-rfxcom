@@ -35,7 +35,7 @@ if (count($eqLogics) == 0) {
        <div class="eqLogicThumbnailContainer">
         <?php
 foreach ($eqLogics as $eqLogic) {
-		$device_id = substr($eqLogic->getConfiguration('device'), 0, 2);
+		$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
 		echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
 		echo "<center>";
 		$urlPath = config::byKey('market::address') . '/market/rfxcom/images/' . $device_id . '.jpg';
