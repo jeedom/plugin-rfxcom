@@ -4,6 +4,7 @@ if (!isConnect('admin')) {
 }
 sendVarToJS('eqType', 'rfxcom');
 $eqLogics = eqLogic::byType('rfxcom');
+sendVarToJS('marketAddr', config::byKey('market::address'));
 ?>
 
 <div class="row row-overflow">
@@ -119,6 +120,12 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                     <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>
                 </div>
             </div>
+            <div class="form-group expertModeVisible">
+                <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
+                <div class="col-sm-4">
+                    <input class="eqLogicAttr form-control" data-l1key="timeout" />
+                </div>
+            </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label">{{Commentaire}}</label>
                 <div class="col-sm-8">
@@ -140,7 +147,7 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                     <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="createtime"></span>
                 </div>
             </div>
-             <div class="form-group expertModeVisible">
+            <div class="form-group expertModeVisible">
                 <label class="col-sm-3 control-label">{{Délai constaté entre 2 messages}}</label>
                 <div class="col-sm-5">
                     <span class="eqLogicAttr label label-primary tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre 2 messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> {{seconde(s)}}
@@ -170,12 +177,9 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
                 <input id="bt_uploadConfEnocean" type="file" name="file" data-url="plugins/enocean/core/ajax/rfxcom.ajax.php?action=uploadConfRfxcom">
             </div>
         </div>
-        <div class="form-group expertModeVisible">
-            <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
-            <div class="col-sm-4">
-                <input class="eqLogicAttr form-control" data-l1key="timeout" />
-            </div>
-        </div>
+        <center>
+            <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"/>
+        </center>
     </fieldset>
 </form>
 </div>
@@ -214,31 +218,31 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
 </div>
 
 <div title="{{Changement de batterie}}" id="md_changeBattery">
-<div class="alert alert-danger">
-    {{Attention le changement de batterie va copier l'ID de votre equipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER</strong> votre équipement source}}
-</div>
-   <form class="form-horizontal">
-    <fieldset>
-      <div class="form-group">
-        <label class="col-sm-3 control-label">{{Source}}</label>
-        <div class="col-sm-3">
-        <span id="span_eqLogicFromName" class="label label-primary"></span>
-         <span id="span_eqLogicFromId" style="display : none;"></span>
-     </div>
- </div>
- <div class="form-group">
-    <label class="col-sm-3 control-label">{{Cible}}</label>
-    <div class="col-sm-7">
-     <select id="sel_eqLogicToId" class="form-control">
-     <option value="">{{Aucune}}</option>
-         <?php
+    <div class="alert alert-danger">
+        {{Attention le changement de batterie va copier l'ID de votre equipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER</strong> votre équipement source}}
+    </div>
+    <form class="form-horizontal">
+        <fieldset>
+          <div class="form-group">
+            <label class="col-sm-3 control-label">{{Source}}</label>
+            <div class="col-sm-3">
+                <span id="span_eqLogicFromName" class="label label-primary"></span>
+                <span id="span_eqLogicFromId" style="display : none;"></span>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">{{Cible}}</label>
+            <div class="col-sm-7">
+             <select id="sel_eqLogicToId" class="form-control">
+                 <option value="">{{Aucune}}</option>
+                 <?php
 foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 	echo '<option value="' . $eqLogic->getId() . '">' . $eqLogic->getHumanName() . '</option>';
 }
 ?>
-   </select>
-</div>
-</div>
+           </select>
+       </div>
+   </div>
 
 </fieldset>
 </form>

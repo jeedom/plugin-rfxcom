@@ -94,28 +94,54 @@
 });
 });
 
-$("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
+$('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
+    var logicalId = $(this).value();
 
-function stopRFXcomDeamon() {
-    $.ajax({// fonction permettant de faire de l'ajax
-        type: "POST", // methode de transmission des données au fichier php
-        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
-        data: {
-            action: "stopDeamon",
-        },
-        dataType: 'json',
-        error: function (request, status, error) {
-            handleAjaxError(request, status, error);
-        },
-        success: function (data) { // si l'appel a bien fonctionné
-        if (data.state != 'ok') {
-            $('#div_alert').showAlert({message: data.result, level: 'danger'});
-            return;
-        }
-        $('#div_alert').showAlert({message: 'Le démon a été correctement arrêté : il se relancera automatiquement dans 1 minute', level: 'success'});
-    }
-});
+    logicalId = logicalId.substr(0,logicalId.indexOf(":"));
+    $('#bt_deviceDocumentation').hide();
+
+    $('#img_device').attr('src', 'core/img/no_image.gif');
+    $("<img>", {
+        src: marketAddr + '/market/rfxcom/images/' + logicalId + '.jpg',
+        error: function () {
+            $("<img>", {
+                src: marketAddr + '/market/zwave/images/' + logicalId + '_icon.png',
+                error: function () {
+                    $("<img>", {
+                        src: marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.jpg',
+                        error: function () {
+
+                        },
+                        load: function () {
+                            $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.jpg');
+                            $('#img_device').lazyload({
+                                event: "sporty"
+                            });
+                            $('#img_device').trigger("sporty");
+                        }
+                    });
+                },
+                load: function () {
+                    $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.png');
+                    $('#img_device').lazyload({
+                        event: "sporty"
+                    });
+                    $('#img_device').trigger("sporty");
+                }
+            });
+},
+load: function () {
+    $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '.jpg');
+    $('#img_device').lazyload({
+        event: "sporty"
+    });
+    $('#img_device').trigger("sporty");
 }
+});
+});
+
+
+$("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
 
 
 function addCmdToTable(_cmd) {
