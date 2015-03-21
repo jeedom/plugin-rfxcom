@@ -383,6 +383,11 @@ def decodePacket(message):
 		logger.error("Packet has wrong length, discarding")
 		decoded = True
 		packettype = None
+
+	if packettype == '14' and len(message) <> 11:
+		logger.error("Packet has wrong length, discarding")
+		decoded = True
+		packettype = None
 	
 	if packettype == '15' and len(message) <> 12:
 		logger.error("Packet has wrong length, discarding")
@@ -1046,17 +1051,16 @@ def decodePacket(message):
 		decode_string +=("\nId\t\t\t= %s" % str(sensor_id))
 		
 		if subtype <> '03' and subtype <> '05':
-			decode_string += "Unitcode\t\t= Not used"
 			unitcode = 0
 		else:
-			decode_string += "Unitcode\t\t= " + str(unitcode)
+			decode_string += "\nUnitcode\t\t= " + str(unitcode)
 		
-		print "Command\t\t\t= " + command
+		decode_string += "\nCommand\t\t\t= " + command
 		
 		if subtype == '00':
-			decode_string += "Level\t\t\t= " + level
+			decode_string += "\nLevel\t\t\t= " + level
 		
-		decode_string += "Signal level\t\t= " + str(signal)
+		decode_string += "\nSignal level\t\t= " + str(signal)
 
 		# TRIGGER
 		action += ' id='+str(sensor_id)

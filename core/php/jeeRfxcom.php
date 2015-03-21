@@ -65,7 +65,7 @@ if (isset($_GET['time_between_message'])) {
 	$rfxcom->save();
 }
 
-if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17 || $_GET['packettype'] == 19) {
+if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'] == 14 || $_GET['packettype'] == 15 || $_GET['packettype'] == 16 || $_GET['packettype'] == 17 || $_GET['packettype'] == 19) {
 	$logicalId = (strpos($_GET['command'], 'Group') !== false) ? 'gr' : 'bt';
 	$logicalId .= (isset($_GET['unitcode'])) ? $_GET['unitcode'] : '1';
 	if ($_GET['command'] == 'Group') {

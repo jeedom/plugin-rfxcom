@@ -11,8 +11,6 @@
                     "subtype": "other",
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000000",
-                    "updateCmdId": "Etat",
-                    "updateCmdToValue": "1",
                     "display": {
                         "icon": "<i class=\"fa fa-arrow-up\"><\/i>"
                     }
@@ -23,8 +21,6 @@
                     "subtype": "other",
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000200",
-                    "updateCmdId": "Etat",
-                    "updateCmdToValue": "1",
                     "display": {
                         "icon": "<i class=\"fa fa-stop\"><\/i>"
                     }
@@ -35,8 +31,6 @@
                     "subtype": "other",
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000100",
-                    "updateCmdId": "Etat",
-                    "updateCmdToValue": "1",
                     "display": {
                         "icon": "<i class=\"fa fa-arrow-down\"><\/i>"
                     }

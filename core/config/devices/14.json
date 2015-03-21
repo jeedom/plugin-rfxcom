@@ -1,0 +1,22 @@
+{
+    "14": {
+        "name": "Otio (14)",
+        "subtype": {
+            "00": {
+                "name": "Défaut",
+                "commands": [
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            }
+        }
+    }
+}
