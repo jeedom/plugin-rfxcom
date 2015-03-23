@@ -96,6 +96,9 @@
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
     var logicalId = $(this).value();
+    if(logicalId == null || logicalId == undefined){
+        return;
+    }
     logicalId = logicalId.substr(0,logicalId.indexOf(":"));
     $('#bt_deviceDocumentation').hide();
     $('#img_device').attr('src', 'core/img/no_image.gif');
