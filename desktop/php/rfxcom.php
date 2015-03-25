@@ -141,18 +141,6 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
             <legend>Informations
                 <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Nouvelle batterie}}</a>
             </legend>
-            <div class="form-group expertModeVisible">
-                <label class="col-sm-3 control-label">{{Date de création}}</label>
-                <div class="col-sm-5">
-                    <span class="eqLogicAttr label label-primary" data-l1key="configuration" data-l2key="createtime"></span>
-                </div>
-            </div>
-            <div class="form-group expertModeVisible">
-                <label class="col-sm-3 control-label">{{Délai constaté entre 2 messages}}</label>
-                <div class="col-sm-5">
-                    <span class="eqLogicAttr label label-primary tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre 2 messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> {{seconde(s)}}
-                </div>
-            </div>
             <div class="form-group">
                 <label class="col-sm-3 control-label">Equipement</label>
                 <div class="col-sm-6">
@@ -173,14 +161,39 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
         </div>
         <div class="form-group expertModeVisible">
             <label class="col-sm-3 control-label">{{Envoyer une configuration}}</label>
-            <div class="col-sm-5">
+            <div class="col-sm-3">
                 <input id="bt_uploadConfEnocean" type="file" name="file" data-url="plugins/enocean/core/ajax/rfxcom.ajax.php?action=uploadConfRfxcom">
             </div>
+
         </div>
-        <center>
-            <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"/>
-        </center>
-    </fieldset>
+        <div class="form-group expertModeVisible">
+          <label class="col-sm-3 control-label">{{Création}}</label>
+          <div class="col-sm-3">
+            <span class="eqLogicAttr label label-default" data-l1key="configuration" data-l2key="createtime"></span>
+        </div>
+        <label class="col-sm-3 control-label">{{Communication}}</label>
+        <div class="col-sm-3">
+            <span class="eqLogicAttr label label-default" data-l1key="status" data-l2key="lastCommunication"></span>
+        </div>
+    </div>
+    <div class="form-group expertModeVisible">
+        <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
+        <div class="col-sm-1">
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre 2 messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> {{seconde(s)}}
+        </div>
+        <label class="col-sm-2 control-label">{{Batterie}}</label>
+        <div class="col-sm-2">
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="batteryStatus"></span> %
+        </div>
+        <label class="col-sm-2 control-label">{{Status}}</label>
+        <div class="col-sm-2">
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="state"></span>
+        </div>
+    </div>
+    <center>
+        <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"/>
+    </center>
+</fieldset>
 </form>
 </div>
 </div>
