@@ -367,6 +367,9 @@ class rfxcom extends eqLogic {
 		if (!is_array($device)) {
 			return true;
 		}
+		if (isset($device['id_size']) && is_numeric($device['id_size']) && strlen($this->getLogicalId()) > $device['id_size']) {
+			$this->setLogicalId(substr($this->getLogicalId(), 0, $device['id_size']));
+		}
 		if (!isset($device['subtype'][$subtype])) {
 			if (count($device['subtype']) != 1) {
 				return true;
@@ -380,6 +383,7 @@ class rfxcom extends eqLogic {
 				$this->setConfiguration($key, $value);
 			}
 		}
+
 		if (isset($device['category'])) {
 			foreach ($device['category'] as $key => $value) {
 				$this->setCategory($key, $value);

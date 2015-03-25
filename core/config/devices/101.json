@@ -1,6 +1,7 @@
 {
     "101": {
         "name": "RTS Store Somfy",
+        "id_size" : 6,
         "subtype": {
             "01": {
                 "name": "Défaut",
