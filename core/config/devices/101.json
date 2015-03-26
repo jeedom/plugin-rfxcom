@@ -1,6 +1,6 @@
 {
     "101": {
-        "name": "RTS Store Somfy",
+        "name": "Somfy RTS Moteur",
         "id_size" : 6,
         "subtype": {
             "01": {
@@ -20,40 +20,12 @@
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID#010100000000"
                     },
-                     {
-                        "name": "Monter 0.5s",
-                        "type": "action",
-                        "subtype": "other",
-                        "isVisible": 1,
-                        "logicalId": "0C1A0000#ID#010F00000000"
-                    },
-                     {
-                        "name": "Monter 2s",
-                        "type": "action",
-                        "subtype": "other",
-                        "isVisible": 1,
-                        "logicalId": "0C1A0000#ID#011100000000"
-                    },
                     {
                         "name": "Descendre",
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID#010300000000"
-                    },
-                     {
-                        "name": "Descendre 0.5s",
-                        "type": "action",
-                        "subtype": "other",
-                        "isVisible": 1,
-                        "logicalId": "0C1A0000#ID#011000000000"
-                    },
-                     {
-                        "name": "Descendre 2s",
-                        "type": "action",
-                        "subtype": "other",
-                        "isVisible": 1,
-                        "logicalId": "0C1A0000#ID#011200000000"
                     },
                     {
                         "name": "Stop",

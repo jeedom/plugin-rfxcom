@@ -1,0 +1,55 @@
+{
+    "112": {
+        "name": "Somfy RTS Venitian (EU)",
+        "id_size" : 6,
+        "subtype": {
+            "01": {
+                "name": "Défaut",
+                "commands": [
+                    {
+                        "name": "Programme",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0C1A0000#ID#010700000000"
+                    },
+                     {
+                        "name": "Angle +",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#010F00000000"
+                    },
+                     {
+                        "name": "Ouvrir",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#011100000000"
+                    },
+                     {
+                        "name": "Angle -",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#011000000000"
+                    },
+                     {
+                        "name": "Fermer",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#011200000000"
+                    },
+                    {
+                        "name": "Stop",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#010000000000"
+                    }
+                ]
+            }
+        }
+    }
+}

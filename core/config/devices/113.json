@@ -1,0 +1,55 @@
+{
+    "113": {
+        "name": "Somfy RTS Velux",
+        "id_size" : 6,
+        "subtype": {
+            "01": {
+                "name": "Défaut",
+                "commands": [
+                    {
+                        "name": "Programme",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "0C1A0000#ID#010700000000"
+                    },
+                    {
+                        "name": "Monter",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#010100000000"
+                    },
+                    {
+                        "name": "Descendre",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#010300000000"
+                    },
+                    {
+                        "name": "Stop",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#010000000000"
+                    },
+                    {
+                        "name": "Activer capteur de luminosité",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#011300000000"
+                    },
+                    {
+                        "name": "Désactiver capteur de luminosité",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "0C1A0000#ID#011400000000"
+                    }
+                ]
+            }
+        }
+    }
+}
