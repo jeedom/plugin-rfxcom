@@ -95,6 +95,11 @@
 });
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
+    var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
+    $('#div_instruction').empty();
+    if(instruction != '' && instruction != undefined){
+         $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
+    }
     var logicalId = $(this).value();
     if(logicalId == null || logicalId == undefined){
         return;

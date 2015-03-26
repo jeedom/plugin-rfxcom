@@ -148,8 +148,12 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                         <option value="">Aucun</option>
                         <?php
 foreach (rfxcom::devicesParameters() as $packettype => $info) {
+	$instruction = '';
+	if (isset($info['instruction'])) {
+		$instruction = $info['instruction'];
+	}
 	foreach ($info['subtype'] as $subtype => $subInfo) {
-		echo '<option value="' . $packettype . '::' . $subtype . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
+		echo '<option value="' . $packettype . '::' . $subtype . '" data-instruction="' . $instruction . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
 	}
 }
 ?>
@@ -164,28 +168,28 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
             <div class="col-sm-3">
                 <input id="bt_uploadConfEnocean" type="file" name="file" data-url="plugins/enocean/core/ajax/rfxcom.ajax.php?action=uploadConfRfxcom">
             </div>
-
         </div>
+        <div id="div_instruction"></div>
         <div class="form-group expertModeVisible">
           <label class="col-sm-3 control-label">{{Création}}</label>
           <div class="col-sm-3">
-            <span class="eqLogicAttr label label-default" data-l1key="configuration" data-l2key="createtime"></span>
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}"></span>
         </div>
         <label class="col-sm-3 control-label">{{Communication}}</label>
         <div class="col-sm-3">
-            <span class="eqLogicAttr label label-default" data-l1key="status" data-l2key="lastCommunication"></span>
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}"></span>
         </div>
     </div>
     <div class="form-group expertModeVisible">
         <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
         <div class="col-sm-1">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre 2 messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> {{seconde(s)}}
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
         </div>
         <label class="col-sm-2 control-label">{{Batterie}}</label>
         <div class="col-sm-2">
             <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="batteryStatus"></span> %
         </div>
-        <label class="col-sm-2 control-label">{{Status}}</label>
+        <label class="col-sm-2 control-label">{{Statut}}</label>
         <div class="col-sm-2">
             <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="state"></span>
         </div>
