@@ -139,7 +139,7 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
     <form class="form-horizontal">
         <fieldset>
             <legend>Informations
-                <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Nouvelle batterie}}</a>
+                <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {Récupérer ID (changement de pile)}}</a>
             </legend>
             <div class="form-group">
                 <label class="col-sm-3 control-label">Equipement</label>
@@ -181,9 +181,9 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
         </div>
     </div>
     <div class="form-group expertModeVisible">
-        <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
+        <label class="col-sm-3 control-label">{{Délai entre 2 messages (s)}}</label>
         <div class="col-sm-1">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span>
         </div>
         <label class="col-sm-2 control-label">{{Batterie}}</label>
         <div class="col-sm-2">
