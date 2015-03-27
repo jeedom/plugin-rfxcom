@@ -407,6 +407,9 @@ class rfxcom extends eqLogic {
 					$cmd->setEqLogic_id($this->getId());
 				} else {
 					$command['name'] = $cmd->getName();
+					if (isset($command['display'])) {
+						unset($command['display']);
+					}
 				}
 				utils::a2o($cmd, $command);
 				$cmd->save();
@@ -467,6 +470,7 @@ class rfxcomCmd extends cmd {
 		if ($this->getType() == 'action') {
 			$logicalId = $this->getEqlogic()->getLogicalId();
 			$value = trim(str_replace("#ID#", $logicalId, $this->getLogicalId()));
+			$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
 			switch ($this->getSubType()) {
 				case 'slider':
 					$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);

@@ -1230,7 +1230,7 @@ def decodePacket(message):
 			unitcode = ByteToHex(message[6])
 			unitcode_str = str(unitcode)
 		
-		command = ByteToHex(message[7])
+		command = ByteToHex(message[8])
 		
 		try:
 			command_str = rfx.rfx_subtype_1A_cmnd[command]
@@ -1246,7 +1246,6 @@ def decodePacket(message):
 		decode_string +="\nId1-3\t\t\t= %s" % str(sensor_id)
 		decode_string +="\nUnitcode\t\t= %s" % unitcode_str
 		decode_string +="\nCommand\t\t\t= %s" % command_str
-		decode_string +="\nSignal level\t\t= " + str(signal)
 		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
