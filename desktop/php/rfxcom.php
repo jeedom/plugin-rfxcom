@@ -181,15 +181,15 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
         </div>
     </div>
     <div class="form-group expertModeVisible">
-        <label class="col-sm-3 control-label">{{Délai entre 2 messages (s)}}</label>
-        <div class="col-sm-1">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span>
+        <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
+        <div class="col-sm-2">
+            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
         </div>
-        <label class="col-sm-2 control-label">{{Batterie}}</label>
+        <label class="col-sm-1 control-label">{{Batterie}}</label>
         <div class="col-sm-2">
             <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="batteryStatus"></span> %
         </div>
-        <label class="col-sm-2 control-label">{{Statut}}</label>
+        <label class="col-sm-1 control-label">{{Statut}}</label>
         <div class="col-sm-2">
             <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="state"></span>
         </div>

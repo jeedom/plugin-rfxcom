@@ -1,6 +1,7 @@
 {
     "110": {
         "name": "Prise OTIO",
+        "id_size" : 6,
         "subtype": {
             "01": {
                 "name": "Défaut",
@@ -10,10 +11,11 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 0,
-                        "logicalId": "0A14041D#ID#05010079",
+                        "logicalId": "0A14041D#ID##GROUP#010079",
                         "configuration" : {
                             "updateCmdId": "Etat",
-                            "updateCmdToValue": "1"
+                            "updateCmdToValue": "1",
+                            "group" : "01"
                         }                    
                     },
                     {
@@ -21,10 +23,11 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 1,
-                        "logicalId": "0A14041E#ID#05000079",
+                        "logicalId": "0A14041E#ID##GROUP#000079",
                         "configuration" : {
                             "updateCmdId": "Etat",
-                            "updateCmdToValue": "0"
+                            "updateCmdToValue": "0",
+                            "group" : "01"
                         }  
                     },
                     {
