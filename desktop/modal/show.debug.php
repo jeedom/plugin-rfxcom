@@ -22,14 +22,14 @@ sendVarToJs('debugMode_slaveId', init('slave_id'));
 echo '<div class="alert alert-warning">{{Attention le lancement en mode debug est très consommateur en ressources et en log, pensez bien à relancer le démon une fois l\'analyse terminée.}}</div>';
 ?>
 <div id='div_rfxcomShowDebug' style="display: none;"></div>
-<a class="btn btn-warning pull-right" data-state="1" id="in_rfxLogStopStart"><i class="fa fa-pause"></i> {{Pause}}</a>
+<a class="btn btn-warning pull-right" data-state="1" id="bt_rfxLogStopStart"><i class="fa fa-pause"></i> {{Pause}}</a>
 <input class="form-control pull-right" id="in_rfxLogSearch" style="width : 300px;" placeholder="{{Rechercher}}" />
 <br/><br/><br/>
 <pre id='pre_rfxlog' style='overflow: auto; height: 80%;with:90%;'></pre>
 
 
 <script>
-    $('#in_rfxLogStopStart').on('click',function(){
+    $('#bt_rfxLogStopStart').on('click',function(){
         if($(this).attr('data-state') == 1){
             $(this).attr('data-state',0);
             $(this).removeClass('btn-warning').addClass('btn-success');
@@ -44,7 +44,7 @@ echo '<div class="alert alert-warning">{{Attention le lancement en mode debug es
                 slaveId : debugMode_slaveId,
                 display : $('#pre_rfxlog'),
                 search : $('#in_rfxLogSearch'),
-                control : $('#in_rfxLogStopStart'),
+                control : $('#bt_rfxLogStopStart'),
             });
         }
     });
@@ -73,7 +73,7 @@ echo '<div class="alert alert-warning">{{Attention le lancement en mode debug es
                 slaveId : debugMode_slaveId,
                 display : $('#pre_rfxlog'),
                 search : $('#in_rfxLogSearch'),
-                control : $('#in_rfxLogStopStart'),
+                control : $('#bt_rfxLogStopStart'),
             });
         }
     });
@@ -100,7 +100,7 @@ echo '<div class="alert alert-warning">{{Attention le lancement en mode debug es
                 log : 'rfxcmd',
                 display : $('#pre_rfxlog'),
                 search : $('#in_rfxLogSearch'),
-                control : $('#in_rfxLogStopStart'),
+                control : $('#bt_rfxLogStopStart'),
             });
         }
     });
