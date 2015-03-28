@@ -139,7 +139,7 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
     <form class="form-horizontal">
         <fieldset>
             <legend>Informations
-                <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {Récupérer ID (changement de pile)}}</a>
+                <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Récupérer ID (changement de pile)}}</a>
             </legend>
             <div class="form-group">
                 <label class="col-sm-3 control-label">Equipement</label>
