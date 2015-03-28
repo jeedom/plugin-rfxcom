@@ -1091,7 +1091,7 @@ def decodePacket(message):
 	if packettype == '15':
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
-		
+
 		# DATA
 		sensor_id = id1 + id2
 		groupcode = rfx.rfx_subtype_15_groupcode[ByteToHex(message[6])]
@@ -1100,6 +1100,8 @@ def decodePacket(message):
 		command_seqnbr = ByteToHex(message[9])
 		seqnbr2 = ByteToHex(message[10])
 		signal = rfxdecode.decodeSignal(message[11])
+
+		
 
 		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_15[subtype]
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
@@ -1110,6 +1112,8 @@ def decodePacket(message):
 		decode_string += "\nCommand seqnbr\t\t= " + command_seqnbr
 		decode_string += "\nSeqnbr2\t\t\t= %s" % str(seqnbr2)
 		decode_string += "\nSignal level\t\t= " + str(signal)
+
+
 			
 		# TRIGGER
 		action += ' id='+str(sensor_id)

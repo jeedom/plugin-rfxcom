@@ -334,7 +334,8 @@ class rfx_data(dict):
 	
 	rfx_subtype_15 = {"00":"Blyss"}
 
-	rfx_subtype_15_groupcode = {"41":"A",
+	rfx_subtype_15_groupcode = {"17":"K",
+								"41":"A",
 								"42":"B",
 								"43":"C",
 								"44":"D",
