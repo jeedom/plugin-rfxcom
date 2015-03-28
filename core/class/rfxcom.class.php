@@ -335,6 +335,12 @@ class rfxcom extends eqLogic {
 
 /*     * *********************Methode d'instance************************* */
 
+	public function preSave() {
+		if ($this->getTimeout() !== '' && is_numeric($this->getTimeout()) && $this->getTimeout() > 0 && $this->getTimeout() < (config::byKey('repeatMessageTime', 'rfxcom', 0) + 1)) {
+			$this->setTimeout(config::byKey('repeatMessageTime', 'rfxcom', 0) + 1);
+		}
+	}
+
 	public function preInsert() {
 		if ($this->getLogicalId() == '') {
 			for ($i = 0; $i < 20; $i++) {
