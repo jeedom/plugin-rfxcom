@@ -18,96 +18,41 @@
 if (!isConnect('admin')) {
 	throw new Exception('401 Unauthorized');
 }
-sendVarToJs('showLog_slaveId', init('slave_id'));
+sendVarToJs('debugMode_slaveId', init('slave_id'));
 ?>
 <div class="alert alert-warning">{{Pensez bien à activer l'écriture de tous les messages dans la configuration du plugin et à redémarrer le démon une fois cela fait (N'oubliez pas de tout désactiver une fois fini)}}</div>
-<pre id='pre_rfxlog' style='overflow: auto; height: 95%;with:90%;'></pre>
+<a class="btn btn-warning pull-right" data-state="1" id="bt_rfxLogStopStart"><i class="fa fa-pause"></i> {{Pause}}</a>
+<input class="form-control pull-right" id="in_rfxLogSearch" style="width : 300px;" placeholder="{{Rechercher}}" />
+<br/><br/><br/>
+<pre id='pre_rfxlog' style='overflow: auto; height: 80%;with:90%;'></pre>
 
 
 <script>
- if(showLog_slaveId != ''){
-    function getJeedomSlaveLog(_autoUpdate) {
-        $.ajax({
-            type: 'POST',
-            url: 'core/ajax/jeeNetwork.ajax.php',
-            data: {
-                action: 'getLog',
-                log: 'rfxcmd.message',
-                id: showLog_slaveId
-            },
-            dataType: 'json',
-            global: false,
-            error: function (request, status, error) {
-                setTimeout(function () {
-                    getJeedomSlaveLog(_autoUpdate, 'rfxcomcmd')
-                }, 1000);
-            },
-            success: function (data) {
-                if (data.state != 'ok') {
-                    $('#div_rfxcomShowDebug').showAlert({message: data.result, level: 'danger'});
-                    return;
-                }
-                var log = '';
-                var regex = /<br\s*[\/]?>/gi;
-                for (var i in data.result.reverse()) {
-                    log += data.result[i][2].replace(regex, "\n");
-                }
-                $('#pre_rfxlog').text(log);
-                $('#pre_rfxlog').scrollTop($('#pre_rfxcomlog').height() + 200000);
-                if (!$('#pre_rfxlog').is(':visible')) {
-                    _autoUpdate = 0;
-                }
+   $('#bt_rfxLogStopStart').on('click',function(){
+    if($(this).attr('data-state') == 1){
+        $(this).attr('data-state',0);
+        $(this).removeClass('btn-warning').addClass('btn-success');
+        $(this).html('<i class="fa fa-play"></i> {{Reprise}}');
 
-                if (init(_autoUpdate, 0) == 1) {
-                    setTimeout(function () {
-                        getJeedomSlaveLog(_autoUpdate)
-                    }, 1000);
-                }
-            }
+    }else{
+        $(this).removeClass('btn-success').addClass('btn-warning');
+        $(this).html('<i class="fa fa-pause"></i> {{Pause}}');
+        $(this).attr('data-state',1);
+        jeedom.log.autoupdate({
+            log : 'rfxcmd.message',
+            slaveId : debugMode_slaveId,
+            display : $('#pre_rfxlog'),
+            search : $('#in_rfxLogSearch'),
+            control : $('#bt_rfxLogStopStart'),
         });
-}
-getJeedomSlaveLog(1);
-}else{
+    }
+});
 
-    function getRfxLog(_autoUpdate) {
-        $.ajax({
-            type: 'POST',
-            url: 'core/ajax/log.ajax.php',
-            data: {
-                action: 'get',
-                logfile: 'rfxcmd.message',
-            },
-            dataType: 'json',
-            global: false,
-            error: function(request, status, error) {
-                setTimeout(function() {
-                    getJeedomLog(_autoUpdate, _log)
-                }, 1000);
-            },
-            success: function(data) {
-                if (data.state != 'ok') {
-                    $('#div_alert').showAlert({message: data.result, level: 'danger'});
-                    return;
-                }
-                var log = '';
-                var regex = /<br\s*[\/]?>/gi;
-                for (var i in data.result.reverse()) {
-                    log += data.result[i][2].replace(regex, "\n");
-                }
-                $('#pre_rfxlog').text(log);
-                $('#pre_rfxlog').scrollTop($('#pre_rfxlog').height() + 200000);
-                if (!$('#pre_rfxlog').is(':visible')) {
-                    _autoUpdate = 0;
-                }
-
-                if (init(_autoUpdate, 0) == 1) {
-                    setTimeout(function() {
-                        getRfxLog(_autoUpdate)
-                    }, 1000);
-                }
-            }
-        });
-}
-getRfxLog(1);
-}
+   jeedom.log.autoupdate({
+    log : 'rfxcmd.message',
+    slaveId : debugMode_slaveId,
+    display : $('#pre_rfxlog'),
+    search : $('#in_rfxLogSearch'),
+    control : $('#bt_rfxLogStopStart'),
+});
 </script>
