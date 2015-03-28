@@ -1,0 +1,45 @@
+{
+    "114": {
+        "name": "Prise Marmitek X10",
+        "subtype": {
+            "01": {
+                "name": "Défaut",
+                "commands": [
+                    {
+                        "name": "On",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "071000224C#GROUP#0100",
+                        "configuration" : {
+                            "updateCmdId": "Etat",
+                            "updateCmdToValue": "1",
+                            "group" : "01"
+                        }
+                    },
+                    {
+                        "name": "Off",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "071000224C#GROUP#0000",
+                        "configuration" : {
+                            "updateCmdId": "Etat",
+                            "updateCmdToValue": "0",
+                            "group" : "01"
+                        }
+                    },
+                    {
+                        "name": "Etat",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1
+                    }
+                ]
+            }
+        }
+    }
+}
