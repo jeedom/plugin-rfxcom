@@ -29,20 +29,6 @@ class rfxcom extends eqLogic {
 		self::runDeamon();
 	}
 
-	public static function start() {
-		$port = config::byKey('port', 'rfxcom', 'none');
-		if ($port != 'none') {
-			if ($port == 'auto' || file_exists(jeedom::getUsbMapping($port))) {
-				if (!self::deamonRunning()) {
-					self::runDeamon();
-				}
-				message::removeAll('rfxcom', 'noRfxcomComPort');
-			} else {
-				log::add('rfxcom', 'error', __('Le port du RFXCOM est vide ou n\'existe pas', __FILE__), 'noRfxcomComPort');
-			}
-		}
-	}
-
 	public static function cronDaily() {
 		sleep(180);
 		$port = config::byKey('port', 'rfxcom', 'none');
