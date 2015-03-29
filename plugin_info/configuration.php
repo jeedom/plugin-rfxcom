@@ -61,7 +61,7 @@ foreach ($deamonRunningSlave as $name => $status) {
 </form>
 <form class="form-horizontal">
     <fieldset>
-        <legend>{{Générale}}</legend>
+        <legend>{{Général}}</legend>
         <div class="form-group">
             <label class="col-sm-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
             <div class="col-sm-4">
@@ -69,7 +69,7 @@ foreach ($deamonRunningSlave as $name => $status) {
             </div>
         </div>
         <div class="form-group">
-            <label class="col-sm-4 control-label">{{Bannir les IDs}}</label>
+            <label class="col-sm-4 control-label">{{Bannir les IDs suivants}}</label>
             <div class="col-sm-8">
                 <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
             </div>
@@ -93,7 +93,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
          </div>
      </div>
      <div class="form-group">
-         <label class="col-lg-4 control-label">{{Enregistrer tous les messages, cela peut ralentir le système}}</label>
+         <label class="col-lg-4 control-label">{{Enregistrer tous les messages (cela peut ralentir le système)}}</label>
          <div class="col-lg-1">
             <input type="checkbox" class="configKey" data-l1key="enableLogging" />
         </div>
@@ -102,7 +102,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
         </div>
     </div>
     <div class="form-group">
-        <label class="col-sm-4 control-label">{{Vitesse du port}}</label>
+        <label class="col-sm-4 control-label">{{Vitesse de communication (bauds)}}</label>
         <div class="col-sm-2">
             <select class="configKey form-control" data-l1key="serial_rate" >
                 <option value="38400">38400</option>
@@ -111,7 +111,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
         </div>
     </div>
     <div class="form-group expertModeVisible">
-        <label class="col-sm-4 control-label">{{Port socket interne (modification dangereuse, doit être le même surtout les esclaves)}}</label>
+        <label class="col-sm-4 control-label">{{Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)}}</label>
         <div class="col-sm-2">
             <input class="configKey form-control" data-l1key="socketport" value='55000' />
         </div>
@@ -119,7 +119,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
     <div class="form-group">
         <label class="col-sm-4 control-label">{{Protocoles}}</label>
         <div class="col-sm-2">
-            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXCOM}}</a>
+            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
         </div>
     </div>
     <div class="form-group">
@@ -129,7 +129,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
         </div>
     </div>
     <div class="form-group">
-        <label class="col-sm-4 control-label">{{Forcer la répétition des messages toutes les (min)}}</label>
+        <label class="col-sm-4 control-label">{{Fréquence de répétition des messages (min)}}</label>
         <div class="col-sm-2">
             <input class="configKey form-control" data-l1key="repeatMessageTime" />
         </div>
