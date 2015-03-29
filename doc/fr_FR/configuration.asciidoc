@@ -8,32 +8,42 @@ Voici le détail (certains paramètres peuvent n'être visibles qu'en mode exper
 image::../images/rfxcom1.png[]
 
 * *Configuration* : cette partie vous donne le statut du démon (aussi bien en local qu'en déporté).
-[NOTE]
+[icon="../images/plugin/tip.png"]
+[TIP]
 Si vous êtes en mode déporté, le démon local peut être arrêté, c'est tout à fait normal.
+
 * *Général* : cette partie permet de configurer les paramètres généraux du plugin.
 ** _Créer automatiquement les nouveaux équipements_ : autorise jeedom à créer automatiquement les nouveaux équipements RFXcom dès que ceux-ci envoient une valeur. Il faut absolument cocher cette option pour que les équipements soient créés correctement et automatiquement. En revanche une fois tous vos équipements RFXcom créés, vous pouvez décocher cette case (cela évitera que si vos voisins installent de nouvelles sondes, celles-ci soient créées dans votre système).
 ** _Bannir les IDs suivants_ : permet de donner une liste d'identifiants RFXcom à Jeedom pour que celui-ci ne crée pas les équipements correspondants. Les identifiants doivent être séparés par des espaces. Exemple : "1356AD87 DB54AF".
 * *Démon local* ou *Démon XXX* : paramètres de configuration locale (ou déportée, en fonction de l'intitulé) du démon.
 ** _Port RFXcom_ : le port USB sur lequel votre interface RFXcom est connectée.
-[NOTE]
+[icon="../images/plugin/tip.png"]
+[TIP]
 Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto".
 ** _Enregistrer tous les messages (cela peut ralentir le système)_ : permet d'enregistrer tous les messages reçus par votre interface RFXcom avec, quand c'est possible, le décodage des messages.
+[icon="../images/plugin/important.png"]
 [IMPORTANT]
 Il n'est pas recommandé de laisser cette case en permanence cochée car cette option génère beaucoup d'écriture dans les fichiers de log.
+
 ** Bouton _Voir les messages_ : permet de voir les messages en temps réel :
-[NOTE]
+[icon="../images/plugin/tip.png"]
+[TIP]
 Vous pouvez mettre en pause l'affichage du log pour copier/coller le texte facilement grâce au bouton _Pause_.
 Vous pouvez également faire une recherche dans le log affiché. 
 
 image::../images/rfxcom8.png[]
 
 ** _Vitesse de communication_ : vitesse de communication du port RFXcom.
-[NOTE]
+[icon="../images/plugin/tip.png"]
+[TIP]
 A laisser à la valeur par défaut à moins d'utiliser un ancien modèle.
 ** _Port socket interne (modification dangereuse, doit être la même valeur sur tous les Jeedom déportés RFXcom)_ : permet de modifier le port de communication interne du démon.
+[icon="../images/plugin/important.png"]
 [IMPORTANT]
 A ne changer que si vous savez ce que vous faites.
+
 ** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface FRXcom :
+[icon="../images/plugin/important.png"]
 [IMPORTANT]
 Ne pas tous les activer, certains étant incompatibles entre eux.
 
@@ -42,14 +52,17 @@ image::../images/rfxcom_screenshot2.JPG[]
 ** _Traiter la répétition des messages_ : par défaut le démon RFXcom ne renvoie pas une valeur à Jeedom si celle-ci n'a pas changé. Cela permet de réduire significativement la charge de traitement des messages RFXcom. Par défaut le démon ne remontera pas ces valeurs à moins qu'elles ne changent. +
 Exemple : les sondes Oregon envoient leur données (signal, batterie, température et humidité par exemple) toutes les 45 secondes environ, même s'il n'y a pas eu de changement de valeur. +
 Le fait de cocher cette case indique à Jeedom de traiter _tous_ les messages reçus.
+[icon="../images/plugin/important.png"]
 [IMPORTANT]
 En cochant cette case la charge de traitement du système peut plus que doubler et donc ralentir Jeedom.
+
 ** _Fréquence de répétition des messages (min)_ : cette option permet (si l'option précédente n'est pas cochée) de forcer la remontée d'une valeur suivant la fréquence définie (en minutes). +
 Si vous avez une sonde qui communique toutes les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyée à Jeedom, alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même si il n'y a pas eu de changement.
 ** _Gestion du démon_ : vous retrouvez ici les boutons de gestion du démon : 
 *** Redémarrer : permet de redémarrer le démon en mode normal.
 *** Arrêter : force l'arrêt du démon (attention cette option place le port sur l'option "Aucun" également).
 *** Lancer en mode debug : cette option lance le démon en mode debug. Cette peut être utile pour voir, si c'est le cas, pourquoi le démon plante ou ne remonte pas une valeur.
+[icon="../images/plugin/important.png"]
 [IMPORTANT]
 Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode debug !! : 
 
@@ -93,6 +106,7 @@ Vous retrouvez ici toute la configuration de votre équipement :
 * Statut : statut de l'équipement (peut être timeout par exemple)
 
 En dessous vous retrouvez la liste des commandes : 
+
 * le nom affiché sur le dashboard
 * le type et le sous-type
 * la clef de l'information si c'est une info, ou alors le code hexadécimal à envoyer lorsque c'est une action. Les configurations permettent de remplir ces champs automatiquement (il faut créer l'équipement, choisir la configuration puis sauvegarder)
