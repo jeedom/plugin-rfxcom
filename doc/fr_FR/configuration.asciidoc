@@ -1,33 +1,57 @@
-Le plugin RFXCOM permet de dialoguer avec l'ensemble des périphériques compatibles avec le module RFXCOM USB. Parmi ces périphériques on retrouve les marques : Oregon, LaCross, Chacon, X10, DI-O, Blyss etc...
+Le plugin RFXCOM permet de dialoguer avec l'ensemble des périphériques compatibles avec le module RFXcom USB. Parmi ces périphériques on retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc...
 
 ==== Configuration du plugin
 
-Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configurer par défaut vous n'avez donc rien à faire. Cependant vous pouvez modifier cette configuration, voici le détail (certains paramètres peuvent n'être visibles que en mode expert) : 
+Après téléchargement du plugin il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n'avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
+Voici le détail (certains paramètres peuvent n'être visibles qu'en mode expert) : 
 
 image::../images/rfxcom1.png[]
 
-* Configuration : cette partie vous donne le status du démon (aussi bien en local que sur les esclaves). Si vous etes en mode déporté le démon local peut etre arreté, c'est tout a fait normale
-* Génerale : cette partie configure les parametres généraux du plugin
-** Créer automatiquement les nouveaux équipements : autorise jeedom a creer automatiquement les nouveaux équipement rfxcom dès que ceci envoi une valeur. Il faut absolument le cocher pour que les équipements se creer correctement et automatiquement. En revanche une fois toute vos équipements rfxcom creer vous pouvez decocher cette case (cela evitera que si vos voisin installent de nouvelles sonde celle-ci se creer chez vous)
-** Bannir les IDs suivants : permet de donner une liste d'id rfxcom à Jeedom pour qu'il ne creer jamais ces équipements. Ils doivent etre séparé par des espaces, exemple : "1356AD87 DB54AF"
-* Démon local/XXX : parametres de configuration locale (ou déporté, en fonction de l'intitulé) du démon
-** Port RFXcom : le port USB sur lequel votre rfxcom est branché, si vous ne savez pas quoi mettre mettez le simplement sur Auto
-** Enregistrer tous les messages, cela peut ralentir le système : permet d'enregistrer tous les message recu par votre rfxcom, avec quand c'est possible le decodage du message en question. Il n'est pas recommandé de laisser cette case en permanance cochée car cette option génére pas mal d'écriture dans les logs. Le bouton "Voir les messages" permet de voir les messages en temps réel (vous pouvez mettre en pose l'actualisation des logs pour faire copier/coller le texte facilement) : 
+* *Configuration* : cette partie vous donne le statut du démon (aussi bien en local qu'en déporté).
+[NOTE]
+Si vous êtes en mode déporté, le démon local peut être arrêté, c'est tout à fait normal.
+* *Général* : cette partie permet de configurer les paramètres généraux du plugin.
+** _Créer automatiquement les nouveaux équipements_ : autorise jeedom à créer automatiquement les nouveaux équipements RFXcom dès que ceux-ci envoient une valeur. Il faut absolument cocher cette option pour que les équipements soient créés correctement et automatiquement. En revanche une fois tous vos équipements RFXcom créés, vous pouvez décocher cette case (cela évitera que si vos voisins installent de nouvelles sondes, celles-ci soient créées dans votre système).
+** _Bannir les IDs suivants_ : permet de donner une liste d'identifiants RFXcom à Jeedom pour que celui-ci ne crée pas les équipements correspondants. Les identifiants doivent être séparés par des espaces. Exemple : "1356AD87 DB54AF".
+* *Démon local* ou *Démon XXX* : paramètres de configuration locale (ou déportée, en fonction de l'intitulé) du démon.
+** _Port RFXcom_ : le port USB sur lequel votre interface RFXcom est connectée.
+[NOTE]
+Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto".
+** _Enregistrer tous les messages (cela peut ralentir le système)_ : permet d'enregistrer tous les messages reçus par votre interface RFXcom avec, quand c'est possible, le décodage des messages.
+[IMPORTANT]
+Il n'est pas recommandé de laisser cette case en permanence cochée car cette option génère beaucoup d'écriture dans les fichiers de log.
+** Bouton _Voir les messages_ : permet de voir les messages en temps réel :
+[NOTE]
+Vous pouvez mettre en pause l'affichage du log pour copier/coller le texte facilement grâce au bouton _Pause_. +
+Vous pouvez également faire une recherche dans le log affiché.
 
 image::../images/rfxcom8.png[]
 
-** Vitesse de communication (bauds) : vitesse du port rfxcom, à laisser par defaut à moins d'utiliser un vieux modele
-** Port socket interne (modification dangereuse, doit être le même surtout les esclaves) : permet de modifier le port de communication interne du démon. A ne toucher que si vous savez ce que vous faites
-** Protocoles : permet de gerer les protocoles actif du rfxcom. Attention à ne pas tous les activer, certain sont incompatible entre eux : 
+** _Vitesse de communication_ : vitesse de communication du port RFXcom.
+[NOTE]
+A laisser à la valeur par défaut à moins d'utiliser un ancien modèle.
+** _Port socket interne (modification dangereuse, doit être la même valeur sur tous les Jeedom déportés RFXcom)_ : permet de modifier le port de communication interne du démon.
+[IMPORTANT]
+A ne changer que si vous savez ce que vous faites.
+** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface FRXcom :
+[IMPORTANT]
+Ne pas tous les activer, certains étant incompatibles entre eux.
 
 image::../images/rfxcom_screenshot2.JPG[]
 
-** Traiter la répétition des messages : par defaut le démon rfxcom ne renvoi pas une valeur à Jeedom si celle-ci n'a pas changée, cela permet de reduire significativement la charge de Jeedom. Exemple : les sondes Oregon envoient leur données (signal, batterie, température et humidité par exemple) toute les 45 secondes environ meme si il n'y a pas eu de changement, par defaut le démon ne remontera pas ces valeurs à moins quelles changent, sauf si vous cocher cette case. Attention en cochant cette case la charge systeme peut plus que doubler et donc ralentir Jeedom
-** Forcer la répétition des messages toutes les (min) : cette option permet (si l'option d'avant n'est pas cochée) de forcement quand meme la remonté d'une valeur toute les X minutes. Si vous avez une sonde qui communique toute les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyé à Jeedom alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcement remonté à Jeedom meme si il n'y a pas eu de changement
-** Gestion du démon : vous retrouvez ici les boutons de gestion du démon : 
-*** Redémarrer : permet de redemarrer le demon en mode normale (pour sortir du debut par exemple)
-*** Arrêter : force l'arrêt du démon (attention cette option place le port sur l'option aucun)
-*** Lancer en mode debug : cette option lance le démon en mode debug, peut etre utile pour voir, si c'est le cas, pourquoi le demon plante ou ne remonte pas une valeur. Attention dans ce mode le démon est très bavard, après la séance de debug finie il ne faut pas oublier de cliquer sur "Redemarrer" : 
+** _Traiter la répétition des messages_ : par défaut le démon RFXcom ne renvoie pas une valeur à Jeedom si celle-ci n'a pas changé. Cela permet de réduire significativement la charge de traitement des messages RFXcom. Par défaut le démon ne remontera pas ces valeurs à moins qu'elles ne changent. +
+Exemple : les sondes Oregon envoient leur données (signal, batterie, température et humidité par exemple) toutes les 45 secondes environ, même s'il n'y a pas eu de changement de valeur. +
+Le fait de cocher cette case indique à Jeedom de traiter _tous_ les messages reçus.
+[IMPORTANT]
+En cochant cette case la charge de traitement du système peut plus que doubler et donc ralentir Jeedom.
+** _Fréquence de répétition des messages (min)_ : cette option permet (si l'option précédente n'est pas cochée) de forcer la remontée d'une valeur suivant la fréquence définie (en minutes). +
+Si vous avez une sonde qui communique toutes les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyée à Jeedom, alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même si il n'y a pas eu de changement.
+** _Gestion du démon_ : vous retrouvez ici les boutons de gestion du démon : 
+*** Redémarrer : permet de redémarrer le démon en mode normal.
+*** Arrêter : force l'arrêt du démon (attention cette option place le port sur l'option "Aucun" également).
+*** Lancer en mode debug : cette option lance le démon en mode debug. Cette peut être utile pour voir, si c'est le cas, pourquoi le démon plante ou ne remonte pas une valeur.
+[IMPORTANT]
+Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode debug !! : 
 
 image::../images/rfxcom9.png[]
 
