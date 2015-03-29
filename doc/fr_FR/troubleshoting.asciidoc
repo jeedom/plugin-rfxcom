@@ -7,7 +7,7 @@ Essayer de démarrer le démon en mode debug pour voir l'erreur.
 [panel,danger]
 .Lors du démarrage en mode debug j'ai le message : "can not bind socket address"
 --
-Cela provient probablement d'une mauvaise adresse IP configurée dans le menu Général/administration/Configuration, section "Configuration réseaux" puis "Accès interne" et Adresse URL ou IP.
+Cela provient probablement d'une mauvaise adresse IP configurée dans le menu Général/administration/Configuration, section "Configuration réseau", puis "Accès interne" et Adresse URL ou IP.
 --
 
 [panel,danger]
