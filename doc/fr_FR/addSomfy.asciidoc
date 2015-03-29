@@ -4,11 +4,11 @@ Pour ajouter un nouveau périphérique, se rendre dans le menu Plugins > Protoco
 
 image::../images/rfxcomSomfy.jpg[]
 
-Cliquez sur le bouton +Ajouter et donner un nom à votre périphérique. Ex : « Volet Véranda ».
+Cliquez sur le bouton +Ajouter et donnez un nom à votre périphérique. Ex : « Volet Véranda ».
 
 image::../images/rfxcomSomfy1.jpg[]
 
-Se rendre sur le nouveau Périphérique créé, et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Defaut » , en profiter pour lui définir un objet parent, une catégorie si vous le souhaitez et cliquer sur enregistrer.
+Se rendre sur le nouveau Périphérique créé, et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut » , en profiter pour lui définir un objet parent, et une catégorie si vous le souhaitez, et cliquer sur enregistrer.
 
 image::../images/rfxcomSomfy2.jpg[]
 
@@ -25,7 +25,7 @@ Pour valider l’apprentissage de la nouvelle commande, le volet va alors faire 
 
 Afin de tester tout de suite, vous pouvez cliquer sur les boutons Tester correspondants aux commandes « Monter, Descendre, Stop ». Le bouton « My » correspond à la commande Stop.
 
-Activez et Rendez Visible le périphérique avec les cases à cocher correspondantes afin de pouvoir le visualiser et l’utiliser dans le dashboard.
+Activez et rendez visible le périphérique avec les cases à cocher correspondantes afin de pouvoir le visualiser et l’utiliser dans le dashboard.
 
 image::../images/rfxcomSomfy5.jpg[]
 
