@@ -1,8 +1,8 @@
-Le plugin RFXCOM permet de dialoguer avec l'ensemble des périphériques compatibles avec le module RFXCOM USB. Parmi ces périphériques on retrouve les marques: Oregon, LaCross, Chacon, X10, DI-O, Blyss etc...
+Le plugin RFXCOM permet de dialoguer avec l'ensemble des périphériques compatibles avec le module RFXCOM USB. Parmi ces périphériques on retrouve les marques : Oregon, LaCross, Chacon, X10, DI-O, Blyss etc...
 
 ==== Configuration du plugin
 
-Après téléchargement du plugin il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est deja configurer par defaut vous n'avez donc rien a faire. Cependant vous pouvez modifier cette configuration, voici le détails (certain paramètres peuvent n'etre visible que en mode expert) : 
+Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configurer par défaut vous n'avez donc rien à faire. Cependant vous pouvez modifier cette configuration, voici le détail (certains paramètres peuvent n'être visibles que en mode expert) : 
 
 image::../images/rfxcom1.png[]
 
