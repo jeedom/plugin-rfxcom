@@ -1,8 +1,8 @@
 :icons:
-== Rfxcom
+== RFXcom
 
 === Description
-Plugin permettant d'utiliser une clef rfxcom avec Jeedom
+Plugin permettant d'utiliser une clef RFXcom avec Jeedom
 
 '''
 === Configuration
