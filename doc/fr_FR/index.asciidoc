@@ -2,7 +2,7 @@
 == Rfxcom
 
 === Description
-Plugin permetant d'utiliser une clef rfxcom
+Plugin permetant d'utiliser une clef rfxcom avec Jeedom
 
 '''
 === Configuration

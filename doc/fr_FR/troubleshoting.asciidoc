@@ -5,18 +5,6 @@ Essayer de démarrer le démon en mode debug pour voir l'erreur.
 --
 
 [panel,danger]
-.Lors du démarrage en mode debug j'ai une erreur avec : /usr/share/nginx/www/jeedom/tmp/rfxcom.pid
---
-Attendre une minute pour voir si le probleme persiste. Si c'est le cas en ssh faire : "sudo rm /usr/share/nginx/www/jeedom/tmp/rfxcom.pid"
---
-
-[panel,danger]
-.Lors du démarrage en mode debug, j'ai le message : "can not start server socket, another instance already running"
---
-Cela signifie que le démon est démarré mais que Jeedom n'arrive pas à le stopper. Vous pouvez soit redémarrer tout le système, soit en SSH faire "killall -9 rfxcmd.py".
---
-
-[panel,danger]
 .Lors du démarrage en mode debug j'ai le message : "can not bind socket address"
 --
 Cela provient probablement d'une mauvaise adresse IP configurée dans le menu Général/administration/Configuration, section "Configuration réseaux" puis "Accès interne" et Adresse URL ou IP.
