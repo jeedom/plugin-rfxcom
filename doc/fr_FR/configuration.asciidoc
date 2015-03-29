@@ -2,32 +2,32 @@ Le plugin RFXCOM permet de dialoguer avec l'ensemble des périphériques compati
 
 ==== Configuration du plugin
 
-Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configurer par défaut vous n'avez donc rien à faire. Cependant vous pouvez modifier cette configuration, voici le détail (certains paramètres peuvent n'être visibles que en mode expert) : 
+Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configurer par défaut vous n'avez donc rien à faire. Cependant vous pouvez modifier cette configuration, voici le détail (certains paramètres peuvent n'être visibles qu'en mode expert) : 
 
 image::../images/rfxcom1.png[]
 
-* Configuration : cette partie vous donne le status du démon (aussi bien en local que sur les esclaves). Si vous etes en mode déporté le démon local peut etre arreté, c'est tout a fait normale
-* Génerale : cette partie configure les parametres généraux du plugin
-** Créer automatiquement les nouveaux équipements : autorise jeedom a creer automatiquement les nouveaux équipement rfxcom dès que ceci envoi une valeur. Il faut absolument le cocher pour que les équipements se creer correctement et automatiquement. En revanche une fois toute vos équipements rfxcom creer vous pouvez decocher cette case (cela evitera que si vos voisin installent de nouvelles sonde celle-ci se creer chez vous)
-** Bannir les IDs suivants : permet de donner une liste d'id rfxcom à Jeedom pour qu'il ne creer jamais ces équipements. Ils doivent etre séparé par des espaces, exemple : "1356AD87 DB54AF"
-* Démon local/XXX : parametres de configuration locale (ou déporté, en fonction de l'intitulé) du démon
+* Configuration : cette partie vous donne le statut du démon (aussi bien en local que sur les esclaves). Si vous êtes en mode déporté le démon local peut être arrêté, c'est tout à fait normal
+* Géneral : cette partie configure les paramètres généraux du plugin
+** Créer automatiquement les nouveaux équipements : autorise jeedom à créer automatiquement les nouveaux équipements rfxcom dès que ceci envoi une valeur. Il faut absolument le cocher pour que les équipements se créent correctement et automatiquement. En revanche une fois tous vos équipements rfxcom créés vous pouvez décocher cette case (cela évitera que si vos voisins installent de nouvelles sondes celles-ci se créent chez vous)
+** Bannir les IDs suivants : permet de donner une liste d'id rfxcom à Jeedom pour qu'il ne crée jamais ces équipements. Ils doivent être séparés par des espaces, exemple : "1356AD87 DB54AF"
+* Démon local/XXX : paramètres de configuration locale (ou déportée, en fonction de l'intitulé) du démon
 ** Port RFXcom : le port USB sur lequel votre rfxcom est branché, si vous ne savez pas quoi mettre mettez le simplement sur Auto
-** Enregistrer tous les messages, cela peut ralentir le système : permet d'enregistrer tous les message recu par votre rfxcom, avec quand c'est possible le decodage du message en question. Il n'est pas recommandé de laisser cette case en permanance cochée car cette option génére pas mal d'écriture dans les logs. Le bouton "Voir les messages" permet de voir les messages en temps réel (vous pouvez mettre en pose l'actualisation des logs pour faire copier/coller le texte facilement) : 
+** Enregistrer tous les messages, cela peut ralentir le système : permet d'enregistrer tous les messages reçus par votre rfxcom, avec, quand c'est possible, le décodage du message en question. Il n'est pas recommandé de laisser cette case en permanance cochée car cette option génère pas mal d'écriture dans les logs. Le bouton "Voir les messages" permet de voir les messages en temps réel (vous pouvez mettre en pause l'actualisation des logs pour faire copier/coller le texte facilement) : 
 
 image::../images/rfxcom8.png[]
 
-** Vitesse de communication (bauds) : vitesse du port rfxcom, à laisser par defaut à moins d'utiliser un vieux modele
-** Port socket interne (modification dangereuse, doit être le même surtout les esclaves) : permet de modifier le port de communication interne du démon. A ne toucher que si vous savez ce que vous faites
-** Protocoles : permet de gerer les protocoles actif du rfxcom. Attention à ne pas tous les activer, certain sont incompatible entre eux : 
+** Vitesse de communication (bauds) : vitesse du port rfxcom, à laisser par défaut à moins d'utiliser un vieux modèle
+** Port socket interne (modification dangereuse, doit être le même, surtout pour les esclaves) : permet de modifier le port de communication interne du démon. A ne toucher que si vous savez ce que vous faîtes
+** Protocoles : permet de gérer les protocoles actifs du rfxcom. Attention à ne pas tous les activer, certains sont incompatibles entre eux : 
 
 image::../images/rfxcom_screenshot2.JPG[]
 
-** Traiter la répétition des messages : par defaut le démon rfxcom ne renvoi pas une valeur à Jeedom si celle-ci n'a pas changée, cela permet de reduire significativement la charge de Jeedom. Exemple : les sondes Oregon envoient leur données (signal, batterie, température et humidité par exemple) toute les 45 secondes environ meme si il n'y a pas eu de changement, par defaut le démon ne remontera pas ces valeurs à moins quelles changent, sauf si vous cocher cette case. Attention en cochant cette case la charge systeme peut plus que doubler et donc ralentir Jeedom
-** Forcer la répétition des messages toutes les (min) : cette option permet (si l'option d'avant n'est pas cochée) de forcement quand meme la remonté d'une valeur toute les X minutes. Si vous avez une sonde qui communique toute les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyé à Jeedom alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcement remonté à Jeedom meme si il n'y a pas eu de changement
+** Traiter la répétition des messages : par défaut le démon rfxcom ne renvoit pas une valeur à Jeedom si celle-ci n'a pas changée, cela permet de réduire significativement la charge de Jeedom. Exemple : les sondes Oregon envoient leurs données (signal, batterie, température et humidité par exemple) toutes les 45 secondes environ même si il n'y a pas eu de changement. Par défaut le démon ne remontera pas ces valeurs à moins qu'elles changent, sauf si vous cochez cette case. Attention en cochant cette case la charge système peut plus que doubler et donc ralentir Jeedom.
+** Forcer la répétition des messages toutes les (min) : cette option permet (si l'option d'avant n'est pas cochée) de forcer la remontée d'une valeur toutes les X minutes. Si vous avez une sonde qui communique toutes les 45 secondes et que cela fait 15 min qu'aucune valeur n'a été envoyée à Jeedom (si vous mettez 15 dans la case), alors, lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même s'il n'y a pas eu de changement
 ** Gestion du démon : vous retrouvez ici les boutons de gestion du démon : 
-*** Redémarrer : permet de redemarrer le demon en mode normale (pour sortir du debut par exemple)
+*** Redémarrer : permet de redémarrer le demon en mode normal (pour sortir du début par exemple)
 *** Arrêter : force l'arrêt du démon (attention cette option place le port sur l'option aucun)
-*** Lancer en mode debug : cette option lance le démon en mode debug, peut etre utile pour voir, si c'est le cas, pourquoi le demon plante ou ne remonte pas une valeur. Attention dans ce mode le démon est très bavard, après la séance de debug finie il ne faut pas oublier de cliquer sur "Redemarrer" : 
+*** Lancer en mode debug : cette option lance le démon en mode debug, peut être utile pour voir, pourquoi le démon plante ou ne remonte pas une valeur. Attention dans ce mode le démon est très bavard, après la séance de debug finie il ne faut pas oublier de cliquer sur "Redémarrer" : 
 
 image::../images/rfxcom9.png[]
 
@@ -37,13 +37,13 @@ La configuration des équipements rfxcom est accessible à partir du menu plugin
 
 image::../images/rfxcom10.png[]
 
-Voila à quoi ressemble la page du plugin rfxcom (ici avec déjà 4 équipements) : 
+Voilà à quoi ressemble la page du plugin rfxcom (ici avec déjà 4 équipements) : 
 
 image::../images/rfxcom2.png[]
 
-Vous trouver sur la droite un bouton pour voir les configurations disponible sur le market (elles sont inclus par defaut dans le plugin), un bouton de création d'équipement Rfxcom (utile pour les prises par exemple), la liste de vos équipements tout comme en centre de la page (avec leur photo en plus)
+Vous avez sur la droite un bouton pour voir les configurations disponibles sur le market (elles sont inclues par défaut dans le plugin), un bouton de création d'équipement Rfxcom (utile pour les prises par exemple), la liste de vos équipements tout comme au centre de la page (avec leur photo en plus)
 
-Une fois que vous cliquez sur l'un vous obtenez : 
+Une fois que vous cliquez sur l'un d'eux, vous obtenez : 
 
 image::../images/rfxcom3.png[]
 
@@ -55,48 +55,46 @@ Vous retrouvez ici toute la configuration de votre équipement :
 * Activer : permet de rendre vostre équipement actif
 * Visible : le rend visible sur le dashboard
 * Objet parent : indique l'objet parent auquel appartient l'équipement
-* Catégorie : les catégories de l'équipement (il peut etre dans plusieurs catégorie)
-* Ne pas vérifier la batterie : indique à Jeedom de ne pas vous alerter si l'équipement envoi une trame de batterie faible (certain module ne gere pas correctement cette info et generer des fausses alertes)
-* Délai maximum autorisé entre 2 messages (min) : le délai maximum autorisé entre 2 messages avant que Jeedom ne declare l'équipement en "timeout". Attention ce parametre necessite d'avoir configuré l'option "Forcer la répétition des messages toutes les (min)" et il doit etre supérieur à cette valeur
-* Commentaire : vous permet de mettre des commentaires sur l'équipement (ex : pile changer le XX/XX/XXXX)
-* Equipement : permet de définir le modele de votre équipement (à ne configurer pour une création manuel d'un équipement, en automatique Jeedom configure ce champs tout seul)
-** Partager : permet de partager votre configuration (voir en dessous)
-* Envoyer une configuration : vous permet d'envoyer une configuration json pour un nouvelle équipement à Jeedom (peux utilisé en rfxcom)
+* Catégorie : les catégories de l'équipement (il peut appartenir à plusieurs catégories)
+* Ne pas vérifier la batterie : indique à Jeedom de ne pas vous alerter si l'équipement envoit une trame de batterie faible (certains modules ne gèrent pas correctement cette info et génèrent de fausses alertes)
+* Délai maximum autorisé entre 2 messages (min) : le délai maximum autorisé entre 2 messages avant que Jeedom ne déclare l'équipement en "timeout". Attention ce paramètre nécessite d'avoir configuré l'option "Forcer la répétition des messages toutes les (min)" et il doit être supérieur à cette valeur
+* Commentaire : vous permet de mettre des commentaires sur l'équipement (ex : pile changée le XX/XX/XXXX)
+* Equipement : permet de définir le modèle de votre équipement (à ne configurer que pour une création manuelle d'un équipement, en automatique Jeedom configure ce champ tout seul)
+** Partager : permet de partager votre configuration (voir en-dessous)
+* Envoyer une configuration : vous permet d'envoyer à Jeedom une configuration json pour un nouvel équipement (peu utilisé en rfxcom)
 * Création : vous donne la date de création de l'équipement
-* Communication : vous donne la date de derniere communication avec l'équipement (peut etre vide dans le cas d'une prise par exemple)
-* Délai entre 2 messages : délai constaté entre les 2 derniers messages envoyé par l'équipement
+* Communication : vous donne la date de dernière communication avec l'équipement (peut être vide dans le cas d'une prise par exemple)
+* Délai entre 2 messages : délai constaté entre les 2 derniers messages envoyés par l'équipement
 * Batterie : niveau de batterie de l'équipement
-* Statut : statut de l'équipement (peut etre timeout par exemple)
+* Statut : statut de l'équipement (peut être timeout par exemple)
 
 En dessous vous retrouvez la liste des commandes : 
 * le nom affiché sur le dashboard
 * le type et le sous-type
-* la clef de l'information, si c'est une info, ou alors le code hexadecimal à envoyer lorsque c'est une action. Les configurations permettent de remplir ces champs automatiquement (il faut creer l'équipement, choisir la configuration puis suavegarder)
-* Le groupe, permet une gestion facile pour les équipements supportant la notion de groupe. Cela remplace le tag #GROUP# dans la chaine hexa lors de l'éxécution de la commande
-* "Valeur de retour d'état" et "Durée avant retour d'état" : permet de d'indiquer à Jeedom qu'après un changement sur l'information sa valeur doit revenir à Y, X min après le changement. Exemple dans le cas d'un detecteur de presence qui n'emet que lors du detection de présence il est utile de mettre, par exemple, 0 en valeur et 4 en durée, pour que 4 min après une detection de mouvement (et si il n'y a en pas eu de nouvelle depuis) Jeedom remette à la valeur 0 (plus de mouvement detecté) l'information
+* la clef de l'information si c'est une info, ou alors le code hexadécimal à envoyer lorsque c'est une action. Les configurations permettent de remplir ces champs automatiquement (il faut créer l'équipement, choisir la configuration puis sauvegarder)
+* Le groupe permet une gestion facile pour les équipements supportant la notion de groupe. Cela remplace le tag #GROUP# dans la chaîne hexadécimale lors de l'exécution de la commande
+* "Valeur de retour d'état" et "Durée avant retour d'état" : permet d'indiquer à Jeedom qu'après un changement sur l'information sa valeur doit revenir à Y, X min après le changement. Exemple : dans le cas d'un détecteur de présence qui n'émet que lors d'une détection de présence, il est utile de mettre par exemple 0 en valeur et 4 en durée, pour que 4 min après une détection de mouvement (et s'il n'y a en pas eu de nouvelles depuis) Jeedom remette la valeur de l'information à 0 (plus de mouvement détecté)
 * historiser : permet d'historiser la donnée
 * afficher : permet d'afficher la donnée sur le dashboard
-* evenement : dans le cas du rfxcom cette case doit toujours etre cochée car l'on ne peut interroger un module rfxcom
-* unité : unité de la donnée (peut etre vide)
-* min/max : borne de la donnée (peut etre vide)
-* configuration avancée (petite roue cranté) : permet d'afficher la configuration avancé de la commande (methode d'historisation, widget...)
+* évènement : dans le cas du rfxcom cette case doit toujours être cochée car on ne peut pas interroger un module rfxcom
+* unité : unité de la donnée (peut être vide)
+* min/max : bornes de la donnée (peuvent être vides)
+* configuration avancée (petite roue crantée) : permet d'afficher la configuration avancée de la commande (méthode d'historisation, widget...)
 * Tester : permet de tester la commande
 * supprimer (signe -) : permet de supprimer la commande
 
-==== Opération du les équipements rfxcom
+==== Opération sur les équipements rfxcom
 
-En haut de votre page de configuration pour équipement vous avez 3 boutons qui permettent de réaliser certaine option : 
+En haut de votre page de configuration pour l'équipement, vous avez 3 boutons qui permettent de réaliser certaines options : 
 
 * Dupliquer : permet de dupliquer l'équipement
-* configurer (les 3 petites roues) : meme principe que pour les commandes, ca permet une configuration avancée de l'équipement
-* Récupérer ID (changement de pile) : le rfxcom a la particularité de changer l'ID de la sonde lors du changement de pile, Jeedom propose un assistant pour facilité l'opération, vous devez : 
+* configurer (les 3 petites roues) : même principe que pour les commandes, ça permet une configuration avancée de l'équipement
+* Récupérer ID (changement de pile) : le rfxcom a la particularité de changer l'ID de la sonde lors du changement de pile, Jeedom propose un assistant pour faciliter l'opération. Vous devez : 
 ** changer la pile de votre sonde
-** attendre ca création du Jeedom et aller sur la nouvelle sonde creer
+** attendre sa création du Jeedom et aller sur la nouvelle sonde créée
 ** appuyer sur le bouton "Récupérer ID (changement de pile)" : 
 
 image::../images/rfxcom3.png[]
 
-** Sur la fenetre, dans le menu deroulante choisir l'ancienne sonde
+** Sur la fenêtre, dans le menu déroulant choisir l'ancienne sonde,
 ** Valider
-
-
