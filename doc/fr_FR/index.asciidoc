@@ -2,7 +2,8 @@
 == Rfxcom
 
 === Description
-Plugin permetant d'utiliser une clef rfxcom avec Jeedom
+Plugin permettant d'utiliser une clé RFXcom avec Jeedom. +
+Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
 
 '''
 === Configuration
