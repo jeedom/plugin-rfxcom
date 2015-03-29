@@ -9,14 +9,14 @@ image::../images/rfxcom1.png[]
 * Configuration : cette partie vous donne le status du démon (aussi bien en local que sur les esclaves). Si vous etes en mode déporté le démon local peut etre arreté, c'est tout a fait normale
 * Génerale : cette partie configure les parametres généraux du plugin
 ** Créer automatiquement les nouveaux équipements : autorise jeedom a creer automatiquement les nouveaux équipement rfxcom dès que ceci envoi une valeur. Il faut absolument le cocher pour que les équipements se creer correctement et automatiquement. En revanche une fois toute vos équipements rfxcom creer vous pouvez decocher cette case (cela evitera que si vos voisin installent de nouvelles sonde celle-ci se creer chez vous)
-** Bannir les IDs : permet de donner une liste d'id rfxcom à Jeedom pour qu'il ne creer jamais ces équipements. Ils doivent etre séparé par des espaces, exemple : "1356AD87 DB54AF"
+** Bannir les IDs suivants : permet de donner une liste d'id rfxcom à Jeedom pour qu'il ne creer jamais ces équipements. Ils doivent etre séparé par des espaces, exemple : "1356AD87 DB54AF"
 * Démon local/XXX : parametres de configuration locale (ou déporté, en fonction de l'intitulé) du démon
 ** Port RFXcom : le port USB sur lequel votre rfxcom est branché, si vous ne savez pas quoi mettre mettez le simplement sur Auto
 ** Enregistrer tous les messages, cela peut ralentir le système : permet d'enregistrer tous les message recu par votre rfxcom, avec quand c'est possible le decodage du message en question. Il n'est pas recommandé de laisser cette case en permanance cochée car cette option génére pas mal d'écriture dans les logs. Le bouton "Voir les messages" permet de voir les messages en temps réel (vous pouvez mettre en pose l'actualisation des logs pour faire copier/coller le texte facilement) : 
 
 image::../images/rfxcom8.png[]
 
-** Vitesse du port : vitesse du port rfxcom, à laisser par defaut à moins d'utiliser un vieux modele
+** Vitesse de communication (bauds) : vitesse du port rfxcom, à laisser par defaut à moins d'utiliser un vieux modele
 ** Port socket interne (modification dangereuse, doit être le même surtout les esclaves) : permet de modifier le port de communication interne du démon. A ne toucher que si vous savez ce que vous faites
 ** Protocoles : permet de gerer les protocoles actif du rfxcom. Attention à ne pas tous les activer, certain sont incompatible entre eux : 
 
