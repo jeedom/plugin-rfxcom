@@ -56,7 +56,7 @@ Le fait de cocher cette case indique à Jeedom de traiter _tous_ les messages re
 [IMPORTANT]
 En cochant cette case la charge de traitement du système peut plus que doubler et donc ralentir Jeedom.
 
-** _Fréquence de répétition des messages (min)_ : cette option permet (si l'option précédente n'est pas cochée) de forcer la remontée d'une valeur suivant la fréquence définie (en minutes). +
+** _Fréquence de répétition des messages (min)_ : cette option permet (si l'option précédente est cochée cette option n'aura aucun impact) de forcer la remontée d'une valeur suivant la fréquence définie (en minutes). +
 Si vous avez une sonde qui communique toutes les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyée à Jeedom, alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même si il n'y a pas eu de changement.
 ** _Gestion du démon_ : vous retrouvez ici les boutons de gestion du démon : 
 *** Redémarrer : permet de redémarrer le démon en mode normal.
