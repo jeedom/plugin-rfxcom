@@ -2,7 +2,7 @@ Le plugin RFXcom permet de dialoguer avec l'ensemble des périphériques compati
 
 ==== Configuration du plugin
 
-Après téléchargement du plugin il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n'avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
+Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n'avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
 Voici le détail (certains paramètres peuvent n'être visibles qu'en mode expert) :
 
 image::../images/rfxcom1.png[]
@@ -42,7 +42,7 @@ A laisser à la valeur par défaut à moins d'utiliser un ancien modèle.
 [IMPORTANT]
 A ne changer que si vous savez ce que vous faites.
 
-** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface FRXcom :
+** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface RFXcom :
 [icon="../images/plugin/important.png"]
 [IMPORTANT]
 Ne pas tous les activer, certains étant incompatibles entre eux.
@@ -54,14 +54,14 @@ Exemple : les sondes Oregon envoient leur données (signal, batterie, températu
 Le fait de cocher cette case indique à Jeedom de traiter _tous_ les messages reçus.
 [icon="../images/plugin/important.png"]
 [IMPORTANT]
-En cochant cette case la charge de traitement du système peut plus que doubler et donc ralentir Jeedom.
+En cochant cette case, la charge de traitement du système peut plus que doubler et donc ralentir Jeedom.
 
 ** _Fréquence de répétition des messages (min)_ : cette option permet (si l'option précédente est cochée cette option n'aura aucun impact) de forcer la remontée d'une valeur suivant la fréquence définie (en minutes). +
-Si vous avez une sonde qui communique toutes les 45 secondes et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyée à Jeedom, alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même si il n'y a pas eu de changement.
+Si vous avez une sonde qui communique toutes les 45 secondes, et que cela fait 15 min (si vous mettez 15 dans la case) qu'aucune valeur n'a été envoyée à Jeedom, alors lors de la prochaine communication de la sonde avec Jeedom les valeurs seront forcément remontées à Jeedom même si il n'y a pas eu de changement.
 ** _Gestion du démon_ : vous retrouvez ici les boutons de gestion du démon : 
 *** Redémarrer : permet de redémarrer le démon en mode normal.
 *** Arrêter : force l'arrêt du démon (attention cette option place le port sur l'option "Aucun" également).
-*** Lancer en mode debug : cette option lance le démon en mode debug. Cette peut être utile pour voir, si c'est le cas, pourquoi le démon plante ou ne remonte pas une valeur.
+*** Lancer en mode debug : cette option lance le démon en mode debug. Cette option peut être utile pour voir, si c'est le cas, pourquoi le démon plante ou ne remonte pas une valeur.
 [icon="../images/plugin/important.png"]
 [IMPORTANT]
 Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode debug !! : 
@@ -89,7 +89,7 @@ Vous retrouvez ici toute la configuration de votre équipement :
 
 * Nom de l'équipement RFXcom : nom de votre équipement RFXcom
 * ID : l'id de votre sonde (à ne modifier qu'en connaissance de cause)
-* Activer : permet de rendre vostre équipement actif
+* Activer : permet de rendre votre équipement actif
 * Visible : le rend visible sur le dashboard
 * Objet parent : indique l'objet parent auquel appartient l'équipement
 * Catégorie : les catégories de l'équipement (il peut appartenir à plusieurs catégories)
@@ -117,7 +117,7 @@ En dessous vous retrouvez la liste des commandes :
 * évènement : dans le cas du RFXcom cette case doit toujours être cochée car on ne peut pas interroger un module RFXcom
 * unité : unité de la donnée (peut être vide)
 * min/max : bornes de la donnée (peuvent être vides)
-* configuration avancée (petite roue crantée) : permet d'afficher la configuration avancée de la commande (méthode d'historisation, widget...)
+* configuration avancée (petites roues crantées) : permet d'afficher la configuration avancée de la commande (méthode d'historisation, widget...)
 * Tester : permet de tester la commande
 * supprimer (signe -) : permet de supprimer la commande
 
@@ -126,7 +126,7 @@ En dessous vous retrouvez la liste des commandes :
 En haut de votre page de configuration pour l'équipement, vous avez 3 boutons qui permettent de réaliser certaines options : 
 
 * Dupliquer : permet de dupliquer l'équipement
-* configurer (les 3 petites roues) : même principe que pour les commandes, ça permet une configuration avancée de l'équipement
+* configurer (petites roues crantées) : même principe que pour les commandes, ça permet une configuration avancée de l'équipement
 * Récupérer ID (changement de pile) : le RFXcom a la particularité de changer l'ID de la sonde lors du changement de pile, Jeedom propose un assistant pour faciliter l'opération. Vous devez : 
 ** changer la pile de votre sonde
 ** attendre sa création du Jeedom et aller sur la nouvelle sonde créée
