@@ -93,7 +93,7 @@ Vous retrouvez ici toute la configuration de votre équipement :
 * Visible : le rend visible sur le dashboard
 * Objet parent : indique l'objet parent auquel appartient l'équipement
 * Catégorie : les catégories de l'équipement (il peut appartenir à plusieurs catégories)
-* Ne pas vérifier la batterie : indique à Jeedom de ne pas vous alerter si l'équipement envoit une trame de batterie faible (certains modules ne gèrent pas correctement cette info et génèrent de fausses alertes)
+* Ne pas vérifier la batterie : indique à Jeedom de ne pas vous alerter si l'équipement envoie une trame de batterie faible (certains modules ne gèrent pas correctement cette info et génèrent de fausses alertes)
 * Délai maximum autorisé entre 2 messages (min) : le délai maximum autorisé entre 2 messages avant que Jeedom ne déclare l'équipement en "timeout". Attention ce paramètre nécessite d'avoir configuré l'option "Forcer la répétition des messages toutes les (min)" et il doit être supérieur à cette valeur
 * Commentaire : vous permet de mettre des commentaires sur l'équipement (ex : pile changée le XX/XX/XXXX)
 * Equipement : permet de définir le modèle de votre équipement (à ne configurer que pour une création manuelle d'un équipement, en automatique Jeedom configure ce champ tout seul)
