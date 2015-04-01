@@ -1510,7 +1510,7 @@ def decodePacket(message):
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 		
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 		else:
@@ -1528,6 +1528,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1564,7 +1565,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['humidity'] <> humidity:
 				data_action += ' humidity='+str(humidity)
 		else:
@@ -1582,6 +1583,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1621,7 +1623,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[key]['humidity'] <> humidity:
@@ -1642,6 +1644,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -1697,7 +1700,7 @@ def decodePacket(message):
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 		
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
 			if current_sensor_data[key]['humidity'] <> humidity:
@@ -1721,6 +1724,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		 
@@ -1776,7 +1780,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['rainrate'] <> rainrate:
 				data_action += ' rainrate='+str(rainrate)
 			if current_sensor_data[key]['raintotal'] <> raintotal:
@@ -1797,6 +1801,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal,'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1851,7 +1856,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['direction'] <> direction:
 				data_action += ' direction='+str(direction)
 			if current_sensor_data[key]['windgust'] <> windgust:
@@ -1883,6 +1888,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
 			
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
@@ -1923,7 +1929,7 @@ def decodePacket(message):
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['uv'] <> uv:
 				data_action += ' uv='+str(uv)
 			if current_sensor_data[key]['temperature'] <> temperature and subtype == '03':
@@ -1945,6 +1951,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
 		
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 	
@@ -2041,7 +2048,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['counter'] <> count:
 				data_action += ' counter='+str(count)
 			if current_sensor_data[key]['channel1'] <> channel1:
@@ -2071,6 +2078,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
 			
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2109,7 +2117,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 		
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['count'] <> count:
 				data_action += ' count='+str(count)
 			if current_sensor_data[key]['instant'] <> instant:
@@ -2133,6 +2141,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 
@@ -2179,7 +2188,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['updateTime']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTIme']):
 			if current_sensor_data[key]['counter'] <> count:
 				data_action += ' counter='+str(count)
 			if current_sensor_data[key]['channel1'] <> channel1:
@@ -2223,6 +2232,7 @@ def decodePacket(message):
 		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTIme' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
