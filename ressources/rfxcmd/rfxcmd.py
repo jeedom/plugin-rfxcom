@@ -1525,7 +1525,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -1580,7 +1583,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else : 
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -1641,7 +1647,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc,'sendTime' : current_sensor_data[key]['sendTime']}
+		else : 
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'humidity' : humidity,'temperature' : temperature, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -1721,7 +1730,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'humidity' : humidity,'barometric' : barometric, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -1798,7 +1810,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'rainrate' : rainrate,'raintotal' : raintotal,'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -1846,8 +1861,6 @@ def decodePacket(message):
 		decode_string += "\nBattery\t\t\t= " + str(battery)
 		decode_string += "\nSignal level\t\t= " + str(signal)
 		
-		
-		
 		# TRIGGER
 		action += ' id='+str(sensor_id)
 		key = sensor_id+packettype
@@ -1885,8 +1898,11 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 		
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
-			
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc}
+
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'direction' : direction,'windgust' : windgust,'average' : av_speed,'temperature' : temperature,'windchill' : windchill, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
@@ -1948,8 +1964,11 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
-		
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :	
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc}
+
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'temperature' : temperature,'uv' : uv, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
@@ -2075,8 +2094,11 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
-			
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc}
+
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : total,'total' : channel2, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
@@ -2138,7 +2160,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)		
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'total' : usage,'instant' : instant,'count' : count, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
@@ -2229,7 +2254,10 @@ def decodePacket(message):
 			data_action += ' signal='+str(signal)
 			data_action += ' battery='+str(battery)
 
-		current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
+		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTIme' : current_sensor_data[key]['sendTIme']}
+		else :
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTIme' : unixtime_utc}

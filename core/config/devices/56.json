@@ -186,7 +186,7 @@
                         "subtype": "numeric",
                         "isVisible": 1,
                         "isHistorized": 1,
-                        "unite": "km\/h",
+                        "unite": "m\/s",
                         "eventOnly": 1,
                         "logicalId": "average"
                     },
