@@ -43,11 +43,13 @@ A laisser à la valeur par défaut à moins d'utiliser un ancien modèle.
 A ne changer que si vous savez ce que vous faites.
 
 ** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface RFXcom :
-[icon="../images/plugin/important.png"]
-[IMPORTANT]
-Ne pas tous les activer, certains étant incompatibles entre eux.
 
 image::../images/rfxcom_screenshot2.JPG[]
+
+
+Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilitée : 
+
+image::../images/rfxcom11.png[]
 
 ** _Traiter la répétition des messages_ : par défaut le démon RFXcom ne renvoie pas une valeur à Jeedom si celle-ci n'a pas changé. Cela permet de réduire significativement la charge de traitement des messages RFXcom. Par défaut le démon ne remontera pas ces valeurs à moins qu'elles ne changent. +
 Exemple : les sondes Oregon envoient leur données (signal, batterie, température et humidité par exemple) toutes les 45 secondes environ, même s'il n'y a pas eu de changement de valeur. +
