@@ -80,6 +80,10 @@ Voilà à quoi ressemble la page du plugin RFXcom (ici avec déjà 4 équipement
 
 image::../images/rfxcom2.png[]
 
+[icon="../images/plugin/tip.png"]
+[TIP]
+Comme à beaucoup d'endroit sur Jeedom, mettre la souris tout à gauche permet de faire apparaître un menu d'accès rapide (vous pouvez à partir de votre profils le laisser toujours visible)
+
 Vous avez sur la droite un bouton pour voir les configurations disponibles sur le market (elles sont inclues par défaut dans le plugin), un bouton de création d'équipement RFXcom (utile pour les prises par exemple), la liste de vos équipements tout comme au centre de la page (avec leur photo en plus)
 
 Une fois que vous cliquez sur l'un d'eux, vous obtenez : 
