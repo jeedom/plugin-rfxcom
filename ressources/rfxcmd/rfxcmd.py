@@ -2144,12 +2144,13 @@ def decodePacket(message):
 				data_action += ' count='+str(count)
 			if current_sensor_data[key]['instant'] <> instant:
 				data_action += ' instant='+str(instant)
-			if current_sensor_data[key]['total'] <> usage:
+			if current_sensor_data[key]['total'] <> usage and usage <> 0:
 				data_action += ' total='+str(usage)
 		else:
 			data_action += ' count='+str(count)
 			data_action += ' instant='+str(instant)
-			data_action += ' total='+str(usage)
+			if usage <> 0:
+				data_action += ' total='+str(usage)
 
 		if key in current_sensor_data:
 			if current_sensor_data[key]['battery'] <> battery:
