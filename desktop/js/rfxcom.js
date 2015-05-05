@@ -20,22 +20,6 @@
     stopRFXcomDeamon();
 });
 
- $('body').delegate('#bt_getFromMarket', 'click', function () {
-    $('#md_modal').dialog({title: "{{Partager sur le market}}"});
-    $('#md_modal').load('index.php?v=d&modal=market.list&type=rfxcom').dialog('open');
-});
-
- $('body').delegate('#bt_shareOnMarket', 'click', function () {
-    var logicalId = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').value();
-    if (logicalId == '') {
-        $('#div_alert').showAlert({message: '{{Vous devez d\'abord sélectionner une configuration à partager}}', level: 'danger'});
-        return;
-    }
-    $('#md_modal').dialog({title: "{{Partager sur le market}}"});
-
-    $('#md_modal').load('index.php?v=d&modal=market.send&type=rfxcom&logicalId=' + encodeURI(logicalId.split("::")[0]) + '&name=' + encodeURI($('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').text())).dialog('open');
-});
-
  $("#md_changeBattery").dialog({
     autoOpen: false,
     modal: true,
@@ -100,50 +84,12 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', func
     if(instruction != '' && instruction != undefined){
          $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
     }
-    var logicalId = $(this).value();
-    if(logicalId == null || logicalId == undefined){
-        return;
-    }
-    logicalId = logicalId.substr(0,logicalId.indexOf(":"));
-    $('#bt_deviceDocumentation').hide();
-    $('#img_device').attr('src', 'core/img/no_image.gif');
-    $("<img>", {
-        src: marketAddr + '/market/rfxcom/images/' + logicalId + '.jpg',
-        error: function () {
-            $("<img>", {
-                src: marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.png',
-                error: function () {
-                    $("<img>", {
-                        src: marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.jpg',
-                        error: function () {
 
-                        },
-                        load: function () {
-                            $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.jpg');
-                            $('#img_device').lazyload({
-                                event: "sporty"
-                            });
-                            $('#img_device').trigger("sporty");
-                        }
-                    });
-                },
-                load: function () {
-                    $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '_icon.png');
-                    $('#img_device').lazyload({
-                        event: "sporty"
-                    });
-                    $('#img_device').trigger("sporty");
-                }
-            });
-},
-load: function () {
-    $('#img_device').attr("data-original", marketAddr + '/market/rfxcom/images/' + logicalId + '.jpg');
-    $('#img_device').lazyload({
-        event: "sporty"
-    });
-    $('#img_device').trigger("sporty");
+     if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
+    $('#img_device').attr("src", $('.eqLogicDisplayCard[data-eqLogic_id='+$('.li_eqLogic.active').attr('data-eqlogic_id')+'] img').attr('src'));
+}else{
+    $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
 }
-});
 });
 
 
