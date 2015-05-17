@@ -406,7 +406,13 @@ class rfxcomCmd extends cmd {
 		log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
 		if ($this->getType() == 'action') {
 			$logicalId = $this->getEqlogic()->getLogicalId();
-			$value = trim(str_replace("#ID#", $logicalId, $this->getLogicalId()));
+			$value = $this->getLogicalId();
+			if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
+				$value = "0B11002F#ID##BTN##VALUE#0F70";
+				$value = trim(str_replace("#BTN#", $matches[1], $value));
+				$value = trim(str_replace("#VALUE#", $matches[2], $value));
+			}
+			$value = trim(str_replace("#ID#", $logicalId, $value));
 			$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
 			switch ($this->getSubType()) {
 				case 'slider':
