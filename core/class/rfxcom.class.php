@@ -177,13 +177,14 @@ class rfxcom extends eqLogic {
 		);
 		$replace_config['#trigger#'] = '/bin/bash ' . $rfxcom_path . '/remote.sh';
 		if (config::byKey('jeeNetwork::mode') == 'slave') {
+			$replace_config['#sockethost#'] = network::getNetworkAccess('internal', 'ip', '127.0.0.1');
 			$remote = str_replace(array('#ip_master#', '#apikey#'), array(config::byKey('jeeNetwork::master::ip'), config::byKey('jeeNetwork::master::apikey')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
 		} else {
+			$replace_config['#sockethost#'] = '127.0.0.1';
 			$remote = str_replace(array('#ip_master#', '#apikey#'), array(network::getNetworkAccess('internal'), config::byKey('api')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
 		}
 		file_put_contents($rfxcom_path . '/remote.sh', $remote);
 		chmod($rfxcom_path . '/remote.sh', 0775);
-		$replace_config['#sockethost#'] = network::getNetworkAccess('internal', 'ip', '127.0.0.1');
 
 		if (config::byKey('processRepeatMessage', 'rfxcom', 0) == 1) {
 			$replace_config['#process_repeat_message#'] = 'yes';
