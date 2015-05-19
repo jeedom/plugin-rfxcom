@@ -171,7 +171,7 @@ class rfxcom extends eqLogic {
 			'#log_path#' => log::getPathToLog('rfxcmd'),
 			'#enable_log#' => $enable_logging,
 			'#protocol_path#' => $rfxcom_path,
-			'#trigger#' => $rfxcom_path . '/remote.sh',
+			'#trigger#' => '/tmp/rfxcom_remote.sh',
 			'#pid_path#' => '/tmp/rfxcom.pid',
 			'#repeat_message_time#' => config::byKey('repeatMessageTime', 'rfxcom', 9999999) * 60,
 		);
@@ -183,8 +183,8 @@ class rfxcom extends eqLogic {
 			$replace_config['#sockethost#'] = '127.0.0.1';
 			$remote = str_replace(array('#ip_master#', '#apikey#'), array(network::getNetworkAccess('internal'), config::byKey('api')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
 		}
-		file_put_contents($rfxcom_path . '/remote.sh', $remote);
-		chmod($rfxcom_path . '/remote.sh', 0775);
+		file_put_contents('/tmp/rfxcom_remote.sh', $remote);
+		chmod('/tmp/rfxcom_remote.sh', 0775);
 
 		if (config::byKey('processRepeatMessage', 'rfxcom', 0) == 1) {
 			$replace_config['#process_repeat_message#'] = 'yes';
