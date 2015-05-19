@@ -10,7 +10,7 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 0,
-                        "logicalId": "0B11002F#ID#03010F70",
+                        "logicalId": "chacon(03,01)",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "1"
@@ -21,7 +21,7 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 1,
-                        "logicalId": "0B11002F#ID#03000070",
+                        "logicalId": "chacon(03,00)",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "0"
