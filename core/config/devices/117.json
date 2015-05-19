@@ -1,0 +1,30 @@
+{
+    "117": {
+        "name": "Sirène MD-214R ou MD-314R",
+        "subtype": {
+            "01": {
+                "name": "Défaut",
+                "commands": [
+                    {
+                        "name": "On",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 0,
+                        "logicalId": "08200804#ID#0690",
+                        "updateCmdId": "Etat",
+                        "updateCmdToValue": "1"
+                    },
+                    {
+                        "name": "Off",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "08200804#ID#0990",
+                        "updateCmdId": "Etat",
+                        "updateCmdToValue": "0"
+                    }
+                ]
+            }
+        }
+    }
+}
