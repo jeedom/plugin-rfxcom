@@ -56,6 +56,7 @@ $convert = array(
 	'no_motion' => 0,
 	'no' => 0,
 	'arm' => 1,
+	'arm_away' => 1,
 	'disarm' => 0,
 	'light_1_on' => 1,
 	'light_1_off' => 0,
