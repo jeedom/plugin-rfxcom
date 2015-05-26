@@ -402,47 +402,48 @@ class rfxcomCmd extends cmd {
 	/*     * *********************Methode d'instance************************* */
 
 	public function execute($_options = null) {
-		log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
-		if ($this->getType() == 'action') {
-			$logicalId = $this->getEqlogic()->getLogicalId();
-			$value = $this->getLogicalId();
-			if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
-				$value = "0B11002F#ID##BTN##VALUE#0F70";
-				$value = trim(str_replace("#BTN#", $matches[1], $value));
-				$value = trim(str_replace("#VALUE#", $matches[2], $value));
-			}
-			$value = trim(str_replace("#ID#", $logicalId, $value));
-			$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
-			switch ($this->getSubType()) {
-				case 'slider':
-					$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
-					break;
-				case 'color':
-					$value = str_replace('#color#', $_options['color'], $value);
-					break;
-			}
-			$values = explode('&&', $value);
-			if (config::byKey('jeeNetwork::mode') == 'master') {
-				foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
-					foreach ($values as $value) {
-						$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-						socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
-						socket_write($socket, trim($value), strlen(trim($value)));
-						socket_close($socket);
-					}
-					sleep(1);
-				}
-			}
-			if (config::byKey('port', 'rfxcom', 'none') != 'none') {
+		if ($this->getType() != 'action') {
+			return;
+		}
+		$eqLogic = $this->getEqlogic();
+		$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
+		$value = $this->getLogicalId();
+		if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
+			$value = "0B11002F#ID##BTN##VALUE#0F70";
+			$value = trim(str_replace("#BTN#", $matches[1], $value));
+			$value = trim(str_replace("#VALUE#", $matches[2], $value));
+		}
+		$value = trim(str_replace("#ID#", $logicalId, $value));
+		$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
+		switch ($this->getSubType()) {
+			case 'slider':
+				$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
+				break;
+			case 'color':
+				$value = str_replace('#color#', $_options['color'], $value);
+				break;
+		}
+		$values = explode('&&', $value);
+		if (config::byKey('jeeNetwork::mode') == 'master') {
+			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
 				foreach ($values as $value) {
 					$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-					socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
+					socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
 					socket_write($socket, trim($value), strlen(trim($value)));
 					socket_close($socket);
 				}
+				sleep(1);
 			}
-			log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
 		}
+		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
+			foreach ($values as $value) {
+				$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+				socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
+				socket_write($socket, trim($value), strlen(trim($value)));
+				socket_close($socket);
+			}
+		}
+		log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
 	}
 
 	/*     * **********************Getteur Setteur*************************** */
