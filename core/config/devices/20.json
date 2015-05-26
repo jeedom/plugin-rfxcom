@@ -161,6 +161,13 @@
                         }
                     },
                     {
+                        "name": "Panic",
+                        "type": "action",
+                        "subtype": "other",
+                        "isVisible": 1,
+                        "logicalId": "08200333xxxxxx0670",
+                    },
+                    {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
