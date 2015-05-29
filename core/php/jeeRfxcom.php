@@ -112,6 +112,12 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
 	if (is_object($cmd)) {
 		$cmd->event($value);
 	}
+
+	$logicalId = "toggle_bt" . $_GET['unitcode'] . "_" . $_GET['command'];
+	$cmd = $rfxcom->getCmd('info', $logicalId);
+	if (is_object($cmd) == 1) {
+		$cmd->event($cmd->execCmd() == 0 ? 1 : 0);
+	}
 }
 
 if (isset($_GET['status']) && strpos($_GET['status'], 'Batlow') !== false) {
