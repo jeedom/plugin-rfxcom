@@ -779,21 +779,25 @@ def decodePacket(message):
 	if packettype == '03':
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
-		
-		indata = ByteToHex(message)
-		
-		# remove all spaces
-		for x in string.whitespace:
-			indata = indata.replace(x,"")
-		
-		indata = indata[4:]
-		
+
 		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
-		decode_string += "\nMessage\t\t\t= " + indata
+
+		if rfx.rfx_subtype_03[subtype] == 'AE' :
+			humidity = int(ByteToHex(message[9]),16) + int(ByteToHex(message[8]),16)
+			print humidity
+			temperature = int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16)
+			print temperature
+		else :
+			indata = ByteToHex(message)
+			# remove all spaces
+			for x in string.whitespace:
+				indata = indata.replace(x,"")
+			indata = indata[4:]
+			decode_string += "\nMessage\t\t\t= " + indata
+			data_action += ' message='+str(indata)
 			
 		# TRIGGER
-		data_action += ' message='+str(indata)
 		command = Command(action+data_action)
 		command.run(timeout=config.trigger_timeout)
 
