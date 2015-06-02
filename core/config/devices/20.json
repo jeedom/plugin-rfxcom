@@ -54,7 +54,7 @@
                 },
                 "commands": [
                     {
-                        "name": "Alerte",
+                        "name": "Status",
                         "type": "info",
                         "subtype": "binary",
                         "isVisible": 1,
@@ -62,6 +62,49 @@
                         "unite": "",
                         "eventOnly": 1,
                         "logicalId": "status",
+                        "configuration": {
+                            "returnStateTime": "4",
+                            "returnStateValue": "0"
+                        },
+                        "display": {
+                            "invertBinary": 1
+                        }
+                    },
+                    {
+                        "name": "Armement",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "arm",
+                        "display": {
+                            "invertBinary": 1
+                        }
+                    },
+                    {
+                        "name": "Light",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "light_1",
+                        "display": {
+                            "invertBinary": 1
+                        }
+                    },
+                     {
+                        "name": "Panic",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "panic",
                         "configuration": {
                             "returnStateTime": "4",
                             "returnStateValue": "0"

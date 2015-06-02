@@ -56,7 +56,7 @@ $convert = array(
 	'no_motion' => 0,
 	'no' => 0,
 	'arm' => 1,
-	'arm_away' => 1,
+	'arm_away' => 0,
 	'disarm' => 0,
 	'light_1_on' => 1,
 	'light_1_off' => 0,
@@ -64,8 +64,8 @@ $convert = array(
 	'light_2_off' => 0,
 	'normal_delayed' => 0,
 	'end_panic' => 0,
+	'panic' => 1,
 	'alarm_delayed' => 0,
-	'end_panic' => 0,
 	'light_detected' => 1,
 	'dark_detected' => 0,
 	'normal_tamper' => 0,
@@ -73,6 +73,19 @@ $convert = array(
 	'alarm_tamper' => 1,
 	'motion_tamper' => 1,
 	'no_motion_tamper' => 0,
+);
+
+$convert_logicalid = array(
+	'arm' => 'arm',
+	'arm_away' => 'arm',
+	'light_1_on' => 'light_1',
+	'light_1_off' => 'light_1',
+	'light_2_on' => 'light_2',
+	'light_2_off' => 'light_2',
+	'light_2_on' => 'light_2',
+	'light_2_off' => 'light_2',
+	'panic' => 'panic',
+	'end_panic' => 'panic',
 );
 
 if (isset($_GET['time_between_message'])) {
@@ -129,6 +142,10 @@ if (isset($_GET['status']) && strpos($_GET['status'], 'Batlow') !== false) {
 		}
 	}
 	die();
+}
+
+if (isset($_GET['status']) && isset($convert_logicalid[strtolower(trim($_GET['status']))])) {
+	$_GET[$convert_logicalid[strtolower(trim($_GET['status']))]] = trim($_GET['status']);
 }
 
 foreach ($rfxcom->getCmd('info') as $cmd) {
