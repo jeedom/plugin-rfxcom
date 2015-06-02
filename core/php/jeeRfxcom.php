@@ -56,7 +56,7 @@ $convert = array(
 	'no_motion' => 0,
 	'no' => 0,
 	'arm' => 1,
-	'arm_away' => 0,
+	'arm_away' => 1,
 	'disarm' => 0,
 	'light_1_on' => 1,
 	'light_1_off' => 0,
@@ -77,6 +77,7 @@ $convert = array(
 
 $convert_logicalid = array(
 	'arm' => 'arm',
+	'disarm' => 'arm',
 	'arm_away' => 'arm',
 	'light_1_on' => 'light_1',
 	'light_1_off' => 'light_1',
