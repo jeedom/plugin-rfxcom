@@ -78,10 +78,7 @@
                         "isHistorized": 1,
                         "unite": "",
                         "eventOnly": 1,
-                        "logicalId": "arm",
-                        "display": {
-                            "invertBinary": 1
-                        }
+                        "logicalId": "arm"
                     },
                     {
                         "name": "Light",
@@ -91,12 +88,19 @@
                         "isHistorized": 1,
                         "unite": "",
                         "eventOnly": 1,
-                        "logicalId": "light_1",
-                        "display": {
-                            "invertBinary": 1
-                        }
+                        "logicalId": "light_1"
                     },
-                     {
+                    {
+                        "name": "Light 2",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "light_2"
+                    },
+                    {
                         "name": "Panic",
                         "type": "info",
                         "subtype": "binary",
@@ -108,9 +112,6 @@
                         "configuration": {
                             "returnStateTime": "4",
                             "returnStateValue": "0"
-                        },
-                        "display": {
-                            "invertBinary": 1
                         }
                     },
                     {
