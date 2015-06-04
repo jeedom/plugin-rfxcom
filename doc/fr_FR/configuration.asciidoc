@@ -93,7 +93,7 @@ image::../images/rfxcom3.png[]
 
 Vous retrouvez ici toute la configuration de votre équipement : 
 
-* *Nom de l'équipement RFXcom : nom de votre équipement RFXcom
+* *Nom de l'équipement RFXcom* : nom de votre équipement RFXcom
 * *ID* : l'id de votre sonde (à ne modifier qu'en connaissance de cause)
 * *Activer* : permet de rendre votre équipement actif
 * *Visible* : le rend visible sur le dashboard
