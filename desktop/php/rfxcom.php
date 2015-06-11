@@ -24,14 +24,14 @@ foreach ($eqLogics as $eqLogic) {
 
    <div class="col-lg-10 col-md-9 col-sm-8 eqLogicThumbnailDisplay" style="border-left: solid 1px #EEE; padding-left: 25px;">
     <legend>{{Mes équipements RFXcom}}</legend>
-       <div class="eqLogicThumbnailContainer">
-                 <div class="cursor eqLogicAction" data-action="add" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
-           <center>
+    <div class="eqLogicThumbnailContainer">
+       <div class="cursor eqLogicAction" data-action="add" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
+         <center>
             <i class="fa fa-plus-circle" style="font-size : 7em;color:#94ca02;"></i>
         </center>
         <span style="font-size : 1.1em;position:relative; top : 23px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>Ajouter</center></span>
     </div>
-        <?php
+    <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
 	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
@@ -46,7 +46,7 @@ foreach ($eqLogics as $eqLogic) {
 	echo '</div>';
 }
 ?>
-  </div>
+</div>
 </div>
 
 <div class="col-lg-10 col-md-9 col-sm-8 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px;display: none;">
@@ -73,35 +73,28 @@ foreach ($eqLogics as $eqLogic) {
                     </div>
                     <div class="form-group">
                         <label class="col-sm-3 control-label"></label>
-                        <div class="col-sm-1">
-                            <label class="checkbox-inline">
-                                <input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked/> Activer
-                            </label>
-                        </div>
-                        <label class="col-sm-1 control-label"></label>
-                        <div class="col-sm-1">
-                            <label class="checkbox-inline">
-                                <input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked/> Visible
-                            </label>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="col-sm-3 control-label" >Objet parent</label>
-                        <div class="col-sm-4">
-                            <select class="eqLogicAttr form-control" data-l1key="object_id">
-                                <option value="">Aucun</option>
-                                <?php
+                        <div class="col-sm-8">
+                          <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-label-text="{{Activer}}" data-l1key="isEnable" checked/>
+                          <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-label-text="{{Visible}}" data-l1key="isVisible" checked/>
+                      </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="col-sm-3 control-label" >Objet parent</label>
+                    <div class="col-sm-4">
+                        <select class="eqLogicAttr form-control" data-l1key="object_id">
+                            <option value="">Aucun</option>
+                            <?php
 foreach (object::all() as $object) {
 	echo '<option value="' . $object->getId() . '">' . $object->getName() . '</option>';
 }
 ?>
-                           </select>
-                       </div>
+                       </select>
                    </div>
-                   <div class="form-group">
-                    <label class="col-sm-3 control-label">Catégorie</label>
-                    <div class="col-sm-9">
-                        <?php
+               </div>
+               <div class="form-group">
+                <label class="col-sm-3 control-label">Catégorie</label>
+                <div class="col-sm-9">
+                    <?php
 foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
 	echo '<label class="checkbox-inline">';
 	echo '<input type="checkbox" class="eqLogicAttr" data-l1key="category" data-l2key="' . $key . '" />' . $value['name'];
@@ -109,28 +102,28 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
 }
 ?>
 
-                   </div>
                </div>
-               <div class="form-group expertModeVisible">
-                <label class="col-sm-3 control-label">{{Ne pas vérifier la batterie}}</label>
-                <div class="col-sm-1">
-                    <input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>
-                </div>
+           </div>
+           <div class="form-group expertModeVisible">
+            <label class="col-sm-3 control-label">{{Ne pas vérifier la batterie}}</label>
+            <div class="col-sm-1">
+            <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-l1key="configuration" data-l2key="noBatterieCheck"/>
             </div>
-            <div class="form-group expertModeVisible">
-                <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
-                <div class="col-sm-4">
-                    <input class="eqLogicAttr form-control" data-l1key="timeout" />
-                </div>
+        </div>
+        <div class="form-group expertModeVisible">
+            <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
+            <div class="col-sm-4">
+                <input class="eqLogicAttr form-control bootstrapSwitch" data-l1key="timeout" />
             </div>
-            <div class="form-group">
-                <label class="col-sm-3 control-label">{{Commentaire}}</label>
-                <div class="col-sm-8">
-                    <textarea class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="commentaire" ></textarea>
-                </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">{{Commentaire}}</label>
+            <div class="col-sm-8">
+                <textarea class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="commentaire" ></textarea>
             </div>
-        </fieldset>
-    </form>
+        </div>
+    </fieldset>
+</form>
 </div>
 <div class="col-sm-6">
     <form class="form-horizontal">
@@ -156,36 +149,36 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
 ?>
                   </select>
               </div>
+          </div>
+          <div id="div_instruction"></div>
+          <div class="form-group expertModeVisible">
+              <label class="col-sm-3 control-label">{{Création}}</label>
+              <div class="col-sm-3">
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;"></span>
+            </div>
+            <label class="col-sm-3 control-label">{{Communication}}</label>
+            <div class="col-sm-3">
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;"></span>
+            </div>
         </div>
-        <div id="div_instruction"></div>
         <div class="form-group expertModeVisible">
-          <label class="col-sm-3 control-label">{{Création}}</label>
-          <div class="col-sm-3">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}"></span>
+            <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
+            <div class="col-sm-2">
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" style="font-size : 1em;" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
+            </div>
+            <label class="col-sm-1 control-label">{{Batterie}}</label>
+            <div class="col-sm-2">
+                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
+            </div>
+            <label class="col-sm-1 control-label">{{Statut}}</label>
+            <div class="col-sm-2">
+                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;" data-l1key="status" data-l2key="state"></span>
+            </div>
         </div>
-        <label class="col-sm-3 control-label">{{Communication}}</label>
-        <div class="col-sm-3">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}"></span>
-        </div>
-    </div>
-    <div class="form-group expertModeVisible">
-        <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
-        <div class="col-sm-2">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
-        </div>
-        <label class="col-sm-1 control-label">{{Batterie}}</label>
-        <div class="col-sm-2">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="batteryStatus"></span> %
-        </div>
-        <label class="col-sm-1 control-label">{{Statut}}</label>
-        <div class="col-sm-2">
-            <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="state"></span>
-        </div>
-    </div>
-    <center>
-        <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"/>
-    </center>
-</fieldset>
+        <center>
+            <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"/>
+        </center>
+    </fieldset>
 </form>
 </div>
 </div>
@@ -238,18 +231,18 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
         <div class="form-group">
             <label class="col-sm-3 control-label">{{Cible}}</label>
             <div class="col-sm-7">
-             <select id="sel_eqLogicToId" class="form-control">
-                 <option value="">{{Aucune}}</option>
-                 <?php
+               <select id="sel_eqLogicToId" class="form-control">
+                   <option value="">{{Aucune}}</option>
+                   <?php
 foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 	echo '<option value="' . $eqLogic->getId() . '">' . $eqLogic->getHumanName() . '</option>';
 }
 ?>
-           </select>
+               </select>
+           </div>
        </div>
-   </div>
 
-</fieldset>
+   </fieldset>
 </form>
 <a class="btn btn-success pull-right" id="bt_valideChangeBattery"><i class="fa fa-check"></i> {{Valider}}</a>
 <a class="btn btn-danger pull-right" id="bt_cancelChangeBattery"><i class="fa fa-times"></i> {{Annuler}}</a>
