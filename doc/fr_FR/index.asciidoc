@@ -6,7 +6,6 @@ Plugin permettant d'utiliser une clef RFXcom avec Jeedom.
 Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
 
 '''
-=== Configuration
 include::configuration.asciidoc[]
 
 '''
