@@ -2218,7 +2218,7 @@ def decodePacket(message):
 			action += ' time_between_message='+str(unixtime_utc - current_sensor_data[key]['updateTime'])
 			decode_string += "\nTime between message\t= " + str(unixtime_utc - current_sensor_data[key]['updateTime'])
 
-		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTIme']):
+		if not config.process_repeat_message and key in current_sensor_data and config.repeat_message_time > (unixtime_utc - current_sensor_data[key]['sendTime']):
 			if current_sensor_data[key]['counter'] <> count:
 				data_action += ' counter='+str(count)
 			if current_sensor_data[key]['channel1'] <> channel1:
@@ -2260,12 +2260,12 @@ def decodePacket(message):
 			data_action += ' battery='+str(battery)
 
 		if key in current_sensor_data and 'sendTime' in current_sensor_data[key] :
-			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTIme' : current_sensor_data[key]['sendTIme']}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTime' : current_sensor_data[key]['sendTime']}
 		else :
 			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc}
 
 		if data_action <> "":
-			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTIme' : unixtime_utc}
+			current_sensor_data[key] = {'battery' : battery,'signal' : signal,'counter' : count,'channel1' : channel1,'channel2' : channel2,'channel3' : channel3,'power1' : power1,'power2' : power2,'power3' : power3,'total' : total,'totalW' : totalW, 'updateTime' : unixtime_utc, 'sendTime' : unixtime_utc}
 			command = Command(action+data_action)
 			command.run(timeout=config.trigger_timeout)
 		
