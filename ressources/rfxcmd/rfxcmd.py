@@ -1878,11 +1878,11 @@ def decodePacket(message):
 				data_action += ' direction='+str(direction)
 			if current_sensor_data[key]['windgust'] <> windgust:
 				data_action += ' windgust='+str(windgust)
-			if  subtype == '05' and current_sensor_data[key]['average'] <> av_speed:
+			if  subtype <> '05' and current_sensor_data[key]['average'] <> av_speed:
 				data_action += ' average='+str(av_speed)
-			if subtype == '05' and  current_sensor_data[key]['temperature'] <> temperature:
+			if subtype == '04' and  current_sensor_data[key]['temperature'] <> temperature:
 				data_action += ' temperature='+str(temperature)
-			if subtype == '05' and  current_sensor_data[key]['windchill'] <> windchill:
+			if subtype == '04' and  current_sensor_data[key]['windchill'] <> windchill:
 				data_action += ' windchill='+str(windchill)
 		else:
 			data_action += ' direction='+str(direction)
