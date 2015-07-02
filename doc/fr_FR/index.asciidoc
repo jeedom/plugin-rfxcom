@@ -1,7 +1,7 @@
 :icons:
-== RFXcom
+= RFXcom
 
-=== Description
+== Description
 Plugin permettant d'utiliser une clef RFXcom avec Jeedom.
 Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
 
@@ -9,21 +9,17 @@ Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
 include::configuration.asciidoc[]
 
 '''
-=== Liste des modules connus
-link:https://jeedom.fr/liste_module_rfxcom.php[ici]
-
-'''
-=== Ajouter une prise
+== Ajouter une prise
 include::addOutlet.asciidoc[]
 
 '''
-=== Ajouter un store somfy
+== Ajouter un store somfy
 include::addSomfy.asciidoc[]
 
 '''
-=== FAQ
+== FAQ
 include::faq.asciidoc[]
 
 '''
-=== Troubleshoting
+== Troubleshoting
 include::troubleshoting.asciidoc[]

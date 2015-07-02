@@ -1,34 +1,19 @@
-[panel,danger]
-.Le démon refuse de démarrer
---
+Le démon refuse de démarrer::
 Essayer de démarrer le démon en mode debug pour voir l'erreur.
---
 
-[panel,danger]
-.Lors du démarrage en mode debug j'ai le message : "can not bind socket address"
---
+Lors du démarrage en mode debug j'ai le message : "can not bind socket address"::
 Cela provient probablement d'une mauvaise adresse IP configurée dans le menu Général/administration/Configuration, section "Configuration réseau", puis "Accès interne" et Adresse URL ou IP.
---
 
-[panel,danger]
-.Mes sondes ne sont pas vues
---
+Mes sondes ne sont pas vues::
 Bien s'assurer d'avoir bien coché la case pour la création automatique des équipements.
 Vérifer que le démon est bien lancé.
 Il est aussi possible de redémarrer le démon en debug pour voir s'il reçoit bien les messages des sondes.
 Vérifier aussi que les bons protocoles sont activés (attention à ne pas trop en activer sinon ça ne fonctionnera pas non plus).
---
 
-[panel,danger]
-.Quand je clique sur le widget depuis jeedom, l'état de ma lampe/prise n'est pas mis à jour alors que depuis la télécommande c'est bon
---
+Quand je clique sur le widget depuis jeedom, l'état de ma lampe/prise n'est pas mis à jour alors que depuis la télécommande c'est bon::
 Lors de la création de la commande Off ou On vous n'êtes pas passé par la configuration prise dans Jeedom. Voici le code à mettre dans "Logical ID (info) ou Commande brute (action)" :
 * Code On : 0B110000#ID#09010F90
 * Code Off : 0B110000#ID#00000090
---
 
-[panel,danger]
-.J'ai un message m'indiquant que le port n'existe pas
---
+J'ai un message m'indiquant que le port n'existe pas::
 Vérifiez que le port est bien configuré et que la configuration est enregistrée (il faut sauvegarder sinon la modification n'est pas prise en compte).
---

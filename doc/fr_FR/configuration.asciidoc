@@ -1,6 +1,6 @@
 Le plugin RFXcom permet de dialoguer avec l'ensemble des périphériques compatibles avec le module RFXCOM USB. Parmi ces périphériques on retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc.
 
-=== Configuration du plugin
+== Configuration du plugin
 
 Après téléchargement du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n'avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
 Voici le détail (certains paramètres peuvent n'être visibles qu'en mode expert) :
@@ -20,7 +20,7 @@ Si vous êtes en mode déporté, le démon local peut être arrêté, c'est tout
 ** _Port RFXcom_ : le port USB sur lequel votre interface RFXcom est connectée.
 [icon="../images/plugin/tip.png"]
 [TIP]
-Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto".
+Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto". Mais attention certain modules peuvent entrer en conflit avec la decouverte auto (type téléinfo) et la selection automatique ne marchera pas
 ** _Enregistrer tous les messages (cela peut ralentir le système)_ : permet d'enregistrer tous les messages reçus par votre interface RFXcom avec, quand c'est possible, le décodage des messages.
 [icon="../images/plugin/important.png"]
 [IMPORTANT]
@@ -71,7 +71,7 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 
 image::../images/rfxcom9.png[]
 
-=== Configuration des équipements
+== Configuration des équipements
 
 La configuration des équipements RFXcom est accessible à partir du menu plugin : 
 
@@ -126,7 +126,7 @@ En dessous vous retrouvez la liste des commandes :
 * Tester : permet de tester la commande
 * supprimer (signe -) : permet de supprimer la commande
 
-=== Opération sur les équipements RFXcom
+== Opération sur les équipements RFXcom
 
 En haut de votre page de configuration pour l'équipement, vous avez 3 boutons qui permettent de réaliser certaines options : 
 
