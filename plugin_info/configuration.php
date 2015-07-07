@@ -128,11 +128,11 @@ foreach (ls('/dev/', 'tty*') as $value) {
                </div>
            </div>
            <div class="form-group">
-               <label class="col-lg-4 control-label">{{Enregistrer tous les messages (cela peut ralentir le système)}}</label>
-               <div class="col-lg-1">
+               <label class="col-sm-4 control-label">{{Enregistrer tous les messages (cela peut ralentir le système)}}</label>
+               <div class="col-sm-1">
                 <input type="checkbox" class="configKey bootstrapSwitch" data-l1key="enableLogging" />
             </div>
-            <div class="col-lg-7">
+            <div class="col-sm-7">
                 <a class="btn btn-default" id="bt_logRfxMessage"><i class="fa fa-file-o"></i> {{Voir les messages}}</a>
             </div>
         </div>
