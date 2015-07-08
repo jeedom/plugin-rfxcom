@@ -1,4 +1,5 @@
-:icons:
+:icons: font
+
 = RFXcom
 
 == Description
