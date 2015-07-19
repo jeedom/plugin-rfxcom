@@ -2619,7 +2619,7 @@ def read_config( configFile, configItem):
 	"""
 	logger.debug('Open configuration file')
 	logger.debug('File: ' + configFile)
-	
+	xmlData = ""
 	if os.path.exists( configFile ):
 
 		#open the xml file for reading:
@@ -2645,13 +2645,12 @@ def read_config( configFile, configItem):
 			logger.debug('--> ' + xmlData)
 		except:
 			logger.debug('The item tag not found in the config file')
-			xmlData = ""
 			
  		logger.debug('Return')
  		
  	else:
  		logger.error("Error: Config file does not exists. Line: " + _line())
- 		
+
 	return xmlData
 
 # ----------------------------------------------------------------------------
