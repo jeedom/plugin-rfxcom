@@ -53,7 +53,7 @@ class rfxcom extends eqLogic {
 
 	public static function health() {
 		$return = array();
-		$demon_state = rfxcom::deamonRunning();
+		$demon_state = self::deamonRunning();
 		$return[] = array(
 			'test' => __('Démon local', __FILE__),
 			'result' => ($demon_state) ? __('OK', __FILE__) : __('NOK', __FILE__),
