@@ -51,6 +51,33 @@ class rfxcom extends eqLogic {
 		}
 	}
 
+	public static function health() {
+		$return = array();
+		$demon_state = rfxcom::deamonRunning();
+		$return[] = array(
+			'test' => __('Démon local', __FILE__),
+			'result' => ($demon_state) ? __('OK', __FILE__) : __('NOK', __FILE__),
+			'advice' => ($demon_state) ? '' : __('Peut être normal si vous êtes en déporté', __FILE__),
+			'state' => $demon_state,
+		);
+		if (config::byKey('jeeNetwork::mode') == 'master') {
+			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
+				try {
+					$demon_state = $jeeNetwork->sendRawRequest('deamonRunning', array('plugin' => 'rfxcom'));
+				} catch (Exception $e) {
+					$demon_state = false;
+				}
+				$return[] = array(
+					'test' => __('Démon sur', __FILE__) . $jeeNetwork->getName(),
+					'result' => ($demon_state) ? __('OK', __FILE__) : __('NOK', __FILE__),
+					'advice' => ($demon_state) ? '' : __('Peut être normal si vous êtes en déporté', __FILE__),
+					'state' => $demon_state,
+				);
+			}
+		}
+		return $return;
+	}
+
 	public static function createFromDef($_def) {
 		if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
 			return false;
@@ -416,6 +443,15 @@ class rfxcomCmd extends cmd {
 		}
 		$value = trim(str_replace("#ID#", $logicalId, $value));
 		$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
+		if (strpos($value, '#SeqNbr#') !== false) {
+			$seqNbr = $this->getConfiguration('SeqNbr', 17);
+			if ($seqNbr > 255) {
+				$seqNbr = 16;
+			}
+			$this->setConfiguration('SeqNbr', $seqNbr + 1);
+			$this->save();
+			$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
+		}
 		switch ($this->getSubType()) {
 			case 'slider':
 				$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
