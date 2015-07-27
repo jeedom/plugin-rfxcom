@@ -47,6 +47,51 @@
                     }
                 ]
             },
+            "01": {
+                "name": "Oregon motion sensor",
+                "category": {
+                    "security": 1
+                },
+                "commands": [
+                    {
+                        "name": "Alerte",
+                        "type": "info",
+                        "subtype": "binary",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "status",
+                        "configuration": {
+                            "returnStateTime": "4",
+                            "returnStateValue": "0"
+                        },
+                        "display": {
+                            "invertBinary": 1
+                        }
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    }
+                ]
+            },
             "02": {
                 "name": "X10 security motion sensor",
                 "category": {
