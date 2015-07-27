@@ -158,6 +158,7 @@ class rfxcom extends eqLogic {
 			if (@!file_exists($port)) {
 				throw new Exception(__('Le port : ', __FILE__) . print_r($port, true) . __(' n\'existe pas', __FILE__));
 			}
+			exec('sudo chmod 777 ' . $port . ' > /dev/null 2>&1');
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
 
