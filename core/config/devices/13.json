@@ -13,11 +13,21 @@
                         "isHistorized": 0,
                         "unite": "",
                         "eventOnly": 1,
-                        "logicalId": "pulse",
+                        "logicalId": "command",
                         "configuration" : {
                             "returnStateValue" : 0,
                             "returnStateTime" : 1
                         }
+                    },
+                    {
+                        "name": "Pulse",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "pulse"
                     },
                     {
                         "name": "Signal",

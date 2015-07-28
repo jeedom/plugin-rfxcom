@@ -259,7 +259,27 @@ class rfx_data(dict):
 							"1A":"Off",
 							"1C":"Program"}
 
-	rfx_subtype_13 = {"00":"PT2262"}
+	rfx_subtype_13 = {"00":"ARC"}
+   
+	rfx_subtype_13_housecode = {"00":"A",
+                     "40":"B",
+                     "10":"C",
+                     "50":"D",
+                     "04":"E",
+                     "44":"F",
+                     "14":"G",
+                     "54":"H",
+                     "01":"I",
+                     "41":"J",
+                     "11":"K",
+                     "51":"L",
+                     "05":"M",
+                     "45":"N",
+                     "15":"O",
+                     "55":"P"}
+
+	rfx_subtype_13_cmnd = {"14":"no_motion",
+                     "15":"motion"}
 
 	rfx_subtype_14 = {"00":"LightwaveRF, Siemens",
 						"01":"EMW100 GAO/Everflourish",
