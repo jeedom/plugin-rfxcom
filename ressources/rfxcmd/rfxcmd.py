@@ -968,56 +968,56 @@ def decodePacket(message):
 	# 0x13 Lighting4
 	# ---------------------------------------
 	if packettype == '13':
-      logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
-      decoded = True
-      
-      # DATA
-      try:
-         subtype_str = str(rfx.rfx_subtype_13[subtype])
-      except Exception as err:
-         subtype = "Error: Unknown subtype"
-         logger.error("Unknown subtype received, %s" % str(err))
-         pass
-         
-         
-      try:
-         housecode = rfx.rfx_subtype_13_housecode[ByteToHex(message[4])]
-      except Exception as err:
-         housecode = "Error: Unknown housecode"
-         logger.error("Unknown house command received, %s" % str(err))
-         pass
-         
-      unitcode = int(ByteToHex(message[5]), 16) + 1
-      try:
-         command = rfx.rfx_subtype_13_cmnd[ByteToHex(message[6])]
-      except Exception as err:
-         command = "Error: Unknown command"
-         logger.error("Unknown command received, %s" % str(err))
-         pass
-         
-      
-      pulse = ((int(ByteToHex(message[7]),16) * 256) + int(ByteToHex(message[8]),16))
-      signal = rfxdecode.decodeSignal(message[9])      
-      
-      decode_string +="\nSubtype\t\t\t= %s" % subtype_str
-      decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
-      decode_string +="\nHousecode\t\t= %s" % str(housecode)
-      decode_string +="\nUnitcode\t\t= %s" % str(unitcode)
-      decode_string +="\nCommand\t\t\t= %s" % str(command)
-      decode_string +="\nPulse level\t\t= %s" % str(pulse)
-      decode_string +="\nSignal level\t\t= %s" % str(signal)
-      
-      # TRIGGER
-      data_action += ' housecode='+str(housecode)
-      data_action += ' unitcode='+str(unitcode)
-      data_action += ' command='+str(command)
-      data_action += ' pulse='+str(pulse)
-      data_action += ' signal='+str(signal)
+		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
+		decoded = True
+	  
+	  # DATA
+	try:
+		subtype_str = str(rfx.rfx_subtype_13[subtype])
+	except Exception as err:
+		subtype = "Error: Unknown subtype"
+		logger.error("Unknown subtype received, %s" % str(err))
+		pass
+	     
+	     
+	try:
+		housecode = rfx.rfx_subtype_13_housecode[ByteToHex(message[4])]
+	except Exception as err:
+		housecode = "Error: Unknown housecode"
+		logger.error("Unknown house command received, %s" % str(err))
+		pass
+	     
+	unitcode = int(ByteToHex(message[5]), 16) + 1
+	try:
+		command = rfx.rfx_subtype_13_cmnd[ByteToHex(message[6])]
+	except Exception as err:
+		command = "Error: Unknown command"
+		logger.error("Unknown command received, %s" % str(err))
+		pass
+	     
+	  
+	pulse = ((int(ByteToHex(message[7]),16) * 256) + int(ByteToHex(message[8]),16))
+	signal = rfxdecode.decodeSignal(message[9])      
+	  
+	decode_string +="\nSubtype\t\t\t= %s" % subtype_str
+	decode_string +="\nSeqnbr\t\t\t= %s" % str(seqnbr)
+	decode_string +="\nHousecode\t\t= %s" % str(housecode)
+	decode_string +="\nUnitcode\t\t= %s" % str(unitcode)
+	decode_string +="\nCommand\t\t\t= %s" % str(command)
+	decode_string +="\nPulse level\t\t= %s" % str(pulse)
+	decode_string +="\nSignal level\t\t= %s" % str(signal)
+	  
+	  # TRIGGER
+	data_action += ' housecode='+str(housecode)
+	data_action += ' unitcode='+str(unitcode)
+	data_action += ' command='+str(command)
+	data_action += ' pulse='+str(pulse)
+	data_action += ' signal='+str(signal)
 
-      command = Command(action+data_action)
-      command.run(timeout=config.trigger_timeout)
+	command = Command(action+data_action)
+	command.run(timeout=config.trigger_timeout)
 
-      logger.debug("Decode packetType 0x" + str(packettype) + " - End")
+	logger.debug("Decode packetType 0x" + str(packettype) + " - End")
 		
 	# ---------------------------------------
 	# 0x14 Lighting5
