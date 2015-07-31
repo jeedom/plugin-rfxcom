@@ -29,10 +29,12 @@ if ($jsonrpc->getMethod() == 'deamonRunning') {
 }
 
 if ($jsonrpc->getMethod() == 'stopDeamon') {
+	config::save('allowStartDeamon', 0, 'rfxcom');
 	$jsonrpc->makeSuccess(rfxcom::stopDeamon());
 }
 
 if ($jsonrpc->getMethod() == 'restartDeamon') {
+	config::save('allowStartDeamon', 1, 'rfxcom');
 	$port = config::byKey('port', 'rfxcom', 'none');
 	if ($port == 'none') {
 		ajax::success();
