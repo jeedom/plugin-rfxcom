@@ -30,24 +30,15 @@ class rfxcom extends eqLogic {
 	}
 
 	public static function cronDaily() {
-		sleep(180);
-		$port = config::byKey('port', 'rfxcom', 'none');
-		if ($port == 'auto' || file_exists(jeedom::getUsbMapping($port))) {
+		sleep(240);
+		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none') {
 			self::runDeamon();
 		}
 	}
 
 	public static function cron() {
-		$port = config::byKey('port', 'rfxcom', 'none');
-		if ($port != 'none') {
-			if ($port == 'auto' || file_exists(jeedom::getUsbMapping($port))) {
-				if (!self::deamonRunning()) {
-					self::runDeamon();
-				}
-				message::removeAll('rfxcom', 'noRfxComPort');
-			} else {
-				log::add('rfxcom', 'error', __('Le port du RFXcom est vide ou n\'existe pas', __FILE__), 'noRfxComPort');
-			}
+		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none' && !self::deamonRunning()) {
+			self::runDeamon();
 		}
 	}
 
@@ -151,6 +142,9 @@ class rfxcom extends eqLogic {
 	}
 
 	public static function runDeamon($_debug = false) {
+		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 0) {
+			return;
+		}
 		self::stopDeamon();
 		$port = config::byKey('port', 'rfxcom');
 		if ($port != 'auto') {

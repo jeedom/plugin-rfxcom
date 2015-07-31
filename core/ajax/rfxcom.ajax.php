@@ -25,6 +25,7 @@ try {
 	}
 
 	if (init('action') == 'restartDeamon') {
+		config::save('allowStartDeamon', 1, 'rfxcom');
 		$port = config::byKey('port', 'rfxcom', 'none');
 		if ($port == 'none') {
 			ajax::success();
@@ -43,7 +44,7 @@ try {
 		if (rfxcom::deamonRunning()) {
 			throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
 		}
-		config::save('port', 'none', 'rfxcom');
+		config::save('allowStartDeamon', 0, 'rfxcom');
 		ajax::success();
 	}
 
