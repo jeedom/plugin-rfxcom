@@ -86,7 +86,7 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', func
  }
 
  if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
-    var parts = this.value.split("::");
+    var parts = $(this).value().split("::");
     var result = parts[parts.length-2];
     $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+result+'.jpg');
 }else{
