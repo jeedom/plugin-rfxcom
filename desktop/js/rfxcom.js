@@ -86,7 +86,9 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', func
  }
 
  if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
-    $('#img_device').attr("src", $('.eqLogicDisplayCard[data-eqLogic_id='+$('.li_eqLogic.active').attr('data-eqlogic_id')+'] img').attr('src'));
+    var parts = this.value.split("::");
+    var result = parts[parts.length-2];
+    $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+result+'.jpg');
 }else{
     $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
 }
