@@ -30,13 +30,18 @@ class rfxcom extends eqLogic {
 	}
 
 	public static function cronDaily() {
-		sleep(240);
 		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none') {
 			self::runDeamon();
 		}
 	}
 
-	public static function cron() {
+	public static function cron15() {
+		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none' && !self::deamonRunning()) {
+			self::runDeamon();
+		}
+	}
+
+	public static function start() {
 		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none' && !self::deamonRunning()) {
 			self::runDeamon();
 		}
