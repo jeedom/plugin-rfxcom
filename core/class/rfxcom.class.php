@@ -181,8 +181,8 @@ class rfxcom extends eqLogic {
 			throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
 		}
 
-		if (file_exists($rfxcom_path . '/config.xml')) {
-			unlink($rfxcom_path . '/config.xml');
+		if (file_exists('/tmp/config_rfxcom.xml')) {
+			unlink('/tmp/config_rfxcom.xml');
 		}
 		$enable_logging = (config::byKey('enableLogging', 'rfxcom', 0) == 1) ? 'yes' : 'no';
 		if (file_exists(log::getPathToLog('rfxcmd') . '.message')) {
@@ -198,19 +198,18 @@ class rfxcom extends eqLogic {
 			'#log_path#' => log::getPathToLog('rfxcmd'),
 			'#enable_log#' => $enable_logging,
 			'#protocol_path#' => $rfxcom_path,
-			'#trigger#' => '/tmp/rfxcom_remote.sh',
 			'#pid_path#' => '/tmp/rfxcom.pid',
 			'#repeat_message_time#' => config::byKey('repeatMessageTime', 'rfxcom', 9999999) * 60,
 		);
 		if (config::byKey('jeeNetwork::mode') == 'slave') {
 			$replace_config['#sockethost#'] = network::getNetworkAccess('internal', 'ip', '127.0.0.1');
-			$remote = str_replace(array('#ip_master#', '#apikey#'), array(config::byKey('jeeNetwork::master::ip'), config::byKey('jeeNetwork::master::apikey')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
+			$replace_config['#trigger_url#'] = config::byKey('jeeNetwork::master::ip') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+			$replace_config['#apikey#'] = config::byKey('jeeNetwork::master::apikey');
 		} else {
 			$replace_config['#sockethost#'] = '127.0.0.1';
-			$remote = str_replace(array('#ip_master#', '#apikey#'), array(network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp'), config::byKey('api')), file_get_contents($rfxcom_path . '/remote_tmpl.sh'));
+			$replace_config['#trigger_url#'] = network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+			$replace_config['#apikey#'] = config::byKey('api');
 		}
-		file_put_contents('/tmp/rfxcom_remote.sh', $remote);
-		chmod('/tmp/rfxcom_remote.sh', 0775);
 
 		if (config::byKey('processRepeatMessage', 'rfxcom', 0) == 1) {
 			$replace_config['#process_repeat_message#'] = 'yes';
@@ -218,16 +217,12 @@ class rfxcom extends eqLogic {
 			$replace_config['#process_repeat_message#'] = 'no';
 		}
 		$config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
-		file_put_contents($rfxcom_path . '/config.xml', $config);
-		chmod($rfxcom_path . '/config.xml', 0777);
-		if (!file_exists($rfxcom_path . '/config.xml')) {
-			file_put_contents($rfxcom_path . '/config.xml', $config);
-			chmod($rfxcom_path . '/config.xml', 0777);
+		file_put_contents('/tmp/config_rfxcom.xml', $config);
+		chmod('/tmp/config_rfxcom.xml', 0777);
+		if (!file_exists('/tmp/config_rfxcom.xml')) {
+			throw new Exception(__('Impossible de créer : ', __FILE__) . '/tmp/config_rfxcom.xml');
 		}
-		if (!file_exists($rfxcom_path . '/config.xml')) {
-			throw new Exception(__('Impossible de créer : ', __FILE__) . $rfxcom_path . '/config.xml');
-		}
-		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o ' . $rfxcom_path . '/config.xml';
+		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o /tmp/config_rfxcom.xml';
 		if ($_debug) {
 			$cmd .= ' -D';
 		}
