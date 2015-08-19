@@ -227,7 +227,6 @@ class rfxcom extends eqLogic {
 			$cmd .= ' -D';
 		}
 		log::add('rfxcmd', 'info', 'Lancement démon rfxcmd : ' . $cmd);
-		log::add('rfxcmd', 'info', 'Remote conf : ' . $remote);
 		$result = exec($cmd . ' >> ' . log::getPathToLog('rfxcmd') . ' 2>&1 &');
 		if (strpos(strtolower($result), 'error') !== false || strpos(strtolower($result), 'traceback') !== false) {
 			log::add('rfxcom', 'error', $result);

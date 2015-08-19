@@ -310,7 +310,6 @@ def decodePacket(message):
 	"""
 	Decode incoming RFXtrx message.
 	"""
-	
 	global current_sensor_data
 	timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
 	unixtime_utc = int(time.time())
