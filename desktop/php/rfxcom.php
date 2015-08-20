@@ -34,7 +34,11 @@ foreach ($eqLogics as $eqLogic) {
     <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
-	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
+	$opacity='';
+	if ($eqLogic->getIsEnable() != 1){
+		$opacity='opacity:0.3;';
+	}
+	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;'.$opacity.'" >';
 	echo "<center>";
 	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
 		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="105" width="95" />';
