@@ -85,7 +85,7 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', func
      $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
  }
 
- if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
+ if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != null){
     var parts = $(this).value().split("::");
     var result = parts[parts.length-2];
     $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+result+'.jpg');
