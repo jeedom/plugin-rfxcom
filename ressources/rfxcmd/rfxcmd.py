@@ -1639,6 +1639,7 @@ def decodePacket(message):
 				send = True
 				action['humidity'] = str(humidity)
 		else:
+			send = True
 			action['temperature'] = str(temperature)
 			action['humidity'] = str(humidity)
 
@@ -2133,6 +2134,7 @@ def decodePacket(message):
 				send = True
 				action['signal'] = str(signal)
 		else :
+			send = True
 			action['signal'] = str(signal)
 			action['battery'] = str(battery)
 
@@ -2312,6 +2314,7 @@ def decodePacket(message):
 				send = True
 				action['signal'] = str(signal)
 		else :
+			send = True
 			action['signal'] = str(signal)
 			action['battery'] = str(battery)
 

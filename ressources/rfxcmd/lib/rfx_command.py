@@ -49,7 +49,6 @@ class Command(object):
 	
 	def run(self, timeout):
 		def target():
-			logger.debug("Thread started, timeout = " + str(timeout))
 			requests.get(self.url, params=self.data,timeout= float(timeout))
 			
 		thread = threading.Thread(target=target)
