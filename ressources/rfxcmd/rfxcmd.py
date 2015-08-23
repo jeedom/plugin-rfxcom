@@ -982,7 +982,7 @@ def decodePacket(message):
 			command = rfx.rfx_subtype_13_cmnd[ByteToHex(message[6])]
 		except Exception as err:
 			command = ""
-			logger.error("Unknown command received, " + str(err))
+			logger.error("Unknown command received, " + str(err)+" => "+str(message))
 			pass
 		     
 		sensor_id = ByteToHex(message[4]) + ByteToHex(message[5]) + ByteToHex(message[6])
