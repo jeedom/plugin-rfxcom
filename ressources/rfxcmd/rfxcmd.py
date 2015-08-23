@@ -987,7 +987,7 @@ def decodePacket(message):
 		decode_string +="\nUnitcode\t\t= " + str(unitcode)
 		decode_string +="\nCommand\t\t\t= " + str(command)
 
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['housecode'] = str(housecode)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
@@ -1064,7 +1064,7 @@ def decodePacket(message):
 		
 		decode_string += "\nSignal level\t\t= " + str(signal)
 
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
 		key = sensor_id+packettype
@@ -1115,7 +1115,7 @@ def decodePacket(message):
 		decode_string += "\nSeqnbr2\t\t\t= %s" % str(seqnbr2)
 		decode_string += "\nSignal level\t\t= " + str(signal)
 
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['groupcode'] = str(groupcode)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
@@ -1153,7 +1153,7 @@ def decodePacket(message):
 		decode_string += "\nID\t\t\t= "  + sensor_id
 		decode_string += "\nSignal level\t\t= " + str(signal)
 		
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['command'] = str(command)
 		key = sensor_id+packettype
 
@@ -1186,7 +1186,7 @@ def decodePacket(message):
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
 		decode_string += "\nSignal level\t\t= " + str(signal)
 
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode)
 		key = sensor_id+packettype
 
@@ -1246,7 +1246,7 @@ def decodePacket(message):
 		decode_string +="\nUnitcode\t\t= %s" % unitcode_str
 		decode_string +="\nCommand\t\t\t= %s" % command_str
 		
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode_str)
 		action['command'] = str(command_str)
 
@@ -1276,7 +1276,7 @@ def decodePacket(message):
 		decode_string += "\nBattery\t\t\t= " + str(battery)
 		decode_string += "\nSignal level\t\t= " + str(signal)
 
-		action['id'] = str(id)
+		action['id'] = str(sensor_id)
 		action['status'] = str(status)
 		key = sensor_id+packettype
 
@@ -2407,7 +2407,7 @@ def decodePacket(message):
 		
 		decode_string += "\nSignal level\t\t= " + str(signal)
 			
-		action['id'] = str(id)
+		action['id'] = str(id1)
 		if subtype == '00':
 			action['temperature'] = str(temperature)
 		if subtype == '01' or subtype == '02':

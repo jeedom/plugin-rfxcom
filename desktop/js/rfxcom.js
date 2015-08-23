@@ -16,7 +16,7 @@
  */
 
 
-$(".eqLogicAttr[data-l1key=configuration][data-l2key=device]").html($(".eqLogicAttr[data-l1key=configuration][data-l2key=device] option").sort(function (a, b) {
+ $(".eqLogicAttr[data-l1key=configuration][data-l2key=device]").html($(".eqLogicAttr[data-l1key=configuration][data-l2key=device] option").sort(function (a, b) {
     return a.text == b.text ? 0 : a.text < b.text ? -1 : 1
 }))
 
@@ -82,10 +82,10 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', func
     var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
     $('#div_instruction').empty();
     if(instruction != '' && instruction != undefined){
-     $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
- }
+       $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
+   }
 
- if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != null){
+   if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != null){
     var parts = $(this).value().split("::");
     var result = parts[parts.length-2];
     $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+result+'.jpg');
