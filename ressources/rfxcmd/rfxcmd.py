@@ -2622,8 +2622,6 @@ def read_rfx():
 	try:
 		try:
 			if serial_param.port.inWaiting() != 0:
-				timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-				logger.debug("Timestamp: " + timestamp)
 				logger.debug("SerWaiting: " + str(serial_param.port.inWaiting()))
 				byte = serial_param.port.read()
 				logger.debug("Byte: " + str(ByteToHex(byte)))
@@ -2820,7 +2818,7 @@ def option_listen():
 		while 1:
 			# Let it breath
 			# Without this sleep it will cause 100% CPU in windows
-			time.sleep(0.05)
+			time.sleep(0.04)
 			
 			if config.serial_active:
 				# Read serial port
