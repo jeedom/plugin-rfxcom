@@ -310,13 +310,13 @@ def decodePacket(message):
 	"""
 	Decode incoming RFXtrx message.
 	"""
+	logger.debug("Decode : " + str(ByteToHex(message)))
 	global current_sensor_data
 	timestamp = time.strftime('%Y-%m-%d %H:%M:%S')
 	unixtime_utc = int(time.time())
 
 	decoded = False
 	send = False
-	db = ""
 	
 	# Verify incoming message
 	if not test_rfx( ByteToHex(message) ):
