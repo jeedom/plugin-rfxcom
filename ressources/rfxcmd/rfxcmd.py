@@ -123,7 +123,6 @@ except ImportError:
 class config_data:
 	def __init__(
 		self,
-		serial_active = True,
 		serial_device = "auto",
 		serial_rate = 38400,
 		serial_timeout = 9,
@@ -132,22 +131,16 @@ class config_data:
 		loglevel = "info",
 		logfile = "rfxcmd.log",
 		program_path = "",
-		socketserver = False,
 		sockethost = "",
 		socketport = "",
-		daemon_active = False,
 		daemon_pidfile = "rfxcmd.pid",
-		process_rfxmsg = True,
-		barometric = 0,
 		log_msg = False,
 		log_msgfile = "",
-		protocol_startup = False,
 		protocol_file = "protocol.xml",
 		process_repeat_message = True,
 		repeat_message_time = 999999999
 		):
 
-		self.serial_active = serial_active
 		self.serial_device = serial_device
 		self.serial_rate = serial_rate
 		self.serial_timeout = serial_timeout
@@ -155,16 +148,11 @@ class config_data:
 		self.loglevel = loglevel
 		self.logfile = logfile
 		self.program_path = program_path
-		self.socketserver = socketserver
 		self.sockethost = sockethost
 		self.socketport = socketport
-		self.daemon_active = daemon_active
 		self.daemon_pidfile = daemon_pidfile
-		self.process_rfxmsg = process_rfxmsg
-		self.barometric = barometric
 		self.log_msg = log_msg
 		self.log_msgfile = log_msgfile
-		self.protocol_startup = protocol_startup
 		self.protocol_file = protocol_file
 		self.trigger = trigger
 		self.trigger_timeout = trigger_timeout
@@ -1689,8 +1677,7 @@ def decodePacket(message):
 		barometric_high = clearBit(int(barometric_high,16),7)
 		barometric_high = barometric_high << 8
 		barometric = ( barometric_high + int(barometric_low,16) )
-		if config.barometric <> 0:
-			barometric = int(barometric) + int(config.barometric)
+		
 		forecast = rfx.rfx_subtype_54_forecast[ByteToHex(message[12])]
 		signal = rfxdecode.decodeSignal(message[13])
 		battery = rfxdecode.decodeBattery(message[13])
@@ -2525,23 +2512,21 @@ def read_socket():
 		message = stripped(messageQueue.get())
 		
 		if test_rfx( message ):
-			if config.serial_active:
-				# Flush buffer
-				serial_param.port.flushOutput()
-				logger.debug("SerialPort flush output")
-				serial_param.port.flushInput()
-				logger.debug("SerialPort flush input")
+			# Flush buffer
+			serial_param.port.flushOutput()
+			logger.debug("SerialPort flush output")
+			serial_param.port.flushInput()
+			logger.debug("SerialPort flush input")
 
-				if config.serial_active:
-					logger.debug("Write message to serial port")
-					serial_param.port.write( message.decode('hex') )
-					logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
+			logger.debug("Write message to serial port")
+			serial_param.port.write( message.decode('hex') )
+			logger.debug("Write message ok : "+ ByteToHex( message.decode('hex')))
 
-				try:
-					logger.debug("Decode message")
-					decodePacket( message.decode('hex') )
-				except Exception, e:
-					logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
+			try:
+				logger.debug("Decode message")
+				decodePacket( message.decode('hex') )
+			except Exception, e:
+				logger.error("Unrecognizable packet. Line: " + _line()+' : '+str(e))
 			
 		else:
 			logger.error("Invalid message from socket. Line: " + _line())
@@ -2759,60 +2744,56 @@ def option_listen():
 	"""
 	logger.debug("Start listening...")
 	
-	if config.serial_active:
-		logger.debug("Open serial port")
-		open_serialport()
+	logger.debug("Open serial port")
+	open_serialport()
 
-	if config.socketserver:
-		try:
-			serversocket = RFXcmdSocketAdapter(config.sockethost,int(config.socketport))
-		except Exception as err:
-			logger.error("Error starting socket server. Line: " + _line())
-			logger.error("Error: %s" % str(err))
-			print "Error: can not start server socket, another instance already running?"
-			exit(1)
-		if serversocket.netAdapterRegistered:
-			logger.debug("Socket interface started")
-		else:
-			logger.debug("Cannot start socket interface")
+	try:
+		serversocket = RFXcmdSocketAdapter(config.sockethost,int(config.socketport))
+	except Exception as err:
+		logger.error("Error starting socket server. Line: " + _line())
+		logger.error("Error: %s" % str(err))
+		print "Error: can not start server socket, another instance already running?"
+		exit(1)
+	if serversocket.netAdapterRegistered:
+		logger.debug("Socket interface started")
+	else:
+		logger.debug("Cannot start socket interface")
 
-	if config.serial_active:
-		# Flush buffer
-		logger.debug("Serialport flush output")
-		serial_param.port.flushOutput()
-		logger.debug("Serialport flush input")
-		serial_param.port.flushInput()
+	# Flush buffer
+	logger.debug("Serialport flush output")
+	serial_param.port.flushOutput()
+	logger.debug("Serialport flush input")
+	serial_param.port.flushInput()
 
-		# Send RESET
-		logger.debug("Send rfxcmd_reset (" + rfxcmd.reset + ")")
-		serial_param.port.write( rfxcmd.reset.decode('hex') )
-		logger.debug("Sleep 1 sec")
-		time.sleep(1)
+	# Send RESET
+	logger.debug("Send rfxcmd_reset (" + rfxcmd.reset + ")")
+	serial_param.port.write( rfxcmd.reset.decode('hex') )
+	logger.debug("Sleep 1 sec")
+	time.sleep(1)
+
+	# Flush buffer
+	logger.debug("Serialport flush output")
+	serial_param.port.flushOutput()
+	logger.debug("Serialport flush input")
+	serial_param.port.flushInput()
+
+	# Send STATUS
+	logger.debug("Send rfxcmd_status (" + rfxcmd.status + ")")
+	serial_param.port.write( rfxcmd.status.decode('hex') )
+	logger.debug("Sleep 1 sec")
+	time.sleep(1)
 	
-		# Flush buffer
-		logger.debug("Serialport flush output")
-		serial_param.port.flushOutput()
-		logger.debug("Serialport flush input")
-		serial_param.port.flushInput()
-
-		# Send STATUS
-		logger.debug("Send rfxcmd_status (" + rfxcmd.status + ")")
-		serial_param.port.write( rfxcmd.status.decode('hex') )
+	# If active (autostart)
+	logger.debug("Protocol AutoStart activated")
+	try:
+		pMessage = protocol.set_protocolfile(config.protocol_file)
+		logger.debug("Send set protocol message (" + pMessage + ")")
+		serial_param.port.write( pMessage.decode('hex') )
 		logger.debug("Sleep 1 sec")
 		time.sleep(1)
-		
-		# If active (autostart)
-		if config.protocol_startup:
-			logger.debug("Protocol AutoStart activated")
-			try:
-				pMessage = protocol.set_protocolfile(config.protocol_file)
-				logger.debug("Send set protocol message (" + pMessage + ")")
-				serial_param.port.write( pMessage.decode('hex') )
-				logger.debug("Sleep 1 sec")
-				time.sleep(1)
-			except Exception as err:
-				logger.error("Could not create protocol message")
-				pass
+	except Exception as err:
+		logger.error("Could not create protocol message")
+		pass
 		
 	try:
 		while 1:
@@ -2820,24 +2801,20 @@ def option_listen():
 			# Without this sleep it will cause 100% CPU in windows
 			time.sleep(0.04)
 			
-			if config.serial_active:
-				# Read serial port
-				rawcmd = read_rfx()
-				if rawcmd:
-					logger.debug("Processed: " + str(rawcmd))
+			rawcmd = read_rfx()
+			if rawcmd:
+				logger.debug("Processed: " + str(rawcmd))
 			
 			# Read socket
-			if config.socketserver:
-				read_socket()
+			read_socket()
 			
 	except KeyboardInterrupt:
 		logger.debug("Received keyboard interrupt")
 		logger.debug("Close server socket")
 		serversocket.netAdapter.shutdown()
-		
-		if config.serial_active:
-			logger.debug("Close serial port")
-			close_serialport()
+
+		logger.debug("Close serial port")
+		close_serialport()
 		
 		print("\nExit...")
 		pass
@@ -2944,11 +2921,6 @@ def read_configfile():
 
 		# ----------------------
 		# Serial device
-		if (read_config(cmdarg.configfile, "serial_active") == "yes"):
-			config.serial_active = True
-		else:
-			config.serial_active = False
-		config.serial_device = read_config( cmdarg.configfile, "serial_device")
 		if config.serial_device == 'auto':
 			config.serial_device = find_tty_usb('0403','6001')
 		config.serial_rate = read_config( cmdarg.configfile, "serial_rate")
@@ -2957,9 +2929,6 @@ def read_configfile():
 		logger.debug("Serial device: " + str(config.serial_device))
 		logger.debug("Serial rate: " + str(config.serial_rate))
 		logger.debug("Serial timeout: " + str(config.serial_timeout))
-
-		config.process_rfxmsg = True
-		config.socketserver = True
 		
 		# ----------------------
 		# TRIGGER
@@ -2973,24 +2942,14 @@ def read_configfile():
 		# ----------------------
 		config.sockethost = read_config( cmdarg.configfile, "sockethost")
 		config.socketport = read_config( cmdarg.configfile, "socketport")
-		logger.debug("SocketServer: " + str(config.socketserver))
 		logger.debug("SocketHost: " + str(config.sockethost))
 		logger.debug("SocketPort: " + str(config.socketport))
 
 		# -----------------------
 		# DAEMON
-		if (read_config(cmdarg.configfile, "daemon_active") == "yes"):
-			config.daemon_active = True
-		else:
-			config.daemon_active = False
 		config.daemon_pidfile = read_config( cmdarg.configfile, "daemon_pidfile")
-		logger.debug("Daemon_active: " + str(config.daemon_active))
 		logger.debug("Daemon_pidfile: " + str(config.daemon_pidfile))
 
-		# ------------------------
-		# BAROMETRIC
-		config.barometric = read_config(cmdarg.configfile, "barometric")
-		
 		# ------------------------
 		# LOG MESSAGES
 		if (read_config(cmdarg.configfile, "log_msg") == "yes"):
@@ -3008,12 +2967,6 @@ def read_configfile():
 
 		config.repeat_message_time = int(read_config(cmdarg.configfile, "repeat_message_time"))
 		
-		# ------------------------
-		# PROTOCOLS
-		if (read_config(cmdarg.configfile, "protocol_startup") == "yes"):
-			config.protocol_startup = True
-		else:
-			config.protocol_startup = False
 		config.protocol_file = read_config(cmdarg.configfile, "protocol_file")
 		
 	else:
@@ -3221,48 +3174,47 @@ def main():
 
 	# ----------------------------------------------------------
 	# DAEMON
-	if config.daemon_active and options.listen:
-		logger.debug("Daemon")
-		logger.debug("Check PID file")
-		
-		if config.daemon_pidfile:
-			cmdarg.pidfile = config.daemon_pidfile
-			cmdarg.createpid = True
-			logger.debug("PID file '" + cmdarg.pidfile + "'")
-		
-			if os.path.exists(cmdarg.pidfile):
-				print("PID file '" + cmdarg.pidfile + "' already exists. Exiting.")
-				logger.debug("PID file '" + cmdarg.pidfile + "' already exists.")
-				logger.debug("Exit 1")
-				sys.exit(1)
-			else:
-				logger.debug("PID file does not exists")
-
-		else:
-			print("You need to set the --pidfile parameter at the startup")
-			logger.error("Command argument --pidfile missing. Line: " + _line())
-			logger.debug("Exit 1")
-			sys.exit(1)
-
-		logger.debug("Check platform")
-		if sys.platform == 'win32':
-			print "Daemonize not supported under Windows. Exiting."
-			logger.error("Daemonize not supported under Windows. Line: " + _line())
+	logger.debug("Daemon")
+	logger.debug("Check PID file")
+	
+	if config.daemon_pidfile:
+		cmdarg.pidfile = config.daemon_pidfile
+		cmdarg.createpid = True
+		logger.debug("PID file '" + cmdarg.pidfile + "'")
+	
+		if os.path.exists(cmdarg.pidfile):
+			print("PID file '" + cmdarg.pidfile + "' already exists. Exiting.")
+			logger.debug("PID file '" + cmdarg.pidfile + "' already exists.")
 			logger.debug("Exit 1")
 			sys.exit(1)
 		else:
-			logger.debug("Platform: " + sys.platform)
-			
-			try:
-				logger.debug("Write PID file")
-				file(cmdarg.pidfile, 'w').write("pid\n")
-			except IOError, e:
-				logger.error("Line: " + _line())
-				logger.error("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
-				raise SystemExit("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
+			logger.debug("PID file does not exists")
 
-			logger.debug("Start daemon")
-			daemonize()
+	else:
+		print("You need to set the --pidfile parameter at the startup")
+		logger.error("Command argument --pidfile missing. Line: " + _line())
+		logger.debug("Exit 1")
+		sys.exit(1)
+
+	logger.debug("Check platform")
+	if sys.platform == 'win32':
+		print "Daemonize not supported under Windows. Exiting."
+		logger.error("Daemonize not supported under Windows. Line: " + _line())
+		logger.debug("Exit 1")
+		sys.exit(1)
+	else:
+		logger.debug("Platform: " + sys.platform)
+		
+		try:
+			logger.debug("Write PID file")
+			file(cmdarg.pidfile, 'w').write("pid\n")
+		except IOError, e:
+			logger.error("Line: " + _line())
+			logger.error("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
+			raise SystemExit("Unable to write PID file: %s [%d]" % (e.strerror, e.errno))
+
+		logger.debug("Start daemon")
+		daemonize()
 
 	# ----------------------------------------------------------
 	# SIMULATE
