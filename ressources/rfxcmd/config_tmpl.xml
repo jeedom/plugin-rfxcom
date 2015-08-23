@@ -36,8 +36,6 @@
     <!-- Barometric adjustemnt, only 0x54 -->
     <barometric>0</barometric>
     
-    
-    <protocol_startup>yes</protocol_startup>
     <protocol_file>#protocol_path#/protocol.xml</protocol_file>
 
 </config>
