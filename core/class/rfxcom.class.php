@@ -222,7 +222,7 @@ class rfxcom extends eqLogic {
 		if (!file_exists('/tmp/config_rfxcom.xml')) {
 			throw new Exception(__('Impossible de créer : ', __FILE__) . '/tmp/config_rfxcom.xml');
 		}
-		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -l -o /tmp/config_rfxcom.xml';
+		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -o /tmp/config_rfxcom.xml';
 		if ($_debug) {
 			$cmd .= ' -D';
 		}

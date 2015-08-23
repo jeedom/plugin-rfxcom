@@ -2799,7 +2799,7 @@ def option_listen():
 		while 1:
 			# Let it breath
 			# Without this sleep it will cause 100% CPU in windows
-			time.sleep(0.04)
+			time.sleep(0.05)
 			
 			rawcmd = read_rfx()
 			if rawcmd:
@@ -3114,7 +3114,6 @@ def main():
 
 	parser = OptionParser()
 	parser.add_option("-d", "--device", action="store", type="string", dest="device", help="The serial device of the RFXCOM, example /dev/ttyUSB0")
-	parser.add_option("-l", "--listen", action="store_true", dest="listen", help="Listen for messages from RFX device")
 	parser.add_option("-x", "--simulate", action="store", type="string", dest="simulate", help="Simulate one incoming data message")
 	parser.add_option("-s", "--sendmsg", action="store", type="string", dest="sendmsg", help="Send one message to RFX device")
 	parser.add_option("-f", "--rfxstatus", action="store_true", dest="rfxstatus", help="Get RFX device status")
@@ -3223,8 +3222,7 @@ def main():
 
 	# ----------------------------------------------------------
 	# LISTEN
-	if options.listen:
-		option_listen()
+	option_listen()
 
 	# ----------------------------------------------------------
 	# SEND MESSAGE
