@@ -49,6 +49,7 @@ class Command(object):
 	
 	def run(self, timeout):
 		def target():
+			logger.debug("Send data to jeedom : "+self.url+' => '+str(self.data))
 			requests.get(self.url, params=self.data,timeout= float(timeout))
 			
 		thread = threading.Thread(target=target)

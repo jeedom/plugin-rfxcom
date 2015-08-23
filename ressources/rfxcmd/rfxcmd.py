@@ -544,7 +544,7 @@ def decodePacket(message):
 		decoded = True
 		packettype = None
 
-	action = {'packettype' : str(packettype), 'subtype' : str(subtype)}
+	action = {'packettype' : str(packettype), 'subtype' : str(subtype),'apikey' : str(config.apikey)}
 
 	decode_string = '';
 		
@@ -2479,8 +2479,6 @@ def decodePacket(message):
 	if decoded == False:
 		logger.error("Message not decoded. Line: " + _line())
 		logger.error("Message: " + ByteToHex(message))
-		print timestamp + " " + ByteToHex(message)
-		print "RFXCMD cannot decode message, see http://code.google.com/p/rfxcmd/wiki/ for more information."
 		if config.log_msg == True:
 			try:
 				data = str(ByteToHex(message))
@@ -2622,7 +2620,6 @@ def read_rfx():
 	byte = None
 	
 	try:
-		
 		try:
 			if serial_param.port.inWaiting() != 0:
 				timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
@@ -2643,7 +2640,6 @@ def read_rfx():
 			
 				# Verify length
 				if (len(message) - 1) == ord(message[0]):
-					
 					try:
 						decodePacket( message )
 					except Exception, e:
@@ -2655,7 +2651,7 @@ def read_rfx():
 					return rawcmd
 				
 				else:
-					logger.error("Error: Incoming packet not valid length. Line: "  + _line())
+					logger.error("Error: Incoming packet not valid length (" + ByteToHex(message) + "). Line: "  + _line())
 				
 	except OSError, e:
 		logger.error("Error in message: " + str(ByteToHex(message)) + " Line: " + _line())
