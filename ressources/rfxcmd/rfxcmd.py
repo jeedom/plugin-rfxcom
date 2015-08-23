@@ -2822,10 +2822,9 @@ def option_listen():
 			
 			if config.serial_active:
 				# Read serial port
-				if config.process_rfxmsg == True:
-					rawcmd = read_rfx()
-					if rawcmd:
-						logger.debug("Processed: " + str(rawcmd))
+				rawcmd = read_rfx()
+				if rawcmd:
+					logger.debug("Processed: " + str(rawcmd))
 			
 			# Read socket
 			if config.socketserver:
