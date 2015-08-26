@@ -36,10 +36,7 @@ foreach ($eqLogics as $eqLogic) {
     <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
-	$opacity = '';
-	if ($eqLogic->getIsEnable() != 1) {
-		$opacity = 'opacity:0.3;';
-	}
+	$opacity = ($eqLogic->getIsEnable() != 1) ? 'opacity:0.5;' : '';
 	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
 	echo "<center>";
 	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {

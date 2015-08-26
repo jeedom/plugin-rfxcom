@@ -16,7 +16,7 @@
                         "logicalId": "rainrate"
                     },
                     {
-                        "name": "Pluie_totale",
+                        "name": "Pluie totale",
                         "type": "info",
                         "subtype": "numeric",
                         "isVisible": 1,
