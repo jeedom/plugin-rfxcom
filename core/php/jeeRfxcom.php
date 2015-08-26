@@ -40,7 +40,7 @@ $rfxcom = rfxcom::byLogicalId($_GET['id'], 'rfxcom');
 if (!is_object($rfxcom)) {
 	$rfxcom = rfxcom::createFromDef($_GET);
 	if (!is_object($rfxcom)) {
-		log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . $_GET['id']);
+		log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . secureXSS($_GET['id']));
 		die();
 	}
 }
