@@ -1,6 +1,7 @@
 {
     "115": {
         "name": "Variateur",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

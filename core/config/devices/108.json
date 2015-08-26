@@ -1,6 +1,7 @@
 {
     "108": {
         "name": "Prise Chacon",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

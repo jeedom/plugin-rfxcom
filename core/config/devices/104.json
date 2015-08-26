@@ -1,6 +1,7 @@
 {
     "104": {
         "name": "Prise Rising Sun B",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

@@ -1,6 +1,7 @@
 {
     "109": {
         "name": "Volet Ematronic",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

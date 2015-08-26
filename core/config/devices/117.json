@@ -1,6 +1,7 @@
 {
     "117": {
         "name": "Sirène MD-214R ou MD-314R",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

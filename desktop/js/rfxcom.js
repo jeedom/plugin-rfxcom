@@ -15,11 +15,6 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 
-
- $(".eqLogicAttr[data-l1key=configuration][data-l2key=device]").html($(".eqLogicAttr[data-l1key=configuration][data-l2key=device] option").sort(function (a, b) {
-    return a.text == b.text ? 0 : a.text < b.text ? -1 : 1
-}))
-
  $("#md_changeBattery").dialog({
     autoOpen: false,
     modal: true,

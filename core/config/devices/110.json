@@ -1,6 +1,7 @@
 {
     "110": {
         "name": "Prise OTIO",
+        "actuator" : "1",
         "id_size" : 6,
         "subtype": {
             "01": {

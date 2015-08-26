@@ -1,6 +1,7 @@
 {
     "114": {
         "name": "Prise Marmitek X10",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

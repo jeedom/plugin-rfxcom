@@ -1,6 +1,7 @@
 {
     "102": {
         "name": "Prise Blyss",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

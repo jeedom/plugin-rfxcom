@@ -1,6 +1,7 @@
 {
     "100": {
         "name": "Prise DIO",
+        "actuator" : "1",
         "subtype": {
             "01": {
                 "name": "Défaut",

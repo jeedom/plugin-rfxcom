@@ -4,7 +4,9 @@ if (!isConnect('admin')) {
 }
 sendVarToJS('eqType', 'rfxcom');
 $eqLogics = eqLogic::byType('rfxcom');
-sendVarToJS('marketAddr', config::byKey('market::address'));
+function sortByOption($a, $b) {
+	return strcmp($a['name'], $b['name']);
+}
 ?>
 
 <div class="row row-overflow">
@@ -34,11 +36,11 @@ foreach ($eqLogics as $eqLogic) {
     <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
-	$opacity='';
-	if ($eqLogic->getIsEnable() != 1){
-		$opacity='opacity:0.3;';
+	$opacity = '';
+	if ($eqLogic->getIsEnable() != 1) {
+		$opacity = 'opacity:0.3;';
 	}
-	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;'.$opacity.'" >';
+	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
 	echo "<center>";
 	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
 		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="105" width="95" />';
@@ -141,7 +143,20 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
                     <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
                         <option value="">Aucun</option>
                         <?php
+$actuators = array();
+$sensors = array();
+
 foreach (rfxcom::devicesParameters() as $packettype => $info) {
+	if (isset($info['actuator']) && $info['actuator'] == 1) {
+		$actuators[$packettype] = $info;
+	} else {
+		$sensors[$packettype] = $info;
+	}
+}
+uasort($sensors, 'sortByOption');
+uasort($actuators, 'sortByOption');
+echo '<optgroup label="{{Actionneur}}">';
+foreach ($actuators as $packettype => $info) {
 	$instruction = '';
 	if (isset($info['instruction'])) {
 		$instruction = $info['instruction'];
@@ -150,6 +165,18 @@ foreach (rfxcom::devicesParameters() as $packettype => $info) {
 		echo '<option value="' . $packettype . '::' . $subtype . '" data-instruction="' . $instruction . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
 	}
 }
+echo '</optgroup>';
+echo '<optgroup label="{{Capteur}}">';
+foreach ($sensors as $packettype => $info) {
+	$instruction = '';
+	if (isset($info['instruction'])) {
+		$instruction = $info['instruction'];
+	}
+	foreach ($info['subtype'] as $subtype => $subInfo) {
+		echo '<option value="' . $packettype . '::' . $subtype . '" data-instruction="' . $instruction . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
+	}
+}
+echo '</optgroup>';
 ?>
                   </select>
               </div>
