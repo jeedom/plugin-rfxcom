@@ -1,6 +1,6 @@
 {
     "116": {
-        "name": "Prise/Volet DIO",
+        "name": "[AC] Prise/Volet DIO",
         "actuator" : "1",
         "subtype": {
             "01": {
