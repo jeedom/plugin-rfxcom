@@ -370,11 +370,13 @@ class rfx_data(dict):
 							"02":"Group_On",
 							"03":"Group_Off"}
 	
-	rfx_subtype_16 = {"00":"Byron SX"}
+	rfx_subtype_16 = {"00":"Byron SX",
+					  "02":"SelectPlus"}
         #Add by L.Gevrey
 	rfx_subtype_16_cmnd = {"02":"On",
-							"06":"Off",
-                                                        "0E":"On"}
+						   "06":"Off",
+                           "0E":"On",
+                           "69":"On"}
 	rfx_subtype_16_sound = {"01":"Tubular 3 notes",
 							"03":"Big Ben",
 							"05":"Tubular 2 notes",
