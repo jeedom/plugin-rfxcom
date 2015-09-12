@@ -5,6 +5,9 @@ Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
 
 include::configuration.asciidoc[]
 
+== Liste des modules compatible
+Vous trouverez la liste des modules compatibles link:https://jeedom.fr/doc/documentation/rfxcom-modules/fr_FR/doc-rfxcom-modules-equipement.compatible.html[ici]
+
 == Ajouter une prise
 include::addOutlet.asciidoc[]
 
