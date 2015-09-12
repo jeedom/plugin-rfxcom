@@ -2415,7 +2415,7 @@ def decodePacket(message):
 		if subtype == '03':
 			action['message'] = str(sensor_message)
 
-		key = sensor_id+packettype
+		key = id1+packettype
 		if key in current_sensor_data:
 			if current_sensor_data[key]['signal'] <> signal:
 				action['signal'] = str(signal)
