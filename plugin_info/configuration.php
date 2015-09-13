@@ -111,7 +111,7 @@ foreach ($deamonRunningSlave as $name => $status) {
             </div>
             <?php }
 ?>
-            <legend>{{Démon local}}</legend>
+            <legend><i class="icon loisir-darth"></i> {{Démon local}}</legend>
             <div class="form-group">
                 <label class="col-sm-4 control-label">{{Port RFXcom}}</label>
                 <div class="col-sm-4">

@@ -273,7 +273,52 @@
                 ]
             },
             "0B": {
-                "name": "Défaut 8",
+                "name": "Défaut 0B",
+                "commands": [
+                    {
+                        "name": "Température",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "°C",
+                        "eventOnly": 1,
+                        "logicalId": "temperature"
+                    },
+                    {
+                        "name": "Humidité",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "%",
+                        "eventOnly": 1,
+                        "logicalId": "humidity"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            },
+            "0D": {
+                "name": "Défaut 0D",
                 "commands": [
                     {
                         "name": "Température",
