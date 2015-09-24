@@ -107,8 +107,43 @@
                     }
                 ]
             },
-             "05": {
-                "name": "Défaut 3",
+            "05": {
+                "name": "Défaut 5",
+                "commands": [
+                    {
+                        "name": "Température",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 1,
+                        "isHistorized": 1,
+                        "unite": "°C",
+                        "eventOnly": 1,
+                        "logicalId": "temperature"
+                    },
+                    {
+                        "name": "Batterie",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "battery"
+                    },
+                    {
+                        "name": "Signal",
+                        "type": "info",
+                        "subtype": "numeric",
+                        "isVisible": 0,
+                        "isHistorized": 0,
+                        "unite": "",
+                        "eventOnly": 1,
+                        "logicalId": "signal"
+                    }
+                ]
+            },
+            "06": {
+                "name": "Défaut 6",
                 "commands": [
                     {
                         "name": "Température",
