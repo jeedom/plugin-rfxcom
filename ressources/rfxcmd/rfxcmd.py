@@ -1399,7 +1399,7 @@ def decodePacket(message):
 
 		action['id'] = str(sensor_id)
 		action['temperature'] = str(temperature)
-		action['temperatureset'] = str(temperatureset)
+		action['temperatureset'] = str(temperature_set)
 		action['status'] = str(status)
 		action['mode'] = str(mode)
 		key = sensor_id+packettype
