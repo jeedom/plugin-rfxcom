@@ -93,7 +93,7 @@ foreach ($deamonRunningSlave as $name => $status) {
 </form>
 <form class="form-horizontal">
     <fieldset>
-        <legend>{{Général}}</legend>
+        <legend><i class="fa fa-list-alt"></i> {{Général}}</legend>
         <?php if (config::byKey('jeeNetwork::mode') == 'master') {?>
             <div class="form-group">
                 <label class="col-sm-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
