@@ -2029,9 +2029,9 @@ def decodePacket(message):
 		
 		# TRIGGER
 		action['id'] = str(sensor_id)
-		data_action += ' date='+str(date_string)
-		data_action += ' time='+str(time_string)
-		data_action += ' dow='+str(date_dow)
+		action['date'] = str(date_string)
+		action['time'] = str(time_string)
+		action['dow'] = str(date_dow)
 
 		key = sensor_id+packettype
 
