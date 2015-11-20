@@ -1837,10 +1837,10 @@ def decodePacket(message):
 		sensor_id = id1 + id2
 		direction = ( ( int(ByteToHex(message[6]),16) * 256 ) + int(ByteToHex(message[7]),16) )
 		if subtype <> "05":
-			av_speed = ( ( int(ByteToHex(message[8]),16) * 256 ) + int(ByteToHex(message[9]),16) ) * 0.1
+			av_speed = ( ( int(ByteToHex(message[8]),16) * 256 ) + int(ByteToHex(message[9]),16) ) * 0.1 * 3.6
 		else:
 			av_speed = 0;
-		windgust = ( ( int(ByteToHex(message[10]),16) * 256 ) + int(ByteToHex(message[11]),16) ) * 0.1
+		windgust = ( ( int(ByteToHex(message[10]),16) * 256 ) + int(ByteToHex(message[11]),16) ) * 0.1 * 3.6
 		if subtype == "04":
 			temperature = rfxdecode.decodeTemperature(message[12], message[13])
 		else:
