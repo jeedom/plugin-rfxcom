@@ -25,30 +25,8 @@ sendVarToJs('debugMode_slaveId', init('slave_id'));
 <input class="form-control pull-right" id="in_rfxLogSearch" style="width : 300px;" placeholder="{{Rechercher}}" />
 <br/><br/><br/>
 <pre id='pre_rfxlog' style='overflow: auto; height: 80%;with:90%;'></pre>
-
-
 <script>
-   $('#bt_rfxLogStopStart').on('click',function(){
-    if($(this).attr('data-state') == 1){
-        $(this).attr('data-state',0);
-        $(this).removeClass('btn-warning').addClass('btn-success');
-        $(this).html('<i class="fa fa-play"></i> {{Reprise}}');
-
-    }else{
-        $(this).removeClass('btn-success').addClass('btn-warning');
-        $(this).html('<i class="fa fa-pause"></i> {{Pause}}');
-        $(this).attr('data-state',1);
-        jeedom.log.autoupdate({
-            log : 'rfxcmd.message',
-            slaveId : debugMode_slaveId,
-            display : $('#pre_rfxlog'),
-            search : $('#in_rfxLogSearch'),
-            control : $('#bt_rfxLogStopStart'),
-        });
-    }
-});
-
-   jeedom.log.autoupdate({
+ jeedom.log.autoupdate({
     log : 'rfxcmd.message',
     slaveId : debugMode_slaveId,
     display : $('#pre_rfxlog'),
