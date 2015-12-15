@@ -203,7 +203,7 @@ class rfxcom extends eqLogic {
 		log::add('rfxcmd', 'info', 'Lancement démon rfxcmd : ' . $cmd);
 		$result = exec($cmd . ' >> ' . log::getPathToLog('rfxcmd') . ' 2>&1 &');
 		if (strpos(strtolower($result), 'error') !== false || strpos(strtolower($result), 'traceback') !== false) {
-			log::add('rfxcom', 'error', $result);
+			log::add('rfxcmd', 'error', $result);
 			return false;
 		}
 
@@ -217,11 +217,11 @@ class rfxcom extends eqLogic {
 			$i++;
 		}
 		if ($i >= 30) {
-			log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+			log::add('rfxcmd', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
 			return false;
 		}
 		message::removeAll('rfxcom', 'unableStartDeamon');
-		log::add('rfxcom', 'info', 'Démon RFXcom lancé');
+		log::add('rfxcmd', 'info', 'Démon RFXcom lancé');
 		return true;
 	}
 
