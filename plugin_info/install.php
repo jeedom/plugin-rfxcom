@@ -19,20 +19,11 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 function rfxcom_update() {
-	$pid_file = dirname(__FILE__) . '/../../../tmp/rfxcom.pid';
-	if (file_exists($pid_file)) {
-		rename($pid_file, '/tmp/rfxcom.pid');
-	}
-	try {
-		rfxcom::stopDeamon();
-		rfxcom::runDeamon();
-	} catch (Exception $e) {
 
-	}
 }
 
 function rfxcom_remove() {
-	rfxcom::stopDeamon();
+
 }
 
 ?>

@@ -24,56 +24,6 @@ class rfxcom extends eqLogic {
 
 	/*     * ***********************Methode static*************************** */
 
-	public static function slaveReload() {
-		self::stopDeamon();
-		self::runDeamon();
-	}
-
-	public static function cronDaily() {
-		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none') {
-			self::runDeamon();
-		}
-	}
-
-	public static function cron15() {
-		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none' && !self::deamonRunning()) {
-			self::runDeamon();
-		}
-	}
-
-	public static function start() {
-		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 1 && config::byKey('port', 'rfxcom', 'none') != 'none' && !self::deamonRunning()) {
-			self::runDeamon();
-		}
-	}
-
-	public static function health() {
-		$return = array();
-		$demon_state = self::deamonRunning();
-		$return[] = array(
-			'test' => __('Démon local', __FILE__),
-			'result' => ($demon_state) ? __('OK', __FILE__) : __('NOK', __FILE__),
-			'advice' => ($demon_state) ? '' : __('Peut être normal si vous êtes en déporté', __FILE__),
-			'state' => $demon_state,
-		);
-		if (config::byKey('jeeNetwork::mode') == 'master') {
-			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
-				try {
-					$demon_state = $jeeNetwork->sendRawRequest('deamonRunning', array('plugin' => 'rfxcom'));
-				} catch (Exception $e) {
-					$demon_state = false;
-				}
-				$return[] = array(
-					'test' => __('Démon sur', __FILE__) . $jeeNetwork->getName(),
-					'result' => ($demon_state) ? __('OK', __FILE__) : __('NOK', __FILE__),
-					'advice' => '',
-					'state' => $demon_state,
-				);
-			}
-		}
-		return $return;
-	}
-
 	public static function createFromDef($_def) {
 		if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
 			return false;
@@ -146,19 +96,43 @@ class rfxcom extends eqLogic {
 		return $return;
 	}
 
-	public static function runDeamon($_debug = false) {
-		if (config::byKey('allowStartDeamon', 'rfxcom', 1) == 0) {
-			return;
+	public static function deamon_info() {
+		$return = array();
+		$return['log'] = 'rfxcmd';
+		$return['state'] = 'nok';
+		$pid_file = '/tmp/rfxcom.pid';
+		if (file_exists($pid_file)) {
+			if (posix_getsid(trim(file_get_contents($pid_file)))) {
+				$return['state'] = 'ok';
+			} else {
+				unlink($pid_file);
+			}
 		}
-		self::stopDeamon();
+		$return['launchable'] = 'ok';
 		$port = config::byKey('port', 'rfxcom');
 		if ($port != 'auto') {
 			$port = jeedom::getUsbMapping($port);
 			if (@!file_exists($port)) {
-				throw new Exception(__('Le port : ', __FILE__) . print_r($port, true) . __(' n\'existe pas', __FILE__));
+				$return['launchable'] = 'nok';
+				$return['launchable_message'] = __('Le port n\'est pas configuré', __FILE__);
 			}
 			exec('sudo chmod 777 ' . $port . ' > /dev/null 2>&1');
 		}
+		return $return;
+	}
+
+	public static function deamon_start($_debug = false) {
+		self::deamon_stop();
+		$deamon_info = self::deamon_info();
+		if ($deamon_info['launchable'] != 'ok') {
+			throw new Exception(__('Veuillez vérifier la configuration', __FILE__));
+		}
+		log::remove('rfxcmd');
+		$port = config::byKey('port', 'rfxcom');
+		if ($port != 'auto') {
+			$port = jeedom::getUsbMapping($port);
+		}
+
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
 
 		//Initialisation du fichier protocol
@@ -235,7 +209,8 @@ class rfxcom extends eqLogic {
 
 		$i = 0;
 		while ($i < 30) {
-			if (self::deamonRunning()) {
+			$deamon_info = self::deamon_info();
+			if ($deamon_info['state'] == 'ok') {
 				break;
 			}
 			sleep(1);
@@ -250,36 +225,24 @@ class rfxcom extends eqLogic {
 		return true;
 	}
 
-	public static function deamonRunning() {
-		$pid_file = '/tmp/rfxcom.pid';
-		if (!file_exists($pid_file)) {
-			return false;
-		}
-		$pid = trim(file_get_contents($pid_file));
-		if (posix_getsid($pid)) {
-			return true;
-		}
-		unlink($pid_file);
-		return false;
-	}
-
-	public static function stopDeamon() {
+	public static function deamon_stop() {
 		$pid_file = '/tmp/rfxcom.pid';
 		if (file_exists($pid_file)) {
 			$pid = intval(trim(file_get_contents($pid_file)));
 			posix_kill($pid, 15);
-			if (self::deamonRunning()) {
+			$deamon_info = self::deamon_info();
+			if ($deamon_info['state'] == 'ok') {
 				sleep(1);
 				posix_kill($pid, 9);
 			}
-			if (self::deamonRunning()) {
+			$deamon_info = self::deamon_info();
+			if ($deamon_info['state'] == 'ok') {
 				sleep(1);
 				exec('kill -9 ' . $pid . ' > /dev/null 2>&1');
 			}
 		}
 		exec('fuser -k ' . config::byKey('socketport', 'rfxcom', 55000) . '/tcp > /dev/null 2>&1');
 		exec('sudo fuser -k ' . config::byKey('socketport', 'rfxcom', 55000) . '/tcp > /dev/null 2>&1');
-		return self::deamonRunning();
 	}
 
 /*     * *********************Methode d'instance************************* */

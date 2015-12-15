@@ -187,31 +187,24 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
                 },
                 success: function () {
                     $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
- $.ajax({// fonction permettant de faire de l'ajax
-            type: "POST", // methode de transmission des données au fichier php
-            url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
-            data: {
-                action: "restartSlaveDeamon",
-                id: manageProtocol_slaveId,
-            },
-            dataType: 'json',
-            error: function (request, status, error) {
-                handleAjaxError(request, status, error,$('#div_rfxProtocoleAlert'));
-            },
-            success: function (data) { // si l'appel a bien fonctionné
-            if (data.state != 'ok') {
-                $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
-                return;
-            }
-        }
-    });
-}
-});
+                    jeedom.plugin.deamonStart({
+                        id : 'rfxcom',
+                        slave_id: manageProtocol_slaveId,
+                        forceRestart: 1,
+                        error: function (error) {
+                            $('#div_alert').showAlert({message: error.message, level: 'danger'});
+                        },
+                        success: function (data) {
+                            $("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
+                        }
+                    });
+                }
+            });
 });
 
 
 }else{
-   jeedom.config.load({
+ jeedom.config.load({
     configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
     plugin: 'rfxcom',
     error: function (error) {
@@ -224,7 +217,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 });
 
 
-   $("#bt_saveRfxProtocole").on('click', function (event) {
+ $("#bt_saveRfxProtocole").on('click', function (event) {
     $.hideAlert();
     jeedom.config.save({
         configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
@@ -234,25 +227,19 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
         },
         success: function () {
             $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
-                $.ajax({// fonction permettant de faire de l'ajax
-                    type: "POST", // methode de transmission des données au fichier php
-                    url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
-                    data: {
-                        action: "restartDeamon",
-                    },
-                    dataType: 'json',
-                    error: function (request, status, error) {
-                        handleAjaxError(request, status, error,$('#div_rfxProtocoleAlert'));
-                    },
-                    success: function (data) { // si l'appel a bien fonctionné
-                    if (data.state != 'ok') {
-                        $('#div_rfxProtocoleAlert').showAlert({message: data.result, level: 'danger'});
-                        return;
-                    }
+            jeedom.plugin.deamonStart({
+                id : 'rfxcom',
+                slave_id: 0,
+                forceRestart: 1,
+                error: function (error) {
+                    $('#div_alert').showAlert({message: error.message, level: 'danger'});
+                },
+                success: function (data) {
+                    $("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
                 }
             });
-            }
-        });
+        }
+    });
 });
 }
 

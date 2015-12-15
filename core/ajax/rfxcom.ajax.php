@@ -24,52 +24,6 @@ try {
 		throw new Exception('401 Unauthorized');
 	}
 
-	if (init('action') == 'restartDeamon') {
-		config::save('allowStartDeamon', 1, 'rfxcom');
-		$port = config::byKey('port', 'rfxcom', 'none');
-		if ($port == 'none') {
-			ajax::success();
-		}
-		rfxcom::stopDeamon();
-		if (rfxcom::deamonRunning()) {
-			throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
-		}
-		log::clear('rfxcmd');
-		rfxcom::runDeamon(init('debug', 0));
-		ajax::success();
-	}
-
-	if (init('action') == 'stopDeamon') {
-		rfxcom::stopDeamon();
-		if (rfxcom::deamonRunning()) {
-			throw new Exception(__('Impossible d\'arrêter le démon', __FILE__));
-		}
-		config::save('allowStartDeamon', 0, 'rfxcom');
-		ajax::success();
-	}
-
-	if (init('action') == 'restartSlaveDeamon') {
-		if (config::byKey('jeeNetwork::mode') == 'master') {
-			$jeeNetwork = jeeNetwork::byId(init('id'));
-			if (!is_object($jeeNetwork)) {
-				throw new Exception(__('Impossible de trouver l\'esclave : ', __FILE__) . init('id'));
-			}
-			$jeeNetwork->sendRawRequest('restartDeamon', array('plugin' => 'rfxcom', 'debug' => init('debug', 0)));
-		}
-		ajax::success();
-	}
-
-	if (init('action') == 'stopSlaveDeamon') {
-		if (config::byKey('jeeNetwork::mode') == 'master') {
-			$jeeNetwork = jeeNetwork::byId(init('id'));
-			if (!is_object($jeeNetwork)) {
-				throw new Exception(__('Impossible de trouver l\'esclave : ', __FILE__) . init('id'));
-			}
-			$jeeNetwork->sendRawRequest('stopDeamon', array('plugin' => 'rfxcom'));
-		}
-		ajax::success();
-	}
-
 	if (init('action') == 'changeBattery') {
 		if (init('from') == init('to')) {
 			throw new Exception(__('La source ne peut etre la cible', __FILE__));
