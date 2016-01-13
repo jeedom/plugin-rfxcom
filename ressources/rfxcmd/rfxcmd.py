@@ -772,16 +772,8 @@ def decodePacket(message):
 			temperature = int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16)
 			action['humidity'] = str(humidity)
 			action['temperature'] = str(temperature)
-<<<<<<< HEAD
-		else if rfx.rfx_subtype_03[subtype] == 'Oregon 2' :
-			humidity = int(ByteToHex(message[9]),16) + int(ByteToHex(message[8]),16)
-			temperature = (int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16))/10
-			action['humidity'] = str(humidity)
-			action['temperature'] = str(temperature)
-=======
 		elif rfx.rfx_subtype_03[subtype] == 'Oregon 2' :
 			action['temperature'] = str(ByteToHex(message[8]))
->>>>>>> origin/master
 		else :
 			indata = ByteToHex(message)
 			# remove all spaces
