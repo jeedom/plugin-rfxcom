@@ -2,13 +2,10 @@
 <info>
     <id>rfxcom</id>
     <name>RFXcom</name>
-    <description>Plugin pour utiliser le RFXcom USB</description>
-    <icon>fa fa-magic</icon>
     <licence>AGPL</licence>
     <author>Loïc Gevrey</author>
     <installation>N'oubliez pas d'activer les protocoles dont vous avez besoin (sinon le démon refusera de démarrer)</installation>
-    <require>1.10</require>
-    <version>1.0</version>
+    <require>2</require>
     <category>automation protocol</category>
     <allowRemote>1</allowRemote>
     <hasOwnDeamon>1</hasOwnDeamon>
