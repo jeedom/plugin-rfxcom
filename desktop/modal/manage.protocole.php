@@ -156,6 +156,11 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
             <td>X10 (Digimax/Ebode/Prego P-8426/RFXSensor/RFXMeter/Sunvic TLX1206/Sunvic TLX7506/X10 Ninja/Robocam/X10 PC REMOTE/X10 RTS10/X10 RFS10/X10 lighting/X10 security)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::23" /></td>
         </tr>
+         <tr>
+            <td>24</td>
+            <td>HomeConfort</td>
+            <td><input type="checkbox" class="configKey" data-l1key="protocol::24" /></td>
+        </tr>
     </tbody>
 </table>
 

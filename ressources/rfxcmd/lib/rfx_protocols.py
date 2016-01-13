@@ -98,9 +98,9 @@ def print_protocolfile(protocol_file):
 	
 	logger.debug("Tags total: %s" % str(counter))
 	
-	if counter <> 24:
-		logger.error("Error: There is not 24 protocol tags in protocol file")
-		print("Error: There is not 24 protocol tags in protocol file")
+	if counter <> 25:
+		logger.error("Error: There is not 25 protocol tags in protocol file")
+		print("Error: There is not 25 protocol tags in protocol file")
 		sys.exit(1)
 	else:
 		logger.debug("All tags found")
@@ -164,9 +164,9 @@ def set_protocolfile(protocol_file):
 		
 	logger.debug("Tags total: %s" % str(counter))
 	
-	if counter <> 24:
-		logger.error("Error: There is not 24 protocol tags in protocol file")
-		print("Error: There is not 24 protocol tags in protocol file")
+	if counter <> 25:
+		logger.error("Error: There is not 25 protocol tags in protocol file")
+		print("Error: There is not 25 protocol tags in protocol file")
 		sys.exit(1)
 	else:
 		logger.debug("All tags found")
