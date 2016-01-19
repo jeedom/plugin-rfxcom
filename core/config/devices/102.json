@@ -11,7 +11,7 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 0,
-                        "logicalId": "0B150000#ID#0300000000",
+                        "logicalId": "0B150000#ID#470100000000",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "1"
@@ -22,7 +22,7 @@
                         "type": "action",
                         "subtype": "other",
                         "isVisible": 1,
-                        "logicalId": "0B150000#ID#0301000000",
+                        "logicalId": "0B150000#ID#470101010000",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "0"
