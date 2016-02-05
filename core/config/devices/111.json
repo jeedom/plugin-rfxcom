@@ -12,6 +12,9 @@
                         "name": "Programme",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "DONT"
+		                },
                         "isVisible": 0,
                         "logicalId": "0C1A0000#ID##GROUP#0700000000",
                         "configuration" : {
@@ -22,6 +25,9 @@
                         "name": "Ouvrir",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "FLAP_UP"
+		                },
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID##GROUP#0F00000000",
                         "configuration" : {
@@ -32,6 +38,9 @@
                         "name": "Angle +",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "DONT"
+		                },
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID##GROUP#1100000000",
                         "configuration" : {
@@ -42,6 +51,9 @@
                         "name": "Fermer",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "FLAP_DOWN"
+		                },
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID##GROUP#1000000000",
                         "configuration" : {
@@ -52,6 +64,9 @@
                         "name": "Angle -",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "DONT"
+		                },
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID##GROUP#1200000000",
                         "configuration" : {
@@ -62,6 +77,9 @@
                         "name": "Stop",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "FLAP_STOP"
+		                },
                         "isVisible": 1,
                         "logicalId": "0C1A0000#ID##GROUP#0000000000",
                         "configuration" : {

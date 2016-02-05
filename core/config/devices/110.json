@@ -11,6 +11,9 @@
                         "name": "On",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "ENERGY_ON"
+		                },
                         "isVisible": 0,
                         "logicalId": "0A14041D#ID##GROUP#010079",
                         "configuration" : {
@@ -23,6 +26,9 @@
                         "name": "Off",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "ENERGY_OFF"
+		                },
                         "isVisible": 1,
                         "logicalId": "0A14041E#ID##GROUP#000079",
                         "configuration" : {
@@ -35,6 +41,9 @@
                         "name": "Etat",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "ENERGY_STATE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",

@@ -10,6 +10,9 @@
                         "name": "On",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "ENERGY_ON"
+		                },
                         "isVisible": 0,
                         "logicalId": "chacon(03,01)",
                         "configuration" : {
@@ -21,6 +24,9 @@
                         "name": "Off",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "ENERGY_ON"
+		                },
                         "isVisible": 1,
                         "logicalId": "chacon(03,00)",
                         "configuration" : {
@@ -32,6 +38,9 @@
                         "name": "Etat",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "ENERGY_STATE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",

@@ -10,6 +10,9 @@
                         "name": "On",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "POWER_ON"
+		                },
                         "isVisible": 0,
                         "logicalId": "0B110000#ID#09010F90",
                         "updateCmdId": "Etat",
@@ -19,6 +22,9 @@
                         "name": "Off",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "POWER_OFF"
+		                },
                         "isVisible": 1,
                         "logicalId": "0B110000#ID#09000090",
                         "updateCmdId": "Etat",
@@ -28,6 +34,9 @@
                         "name": "Etat",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "POWER_STATE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",

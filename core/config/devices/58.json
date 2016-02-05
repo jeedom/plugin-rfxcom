@@ -9,6 +9,9 @@
                         "name": "Heure",
                         "type": "info",
                         "subtype": "string",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
@@ -19,6 +22,9 @@
                         "name": "Date",
                         "type": "info",
                         "subtype": "string",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
@@ -29,6 +35,9 @@
                         "name": "Jour de la semaine",
                         "type": "info",
                         "subtype": "string",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
@@ -39,6 +48,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -49,6 +61,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",

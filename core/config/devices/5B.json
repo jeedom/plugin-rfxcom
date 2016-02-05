@@ -9,6 +9,9 @@
                         "name": "Compteur",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -19,6 +22,9 @@
                         "name": "Canal 1",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
@@ -29,6 +35,9 @@
                         "name": "Canal 2",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
@@ -39,6 +48,9 @@
                         "name": "Canal 3",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
@@ -49,6 +61,9 @@
                         "name": "Power 1",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "POWER"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
@@ -59,6 +74,9 @@
                         "name": "Power 2",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "POWER"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
@@ -69,6 +87,9 @@
                         "name": "Power 3",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "POWER"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
@@ -79,6 +100,9 @@
                         "name": "Consommation",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "CONSUMPTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Wh",
@@ -89,6 +113,9 @@
                         "name": "Puissance",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "POWER"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
@@ -99,6 +126,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -109,6 +139,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",

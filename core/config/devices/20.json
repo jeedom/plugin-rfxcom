@@ -12,6 +12,9 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "OPENING"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -29,6 +32,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -39,6 +45,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -57,6 +66,9 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "PRESENCE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -74,6 +86,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "DONT"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -84,6 +99,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -102,6 +120,9 @@
                         "name": "Status",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "PRESENCE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -119,6 +140,9 @@
                         "name": "Armement",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -129,6 +153,9 @@
                         "name": "Light",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -139,6 +166,9 @@
                         "name": "Light 2",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -149,6 +179,9 @@
                         "name": "Panic",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -163,6 +196,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -173,6 +209,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -191,6 +230,9 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -208,6 +250,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -218,6 +263,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -236,6 +284,9 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -253,6 +304,9 @@
                         "name": "Panic",
                         "type": "action",
                         "subtype": "other",
+                        "display": {
+		                    "generic_type": "DONT"
+		                },
                         "isVisible": 1,
                         "logicalId": "08200333#ID#0670"
                     },
@@ -260,6 +314,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -270,6 +327,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -288,6 +348,9 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
@@ -305,6 +368,9 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
@@ -315,6 +381,9 @@
                         "name": "Panic",
                         "type": "action",
                         "other": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
@@ -327,6 +396,9 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
