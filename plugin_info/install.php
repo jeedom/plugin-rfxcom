@@ -19,7 +19,27 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 function rfxcom_update() {
-
+	foreach (eqLogic::byType('rfxcom') as $eqLogic) {
+		$device_type = explode('::', $eqLogic->getConfiguration('device'));
+		$packettype = $device_type[0];
+		$subtype = $device_type[1];
+		$device = rfxcom::devicesParameters($packettype);
+		if (!isset($device['subtype'][$subtype])) {
+			if (count($device['subtype']) != 1) {
+				continue;
+			}
+			$device = reset($device['subtype']);
+		} else {
+			$device = $device['subtype'][$subtype];
+		}
+		foreach ($device['commands'] as $command) {
+			$cmd = $eqLogic->getCmd(null, $command['logicalId']);
+			if (is_object($cmd) && $cmd->getDisplay('generic_type') == '' && isset($command['display']['generic_type'])) {
+				$cmd->setDisplay('generic_type', $command['display']['generic_type']);
+				$cmd->save();
+			}
+		}
+	}
 }
 
 function rfxcom_remove() {
