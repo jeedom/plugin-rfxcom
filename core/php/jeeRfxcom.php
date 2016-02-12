@@ -152,9 +152,13 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
 	$logicalId = $cmd->getLogicalId();
 	if (isset($_GET[$logicalId])) {
 		if ($logicalId == 'battery') {
-			$cmd->event($_GET[$logicalId] * 10);
+			$batteryLevel = $_GET[$logicalId] * 10;
+			if ($batteryLevel >= 90) {
+				$batteryLevel = 100;
+			}
+			$cmd->event($batteryLevel);
 			if ($rfxcom->getIsEnable() == 1 && $rfxcom->getConfiguration('noBatterieCheck', 0) != 1) {
-				$rfxcom->batteryStatus($_GET[$logicalId] * 10);
+				$rfxcom->batteryStatus($batteryLevel);
 			}
 		} elseif ($logicalId == 'signal') {
 			$cmd->event($_GET[$logicalId]);
