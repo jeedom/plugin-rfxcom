@@ -375,10 +375,6 @@ class rfxcomCmd extends cmd {
 
 	/*     * *********************Methode d'instance************************* */
 
-	public function preSave() {
-		$this->setEventOnly(1);
-	}
-
 	public function execute($_options = null) {
 		if ($this->getType() != 'action') {
 			return;
