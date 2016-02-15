@@ -144,7 +144,7 @@ class rfxcom extends eqLogic {
 			throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
 		}
 		$protocol_replace = array();
-		for ($i = 0; $i < 24; $i++) {
+		for ($i = 0; $i < 25; $i++) {
 			$protocol_replace['#state' . $i . '#'] = config::byKey('protocol::' . $i, 'rfxcom', 0);
 			if ($protocol_replace['#state' . $i . '#'] === '') {
 				$protocol_replace['#state' . $i . '#'] = 0;
