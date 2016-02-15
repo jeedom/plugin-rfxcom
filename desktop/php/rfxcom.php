@@ -198,25 +198,25 @@ echo '</optgroup>';
           <div class="form-group expertModeVisible">
               <label class="col-sm-3 control-label">{{Création}}</label>
               <div class="col-sm-3">
-                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;"></span>
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;cursor : default;"></span>
             </div>
             <label class="col-sm-3 control-label">{{Communication}}</label>
             <div class="col-sm-3">
-                <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;"></span>
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;cursor : default;"></span>
             </div>
         </div>
         <div class="form-group expertModeVisible">
-            <label class="col-sm-3 control-label">{{Délai entre 2 messages}}</label>
+			<label class="col-sm-3 control-label">{{Statut}}</label>
             <div class="col-sm-2">
-                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" style="font-size : 1em;" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
+                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="state"></span>
             </div>
-            <label class="col-sm-1 control-label">{{Batterie}}</label>
-            <div class="col-sm-2">
-                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
+            <label class="col-sm-1 control-label hasBatterie">{{Batterie}}</label>
+            <div class="col-sm-2 hasBatterie">
+                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
             </div>
-            <label class="col-sm-1 control-label">{{Statut}}</label>
-            <div class="col-sm-2">
-                <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;" data-l1key="status" data-l2key="state"></span>
+            <label class="col-sm-1 control-label hasCommunication tooltips" title = "Délai entre deux messages">{{Délai}}</label>
+            <div class="col-sm-2 hasCommunication">
+                <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" style="font-size : 1em;cursor : default;" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
             </div>
         </div>
         <center>
