@@ -73,6 +73,11 @@
 });
 });
 
+$('#bt_healthrfx').on('click', function () {
+    $('#md_modal').dialog({title: "{{Santé Rfxcom}}"});
+    $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
+});
+
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
     var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
     $('#div_instruction').empty();

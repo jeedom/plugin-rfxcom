@@ -24,9 +24,24 @@ foreach ($eqLogics as $eqLogic) {
            </ul>
        </div>
    </div>
-
+	
    <div class="col-lg-10 col-md-9 col-sm-8 eqLogicThumbnailDisplay" style="border-left: solid 1px #EEE; padding-left: 25px;">
-    <legend>{{Mes équipements RFXcom}}</legend>
+	<legend><i class="fa fa-cog"></i>  {{Gestion}}</legend>
+	<div class="eqLogicThumbnailContainer">
+        <div class="cursor" id="bt_configrfx" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" onclick="window.location='index.php?v=d&p=plugin&id=rfxcom';" >
+        <center>
+        <i class="fa fa-wrench" style="font-size : 5em;color:#767676;"></i>
+      </center>
+      <span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#767676"><center>{{Configuration}}</center></span>      
+      </div>
+      <div class="cursor" id="bt_healthrfx" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
+        <center>
+        <i class="fa fa-medkit" style="font-size : 5em;color:#767676;"></i>
+      </center>
+      <span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#767676"><center>{{Santé}}</center></span>      
+      </div>
+	  </div>
+	<legend><i class="fa fa-table"></i>  {{Mes équipements RFXcom}}</legend>
     <div class="eqLogicThumbnailContainer">
        <div class="cursor eqLogicAction" data-action="add" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
          <center>
@@ -132,7 +147,7 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
 <div class="col-sm-6">
     <form class="form-horizontal">
         <fieldset>
-            <legend>Informations
+            <legend><i class="fa fa-info-circle"></i>  Informations
                 <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Récupérer ID (changement de pile)}}</a>
             </legend>
             <div class="form-group">
@@ -212,7 +227,7 @@ echo '</optgroup>';
 </div>
 </div>
 
-<legend>Commandes</legend>
+<legend><i class="fa fa-list-alt"></i>  Commandes</legend>
 
 
 <a class="btn btn-success btn-sm cmdAction" data-action="add"><i class="fa fa-plus-circle"></i> Ajouter une commande</a><br/><br/>
