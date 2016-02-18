@@ -42,7 +42,7 @@ $eqLogics = openzwave::byType('rfxcom');
         if (is_object($signalcmd)) {
 			$signal = $signalcmd->execCmd();
 		}
-		echo '<tr><td>' . $eqLogic->getHumanName(true) . '</td>';
+		echo '<tr><td><a href="' . $eqLogic->getLinkToConfiguration() . '">' .  $eqLogic->getHumanName(true) . '</a></td>';
 		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getId() . '</span></td>';
 		$status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
 		if ($eqLogic->getStatus('state') == 'nok') {
