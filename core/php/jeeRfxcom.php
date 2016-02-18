@@ -43,6 +43,12 @@ if (!is_object($rfxcom)) {
 		log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . secureXSS($_GET['id']));
 		die();
 	}
+	event::add('jeedom::alert', array(
+		'level' => 'warning',
+		'page' => 'rfxcom',
+		'message' => '',
+	));
+	event::add('rfxcom::includeDevice', $rfxcom->getId());
 }
 
 $convert = array(

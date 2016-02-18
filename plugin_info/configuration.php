@@ -27,12 +27,6 @@ if (!isConnect()) {
         <legend><i class="fa fa-list-alt"></i> {{Général}}</legend>
         <?php if (config::byKey('jeeNetwork::mode') == 'master') {?>
             <div class="form-group">
-                <label class="col-sm-4 control-label">{{Créer automatiquement les nouveaux équipements}}</label>
-                <div class="col-sm-4">
-                    <input type="checkbox" class="configKey bootstrapSwitch" data-l1key="autoDiscoverEqLogic" />
-                </div>
-            </div>
-            <div class="form-group">
                 <label class="col-sm-4 control-label">{{Bannir les IDs suivants}}</label>
                 <div class="col-sm-8">
                     <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>

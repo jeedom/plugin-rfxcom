@@ -28,20 +28,42 @@ class rfxcom extends eqLogic {
 		if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
 			return false;
 		}
+		event::add('jeedom::alert', array(
+			'level' => 'warning',
+			'page' => 'rfxcom',
+			'message' => __('Nouveau module detecté', __FILE__),
+		));
+		sleep(2);
 		$banId = explode(' ', config::byKey('banRfxId', 'rfxcom'));
 		if (in_array($_def['id'], $banId)) {
+			event::add('jeedom::alert', array(
+				'level' => 'danger',
+				'page' => 'rfxcom',
+				'message' => __('Le module a un id banni. Inclusion impossible', __FILE__),
+			));
 			return false;
 		}
 		if (!isset($_def['packettype']) || !isset($_def['subtype']) || !isset($_def['id'])) {
 			log::add('rfxcom', 'error', 'Information manquante pour ajouter l\'équipement : ' . print_r($_def, true));
+			event::add('jeedom::alert', array(
+				'level' => 'danger',
+				'page' => 'rfxcom',
+				'message' => __('Information manquante pour ajouter l\'équipement. Inclusion impossible', __FILE__),
+			));
 			return false;
 		}
 		$device = self::devicesParameters($_def['packettype']);
 
 		if (count($device['subtype']) != 1 && !isset($device['subtype'][$_def['subtype']])) {
 			log::add('rfxcom', 'info', 'Sous-type non trouvé : ' . print_r($_def, true) . ' dans : ' . print_r($device, true));
+			event::add('jeedom::alert', array(
+				'level' => 'danger',
+				'page' => 'rfxcom',
+				'message' => __('Aucun sous-type trouvé pour l\'équipement. Inclusion impossible', __FILE__),
+			));
 			return false;
 		}
+		config::save('autoDiscoverEqLogic', 0, 'rfxcom');
 		$rfxcom = rfxcom::byLogicalId($_def['id'], 'rfxcom');
 		if (!is_object($rfxcom)) {
 			$eqLogic = new rfxcom();
@@ -54,6 +76,12 @@ class rfxcom extends eqLogic {
 		$eqLogic->setConfiguration('device', $_def['packettype'] . '::' . $_def['subtype']);
 		$eqLogic->save();
 		$eqLogic->applyModuleConfiguration();
+		event::add('jeedom::alert', array(
+			'level' => 'warning',
+			'page' => 'rfxcom',
+			'message' => __('Module inclu avec succès', __FILE__),
+		));
+		sleep(2);
 		return $eqLogic;
 	}
 
