@@ -36,41 +36,41 @@ $eqLogics = openzwave::byType('rfxcom');
 	</thead>
 	<tbody>
 	 <?php
-	foreach ($eqLogics as $eqLogic) {
-		$signalcmd = rfxcomCmd::byEqLogicIdAndLogicalId($eqLogic->getId(),'signal');
-		$signal = '';
-        if (is_object($signalcmd)) {
-			$signal = $signalcmd->execCmd();
-		}
-		echo '<tr><td><a href="' . $eqLogic->getLinkToConfiguration() . '">' .  $eqLogic->getHumanName(true) . '</a></td>';
-		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getId() . '</span></td>';
-		$status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
-		if ($eqLogic->getStatus('state') == 'nok') {
-			$status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
-		}
-		echo '<td>' . $status . '</td>';
-		$battery_status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
-		if ($eqLogic->getConfiguration('batteryStatus') == 0 && $signal != '') {
-			$battery_status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
-		} elseif ($eqLogic->getConfiguration('batteryStatus') == '' && $signal == '') {
-			$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
-		}
-		echo '<td>' . $battery_status . '</td>';
-		if ($eqLogic->getConfiguration('time_between_message') != '') {
-			echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getConfiguration('time_between_message') . 's</span></td>';
-		} else {
-			echo '<td></td>';
-		}
-		$signalLevel = 'success';
-		if ($signal <= 2) {
-			$signalLevel = 'danger';
-		} elseif ($signal <= 5) {
-			$signalLevel = 'warning';
-		}
-		echo '<td><span class="label label-' . $signalLevel . '" style="font-size : 1em;">' . $signal . '</span></td>';
-		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getStatus('lastCommunication') . '</span></td>';
-		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getConfiguration('createtime') . '</span></td></tr>';
+foreach ($eqLogics as $eqLogic) {
+	$signalcmd = rfxcomCmd::byEqLogicIdAndLogicalId($eqLogic->getId(), 'signal');
+	$signal = '';
+	if (is_object($signalcmd)) {
+		$signal = $signalcmd->execCmd();
 	}
-	?>
+	echo '<tr><td><a href="' . $eqLogic->getLinkToConfiguration() . '" style="text-decoration: none;">' . $eqLogic->getHumanName(true) . '</a></td>';
+	echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getId() . '</span></td>';
+	$status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
+	if ($eqLogic->getStatus('state') == 'nok') {
+		$status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
+	}
+	echo '<td>' . $status . '</td>';
+	$battery_status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
+	if ($eqLogic->getConfiguration('batteryStatus') == 0 && $signal != '') {
+		$battery_status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
+	} elseif ($eqLogic->getConfiguration('batteryStatus') == '' && $signal == '') {
+		$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
+	}
+	echo '<td>' . $battery_status . '</td>';
+	if ($eqLogic->getConfiguration('time_between_message') != '') {
+		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getConfiguration('time_between_message') . 's</span></td>';
+	} else {
+		echo '<td></td>';
+	}
+	$signalLevel = 'success';
+	if ($signal <= 2) {
+		$signalLevel = 'danger';
+	} elseif ($signal <= 5) {
+		$signalLevel = 'warning';
+	}
+	echo '<td><span class="label label-' . $signalLevel . '" style="font-size : 1em;">' . $signal . '</span></td>';
+	echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getStatus('lastCommunication') . '</span></td>';
+	echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getConfiguration('createtime') . '</span></td></tr>';
+}
+?>
 	</tbody>
 </table>
