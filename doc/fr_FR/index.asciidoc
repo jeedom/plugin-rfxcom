@@ -13,3 +13,5 @@ include::addOutlet.asciidoc[]
 
 == Ajouter un store somfy
 include::addSomfy.asciidoc[]
+
+include::faq.asciidoc[]
