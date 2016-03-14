@@ -51,6 +51,10 @@ if (!is_object($rfxcom)) {
 	event::add('rfxcom::includeDevice', $rfxcom->getId());
 }
 
+if (!$rfxcom->getIsEnable()) {
+	die();
+}
+
 $convert = array(
 	'alarm' => 1,
 	'motion' => 1,
@@ -143,10 +147,8 @@ if (isset($_GET['status']) && strpos($_GET['status'], 'Batlow') !== false) {
 	$cmd = $rfxcom->getCmd('info', 'battery');
 	if (is_object($cmd)) {
 		$cmd->event(0);
-		if ($rfxcom->getConfiguration('noBatterieCheck') != 1) {
-			$rfxcom->batteryStatus(0);
-		}
 	}
+	$rfxcom->batteryStatus(0);
 	die();
 }
 
@@ -163,9 +165,7 @@ foreach ($rfxcom->getCmd('info') as $cmd) {
 				$batteryLevel = 100;
 			}
 			$cmd->event($batteryLevel);
-			if ($rfxcom->getIsEnable() == 1 && $rfxcom->getConfiguration('noBatterieCheck', 0) != 1) {
-				$rfxcom->batteryStatus($batteryLevel);
-			}
+			$rfxcom->batteryStatus($batteryLevel);
 		} elseif ($logicalId == 'signal') {
 			$cmd->event($_GET[$logicalId]);
 		} else {
