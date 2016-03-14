@@ -100,14 +100,14 @@ foreach ($eqLogics as $eqLogic) {
             <a class="btn btn-xs btn-default pull-right eqLogicAction" data-action="copy"><i class="fa fa-files-o"></i> {{Dupliquer}}</a>
           </legend>
           <div class="form-group">
-            <label class="col-sm-3 control-label">Nom de l'équipement RFXcom</label>
+            <label class="col-sm-3 control-label">{{Nom de l'équipement RFXcom}}</label>
             <div class="col-sm-4">
               <input type="text" class="eqLogicAttr form-control" data-l1key="id" style="display : none;" />
               <input type="text" class="eqLogicAttr form-control" data-l1key="name" placeholder="Nom de l'équipement RFXcom"/>
             </div>
           </div>
           <div class="form-group">
-            <label class="col-sm-3 control-label">ID</label>
+            <label class="col-sm-3 control-label">{{ID}}</label>
             <div class="col-sm-4">
               <input type="text" class="eqLogicAttr form-control" data-l1key="logicalId" placeholder="Logical ID"/>
             </div>
@@ -120,7 +120,7 @@ foreach ($eqLogics as $eqLogic) {
             </div>
           </div>
           <div class="form-group">
-            <label class="col-sm-3 control-label" >Objet parent</label>
+            <label class="col-sm-3 control-label">{{Objet parent}}</label>
             <div class="col-sm-4">
               <select class="eqLogicAttr form-control" data-l1key="object_id">
                 <option value="">Aucun</option>
@@ -133,7 +133,7 @@ foreach (object::all() as $object) {
            </div>
          </div>
          <div class="form-group">
-          <label class="col-sm-3 control-label">Catégorie</label>
+          <label class="col-sm-3 control-label">{{Catégorie}}</label>
           <div class="col-sm-9">
             <?php
 foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
