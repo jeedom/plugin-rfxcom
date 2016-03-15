@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -54,7 +54,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -67,7 +67,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -85,7 +85,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
@@ -98,7 +98,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -111,7 +111,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -124,7 +124,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -137,7 +137,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -155,7 +155,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
@@ -168,7 +168,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -181,7 +181,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -194,7 +194,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -207,7 +207,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -225,7 +225,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -238,7 +238,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "m\/s",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
@@ -251,7 +251,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
@@ -264,7 +264,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -277,7 +277,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -290,7 +290,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -303,7 +303,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -321,7 +321,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -334,7 +334,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
@@ -347,7 +347,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -360,7 +360,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -373,7 +373,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -386,7 +386,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -404,7 +404,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
@@ -417,7 +417,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -430,7 +430,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
@@ -443,7 +443,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
@@ -456,7 +456,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
@@ -469,7 +469,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -482,7 +482,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "counter"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel1"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel2"
                     },
                     {
@@ -54,7 +54,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel3"
                     },
                     {
@@ -67,7 +67,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "power1"
                     },
                     {
@@ -80,7 +80,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "power2"
                     },
                     {
@@ -93,7 +93,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "power3"
                     },
                     {
@@ -106,7 +106,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Wh",
-                        "eventOnly": 1,
+                        
                         "logicalId": "total"
                     },
                     {
@@ -119,7 +119,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "totalW"
                     },
                     {
@@ -132,7 +132,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -145,7 +145,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

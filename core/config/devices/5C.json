@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "powerfactor"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "hz",
-                        "eventOnly": 1,
+                        
                         "logicalId": "frequency"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "V",
-                        "eventOnly": 1,
+                        
                         "logicalId": "voltage"
                     },
                     {
@@ -54,7 +54,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "A",
-                        "eventOnly": 1,
+                        
                         "logicalId": "current"
                     },
                     {
@@ -67,7 +67,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "instantpower"
                     },
                     {
@@ -80,7 +80,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "kWh",
-                        "eventOnly": 1,
+                        
                         "logicalId": "totalusage"
                     },
                     {
@@ -93,7 +93,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

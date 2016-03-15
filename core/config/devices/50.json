@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -59,7 +59,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -72,7 +72,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -85,7 +85,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -103,7 +103,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -116,7 +116,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -129,7 +129,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -147,7 +147,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -160,7 +160,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -173,7 +173,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -191,7 +191,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
@@ -204,7 +204,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -217,7 +217,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

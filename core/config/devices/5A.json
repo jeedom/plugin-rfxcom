@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "instant"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "kWh",
-                        "eventOnly": 1,
+                        
                         "logicalId": "total"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -54,7 +54,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -72,7 +72,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "instant"
                     },
                     {
@@ -85,7 +85,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "kWh",
-                        "eventOnly": 1,
+                        
                         "logicalId": "total"
                     },
                     {
@@ -98,7 +98,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -111,7 +111,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

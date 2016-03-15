@@ -15,7 +15,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "mm\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "rainrate"
                     },
                     {
@@ -28,7 +28,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "mm",
-                        "eventOnly": 1,
+                        
                         "logicalId": "raintotal"
                     },
                     {
@@ -41,7 +41,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
@@ -54,7 +54,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

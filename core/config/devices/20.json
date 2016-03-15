@@ -18,7 +18,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -38,7 +38,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -51,7 +51,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
@@ -72,7 +72,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -92,7 +92,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -105,7 +105,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
@@ -126,7 +126,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -146,7 +146,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "arm"
                     },
                     {
@@ -159,7 +159,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "light_1"
                     },
                     {
@@ -172,7 +172,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "light_2"
                     },
                     {
@@ -185,7 +185,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "panic",
                         "configuration": {
                             "returnStateTime": "4",
@@ -202,7 +202,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -215,7 +215,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
@@ -236,7 +236,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -256,7 +256,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -269,7 +269,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
@@ -290,7 +290,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -320,7 +320,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -333,7 +333,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
@@ -354,7 +354,7 @@
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -374,7 +374,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     },
                     {
@@ -402,7 +402,7 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     }
                 ]
