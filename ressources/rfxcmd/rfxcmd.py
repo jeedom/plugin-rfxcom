@@ -763,9 +763,12 @@ def decodePacket(message):
 	if packettype == '03':
 		logger.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
+		sensor_id = id1 + id2
 
 		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+
+		action['id'] = str(sensor_id)
 
 		if rfx.rfx_subtype_03[subtype] == 'AE' :
 			humidity = int(ByteToHex(message[9]),16) + int(ByteToHex(message[8]),16)
