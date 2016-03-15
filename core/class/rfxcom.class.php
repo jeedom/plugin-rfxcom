@@ -28,6 +28,7 @@ class rfxcom extends eqLogic {
 		if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
 			return false;
 		}
+		config::save('autoDiscoverEqLogic', 0, 'rfxcom');
 		event::add('jeedom::alert', array(
 			'level' => 'warning',
 			'page' => 'rfxcom',
@@ -63,7 +64,6 @@ class rfxcom extends eqLogic {
 			));
 			return false;
 		}
-		config::save('autoDiscoverEqLogic', 0, 'rfxcom');
 		$rfxcom = rfxcom::byLogicalId($_def['id'], 'rfxcom');
 		if (!is_object($rfxcom)) {
 			$eqLogic = new rfxcom();

@@ -772,8 +772,8 @@ def decodePacket(message):
 		action['id'] = str(sensor_id)
 
 		if rfx.rfx_subtype_03[subtype] == 'AE' :
-			humidity = int(ByteToHex(message[9]),16) + int(ByteToHex(message[8]),16)
-			temperature = int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16)
+			humidity = float(int(ByteToHex(message[9]),16) + int(ByteToHex(message[8]),16)) / 10
+			temperature = float(int(ByteToHex(message[10]),16) + int(ByteToHex(message[11]),16)) / 10
 			action['humidity'] = str(humidity)
 			action['temperature'] = str(temperature)
 		elif rfx.rfx_subtype_03[subtype] == 'Oregon 2' :
