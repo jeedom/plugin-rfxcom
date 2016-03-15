@@ -767,6 +767,7 @@ def decodePacket(message):
 
 		decode_string += "\nSubtype\t\t\t= " + rfx.rfx_subtype_03[subtype]
 		decode_string += "\nSeqnbr\t\t\t= " + seqnbr
+		decode_string += "\nId\t\t\t= " + sensor_id
 
 		action['id'] = str(sensor_id)
 
