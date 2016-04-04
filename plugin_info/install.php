@@ -33,6 +33,9 @@ function rfxcom_update() {
 			$device = $device['subtype'][$subtype];
 		}
 		foreach ($device['commands'] as $command) {
+			if (!isset($command['logicalId'])) {
+				continue;
+			}
 			$cmd = $eqLogic->getCmd(null, $command['logicalId']);
 			if (is_object($cmd) && $cmd->getDisplay('generic_type') == '' && isset($command['display']['generic_type'])) {
 				$cmd->setDisplay('generic_type', $command['display']['generic_type']);
