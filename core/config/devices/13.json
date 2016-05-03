@@ -9,13 +9,10 @@
                         "name": "Présence",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "PRESENCE"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "command",
                         "configuration" : {
                             "returnStateValue" : 0,
@@ -26,26 +23,20 @@
                         "name": "Pulse",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "pulse"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     }
                 ]

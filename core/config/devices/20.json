@@ -12,13 +12,10 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "OPENING"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -32,26 +29,20 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]
@@ -66,13 +57,10 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "PRESENCE"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -86,26 +74,20 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "DONT"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]
@@ -120,13 +102,10 @@
                         "name": "Status",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "PRESENCE"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -140,52 +119,40 @@
                         "name": "Armement",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "arm"
                     },
                     {
                         "name": "Light",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "light_1"
                     },
                     {
                         "name": "Light 2",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "light_2"
                     },
                     {
                         "name": "Panic",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "panic",
                         "configuration": {
                             "returnStateTime": "4",
@@ -196,26 +163,20 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]
@@ -230,13 +191,10 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -250,26 +208,20 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]
@@ -284,13 +236,10 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -304,9 +253,6 @@
                         "name": "Panic",
                         "type": "action",
                         "subtype": "other",
-                        "display": {
-		                    "generic_type": "DONT"
-		                },
                         "isVisible": 1,
                         "logicalId": "08200333#ID#0670"
                     },
@@ -314,26 +260,20 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]
@@ -348,13 +288,10 @@
                         "name": "Alerte",
                         "type": "info",
                         "subtype": "binary",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "status",
                         "configuration": {
                             "returnStateTime": "4",
@@ -368,22 +305,16 @@
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Panic",
                         "type": "action",
                         "other": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
@@ -396,13 +327,10 @@
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]

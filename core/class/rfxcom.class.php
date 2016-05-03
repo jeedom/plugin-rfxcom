@@ -135,6 +135,16 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
+	
+	public static function is_valid_image($name) {
+		if (file_exists(dirname(__FILE__) . '/../config/devices/' . $name . '.jpg')) {
+			return $name . '.jpg';
+		} else if (file_exists(dirname(__FILE__) . '/../config/devices/' . substr($name, 0, strpos($name, '_')) . '.jpg')) {
+			return substr($name, 0, strpos($name, '_')) . '.jpg';
+		} else {
+			return false;
+		}
+	}
 
 	public static function dependancy_install() {
 		log::remove('rfxcom_update');

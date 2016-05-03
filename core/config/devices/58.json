@@ -9,65 +9,50 @@
                         "name": "Heure",
                         "type": "info",
                         "subtype": "string",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "time"
                     },
                     {
                         "name": "Date",
                         "type": "info",
                         "subtype": "string",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "date"
                     },
                     {
                         "name": "Jour de la semaine",
                         "type": "info",
                         "subtype": "string",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "dow"
                     },
                      {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "GENERIC"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "signal"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
-                        "display": {
-		                    "generic_type": "BATTERY"
-		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
+                        "eventOnly": 1,
                         "logicalId": "battery"
                     }
                 ]

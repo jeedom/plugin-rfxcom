@@ -41,6 +41,10 @@ try {
 		$from->remove();
 		ajax::success();
 	}
+	
+	if (init('action') == 'is_valid_image') {
+		ajax::success($result = rfxcom::is_valid_image(init('image')));
+	}
 
 	throw new Exception('Aucune méthode correspondante');
 	/*     * *********Catch exeption*************** */

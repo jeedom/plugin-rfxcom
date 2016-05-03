@@ -10,9 +10,6 @@
                     "name": "Monter",
                     "type": "action",
                     "subtype": "other",
-                    "display": {
-	                    "generic_type": "FLAP_UP"
-	                },
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000000",
                     "display": {
@@ -23,9 +20,6 @@
                     "name": "Stop",
                     "type": "action",
                     "subtype": "other",
-                    "display": {
-	                    "generic_type": "FLAP_STOP"
-	                },
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000200",
                     "display": {
@@ -36,9 +30,6 @@
                     "name": "Descendre",
                     "type": "action",
                     "subtype": "other",
-                    "display": {
-	                    "generic_type": "FLAP_DOWN"
-	                },
                     "isVisible": 1,
                     "logicalId": "09190300#ID#000100",
                     "display": {
@@ -49,9 +40,6 @@
                     "name": "Reset",
                     "type": "action",
                     "subtype": "other",
-                    "display": {
-	                    "generic_type": "DONT"
-	                },
                     "isVisible": 0,
                     "logicalId": "09190300#ID#000300",
                     "updateCmdId": "Etat",

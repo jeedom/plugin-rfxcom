@@ -74,10 +74,13 @@ if (config::byKey('autoDiscoverEqLogic', 'rfxcom', 0) == 1) {
   <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
+	$id_full = str_replace('::','_',$eqLogic->getConfiguration('device'));
 	$opacity = ($eqLogic->getIsEnable()) ? '' : jeedom::getConfiguration('eqLogic:style:noactive');
 	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
 	echo "<center>";
-	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
+	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $id_full . '.jpg')) {
+		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $id_full . '.jpg" height="105" width="95" />';
+	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')){
 		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="105" width="95" />';
 	} else {
 		echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="105" width="95" />';

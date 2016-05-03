@@ -86,9 +86,33 @@
  }
 
  if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != null){
-    var parts = $(this).value().split("::");
-    var result = parts[parts.length-2];
-    $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+result+'.jpg');
+	 var parts = $(this).value().split("::");
+	 var result = parts[parts.length-2];
+	 var specific = parts[parts.length-1];
+     $.ajax({// fonction permettant de faire de l'ajax
+        type: "POST", // methode de transmission des données au fichier php
+        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+        data: {
+            action: "is_valid_image",
+            image: result+'_'+specific,
+        },
+        dataType: 'json',
+        error: function (request, status, error) {
+            handleAjaxError(request, status, error);
+        },
+        success: function (data) { // si l'appel a bien fonctionné
+        if (data.state != 'ok') {
+            $('#div_alert').showAlert({message: data.result, level: 'danger'});
+            return;
+        }
+		if (data.result != false) {
+			$('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+data.result);
+		} else {
+			$('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
+		}
+       
+		}
+	});
 }else{
     $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
 }

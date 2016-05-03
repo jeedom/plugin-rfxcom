@@ -116,7 +116,7 @@ if ($_GET['packettype'] == 10 || $_GET['packettype'] == 11 || $_GET['packettype'
 		}
 	}
 	$cmd = $rfxcom->getCmd('info', $logicalId);
-	if (!is_object($cmd)) {
+	if (!is_object($cmd) && config::byKey('autoDiscoverEqLogic', 'rfxcom') != 0) {
 		$cmd = new rfxcomCmd();
 		$config = array(
 			'name' => $logicalId,
