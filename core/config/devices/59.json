@@ -9,60 +9,78 @@
                         "name": "Compteur",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "counter"
                     },
                     {
                         "name": "Canal 1",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel1"
                     },
                     {
                         "name": "Canal 2",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel2"
                     },
                     {
                         "name": "Canal 3",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "channel3"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

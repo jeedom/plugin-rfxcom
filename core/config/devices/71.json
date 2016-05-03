@@ -9,10 +9,13 @@
                         "name": "Puissance",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "POWER"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "W",
-                        "eventOnly": 1,
+                        
                         "logicalId": "power"
                     }
                 ]

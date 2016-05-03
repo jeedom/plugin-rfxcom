@@ -9,50 +9,65 @@
                         "name": "Moyenne",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -64,50 +79,65 @@
                         "name": "Moyenne",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -119,50 +149,65 @@
                         "name": "Moyenne",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -174,70 +219,91 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Moyenne",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "m\/s",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
                         "name": "Refroidissement",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -249,60 +315,78 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Refroidissement",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -314,70 +398,91 @@
                         "name": "Moyenne",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "average"
                     },
                     {
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Refroidissement",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windchill"
                     },
                     {
                         "name": "Rafales",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_SPEED"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Km\/h",
-                        "eventOnly": 1,
+                        
                         "logicalId": "windgust"
                     },
                     {
                         "name": "Direction",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "WIND_DIRECTION"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°",
-                        "eventOnly": 1,
+                        
                         "logicalId": "direction"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

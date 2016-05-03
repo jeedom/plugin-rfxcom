@@ -9,50 +9,65 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Pression",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "PRESSURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "Pa",
-                        "eventOnly": 1,
+                        
                         "logicalId": "barometric"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]

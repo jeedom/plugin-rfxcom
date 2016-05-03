@@ -9,40 +9,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERIE"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -54,40 +66,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -99,40 +123,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -144,40 +180,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -189,40 +237,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -234,40 +294,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -279,40 +351,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
@@ -324,40 +408,52 @@
                         "name": "Température",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "TEMPERATURE"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "°C",
-                        "eventOnly": 1,
+                        
                         "logicalId": "temperature"
                     },
                     {
                         "name": "Humidité",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "HUMIDITY"
+		                },
                         "isVisible": 1,
                         "isHistorized": 1,
                         "unite": "%",
-                        "eventOnly": 1,
+                        
                         "logicalId": "humidity"
                     },
                     {
                         "name": "Batterie",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "BATTERY"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "battery"
                     },
                     {
                         "name": "Signal",
                         "type": "info",
                         "subtype": "numeric",
+                        "display": {
+		                    "generic_type": "GENERIC"
+		                },
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        "eventOnly": 1,
+                        
                         "logicalId": "signal"
                     }
                 ]
