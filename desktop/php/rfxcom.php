@@ -35,7 +35,7 @@ foreach ($eqLogics as $eqLogic) {
    <div class="eqLogicThumbnailContainer">
     <div class="cursor eqLogicAction" data-action="add" style="background-color : #ffffff; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
      <center>
-      <i class="fa fa-plus-circle" style="font-size : 5em;color:#94ca02;"></i>
+      <i class="fa fa-plus-circle" style="font-size : 6em;color:#94ca02;"></i>
     </center>
     <span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>Ajouter</center></span>
   </div>
@@ -43,14 +43,14 @@ foreach ($eqLogics as $eqLogic) {
 if (config::byKey('autoDiscoverEqLogic', 'rfxcom', 0) == 1) {
 	echo '<div class="cursor changeIncludeState card" data-mode="1" data-state="0" style="background-color : #8000FF; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
 	echo '<center>';
-	echo '<i class="fa fa-sign-in fa-rotate-90" style="font-size : 5em;color:#94ca02;"></i>';
+	echo '<i class="fa fa-sign-in fa-rotate-90" style="font-size : 6em;color:#94ca02;"></i>';
 	echo '</center>';
 	echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>{{Arrêter inclusion}}</center></span>';
 	echo '</div>';
 } else {
 	echo '<div class="cursor changeIncludeState card" data-mode="1" data-state="1" style="background-color : #ffffff; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
 	echo '<center>';
-	echo '<i class="fa fa-sign-in fa-rotate-90" style="font-size : 5em;color:#94ca02;"></i>';
+	echo '<i class="fa fa-sign-in fa-rotate-90" style="font-size : 6em;color:#94ca02;"></i>';
 	echo '</center>';
 	echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>{{Mode inclusion}}</center></span>';
 	echo '</div>';
@@ -64,7 +64,7 @@ if (config::byKey('autoDiscoverEqLogic', 'rfxcom', 0) == 1) {
   </div>
   <div class="cursor" id="bt_healthrfx" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
     <center>
-      <i class="fa fa-medkit" style="font-size : 5em;color:#767676;"></i>
+      <i class="fa fa-medkit" style="font-size : 6em;color:#767676;"></i>
     </center>
     <span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#767676"><center>{{Santé}}</center></span>
   </div>
@@ -74,13 +74,13 @@ if (config::byKey('autoDiscoverEqLogic', 'rfxcom', 0) == 1) {
   <?php
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
-	$id_full = str_replace('::','_',$eqLogic->getConfiguration('device'));
+	$id_full = str_replace('::', '_', $eqLogic->getConfiguration('device'));
 	$opacity = ($eqLogic->getIsEnable()) ? '' : jeedom::getConfiguration('eqLogic:style:noactive');
 	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
 	echo "<center>";
 	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $id_full . '.jpg')) {
 		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $id_full . '.jpg" height="105" width="95" />';
-	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')){
+	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
 		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="105" width="95" />';
 	} else {
 		echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="105" width="95" />';
