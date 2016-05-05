@@ -135,7 +135,7 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
-	
+
 	public static function is_valid_image($name) {
 		if (file_exists(dirname(__FILE__) . '/../config/devices/' . $name . '.jpg')) {
 			return $name . '.jpg';
@@ -159,7 +159,8 @@ class rfxcom extends eqLogic {
 		$return['state'] = 'nok';
 		$pid_file = '/tmp/rfxcom.pid';
 		if (file_exists($pid_file)) {
-			if (posix_getsid(trim(file_get_contents($pid_file)))) {
+			$pid = trim(file_get_contents($pid_file));
+			if (is_numeric($pid) && posix_getsid($pid)) {
 				$return['state'] = 'ok';
 			} else {
 				shell_exec('sudo rm -rf ' . $pid_file . ' 2>&1 > /dev/null;rm -rf ' . $pid_file . ' 2>&1 > /dev/null;');
