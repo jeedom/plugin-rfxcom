@@ -39,12 +39,6 @@ try:
 except ImportError as err:
 	print "Error: importing module lib.rfx_sensors"
 	sys.exit(1)
-
-try:
-	import lib.rfx_protocols as protocol
-except ImportError as err:
-	print("Error: %s " % str(err))
-	sys.exit(1)
 # ----------------------------------------------------------------------------
 
 def decodeTemperature(message_high, message_low):
@@ -122,16 +116,9 @@ def decodePacket(message):
 
 	action = {'packettype' : str(packettype), 'subtype' : str(subtype)}
 	# ---------------------------------------
-	# 0x0 - Interface Control
-	# ---------------------------------------
-	if packettype == '00':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
-	# ---------------------------------------
 	# 0x01 - Interface Message
 	# ---------------------------------------
 	if packettype == '01':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		data = {
 		'packetlen' : jeedom_utils.ByteToHex(message[0]),
 		'packettype' : jeedom_utils.ByteToHex(message[1]),
@@ -277,20 +264,16 @@ def decodePacket(message):
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
 	# ---------------------------------------
 	# 0x02 - Receiver/Transmitter Message
 	# ---------------------------------------
 	if packettype == '02':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		action['message'] = str(rfx_data.rfx_subtype_02_msg1[id1])
-		jeedom_com.add_changes('devices::'+str(key),action)
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(rfx_data.rfx_subtype_02_msg1[id1]),action)
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
 	if packettype == '03':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		action['id'] = str(sensor_id)
 		if rfx_data.rfx_subtype_03[subtype] == 'AE' :
@@ -307,13 +290,11 @@ def decodePacket(message):
 				indata = indata.replace(x,"")
 			indata = indata[4:]
 			action['message'] = str(indata)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	# ---------------------------------------
 	# 0x10 Lighting1
 	# ---------------------------------------
 	if packettype == '10':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		try:
 			housecode = rfx_data.rfx_subtype_10_housecode[jeedom_utils.ByteToHex(message[4])]
 		except Exception as err:
@@ -337,13 +318,11 @@ def decodePacket(message):
 		action['housecode'] = str(housecode)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(housecode)+str(unitcode),action);
 	# ---------------------------------------
 	# 0x11 Lighting2
 	# ---------------------------------------
 	if packettype == '11':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) + jeedom_utils.ByteToHex(message[7])
 		unitcode = int(jeedom_utils.ByteToHex(message[8]),16)
 		command = rfx_data.rfx_subtype_11_cmnd[jeedom_utils.ByteToHex(message[9])]
@@ -354,13 +333,11 @@ def decodePacket(message):
 		action['command'] = str(command)
 		action['dimlevel'] = str(dimlevel)
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	# ---------------------------------------
 	# 0x12 Lighting3
 	# ---------------------------------------
 	if packettype == '12':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
 		system = jeedom_utils.ByteToHex(message[4])
 		if jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),0) == 1:
@@ -391,16 +368,13 @@ def decodePacket(message):
 		action['system'] = str(system)
 		action['command'] = str(command)
 		action['channel'] = str(channel)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x13 Lighting4
 	# ---------------------------------------
 	if packettype == '13':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		try:
 			subtype_str = str(rfx_data.rfx_subtype_13[subtype])
 		except Exception as err:
@@ -429,13 +403,11 @@ def decodePacket(message):
 		action['command'] = str(command)
 		action['pulse'] = str(pulse)
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	# ---------------------------------------
 	# 0x14 Lighting5
 	# ---------------------------------------
 	if packettype == '14':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
 		if subtype == '00':
@@ -475,17 +447,14 @@ def decodePacket(message):
 		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
 		if subtype == '00':
 			action['level'] = str(level)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x15 Lighting6
 	# ---------------------------------------
 	if packettype == '15':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		groupcode = rfx_data.rfx_subtype_15_groupcode[jeedom_utils.ByteToHex(message[6])]
 		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
@@ -497,44 +466,35 @@ def decodePacket(message):
 		action['groupcode'] = str(groupcode)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x16 Chime
 	# ---------------------------------------
 	if packettype == '16':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		command = rfx_data.rfx_subtype_16_cmnd[jeedom_utils.ByteToHex(message[6])]
 		signal = decodeSignal(message[6])
 		signal = decodeSignal(message[7])
 		action['id'] = str(sensor_id)
 		action['command'] = str(command)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x19 Blinds1
 	# ---------------------------------------
 	if packettype == '19':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		signal = decodeSignal(message[9])
 		unitcode = jeedom_utils.ByteToHex(message[8])
 		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x1A RTS
 	# ---------------------------------------
 	if packettype == '1A':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		try:
 			subtype_str = rfx_data.rfx_subtype_1A[subtype]
@@ -562,29 +522,24 @@ def decodePacket(message):
 		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode_str)
 		action['command'] = str(command_str)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	# ---------------------------------------
 	# 0x20 Security1
 	# ---------------------------------------
 	if packettype == '20':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		status = rfx_data.rfx_subtype_20_status[jeedom_utils.ByteToHex(message[7])]
 		signal = decodeSignal(message[8])
 		battery = decodeBattery(message[8])
 		action['id'] = str(sensor_id)
 		action['status'] = str(status)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x30 Remote control and IR
 	# ---------------------------------------
 	if packettype == '30':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		if subtype == '04':
 			if jeedom_utils.ByteToHex(message[7]) == '00':
 				cmndtype = "PC"
@@ -617,9 +572,8 @@ def decodePacket(message):
 			action['command'] = str(cmndtype)
 		else :
 			action['command'] = str(command)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
 	# ---------------------------------------
 	# 0x40 - Thermostat1
@@ -641,15 +595,12 @@ def decodePacket(message):
 		action['temperatureset'] = str(temperature_set)
 		action['status'] = str(status)
 		action['mode'] = str(mode)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x42 Thermostat3
 	# ---------------------------------------
 	if packettype == '42':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		if subtype == '00':
 			unitcode = jeedom_utils.ByteToHex(message[4])
 		elif subtype == '01':
@@ -665,65 +616,53 @@ def decodePacket(message):
 		signal = decodeSignal(message[8])
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x50 - Temperature sensors
 	# ---------------------------------------
 	if packettype == '50':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		temperature = decodeTemperature(message[6], message[7])
 		signal = decodeSignal(message[8])
 		battery = decodeBattery(message[8])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['temperature'] = str(temperature)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x51 - Humidity sensors
 	# ---------------------------------------
 	if packettype == '51':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		humidity = int(jeedom_utils.ByteToHex(message[6]),16)
 		signal = decodeSignal(message[8])
 		battery = decodeBattery(message[8])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['humidity'] = str(humidity)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x52 - Temperature and humidity sensors
 	# ---------------------------------------
 	if packettype == '52':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		temperature = decodeTemperature(message[6], message[7])
 		humidity = int(jeedom_utils.ByteToHex(message[8]),16)
 		signal = decodeSignal(message[10])
 		battery = decodeBattery(message[10])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['temperature'] = str(temperature)
 		action['humidity'] = str(humidity)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x54 - Temperature, humidity and barometric sensors
 	# ---------------------------------------
 	if packettype == '54':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		temperature = decodeTemperature(message[6], message[7])
 		humidity = int(jeedom_utils.ByteToHex(message[8]),16)
@@ -735,19 +674,16 @@ def decodePacket(message):
 		signal = decodeSignal(message[13])
 		battery = decodeBattery(message[13])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['temperature'] = str(temperature)
 		action['humidity'] = str(humidity)
 		action['barometric'] = str(barometric)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x55 - Rain sensors
 	# ---------------------------------------
 	if packettype == '55':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		rainrate_high = jeedom_utils.ByteToHex(message[6])
 		rainrate_low = jeedom_utils.ByteToHex(message[7])
@@ -767,18 +703,15 @@ def decodePacket(message):
 		signal = decodeSignal(message[11])
 		battery = decodeBattery(message[11])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['rainrate'] = str(rainrate)
 		action['raintotal'] = str(raintotal)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x56 - Wind sensors
 	# ---------------------------------------
 	if packettype == '56':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		direction = ( ( int(jeedom_utils.ByteToHex(message[6]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[7]),16) )
 		if subtype <> "05":
@@ -797,7 +730,6 @@ def decodePacket(message):
 		signal = decodeSignal(message[16])
 		battery = decodeBattery(message[16])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['windgust'] = str(windgust)
 		action['direction'] = str(direction)
 		if subtype <> "05":
@@ -807,13 +739,11 @@ def decodePacket(message):
 			action['windchill'] = str(windchill)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x57 UV Sensor
 	# ---------------------------------------
 	if packettype == '57':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		decoded = True
 		# DATA
 		temperature = 0
@@ -824,20 +754,17 @@ def decodePacket(message):
 		signal = decodeSignal(message[9])
 		battery = decodeBattery(message[9])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['uv'] = str(uv)
 		if subtype == '03':
 			action['temperature'] = str(temperature)
 	
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x58 Date/Time sensor
 	# ---------------------------------------
 	if packettype == '58':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		date_yy = int(jeedom_utils.ByteToHex(message[6]), 16)
 		date_mm = int(jeedom_utils.ByteToHex(message[7]), 16)
@@ -856,16 +783,13 @@ def decodePacket(message):
 		action['date'] = str(date_string)
 		action['time'] = str(time_string)
 		action['dow'] = str(date_dow)
-		key = sensor_id+packettype
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x59 Current Sensor
 	# ---------------------------------------
 	if packettype == '59':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		count = int(jeedom_utils.ByteToHex(message[6]),16)
 		channel1 = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1
@@ -875,7 +799,6 @@ def decodePacket(message):
 		signal = decodeSignal(message[13])
 		battery = decodeBattery(message[13])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['counter'] = str(count)
 		action['channel1'] = str(channel1)
 		action['channel2'] = str(channel2)
@@ -883,13 +806,11 @@ def decodePacket(message):
 		action['total'] = str(total)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x5A Energy sensor
 	# ---------------------------------------
 	if packettype == '5A':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		signal = decodeSignal(message[17])
 		count = int(jeedom_utils.ByteToHex(message[6]), 16)
@@ -897,20 +818,17 @@ def decodePacket(message):
 		instant = int(jeedom_utils.ByteToHex(message[7]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[9]), 16) * 0x100  + int(jeedom_utils.ByteToHex(message[10]), 16)
 		usage = int ((int(jeedom_utils.ByteToHex(message[11]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[12]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[13]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[14]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[15]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[16]), 16) ) / 230)
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['count'] = str(count)
 		action['instant'] = str(instant)
 		if usage <> 0:
 			action['total'] = str(usage)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)	
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x5B Current Sensor
 	# ---------------------------------------
 	if packettype == '5B':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		count = int(jeedom_utils.ByteToHex(message[6]),16)
 		channel1 = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1
@@ -924,7 +842,6 @@ def decodePacket(message):
 		signal = decodeSignal(message[19])
 		battery = decodeBattery(message[19])
 		action['id'] = str(sensor_id)
-		key = sensor_id+packettype
 		action['counter'] = str(count)
 		action['channel1'] = str(channel1)
 		action['channel2'] = str(channel2)
@@ -938,13 +855,11 @@ def decodePacket(message):
 			action['totalW'] = str(totalW)
 		action['signal'] = str(signal)
 		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
 	# ---------------------------------------
 	# 0x5C Power Sensors
 	# ---------------------------------------
 	if packettype == '5C':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		voltage = int(jeedom_utils.ByteToHex(message[6]),16)
 		current = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.01
@@ -961,13 +876,11 @@ def decodePacket(message):
 		action['powerfactor'] = str(powerfactor)
 		action['frequency'] = str(frequency)
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	# ---------------------------------------
 	# 0x70 RFXsensor
 	# ---------------------------------------
 	if packettype == '70':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		if subtype == '00':
 			temperature = float(decodeTemperature(message[5], message[6]))
 			temperature = temperature * 0.1
@@ -989,15 +902,12 @@ def decodePacket(message):
 			action['voltage'] = str(voltage)
 		if subtype == '03':
 			action['message'] = str(sensor_message)
-		key = id1+packettype
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(id1+packettype),action);
 	# ---------------------------------------
 	# 0x71 RFXmeter
 	# ---------------------------------------
 	if packettype == '71':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		sensor_power = ''
 		try:
@@ -1006,8 +916,7 @@ def decodePacket(message):
 			logging.error("Exception: %s" % str(e))
 		action['id'] = str(sensor_id)
 		action['power'] = str(sensor_power)
-		jeedom_com.add_changes('devices::'+str(key),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+str(sensor_id),action);
 	return
 
 # ----------------------------------------------------------------------------
@@ -1095,6 +1004,43 @@ def read_rfxcom():
 
 # ----------------------------------------------------------------------------
 
+def setprotocol(protocol):
+	msg = []
+	msg3 = []
+	msg4 = []
+	msg5 = []
+	for i in range(25): 
+		if str(i) in protocol:
+			logging.debug("Enable protocol "+str(i))
+			msg.insert(i, 1)
+		else:
+			logging.debug("Disable protocol "+str(i))
+			msg.insert(i, 0)
+	msg3 = msg[0:8]
+	msg4 = msg[8:16]
+	msg5 = msg[16:24]
+	try:
+		msg3_bin = str(msg[0]) + str(msg[1]) + str(msg[2]) + str(msg[3]) + str(msg[4]) + str(msg[5]) + str(msg[6]) + str(msg[7])
+		msg3_int = int(msg3_bin,2)
+		msg3_hex = hex(msg3_int)[2:].zfill(2)
+		msg4_bin = str(msg[8]) + str(msg[9]) + str(msg[10]) + str(msg[11]) + str(msg[12]) + str(msg[13]) + str(msg[14]) + str(msg[15])
+		msg4_int = int(msg4_bin,2)
+		msg4_hex = hex(msg4_int)[2:].zfill(2)
+		msg5_bin = str(msg[16]) + str(msg[17]) + str(msg[18]) + str(msg[19]) + str(msg[20]) + str(msg[21]) + str(msg[22]) + str(msg[23])
+		msg5_int = int(msg5_bin,2)
+		msg5_hex = hex(msg5_int)[2:].zfill(2)
+	except Exception as err:
+		logging.error("Error: %s" % str(err))
+		sys.exit(1)
+	logging.debug("msg3: %s / %s" % (str(msg3), msg3_hex))
+	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
+	logging.debug("msg5: %s / %s" % (str(msg5), msg5_hex))
+	command = "0D000000035300%s%s%s00000000" % (msg3_hex, msg4_hex, msg5_hex)
+	logging.debug("Command: %s" % command.upper())
+	jeedom_serial.write(command.decode('hex'))
+
+# ----------------------------------------------------------------------------
+
 def listen():
 	logging.debug("Start listening...")
 	jeedom_serial.open()
@@ -1111,9 +1057,7 @@ def listen():
 	time.sleep(1)
 	logging.debug("Protocol AutoStart activated")
 	try:
-		pMessage = protocol.set_protocolfile(_protocol_file)
-		logging.debug("Send set protocol message (" + pMessage + ")")
-		jeedom_serial.write(pMessage.decode('hex'))
+		setprotocol(string.split(_protocol, ','))
 		logging.debug("Sleep 1 sec")
 		time.sleep(1)
 	except Exception as err:
@@ -1164,7 +1108,7 @@ _callback = ''
 _serial_rate = 38400
 _serial_timeout = 9
 _cycle = 0.5;
-_protocol_file = None;
+_protocol = None;
 
 for arg in sys.argv:
 	if arg.startswith("--loglevel="):
@@ -1183,8 +1127,8 @@ for arg in sys.argv:
 		temp, _callback = arg.split("=")
 	elif arg.startswith("--cycle="):
 		temp, _cycle = arg.split("=")
-	elif arg.startswith("--protocolfile="):
-		temp, _protocol_file = arg.split("=")
+	elif arg.startswith("--protocol="):
+		temp, _protocol = arg.split("=")
 	elif arg.startswith("--serialrate="):
 		temp, _serial_rate = arg.split("=")
 
@@ -1204,7 +1148,7 @@ logging.info('Callback : '+str(_callback))
 logging.info('Cycle : '+str(_cycle))
 logging.info('Serial rate : '+str(_serial_rate))
 logging.info('Serial timeout : '+str(_serial_timeout))
-logging.info('Protocol file : '+str(_protocol_file))
+logging.info('Protocol : '+str(_protocol))
 
 if _device == 'auto':
 	_device = jeedom_utils.find_tty_usb('0403','6001')

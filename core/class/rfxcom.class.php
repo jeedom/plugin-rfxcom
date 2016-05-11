@@ -190,30 +190,19 @@ class rfxcom extends eqLogic {
 			$port = jeedom::getUsbMapping($port);
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../resources/rfxcomd');
-		$protocol = file_get_contents($rfxcom_path . '/protocol_tmpl.xml');
-		if (file_exists($rfxcom_path . '/protocol.xml')) {
-			unlink($rfxcom_path . '/protocol.xml');
-		}
-		if (file_exists($rfxcom_path . '/protocol.xml')) {
-			throw new Exception(__('Impossible de supprimer le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
-		}
-		$protocol_replace = array();
+		$protocol = '';
 		for ($i = 0; $i < 25; $i++) {
-			$protocol_replace['#state' . $i . '#'] = config::byKey('protocol::' . $i, 'rfxcom');
-			if (!$protocol_replace['#state' . $i . '#']) {
-				$protocol_replace['#state' . $i . '#'] = 0;
+			if (config::byKey('protocol::' . $i, 'rfxcom')) {
+				$protocol .= $i . ',';
 			}
 		}
-		file_put_contents($rfxcom_path . '/protocol.xml', str_replace(array_keys($protocol_replace), array_values($protocol_replace), $protocol));
-		if (!file_exists($rfxcom_path . '/protocol.xml')) {
-			throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml');
-		}
+		$protocol = trim($protocol, ',');
 		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcomd.py';
 		$cmd .= ' --device=' . $port;
 		$cmd .= ' --loglevel=' . log::convertLogLevel(log::getLogLevel('rfxcom'));
 		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom', 55000);
 		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom', 38400);
-		$cmd .= ' --protocolfile=' . $rfxcom_path . '/protocol.xml';
+		$cmd .= ' --protocol=' . $protocol;
 		if (config::byKey('jeeNetwork::mode') == 'slave') {
 			$cmd .= ' --sockethost=' . network::getNetworkAccess('internal', 'ip', '127.0.0.1');
 			$cmd .= ' --callback=' . config::byKey('jeeNetwork::master::ip') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
@@ -433,9 +422,10 @@ class rfxcomCmd extends cmd {
 		if (config::byKey('jeeNetwork::mode') == 'master') {
 			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
 				foreach ($values as $value) {
+					$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $value)));
 					$socket = socket_create(AF_INET, SOCK_STREAM, 0);
 					socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
-					socket_write($socket, trim($value), strlen(trim($value)));
+					socket_write($socket, trim($message), strlen(trim($message)));
 					socket_close($socket);
 				}
 				sleep(1);
@@ -443,9 +433,10 @@ class rfxcomCmd extends cmd {
 		}
 		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
 			foreach ($values as $value) {
+				$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $value)));
 				$socket = socket_create(AF_INET, SOCK_STREAM, 0);
 				socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
-				socket_write($socket, trim($value), strlen(trim($value)));
+				socket_write($socket, trim($message), strlen(trim($message)));
 				socket_close($socket);
 			}
 		}
