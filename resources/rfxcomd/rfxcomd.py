@@ -21,17 +21,11 @@ import os
 import time
 import datetime
 import binascii
-import traceback
-import subprocess
-import threading
-from threading import Thread, Event, Timer
 import re
 import signal
 import xml.dom.minidom as minidom
 from optparse import OptionParser
-import socket
 from os.path import join
-import serial
 import json
 
 try:
@@ -1098,7 +1092,6 @@ def read_rfxcom():
 					logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
 	except OSError, e:
 		logging.error("Error in message: " + str(jeedom_utils.ByteToHex(message)) + "")
-		logging.error("Traceback: " + traceback.format_exc())
 
 # ----------------------------------------------------------------------------
 
