@@ -124,18 +124,6 @@ class rfxcom extends eqLogic {
 		return $return;
 	}
 
-	public static function dependancy_info() {
-		$return = array();
-		$return['log'] = 'rfxcom_update';
-		$return['progress_file'] = '/tmp/dependancy_rfxcom_in_progress';
-		if (exec('sudo dpkg --get-selections | grep python-serial | grep install | wc -l') != 0) {
-			$return['state'] = 'ok';
-		} else {
-			$return['state'] = 'nok';
-		}
-		return $return;
-	}
-
 	public static function is_valid_image($name) {
 		if (file_exists(dirname(__FILE__) . '/../config/devices/' . $name . '.jpg')) {
 			return $name . '.jpg';
@@ -144,13 +132,6 @@ class rfxcom extends eqLogic {
 		} else {
 			return false;
 		}
-	}
-
-	public static function dependancy_install() {
-		log::remove('rfxcom_update');
-		$cmd = 'sudo /bin/bash ' . dirname(__FILE__) . '/../../ressources/install.sh';
-		$cmd .= ' >> ' . log::getPathToLog('rfxcom_update') . ' 2>&1 &';
-		exec($cmd);
 	}
 
 	public static function deamon_info() {
