@@ -155,9 +155,9 @@ class rfxcom extends eqLogic {
 
 	public static function deamon_info() {
 		$return = array();
-		$return['log'] = 'rfxcmd';
+		$return['log'] = 'rfxcom';
 		$return['state'] = 'nok';
-		$pid_file = '/tmp/rfxcom.pid';
+		$pid_file = '/tmp/rfxcomd.pid';
 		if (file_exists($pid_file)) {
 			$pid = trim(file_get_contents($pid_file));
 			if (is_numeric($pid) && posix_getsid($pid)) {
@@ -185,15 +185,11 @@ class rfxcom extends eqLogic {
 		if ($deamon_info['launchable'] != 'ok') {
 			throw new Exception(__('Veuillez vérifier la configuration', __FILE__));
 		}
-		log::remove('rfxcmd');
 		$port = config::byKey('port', 'rfxcom');
 		if ($port != 'auto') {
 			$port = jeedom::getUsbMapping($port);
 		}
-
-		$rfxcom_path = realpath(dirname(__FILE__) . '/../../ressources/rfxcmd');
-
-		//Initialisation du fichier protocol
+		$rfxcom_path = realpath(dirname(__FILE__) . '/../../resources/rfxcomd');
 		$protocol = file_get_contents($rfxcom_path . '/protocol_tmpl.xml');
 		if (file_exists($rfxcom_path . '/protocol.xml')) {
 			unlink($rfxcom_path . '/protocol.xml');
@@ -210,61 +206,25 @@ class rfxcom extends eqLogic {
 		}
 		file_put_contents($rfxcom_path . '/protocol.xml', str_replace(array_keys($protocol_replace), array_values($protocol_replace), $protocol));
 		if (!file_exists($rfxcom_path . '/protocol.xml')) {
-			throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml', 'cantWriteProtcolFile');
+			throw new Exception(__('Impossible d\'écrire le fichier :', __FILE__) . $rfxcom_path . '/protocol.xml');
 		}
-
-		if (file_exists('/tmp/config_rfxcom.xml')) {
-			unlink('/tmp/config_rfxcom.xml');
-		}
-		$enable_logging = (config::byKey('enableLogging', 'rfxcom', 0) == 1) ? 'yes' : 'no';
-		if (file_exists(log::getPathToLog('rfxcmd') . '.message')) {
-			unlink(log::getPathToLog('rfxcmd') . '.message');
-		}
-		if (!file_exists(log::getPathToLog('rfxcmd') . '.message')) {
-			touch(log::getPathToLog('rfxcmd') . '.message');
-		}
-		$replace_config = array(
-			'#device#' => $port,
-			'#serial_rate#' => config::byKey('serial_rate', 'rfxcom', 38400),
-			'#socketport#' => config::byKey('socketport', 'rfxcom', 55000),
-			'#log_path#' => log::getPathToLog('rfxcmd'),
-			'#enable_log#' => $enable_logging,
-			'#protocol_path#' => $rfxcom_path,
-			'#pid_path#' => '/tmp/rfxcom.pid',
-			'#repeat_message_time#' => config::byKey('repeatMessageTime', 'rfxcom', 9999999) * 60,
-		);
+		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcomd.py';
+		$cmd .= ' --device=' . $port;
+		$cmd .= ' --loglevel=' . log::convertLogLevel(log::getLogLevel('rfxcom'));
+		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom', 55000);
+		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom', 38400);
+		$cmd .= ' --protocolfile=' . $rfxcom_path . '/protocol.xml';
 		if (config::byKey('jeeNetwork::mode') == 'slave') {
-			$replace_config['#sockethost#'] = network::getNetworkAccess('internal', 'ip', '127.0.0.1');
-			$replace_config['#trigger_url#'] = config::byKey('jeeNetwork::master::ip') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-			$replace_config['#apikey#'] = config::byKey('jeeNetwork::master::apikey');
+			$cmd .= ' --sockethost=' . network::getNetworkAccess('internal', 'ip', '127.0.0.1');
+			$cmd .= ' --callback=' . config::byKey('jeeNetwork::master::ip') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+			$cmd .= ' --apikey=' . config::byKey('jeeNetwork::master::apikey');
 		} else {
-			$replace_config['#sockethost#'] = '127.0.0.1';
-			$replace_config['#trigger_url#'] = network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-			$replace_config['#apikey#'] = config::byKey('api');
+			$cmd .= ' --sockethost=127.0.0.1';
+			$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+			$cmd .= ' --apikey=' . config::byKey('api');
 		}
-
-		if (config::byKey('processRepeatMessage', 'rfxcom', 0) == 1) {
-			$replace_config['#process_repeat_message#'] = 'yes';
-		} else {
-			$replace_config['#process_repeat_message#'] = 'no';
-		}
-		$config = template_replace($replace_config, file_get_contents($rfxcom_path . '/config_tmpl.xml'));
-		file_put_contents('/tmp/config_rfxcom.xml', $config);
-		chmod('/tmp/config_rfxcom.xml', 0777);
-		if (!file_exists('/tmp/config_rfxcom.xml')) {
-			throw new Exception(__('Impossible de créer : ', __FILE__) . '/tmp/config_rfxcom.xml');
-		}
-		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcmd.py -o /tmp/config_rfxcom.xml';
-		if ($_debug) {
-			$cmd .= ' -D';
-		}
-		log::add('rfxcmd', 'info', 'Lancement démon rfxcmd : ' . $cmd);
-		$result = exec($cmd . ' >> ' . log::getPathToLog('rfxcmd') . ' 2>&1 &');
-		if (strpos(strtolower($result), 'error') !== false || strpos(strtolower($result), 'traceback') !== false) {
-			log::add('rfxcmd', 'error', $result);
-			return false;
-		}
-
+		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
+		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;
 		while ($i < 30) {
 			$deamon_info = self::deamon_info();
@@ -275,21 +235,26 @@ class rfxcom extends eqLogic {
 			$i++;
 		}
 		if ($i >= 30) {
-			log::add('rfxcmd', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
+			log::add('rfxcom', 'error', 'Impossible de lancer le démon RFXcom, vérifiez le log rfxcmd', 'unableStartDeamon');
 			return false;
 		}
 		message::removeAll('rfxcom', 'unableStartDeamon');
-		log::add('rfxcmd', 'info', 'Démon RFXcom lancé');
+		log::add('rfxcom', 'info', 'Démon RFXcom lancé');
 		return true;
 	}
 
 	public static function deamon_stop() {
-		$pid_file = '/tmp/rfxcom.pid';
+		$pid_file = '/tmp/rfxcomd.pid';
 		if (file_exists($pid_file)) {
 			$pid = intval(trim(file_get_contents($pid_file)));
 			system::kill($pid);
 		}
-		system::fuserk(config::byKey('socketport', 'rfxcom', 55000));
+		system::kill('rfxcomd.py');
+		system::fuserk(config::byKey('socketport', 'rfxcom', 55005));
+		$port = config::byKey('port', 'rfxcom');
+		if ($port != 'auto') {
+			system::fuserk(jeedom::getUsbMapping($port));
+		}
 	}
 
 /*     * *********************Methode d'instance************************* */

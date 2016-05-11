@@ -1,57 +1,19 @@
-#!/usr/bin/python
-# coding=UTF-8
-
-# ------------------------------------------------------------------------------
-#	
-#	RFXCMD.PY
-#	
-#	Copyright (C) 2012-2013 Sebastian Sjoholm, sebastian.sjoholm@gmail.com
-#	
-#	This program is free software: you can redistribute it and/or modify
-#	it under the terms of the GNU General Public License as published by
-#	the Free Software Foundation, either version 3 of the License, or
-#	(at your option) any later version.
-#	
-#	This program is distributed in the hope that it will be useful,
-#	but WITHOUT ANY WARRANTY; without even the implied warranty of
-#	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#	GNU General Public License for more details.
-#	
-#	You should have received a copy of the GNU General Public License
-#	along with this program.  If not, see <http://www.gnu.org/licenses/>.
-#	
-#	Version history can be found at 
-#	http://code.google.com/p/rfxcmd/wiki/VersionHistory
+# This file is part of Jeedom.
 #
-#	$Rev: 464 $
-#	$Date: 2013-05-01 22:41:36 +0200 (Wed, 01 May 2013) $
-#
-#	NOTES
-#	
-#	RFXCOM is a Trademark of RFSmartLink.
-#
-# ------------------------------------------------------------------------------
-#
-#                          Protocol License Agreement                      
-#                                                                    
-# The RFXtrx protocols are owned by RFXCOM, and are protected under applicable
-# copyright laws.
-#
-# ==============================================================================
-# It is only allowed to use this protocol or any part of it for RFXCOM products
-# ==============================================================================
-#
-# The above Protocol License Agreement and the permission notice shall be 
-# included in all software using the RFXtrx protocols.
-#
-# Any use in violation of the foregoing restrictions may subject the user to 
-# criminal sanctions under applicable laws, as well as to civil liability for 
-# the breach of the terms and conditions of this license.
-#
-# ------------------------------------------------------------------------------
+# Jeedom is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+# 
+# Jeedom is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+# 
+# You should have received a copy of the GNU General Public License
+# along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
 class rfx_data(dict):
-
 	rfx_cmnd = {
 				"00":"Reset the receiver/transceiver. No answer is transmitted!",
 				"01":"Not used.",
@@ -653,11 +615,6 @@ class rfx_data(dict):
 	rfx_subtype_51 = {"01":"LaCrosse TX3",
 						"02":"LaCrosse WS2300"}
 
-	rfx_subtype_51_humstatus = {"00":"Dry",
-								"01":"Comfort",
-								"02":"Normal",
-								"03":"Wet"}
-
 	rfx_subtype_52 = {"01":"THGN122/123, THGN132, THGR122/228/238/268",
 						"02":"THGR810, THGN800",
 						"03":"RTGR328",
@@ -671,20 +628,10 @@ class rfx_data(dict):
 						"0B":"EW109",
 						"0D":"TH13"}
 
-	rfx_subtype_52_humstatus = {"00":"Dry",
-								"01":"Comfort",
-								"02":"Normal",
-								"03":"Wet"}
-
 	rfx_subtype_53 = {"01":"Reserved for future use"}
 
 	rfx_subtype_54 = {"01":"BTHR918",
 						"02":"BTHR918N, BTHR968"}
-
-	rfx_subtype_54_humstatus = {"00":"Normal",
-								"01":"Comfort",
-								"02":"Dry",
-								"03":"Wet"}
 
 	rfx_subtype_54_forecast = {"00":"No forecast available",
 								"01":"Sunny",
