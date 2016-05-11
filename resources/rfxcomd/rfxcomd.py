@@ -1121,7 +1121,7 @@ def listen():
 		pass
 	try:
 		while 1:
-			time.sleep(0.05)
+			time.sleep(0.02)
 			read_rfxcom()
 			read_socket()
 	except KeyboardInterrupt:
