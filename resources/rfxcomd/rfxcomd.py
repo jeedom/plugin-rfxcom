@@ -265,12 +265,6 @@ def decodePacket(message):
 		else:
 			logging.debug("%-25s Disabled" % protocol)
 	# ---------------------------------------
-	# 0x02 - Receiver/Transmitter Message
-	# ---------------------------------------
-	if packettype == '02':
-		action['message'] = str(rfx_data.rfx_subtype_02_msg1[id1])
-		jeedom_com.add_changes('devices::'+str(rfx_data.rfx_subtype_02_msg1[id1]),action)
-	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
 	if packettype == '03':
