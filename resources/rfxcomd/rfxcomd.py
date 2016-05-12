@@ -1101,7 +1101,7 @@ _apikey = ''
 _callback = ''
 _serial_rate = 38400
 _serial_timeout = 9
-_cycle = 0.5;
+_cycle = 0.3;
 _protocol = None;
 
 for arg in sys.argv:
