@@ -39,6 +39,8 @@ try:
 except ImportError as err:
 	print "Error: importing module lib.rfx_sensors"
 	sys.exit(1)
+
+_packet_len = {'00' : 14,'01' : 14,'02' : 5,'10' : 8,'11' : 12,'12' : 9,'13' : 10,'14' : 11,'15' : 12,'16' : 8,'17' : 8,'18' : 8,'19' : 10,'1A' : 13,'20' : 9,'28' : 7,'30' : 7,'40' : 10,'41' : 7,'42' : 9,'4E' : 11,'4F' : 11,'50' : 9,'51' : 9,'52' : 11,'53' : 10,'54' : 14,'55' : 12,'56' : 17,'57' : 10,'58' : 14,'59' : 14,'5A' : 18,'5B' : 20,'5C' : 16,'5D' : 9,'70' : 8,'71' : 11,'72' : 10}
 # ----------------------------------------------------------------------------
 
 def decodeTemperature(message_high, message_low):
@@ -86,6 +88,7 @@ def decodePower(message_1, message_2, message_3):
 
 
 def decodePacket(message):
+	global _packet_len;
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
 	if not test_rfxcom( jeedom_utils.ByteToHex(message) ):
 		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
@@ -109,9 +112,8 @@ def decodePacket(message):
 	# ---------------------------------------
 	# Verify correct length on packets
 	# ---------------------------------------
-	packet_len = {'00' : 14,'01' : 14,'02' : 5,'10' : 8,'11' : 12,'12' : 9,'13' : 10,'14' : 11,'15' : 12,'16' : 8,'17' : 8,'18' : 8,'19' : 10,'1A' : 13,'20' : 9,'28' : 7,'30' : 7,'40' : 10,'41' : 7,'42' : 9,'4E' : 11,'4F' : 11,'50' : 9,'51' : 9,'52' : 11,'53' : 10,'54' : 14,'55' : 12,'56' : 17,'57' : 10,'58' : 14,'59' : 14,'5A' : 18,'5B' : 20,'5C' : 16,'5D' : 9,'70' : 8,'71' : 11,'72' : 10}
-	if packettype in packet_len and len(message) <> packet_len[packettype]:
-		logging.error("Packet has wrong length, discarding : "+str(len(message))+' <> '+str(packet_len[packettype]))
+	if packettype in _packet_len and len(message) <> _packet_len[packettype]:
+		logging.error("Packet has wrong length, discarding : "+str(len(message))+' <> '+str(_packet_len[packettype]))
 		return
 
 	action = {'packettype' : str(packettype), 'subtype' : str(subtype)}
