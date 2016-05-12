@@ -225,6 +225,7 @@ class rfxcom extends eqLogic {
 		if ($port != 'auto') {
 			system::fuserk(jeedom::getUsbMapping($port));
 		}
+		sleep(1);
 	}
 
 /*     * *********************Methode d'instance************************* */
