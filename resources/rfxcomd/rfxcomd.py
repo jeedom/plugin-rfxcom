@@ -34,14 +34,8 @@ except ImportError:
 	print "Error: importing module jeedom.jeedom"
 	sys.exit(1)
 
-try:
-	from lib.rfx_sensors import *
-except ImportError as err:
-	print "Error: importing module lib.rfx_sensors"
-	sys.exit(1)
-
-_packet_len = {'00' : 14,'01' : 14,'02' : 5,'10' : 8,'11' : 12,'12' : 9,'13' : 10,'14' : 11,'15' : 12,'16' : 8,'17' : 8,'18' : 8,'19' : 10,'1A' : 13,'20' : 9,'28' : 7,'30' : 7,'40' : 10,'41' : 7,'42' : 9,'4E' : 11,'4F' : 11,'50' : 9,'51' : 9,'52' : 11,'53' : 10,'54' : 14,'55' : 12,'56' : 17,'57' : 10,'58' : 14,'59' : 14,'5A' : 18,'5B' : 20,'5C' : 16,'5D' : 9,'70' : 8,'71' : 11,'72' : 10}
-# ----------------------------------------------------------------------------
+with open(os.path.dirname(__file__)+'/decode.json') as data_file:    
+    RFXCOM_DECODE = json.load(data_file)
 
 def decodeTemperature(message_high, message_low):
 	temp_high = jeedom_utils.ByteToHex(message_high)
@@ -88,7 +82,7 @@ def decodePower(message_1, message_2, message_3):
 
 
 def decodePacket(message):
-	global _packet_len;
+	global RFXCOM_DECODE;
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
 	if not test_rfxcom( jeedom_utils.ByteToHex(message) ):
 		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
@@ -112,8 +106,8 @@ def decodePacket(message):
 	# ---------------------------------------
 	# Verify correct length on packets
 	# ---------------------------------------
-	if packettype in _packet_len and len(message) <> _packet_len[packettype]:
-		logging.error("Packet has wrong length, discarding : "+str(len(message))+' <> '+str(_packet_len[packettype]))
+	if packettype in RFXCOM_DECODE and 'lenght' in RFXCOM_DECODE[packettype] and len(message) <> RFXCOM_DECODE[packettype]['lenght']:
+		logging.error("Packet has wrong length, discarding : "+str(len(message))+' <> '+str(RFXCOM_DECODE[packettype]['lenght']))
 		return
 
 	action = {'packettype' : str(packettype), 'subtype' : str(subtype)}
@@ -142,126 +136,126 @@ def decodePacket(message):
 		else:
 			logging.debug("Subtype\t\t\t= Unknown type (" + data['packettype'] + ")")
 		logging.debug("Sequence nbr\t\t= " + data['seqnbr'])
-		logging.debug("Response on cmnd\t= " + rfx_data.rfx_cmnd[data['cmnd']])
-		logging.debug("Transceiver type\t= " + rfx_data.rfx_subtype_01_msg1[data['msg1']])
+		logging.debug("Response on cmnd\t= " + RFXCOM_DECODE['cmd'][data['cmnd']])
+		logging.debug("Transceiver type\t= " + RFXCOM_DECODE['packettype']['01']['msg']['1'][data['msg1']])
 		logging.debug("Firmware version\t= " + str(int(data['msg2'],16)))
 		logging.debug("Protocols:")
-		protocol = str(rfx_data.rfx_subtype_01_msg3['128'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128'])
 		if jeedom_utils.testBit(int(data['msg3'],16),7) == 128:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['64'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64'])
 		if jeedom_utils.testBit(int(data['msg3'],16),6) == 64:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['32'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32'])
 		if jeedom_utils.testBit(int(data['msg3'],16),5) == 32:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['16'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16'])
 		if jeedom_utils.testBit(int(data['msg3'],16),4) == 16:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['8'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8'])
 		if jeedom_utils.testBit(int(data['msg3'],16),3) == 8:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['4'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4'])
 		if jeedom_utils.testBit(int(data['msg3'],16),2) == 4:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['2'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2'])
 		if jeedom_utils.testBit(int(data['msg3'],16),1) == 2:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg3['1'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1'])
 		if jeedom_utils.testBit(int(data['msg3'],16),0) == 1:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['128'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128'])
 		if jeedom_utils.testBit(int(data['msg4'],16),7) == 128:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['64'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64'])
 		if jeedom_utils.testBit(int(data['msg4'],16),6) == 64:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['32'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32'])
 		if jeedom_utils.testBit(int(data['msg4'],16),5) == 32:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['16'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16'])
 		if jeedom_utils.testBit(int(data['msg4'],16),4) == 16:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['8'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8'])
 		if jeedom_utils.testBit(int(data['msg4'],16),3) == 8:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['4'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4'])
 		if jeedom_utils.testBit(int(data['msg4'],16),2) == 4:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['2'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2'])
 		if jeedom_utils.testBit(int(data['msg4'],16),1) == 2:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg4['1'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1'])
 		if jeedom_utils.testBit(int(data['msg4'],16),0) == 1:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['128'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128'])
 		if jeedom_utils.testBit(int(data['msg5'],16),7) == 128:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['64'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64'])
 		if jeedom_utils.testBit(int(data['msg5'],16),6) == 64:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['32'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32'])
 		if jeedom_utils.testBit(int(data['msg5'],16),5) == 32:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['16'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16'])
 		if jeedom_utils.testBit(int(data['msg5'],16),4) == 16:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['8'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8'])
 		if jeedom_utils.testBit(int(data['msg5'],16),3) == 8:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['4'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4'])
 		if jeedom_utils.testBit(int(data['msg5'],16),2) == 4:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['2'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2'])
 		if jeedom_utils.testBit(int(data['msg5'],16),1) == 2:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
 			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(rfx_data.rfx_subtype_01_msg5['1'])
+		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1'])
 		if jeedom_utils.testBit(int(data['msg5'],16),0) == 1:
 			logging.debug("%-25s Enabled" % protocol)
 		else:
@@ -272,12 +266,12 @@ def decodePacket(message):
 	if packettype == '03':
 		sensor_id = id1 + id2
 		action['id'] = str(sensor_id)
-		if rfx_data.rfx_subtype_03[subtype] == 'AE' :
+		if RFXCOM_DECODE['packettype']['03'][subtype] == 'AE' :
 			humidity = float(int(jeedom_utils.ByteToHex(message[9]),16) + int(jeedom_utils.ByteToHex(message[8]),16)) / 10
 			temperature = float(int(jeedom_utils.ByteToHex(message[10]),16) + int(jeedom_utils.ByteToHex(message[11]),16)) / 10
 			action['humidity'] = str(humidity)
 			action['temperature'] = str(temperature)
-		elif rfx_data.rfx_subtype_03[subtype] == 'Oregon 2' :
+		elif RFXCOM_DECODE['packettype']['03'][subtype] == 'Oregon 2' :
 			action['temperature'] = str(jeedom_utils.ByteToHex(message[8]))
 		else :
 			indata = jeedom_utils.ByteToHex(message)
@@ -292,21 +286,21 @@ def decodePacket(message):
 	# ---------------------------------------
 	if packettype == '10':
 		try:
-			housecode = rfx_data.rfx_subtype_10_housecode[jeedom_utils.ByteToHex(message[4])]
+			housecode = RFXCOM_DECODE['packettype']['10']['housecode'][jeedom_utils.ByteToHex(message[4])]
 		except Exception as err:
 			housecode = "Error: Unknown housecode"
 			logging.error("Unknown house command received, %s" % str(err))
 			pass
 		unitcode = int(jeedom_utils.ByteToHex(message[5]), 16)
 		try:
-			command = rfx_data.rfx_subtype_10_cmnd[jeedom_utils.ByteToHex(message[6])]
+			command = RFXCOM_DECODE['packettype']['10']['cmd'][jeedom_utils.ByteToHex(message[6])]
 		except Exception as err:
 			command = "Error: Unknown command"
 			logging.error("Unknown command received, %s" % str(err))
 			pass
 		signal = decodeSignal(message[7])
 		try:
-			subtype_str = str(rfx_data.rfx_subtype_10[subtype])
+			subtype_str = str(RFXCOM_DECODE['packettype']['10'][subtype])
 		except Exception as err:
 			subtype = "Error: Unknown subtype"
 			logging.error("Unknown subtype received, %s" % str(err))
@@ -321,8 +315,8 @@ def decodePacket(message):
 	if packettype == '11':
 		sensor_id = jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) + jeedom_utils.ByteToHex(message[7])
 		unitcode = int(jeedom_utils.ByteToHex(message[8]),16)
-		command = rfx_data.rfx_subtype_11_cmnd[jeedom_utils.ByteToHex(message[9])]
-		dimlevel = rfx_data.rfx_subtype_11_dimlevel[jeedom_utils.ByteToHex(message[10])]
+		command = RFXCOM_DECODE['packettype']['11']['cmd'][jeedom_utils.ByteToHex(message[9])]
+		dimlevel = RFXCOM_DECODE['packettype']['11']['dimlevel'][jeedom_utils.ByteToHex(message[10])]
 		signal = decodeSignal(message[11])
 		action['id'] = str(sensor_id)
 		action['unitcode'] = str(unitcode)
@@ -358,7 +352,7 @@ def decodePacket(message):
 			channel = 10
 		else:
 			channel = 255
-		command = rfx_data.rfx_subtype_12_cmnd[jeedom_utils.ByteToHex(message[7])]
+		command = RFXCOM_DECODE['packettype']['12']['cmd'][jeedom_utils.ByteToHex(message[7])]
 		battery = decodeBattery(message[8])
 		signal = decodeSignal(message[8])
 		action['system'] = str(system)
@@ -372,19 +366,19 @@ def decodePacket(message):
 	# ---------------------------------------
 	if packettype == '13':
 		try:
-			subtype_str = str(rfx_data.rfx_subtype_13[subtype])
+			subtype_str = str(RFXCOM_DECODE['packettype']['13'][subtype])
 		except Exception as err:
 			subtype = "Error: Unknown subtype"
 			logging.error("Unknown subtype received, %s" % str(err))
 			pass
 		try:
-			housecode = rfx_data.rfx_subtype_13_housecode[jeedom_utils.ByteToHex(message[4])]
+			housecode = RFXCOM_DECODE['packettype']['13']['housecode'][jeedom_utils.ByteToHex(message[4])]
 		except Exception as err:
 			housecode = ""
 			logging.error("Unknown house command received, " + str(err))
 			pass
 		try:
-			command = rfx_data.rfx_subtype_13_cmnd[jeedom_utils.ByteToHex(message[6])]
+			command = RFXCOM_DECODE['packettype']['13']['cmd'][jeedom_utils.ByteToHex(message[6])]
 		except Exception as err:
 			command = ""
 			logging.error("Unknown command received, " + str(err)+" => "+str(message))
@@ -407,20 +401,20 @@ def decodePacket(message):
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
 		if subtype == '00':
-			command = rfx_data.rfx_subtype_14_cmnd0[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['0'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '01':
-			command = rfx_data.rfx_subtype_14_cmnd1[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['1'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '02':
-			command = rfx_data.rfx_subtype_14_cmnd2[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['2'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '03':
-			command = rfx_data.rfx_subtype_14_cmnd3[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['3'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '04':
-			command = rfx_data.rfx_subtype_14_cmnd4[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['4'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '05':
-			command = rfx_data.rfx_subtype_14_cmnd5[jeedom_utils.ByteToHex(message[8])]
+			command = RFXCOM_DECODE['packettype']['14']['cmd']['5'][jeedom_utils.ByteToHex(message[8])]
 		elif subtype == '06':
 			try:
-				command = rfx_data.rfx_subtype_14_cmnd5[jeedom_utils.ByteToHex(message[8])]
+				command = RFXCOM_DECODE['packettype']['14']['cmd']['6'][jeedom_utils.ByteToHex(message[8])]
 			except Exception as err:
 				logging.error("Value is not in the sensor list")
 				command = "Select Color"
@@ -433,7 +427,7 @@ def decodePacket(message):
 			level = 0
 		signal = decodeSignal(message[10])
 		try:
-			subtype_str = rfx_data.rfx_subtype_14[subtype]
+			subtype_str = RFXCOM_DECODE['packettype']['14'][subtype]
 		except Exception as err:
 			logging.error("Error: Invalid subtype")
 			subtype_str = "Unknown"
@@ -452,9 +446,9 @@ def decodePacket(message):
 	# ---------------------------------------
 	if packettype == '15':
 		sensor_id = id1 + id2
-		groupcode = rfx_data.rfx_subtype_15_groupcode[jeedom_utils.ByteToHex(message[6])]
+		groupcode = RFXCOM_DECODE['packettype']['15']['groupcode'][jeedom_utils.ByteToHex(message[6])]
 		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
-		command = rfx_data.rfx_subtype_15_cmnd[jeedom_utils.ByteToHex(message[8])]
+		command = RFXCOM_DECODE['packettype']['15']['cmd'][jeedom_utils.ByteToHex(message[8])]
 		command_seqnbr = jeedom_utils.ByteToHex(message[9])
 		seqnbr2 = jeedom_utils.ByteToHex(message[10])
 		signal = decodeSignal(message[11])
@@ -469,7 +463,7 @@ def decodePacket(message):
 	# ---------------------------------------
 	if packettype == '16':
 		sensor_id = id1 + id2
-		command = rfx_data.rfx_subtype_16_cmnd[jeedom_utils.ByteToHex(message[6])]
+		command = RFXCOM_DECODE['packettype']['16']['cmd'][jeedom_utils.ByteToHex(message[6])]
 		signal = decodeSignal(message[6])
 		signal = decodeSignal(message[7])
 		action['id'] = str(sensor_id)
@@ -493,7 +487,7 @@ def decodePacket(message):
 	if packettype == '1A':
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
 		try:
-			subtype_str = rfx_data.rfx_subtype_1A[subtype]
+			subtype_str = RFXCOM_DECODE['packettype']['1A'][subtype]
 		except Exception as err:
 			logging.error("Unknown subtype")
 			subtype = "Error: Unknown subtype"
@@ -509,7 +503,7 @@ def decodePacket(message):
 			unitcode_str = str(unitcode)
 		command = jeedom_utils.ByteToHex(message[8])
 		try:
-			command_str = rfx_data.rfx_subtype_1A_cmnd[command]
+			command_str = RFXCOM_DECODE['packettype']['1A']['cmd'][command]
 		except Exception as err:
 			logging.error("Unknown command received")
 			command_str = "Error: Unknown command received"
@@ -524,7 +518,7 @@ def decodePacket(message):
 	# ---------------------------------------
 	if packettype == '20':
 		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
-		status = rfx_data.rfx_subtype_20_status[jeedom_utils.ByteToHex(message[7])]
+		status = RFXCOM_DECODE['packettype']['20']['status'][jeedom_utils.ByteToHex(message[7])]
 		signal = decodeSignal(message[8])
 		battery = decodeBattery(message[8])
 		action['id'] = str(sensor_id)
@@ -549,16 +543,12 @@ def decodePacket(message):
 				cmndtype = "AUX4"
 			else:
 				cmndtype = "Unknown"
-		if subtype == '00':
-			command = rfx_data.rfx_subtype_30_atiremotewonder[jeedom_utils.ByteToHex(message[5])]
-		elif subtype == '01':
+
+		if subtype in RFXCOM_DECODE['packettype']['30']:
+			command = RFXCOM_DECODE['packettype']['30'][subtype][jeedom_utils.ByteToHex(message[5])]
+		else:
 			command = "Not implemented in RFXCMD"
-		elif subtype == '02':
-			command = rfx_data.rfx_subtype_30_medion[jeedom_utils.ByteToHex(message[5])]
-		elif subtype == '03':
-			command = "Not implemented in RFXCMD"
-		elif subtype == '04':
-			command = "Not implemented in RFXCMD"
+
 		toggle = jeedom_utils.ByteToHex(message[6])
 		if subtype == '00' or subtype == '02' or subtype == '03':
 			signal = decodeSignal(message[6])
@@ -580,11 +570,11 @@ def decodePacket(message):
 		temperature = int(jeedom_utils.ByteToHex(message[6]), 16)
 		temperature_set = int(jeedom_utils.ByteToHex(message[7]), 16)
 		status_temp = str(jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),0) + jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),1))
-		status = rfx_data.rfx_subtype_40_status[status_temp]
+		status = RFXCOM_DECODE['packettype']['40']['status'][status_temp]
 		if jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),7) == 128:
-			mode = rfx_data.rfx_subtype_40_mode['1']
+			mode = RFXCOM_DECODE['packettype']['40']['mode']['1']
 		else:
-			mode = rfx_data.rfx_subtype_40_mode['0']
+			mode = RFXCOM_DECODE['packettype']['40']['mode']['0']
 		signal = decodeSignal(message[9])
 		action['id'] = str(sensor_id)
 		action['temperature'] = str(temperature)
@@ -604,9 +594,9 @@ def decodePacket(message):
 		else:
 			unitcode = "00"
 		if subtype == '00':
-			command = rfx_data.rfx_subtype_42_cmd00[jeedom_utils.ByteToHex(message[7])]
+			command = RFXCOM_DECODE['packettype']['42']['cmd']['0'][jeedom_utils.ByteToHex(message[7])]
 		elif subtype == '01':
-			command = rfx_data.rfx_subtype_42_cmd01[jeedom_utils.ByteToHex(message[7])]
+			command = RFXCOM_DECODE['packettype']['42']['cmd']['1'][jeedom_utils.ByteToHex(message[7])]
 		else:
 			command = '0'
 		signal = decodeSignal(message[8])
@@ -890,7 +880,7 @@ def decodePacket(message):
 			voltage = 0
 		signal = decodeSignal(message[7])
 		if subtype == '03':
-			sensor_message = rfx_data.rfx_subtype_70_msg03[message[6]]
+			sensor_message = RFXCOM_DECODE['packettype']['70']['msg']['3'][message[6]]
 		action['id'] = str(id1)
 		if subtype == '00':
 			action['temperature'] = str(temperature)
