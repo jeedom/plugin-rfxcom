@@ -77,7 +77,6 @@ def decodePower(message_1, message_2, message_3):
 	power_str = str(power)
 	return power_str
 
-
 def decodePacket(message):
 	global RFXCOM_DECODE;
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
@@ -137,532 +136,361 @@ def decodePacket(message):
 		logging.debug("Transceiver type\t= " + RFXCOM_DECODE['packettype']['01']['msg']['1'][data['msg1']])
 		logging.debug("Firmware version\t= " + str(int(data['msg2'],16)))
 		logging.debug("Protocols:")
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128'])
 		if jeedom_utils.testBit(int(data['msg3'],16),7) == 128:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
 		if jeedom_utils.testBit(int(data['msg3'],16),6) == 64:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64']))
 		if jeedom_utils.testBit(int(data['msg3'],16),5) == 32:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32']))
 		if jeedom_utils.testBit(int(data['msg3'],16),4) == 16:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16']))
 		if jeedom_utils.testBit(int(data['msg3'],16),3) == 8:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8']))
 		if jeedom_utils.testBit(int(data['msg3'],16),2) == 4:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4']))
 		if jeedom_utils.testBit(int(data['msg3'],16),1) == 2:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2']))
 		if jeedom_utils.testBit(int(data['msg3'],16),0) == 1:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1']))
 		if jeedom_utils.testBit(int(data['msg4'],16),7) == 128:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128']))
 		if jeedom_utils.testBit(int(data['msg4'],16),6) == 64:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64']))
 		if jeedom_utils.testBit(int(data['msg4'],16),5) == 32:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32']))
 		if jeedom_utils.testBit(int(data['msg4'],16),4) == 16:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16']))
 		if jeedom_utils.testBit(int(data['msg4'],16),3) == 8:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8']))
 		if jeedom_utils.testBit(int(data['msg4'],16),2) == 4:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4']))
 		if jeedom_utils.testBit(int(data['msg4'],16),1) == 2:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2']))
 		if jeedom_utils.testBit(int(data['msg4'],16),0) == 1:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1']))
 		if jeedom_utils.testBit(int(data['msg5'],16),7) == 128:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128']))
 		if jeedom_utils.testBit(int(data['msg5'],16),6) == 64:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64']))
 		if jeedom_utils.testBit(int(data['msg5'],16),5) == 32:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32']))
 		if jeedom_utils.testBit(int(data['msg5'],16),4) == 16:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16']))
 		if jeedom_utils.testBit(int(data['msg5'],16),3) == 8:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8']))
 		if jeedom_utils.testBit(int(data['msg5'],16),2) == 4:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4']))
 		if jeedom_utils.testBit(int(data['msg5'],16),1) == 2:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
-		protocol = str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1'])
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2']))
 		if jeedom_utils.testBit(int(data['msg5'],16),0) == 1:
-			logging.debug("%-25s Enabled" % protocol)
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1']))
 		else:
-			logging.debug("%-25s Disabled" % protocol)
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1']))
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
 	if packettype == '03':
-		sensor_id = id1 + id2
-		action['id'] = str(sensor_id)
+		action['id'] = str(id1 + id2)
 		if RFXCOM_DECODE['packettype']['03'][subtype] == 'AE' :
-			humidity = float(int(jeedom_utils.ByteToHex(message[9]),16) + int(jeedom_utils.ByteToHex(message[8]),16)) / 10
-			temperature = float(int(jeedom_utils.ByteToHex(message[10]),16) + int(jeedom_utils.ByteToHex(message[11]),16)) / 10
-			action['humidity'] = str(humidity)
-			action['temperature'] = str(temperature)
+			action['humidity'] = str(float(int(jeedom_utils.ByteToHex(message[9]),16) + int(jeedom_utils.ByteToHex(message[8]),16)) / 10)
+			action['temperature'] = str(float(int(jeedom_utils.ByteToHex(message[10]),16) + int(jeedom_utils.ByteToHex(message[11]),16)) / 10)
 		elif RFXCOM_DECODE['packettype']['03'][subtype] == 'Oregon 2' :
 			action['temperature'] = str(jeedom_utils.ByteToHex(message[8]))
 		else :
 			indata = jeedom_utils.ByteToHex(message)
-			# remove all spaces
 			for x in string.whitespace:
 				indata = indata.replace(x,"")
-			indata = indata[4:]
-			action['message'] = str(indata)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+			action['message'] = str( indata[4:])
+		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x10 Lighting1
 	# ---------------------------------------
 	if packettype == '10':
 		try:
-			housecode = RFXCOM_DECODE['packettype']['10']['housecode'][jeedom_utils.ByteToHex(message[4])]
+			action['housecode'] = RFXCOM_DECODE['packettype']['10']['housecode'][jeedom_utils.ByteToHex(message[4])]
 		except Exception as err:
-			housecode = "Error: Unknown housecode"
+			action['housecode'] = "Error: Unknown housecode"
 			logging.error("Unknown house command received, %s" % str(err))
 			pass
-		unitcode = int(jeedom_utils.ByteToHex(message[5]), 16)
 		try:
-			command = RFXCOM_DECODE['packettype']['10']['cmd'][jeedom_utils.ByteToHex(message[6])]
+			action['command'] = RFXCOM_DECODE['packettype']['10']['cmd'][jeedom_utils.ByteToHex(message[6])]
 		except Exception as err:
-			command = "Error: Unknown command"
+			action['command'] = "Error: Unknown command"
 			logging.error("Unknown command received, %s" % str(err))
 			pass
 		signal = decodeSignal(message[7])
-		try:
-			subtype_str = str(RFXCOM_DECODE['packettype']['10'][subtype])
-		except Exception as err:
-			subtype = "Error: Unknown subtype"
-			logging.error("Unknown subtype received, %s" % str(err))
-		action['housecode'] = str(housecode)
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		jeedom_com.add_changes('devices::'+str(housecode)+str(unitcode),action);
+		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16))
+		jeedom_com.add_changes('devices::'+action['housecode']+action['unitcode'],action);
 	# ---------------------------------------
 	# 0x11 Lighting2
 	# ---------------------------------------
 	if packettype == '11':
-		sensor_id = jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) + jeedom_utils.ByteToHex(message[7])
-		unitcode = int(jeedom_utils.ByteToHex(message[8]),16)
-		command = RFXCOM_DECODE['packettype']['11']['cmd'][jeedom_utils.ByteToHex(message[9])]
-		dimlevel = RFXCOM_DECODE['packettype']['11']['dimlevel'][jeedom_utils.ByteToHex(message[10])]
-		signal = decodeSignal(message[11])
-		action['id'] = str(sensor_id)
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		action['dimlevel'] = str(dimlevel)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+		action['id'] = str(jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) + jeedom_utils.ByteToHex(message[7]))
+		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[8]),16))
+		action['command'] = str(RFXCOM_DECODE['packettype']['11']['cmd'][jeedom_utils.ByteToHex(message[9])])
+		action['dimlevel'] = str(RFXCOM_DECODE['packettype']['11']['dimlevel'][jeedom_utils.ByteToHex(message[10])])
+		action['signal'] = str(decodeSignal(message[11]))
+		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x12 Lighting3
 	# ---------------------------------------
 	if packettype == '12':
-		system = jeedom_utils.ByteToHex(message[4])
 		if jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),0) == 1:
-			channel = 1
+			action['channel'] = '1'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),1) == 2:
-			channel = 2
+			action['channel'] = '2'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),2) == 4:
-			channel = 3
+			action['channel'] = '3'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),3) == 8:
-			channel = 4
+			action['channel'] = '4'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),4) == 16:
-			channel = 5
+			action['channel'] = '5'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),5) == 32:
-			channel = 6
+			action['channel'] = '6'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),6) == 64:
-			channel = 7
+			action['channel'] = '7'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),7) == 128:
-			channel = 8
+			action['channel'] = '8'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[6]),16),0) == 1:
-			channel = 9
+			action['channel'] = '9'
 		elif jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[6]),16),1) == 2:
-			channel = 10
+			action['channel'] = '10'
 		else:
-			channel = 255
-		command = RFXCOM_DECODE['packettype']['12']['cmd'][jeedom_utils.ByteToHex(message[7])]
-		battery = decodeBattery(message[8])
-		signal = decodeSignal(message[8])
-		action['system'] = str(system)
-		action['command'] = str(command)
-		action['channel'] = str(channel)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['channel'] = '255'
+		action['system'] = str(jeedom_utils.ByteToHex(message[4]))
+		action['command'] = RFXCOM_DECODE['packettype']['12']['cmd'][jeedom_utils.ByteToHex(message[7])]
+		action['signal'] = str(decodeSignal(message[8]))
+		action['battery'] = str(decodeBattery(message[8]))
+		jeedom_com.add_changes('devices::'+str(packettype),action);
 	# ---------------------------------------
 	# 0x13 Lighting4
 	# ---------------------------------------
 	if packettype == '13':
 		try:
-			subtype_str = str(RFXCOM_DECODE['packettype']['13'][subtype])
+			action['housecode'] = RFXCOM_DECODE['packettype']['13']['housecode'][jeedom_utils.ByteToHex(message[4])]
 		except Exception as err:
-			subtype = "Error: Unknown subtype"
-			logging.error("Unknown subtype received, %s" % str(err))
-			pass
-		try:
-			housecode = RFXCOM_DECODE['packettype']['13']['housecode'][jeedom_utils.ByteToHex(message[4])]
-		except Exception as err:
-			housecode = ""
+			action['housecode'] = ""
 			logging.error("Unknown house command received, " + str(err))
 			pass
 		try:
-			command = RFXCOM_DECODE['packettype']['13']['cmd'][jeedom_utils.ByteToHex(message[6])]
+			action['command'] = RFXCOM_DECODE['packettype']['13']['cmd'][jeedom_utils.ByteToHex(message[6])]
 		except Exception as err:
-			command = ""
+			action['command'] = ""
 			logging.error("Unknown command received, " + str(err)+" => "+str(message))
 			pass
-		sensor_id = jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6])
-		unitcode = int(jeedom_utils.ByteToHex(message[5]), 16) + 1
-		pulse = ((int(jeedom_utils.ByteToHex(message[7]),16) * 256) + int(jeedom_utils.ByteToHex(message[8]),16))
-		signal = decodeSignal(message[9])      
-		action['id'] = str(sensor_id)
-		action['housecode'] = str(housecode)
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		action['pulse'] = str(pulse)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+		action['id'] = str(jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) )
+		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16) + 1)
+		action['pulse'] = str(((int(jeedom_utils.ByteToHex(message[7]),16) * 256) + int(jeedom_utils.ByteToHex(message[8]),16)))
+		action['signal'] = str(decodeSignal(message[9])  )
+		jeedom_com.add_changes('devices::'+str(action['id']),action);
 	# ---------------------------------------
 	# 0x14 Lighting5
 	# ---------------------------------------
 	if packettype == '14':
-		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
-		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
-		if subtype == '00':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['0'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '01':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['1'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '02':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['2'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '03':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['3'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '04':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['4'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '05':
-			command = RFXCOM_DECODE['packettype']['14']['cmd']['5'][jeedom_utils.ByteToHex(message[8])]
-		elif subtype == '06':
-			try:
-				command = RFXCOM_DECODE['packettype']['14']['cmd']['6'][jeedom_utils.ByteToHex(message[8])]
-			except Exception as err:
-				logging.error("Value is not in the sensor list")
-				command = "Select Color"
-				pass
+		action['unitcode'] = int(jeedom_utils.ByteToHex(message[7]),16)
+		if subtype[1] in RFXCOM_DECODE['packettype']['14']['cmd']:
+			action['command'] = RFXCOM_DECODE['packettype']['14']['cmd']['0'][jeedom_utils.ByteToHex(message[8])]
 		else:
-			command = "Unknown"
+			action['command'] = "Unknown"
 		if subtype == "00":
-			level = jeedom_utils.ByteToHex(message[9])
-		else:
-			level = 0
-		signal = decodeSignal(message[10])
-		try:
-			subtype_str = RFXCOM_DECODE['packettype']['14'][subtype]
-		except Exception as err:
-			logging.error("Error: Invalid subtype")
-			subtype_str = "Unknown"
-			pass
+			action['level'] = str(jeedom_utils.ByteToHex(message[9]))
 		if subtype <> '03' and subtype <> '05':
-			unitcode = 0
-		action['id'] = str(sensor_id)
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		action['signal'] = str(signal)
-		if subtype == '00':
-			action['level'] = str(level)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['unitcode'] = 0
+		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
+		action['signal'] = str(decodeSignal(message[10]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x15 Lighting6
 	# ---------------------------------------
 	if packettype == '15':
-		sensor_id = id1 + id2
-		groupcode = RFXCOM_DECODE['packettype']['15']['groupcode'][jeedom_utils.ByteToHex(message[6])]
-		unitcode = int(jeedom_utils.ByteToHex(message[7]),16)
-		command = RFXCOM_DECODE['packettype']['15']['cmd'][jeedom_utils.ByteToHex(message[8])]
-		command_seqnbr = jeedom_utils.ByteToHex(message[9])
-		seqnbr2 = jeedom_utils.ByteToHex(message[10])
-		signal = decodeSignal(message[11])
-		action['id'] = str(sensor_id)
-		action['groupcode'] = str(groupcode)
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['groupcode'] = str(RFXCOM_DECODE['packettype']['15']['groupcode'][jeedom_utils.ByteToHex(message[6])])
+		action['unitcode'] = str( int(jeedom_utils.ByteToHex(message[7]),16) )
+		action['command'] = str(RFXCOM_DECODE['packettype']['15']['cmd'][jeedom_utils.ByteToHex(message[8])])
+		action['signal'] = str(decodeSignal(message[11]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x16 Chime
 	# ---------------------------------------
 	if packettype == '16':
-		sensor_id = id1 + id2
-		command = RFXCOM_DECODE['packettype']['16']['cmd'][jeedom_utils.ByteToHex(message[6])]
-		signal = decodeSignal(message[6])
-		signal = decodeSignal(message[7])
-		action['id'] = str(sensor_id)
-		action['command'] = str(command)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['command'] = str(RFXCOM_DECODE['packettype']['16']['cmd'][jeedom_utils.ByteToHex(message[6])])
+		action['signal'] = str(decodeSignal(message[7]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x19 Blinds1
 	# ---------------------------------------
 	if packettype == '19':
-		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
-		signal = decodeSignal(message[9])
-		unitcode = jeedom_utils.ByteToHex(message[8])
-		action['id'] = str(sensor_id)
-		action['unitcode'] = str(unitcode)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
+		action['unitcode'] = str(jeedom_utils.ByteToHex(message[8]))
+		action['signal'] = str(decodeSignal(message[9]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x1A RTS
 	# ---------------------------------------
 	if packettype == '1A':
-		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
-		try:
-			subtype_str = RFXCOM_DECODE['packettype']['1A'][subtype]
-		except Exception as err:
-			logging.error("Unknown subtype")
-			subtype = "Error: Unknown subtype"
-			pass
 		if subtype == "00":
 			unitcode = jeedom_utils.ByteToHex(message[6])
 			if unitcode == "00":
-				unitcode_str = "All"
+				action['unitcode'] = "All"
 			else:
-				unitcode_str = str(unitcode)
+				action['unitcode'] = str(unitcode)
 		elif subtype == "01":
-			unitcode = jeedom_utils.ByteToHex(message[6])
-			unitcode_str = str(unitcode)
-		command = jeedom_utils.ByteToHex(message[8])
+			action['unitcode'] = str(jeedom_utils.ByteToHex(message[6]))
 		try:
-			command_str = RFXCOM_DECODE['packettype']['1A']['cmd'][command]
+			action['command'] = RFXCOM_DECODE['packettype']['1A']['cmd'][jeedom_utils.ByteToHex(message[8])]
 		except Exception as err:
-			logging.error("Unknown command received")
-			command_str = "Error: Unknown command received"
+			action['command'] = "Error: Unknown command received"
 			pass
-		signal = decodeSignal(message[8])
-		action['id'] = str(sensor_id)
-		action['unitcode'] = str(unitcode_str)
-		action['command'] = str(command_str)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+		action['signal'] = decodeSignal(message[8])
+		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
+		jeedom_com.add_changes('devices::'+str(action['id']),action);
 	# ---------------------------------------
 	# 0x20 Security1
 	# ---------------------------------------
 	if packettype == '20':
-		sensor_id = id1 + id2 + jeedom_utils.ByteToHex(message[6])
-		status = RFXCOM_DECODE['packettype']['20']['status'][jeedom_utils.ByteToHex(message[7])]
-		signal = decodeSignal(message[8])
-		battery = decodeBattery(message[8])
-		action['id'] = str(sensor_id)
-		action['status'] = str(status)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
+		action['status'] = str(RFXCOM_DECODE['packettype']['20']['status'][jeedom_utils.ByteToHex(message[7])])
+		action['signal'] = str(decodeSignal(message[8]))
+		action['battery'] = str(decodeBattery(message[8]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x30 Remote control and IR
 	# ---------------------------------------
 	if packettype == '30':
-		if subtype == '04':
-			if jeedom_utils.ByteToHex(message[7]) == '00':
-				cmndtype = "PC"
-			elif jeedom_utils.ByteToHex(message[7]) == '01':
-				cmndtype = "AUX1"
-			elif jeedom_utils.ByteToHex(message[7]) == '02':
-				cmndtype = "AUX2"
-			elif jeedom_utils.ByteToHex(message[7]) == '03':
-				cmndtype = "AUX3"
-			elif jeedom_utils.ByteToHex(message[7]) == '04':
-				cmndtype = "AUX4"
-			else:
-				cmndtype = "Unknown"
 		if subtype in RFXCOM_DECODE['packettype']['30']:
-			command = RFXCOM_DECODE['packettype']['30'][subtype][jeedom_utils.ByteToHex(message[5])]
+			action['command'] = RFXCOM_DECODE['packettype']['30'][subtype][jeedom_utils.ByteToHex(message[5])]
 		else:
-			command = "Not implemented in RFXCMD"
-		toggle = jeedom_utils.ByteToHex(message[6])
+			action['command'] = "Not implemented in RFXCOMD"
 		if subtype == '00' or subtype == '02' or subtype == '03':
-			signal = decodeSignal(message[6])
+			action['signal'] = str(decodeSignal(message[6]))
 		action['id'] = str(id1)
-		if subtype == '04':
-			action['toggle'] = str(toggle)
-			action['command'] = str(cmndtype)
-		else :
-			action['command'] = str(command)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
-		logging.debug("Decode packetType 0x" + str(packettype) + " - End")
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x40 - Thermostat1
 	# ---------------------------------------
 	if packettype == '40':
-		sensor_id = id1 + id2
-		temperature = int(jeedom_utils.ByteToHex(message[6]), 16)
-		temperature_set = int(jeedom_utils.ByteToHex(message[7]), 16)
 		status_temp = str(jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),0) + jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),1))
-		status = RFXCOM_DECODE['packettype']['40']['status'][status_temp]
 		if jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[8]),16),7) == 128:
-			mode = RFXCOM_DECODE['packettype']['40']['mode']['1']
+			action['mode'] = str(RFXCOM_DECODE['packettype']['40']['mode']['1'])
 		else:
-			mode = RFXCOM_DECODE['packettype']['40']['mode']['0']
-		signal = decodeSignal(message[9])
-		action['id'] = str(sensor_id)
-		action['temperature'] = str(temperature)
-		action['temperatureset'] = str(temperature_set)
-		action['status'] = str(status)
-		action['mode'] = str(mode)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['mode'] = str(RFXCOM_DECODE['packettype']['40']['mode']['0'])
+		action['id'] = str(id1 + id2)
+		action['temperature'] = str(int(jeedom_utils.ByteToHex(message[6]), 16))
+		action['temperatureset'] = str(int(jeedom_utils.ByteToHex(message[7]), 16))
+		action['status'] = str(RFXCOM_DECODE['packettype']['40']['status'][status_temp])
+		action['signal'] = str(decodeSignal(message[9]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x42 Thermostat3
 	# ---------------------------------------
 	if packettype == '42':
 		if subtype == '00':
-			unitcode = jeedom_utils.ByteToHex(message[4])
+			action['unitcode'] = str(jeedom_utils.ByteToHex(message[4]))
 		elif subtype == '01':
-			unitcode = jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6])
+			action['unitcode'] = str(jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]))
 		else:
 			unitcode = "00"
-		if subtype == '00':
-			command = RFXCOM_DECODE['packettype']['42']['cmd']['0'][jeedom_utils.ByteToHex(message[7])]
-		elif subtype == '01':
-			command = RFXCOM_DECODE['packettype']['42']['cmd']['1'][jeedom_utils.ByteToHex(message[7])]
+		if subtype[1] in RFXCOM_DECODE['packettype']['42']['cmd']:
+			action['command'] = str(RFXCOM_DECODE['packettype']['42']['cmd'][subtype[1]][jeedom_utils.ByteToHex(message[7])])
 		else:
-			command = '0'
-		signal = decodeSignal(message[8])
-		action['unitcode'] = str(unitcode)
-		action['command'] = str(command)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['command'] = '0'
+		action['signal'] = str(decodeSignal(message[8]))
+		action['id'] = str(id1 + id2)
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x50 - Temperature sensors
 	# ---------------------------------------
 	if packettype == '50':
-		sensor_id = id1 + id2
-		temperature = decodeTemperature(message[6], message[7])
-		signal = decodeSignal(message[8])
-		battery = decodeBattery(message[8])
-		action['id'] = str(sensor_id)
-		action['temperature'] = str(temperature)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['temperature'] = str(decodeTemperature(message[6], message[7]))
+		action['signal'] = str(decodeSignal(message[8]))
+		action['battery'] = str(decodeBattery(message[8]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x51 - Humidity sensors
 	# ---------------------------------------
 	if packettype == '51':
-		sensor_id = id1 + id2
-		humidity = int(jeedom_utils.ByteToHex(message[6]),16)
-		signal = decodeSignal(message[8])
-		battery = decodeBattery(message[8])
-		action['id'] = str(sensor_id)
-		action['humidity'] = str(humidity)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2 )
+		action['humidity'] = str(int(jeedom_utils.ByteToHex(message[6]),16))
+		action['signal'] = str(decodeSignal(message[8]))
+		action['battery'] = str(decodeBattery(message[8]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x52 - Temperature and humidity sensors
 	# ---------------------------------------
 	if packettype == '52':
-		sensor_id = id1 + id2
-		temperature = decodeTemperature(message[6], message[7])
-		humidity = int(jeedom_utils.ByteToHex(message[8]),16)
-		signal = decodeSignal(message[10])
-		battery = decodeBattery(message[10])
-		action['id'] = str(sensor_id)
-		action['temperature'] = str(temperature)
-		action['humidity'] = str(humidity)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['temperature'] = str(decodeTemperature(message[6], message[7]))
+		action['humidity'] = str(int(jeedom_utils.ByteToHex(message[8]),16))
+		action['signal'] = str(decodeSignal(message[10]))
+		action['battery'] = str(decodeBattery(message[10]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x54 - Temperature, humidity and barometric sensors
 	# ---------------------------------------
 	if packettype == '54':
-		sensor_id = id1 + id2
-		temperature = decodeTemperature(message[6], message[7])
-		humidity = int(jeedom_utils.ByteToHex(message[8]),16)
 		barometric_high = jeedom_utils.ByteToHex(message[10])
 		barometric_low = jeedom_utils.ByteToHex(message[11])
 		barometric_high = jeedom_utils.clearBit(int(barometric_high,16),7)
 		barometric_high = barometric_high << 8
-		barometric = ( barometric_high + int(barometric_low,16))
-		signal = decodeSignal(message[13])
-		battery = decodeBattery(message[13])
-		action['id'] = str(sensor_id)
-		action['temperature'] = str(temperature)
-		action['humidity'] = str(humidity)
-		action['barometric'] = str(barometric)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['temperature'] = str(decodeTemperature(message[6], message[7]))
+		action['humidity'] = str(int(jeedom_utils.ByteToHex(message[8]),16))
+		action['barometric'] = str(( barometric_high + int(barometric_low,16)))
+		action['signal'] = str(decodeSignal(message[13]))
+		action['battery'] = str(decodeBattery(message[13]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x55 - Rain sensors
 	# ---------------------------------------
 	if packettype == '55':
-		sensor_id = id1 + id2
 		rainrate_high = jeedom_utils.ByteToHex(message[6])
 		rainrate_low = jeedom_utils.ByteToHex(message[7])
 		if subtype == '01':
@@ -678,221 +506,136 @@ def decodePacket(message):
 			raintotal = float( (int(raintotal1, 16) * 0x1000) + (int(raintotal2, 16) * 0x100) + int(raintotal3, 16) ) / 10
 		else:
 			raintotal = 0
-		signal = decodeSignal(message[11])
-		battery = decodeBattery(message[11])
-		action['id'] = str(sensor_id)
+		action['id'] = str(id1 + id2)
 		action['rainrate'] = str(rainrate)
 		action['raintotal'] = str(raintotal)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['signal'] = str(decodeSignal(message[11]))
+		action['battery'] = str(decodeBattery(message[11]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x56 - Wind sensors
 	# ---------------------------------------
 	if packettype == '56':
-		sensor_id = id1 + id2
-		direction = ( ( int(jeedom_utils.ByteToHex(message[6]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[7]),16) )
 		if subtype <> "05":
-			av_speed = ( ( int(jeedom_utils.ByteToHex(message[8]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[9]),16) ) * 0.1 * 3.6
-		else:
-			av_speed = 0;
-		windgust = ( ( int(jeedom_utils.ByteToHex(message[10]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[11]),16) ) * 0.1 * 3.6
+			action['average'] = ( ( int(jeedom_utils.ByteToHex(message[8]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[9]),16) ) * 0.1 * 3.6
 		if subtype == "04":
-			temperature = decodeTemperature(message[12], message[13])
-		else:
-			temperature = 0
-		if subtype == "04":
-			windchill = decodeTemperature(message[14], message[15])
-		else:
-			windchill = 0
-		signal = decodeSignal(message[16])
-		battery = decodeBattery(message[16])
-		action['id'] = str(sensor_id)
-		action['windgust'] = str(windgust)
-		action['direction'] = str(direction)
-		if subtype <> "05":
-			action['average'] = str(av_speed)
-		if subtype == "04":
-			action['temperature'] = str(temperature)
-			action['windchill'] = str(windchill)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['temperature'] = decodeTemperature(message[12], message[13])
+			action['windchill'] = decodeTemperature(message[14], message[15])
+		action['id'] = str(id1 + id2)
+		action['windgust'] = str(( ( int(jeedom_utils.ByteToHex(message[10]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[11]),16) ) * 0.1 * 3.6)
+		action['direction'] = str(( ( int(jeedom_utils.ByteToHex(message[6]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[7]),16) ))
+		action['signal'] = str(decodeSignal(message[16]))
+		action['battery'] = str(decodeBattery(message[16]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x57 UV Sensor
 	# ---------------------------------------
 	if packettype == '57':
-		temperature = 0
-		sensor_id = id1 + id2
-		uv = int(jeedom_utils.ByteToHex(message[6]), 16) * 10
 		if subtype == '03':
-			temperature = decodeTemperature(message[6], message[8])
-		signal = decodeSignal(message[9])
-		battery = decodeBattery(message[9])
-		action['id'] = str(sensor_id)
-		action['uv'] = str(uv)
-		if subtype == '03':
-			action['temperature'] = str(temperature)
-	
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+			action['temperature'] = decodeTemperature(message[6], message[8])
+		action['id'] = str(id1 + id2)
+		action['uv'] = str(int(jeedom_utils.ByteToHex(message[6]), 16) * 10)
+		action['signal'] = str(decodeSignal(message[9]))
+		action['battery'] = str(decodeBattery(message[9]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x58 Date/Time sensor
 	# ---------------------------------------
 	if packettype == '58':
-		sensor_id = id1 + id2
 		date_yy = int(jeedom_utils.ByteToHex(message[6]), 16)
 		date_mm = int(jeedom_utils.ByteToHex(message[7]), 16)
 		date_dd = int(jeedom_utils.ByteToHex(message[8]), 16)
 		date_string = "20%s-%s-%s" % (str(date_yy).zfill(2), str(date_mm).zfill(2), str(date_dd).zfill(2))
-		date_dow = int(jeedom_utils.ByteToHex(message[9]), 16)
 		time_hr = int(jeedom_utils.ByteToHex(message[10]), 16)
 		time_min = int(jeedom_utils.ByteToHex(message[11]), 16)
 		time_sec = int(jeedom_utils.ByteToHex(message[12]), 16)
 		time_string = "%s:%s:%s" % (str(time_hr), str(time_min), str(time_sec))
 		datetime_string = "%s %s" % (str(date_string), str(time_string))
-		logging.debug("DateTime: %s" % str(datetime_string))
-		signal = decodeSignal(message[13])
-		battery = decodeBattery(message[13])
-		action['id'] = str(sensor_id)
+		action['id'] = str(id1 + id2)
 		action['date'] = str(date_string)
 		action['time'] = str(time_string)
-		action['dow'] = str(date_dow)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['dow'] = str(int(jeedom_utils.ByteToHex(message[9]), 16))
+		action['signal'] = str(decodeSignal(message[13]))
+		action['battery'] = str(decodeBattery(message[13]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x59 Current Sensor
 	# ---------------------------------------
 	if packettype == '59':
-		sensor_id = id1 + id2
-		count = int(jeedom_utils.ByteToHex(message[6]),16)
-		channel1 = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1
-		channel2 = (int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 0.1
-		channel3 = (int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 0.1
-		total = float ((int(jeedom_utils.ByteToHex(message[7]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[9]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[10]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[11]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]), 16) ) / 230)
-		signal = decodeSignal(message[13])
-		battery = decodeBattery(message[13])
-		action['id'] = str(sensor_id)
-		action['counter'] = str(count)
-		action['channel1'] = str(channel1)
-		action['channel2'] = str(channel2)
-		action['channel3'] = str(channel3)
-		action['total'] = str(total)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['id'] = str(id1 + id2)
+		action['counter'] = str(int(jeedom_utils.ByteToHex(message[6]),16))
+		action['channel1'] = str((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1)
+		action['channel2'] = str((int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 0.1)
+		action['channel3'] = str((int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 0.1)
+		action['total'] = str(float ((int(jeedom_utils.ByteToHex(message[7]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[9]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[10]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[11]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]), 16) ) / 230))
+		action['signal'] = str(decodeSignal(message[13]))
+		action['battery'] = str(decodeBattery(message[13]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5A Energy sensor
 	# ---------------------------------------
 	if packettype == '5A':
-		sensor_id = id1 + id2
-		signal = decodeSignal(message[17])
-		count = int(jeedom_utils.ByteToHex(message[6]), 16)
-		battery = decodeBattery(message[17])
-		instant = int(jeedom_utils.ByteToHex(message[7]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[9]), 16) * 0x100  + int(jeedom_utils.ByteToHex(message[10]), 16)
 		usage = int ((int(jeedom_utils.ByteToHex(message[11]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[12]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[13]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[14]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[15]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[16]), 16) ) / 230)
-		action['id'] = str(sensor_id)
-		action['count'] = str(count)
-		action['instant'] = str(instant)
+		action['id'] = str(id1 + id2)
+		action['count'] = str(int(jeedom_utils.ByteToHex(message[6]), 16))
+		action['instant'] = str(int(jeedom_utils.ByteToHex(message[7]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[9]), 16) * 0x100  + int(jeedom_utils.ByteToHex(message[10]), 16))
 		if usage <> 0:
 			action['total'] = str(usage)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)	
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['signal'] = str(decodeSignal(message[17]))
+		action['battery'] = str(decodeBattery(message[17]))	
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5B Current Sensor
 	# ---------------------------------------
 	if packettype == '5B':
-		sensor_id = id1 + id2
-		count = int(jeedom_utils.ByteToHex(message[6]),16)
-		channel1 = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1
-		channel2 = (int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 0.1
-		channel3 = (int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 0.1
-		power1 = int((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 230) * 0.1
-		power2 = int((int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 230) * 0.1
-		power3 = int((int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 230) * 0.1
 		total = float ((int(jeedom_utils.ByteToHex(message[13]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[14]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[15]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[16]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[17]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[18]), 16) ) / 230)
 		totalW = int((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16) + int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16) + int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 230) * 0.1
-		signal = decodeSignal(message[19])
-		battery = decodeBattery(message[19])
-		action['id'] = str(sensor_id)
-		action['counter'] = str(count)
-		action['channel1'] = str(channel1)
-		action['channel2'] = str(channel2)
-		action['channel3'] = str(channel3)
-		action['power1'] = str(power1)
-		action['power2'] = str(power2)
-		action['power3'] = str(power3)
+		action['id'] = str(id1 + id2)
+		action['counter'] = str(int(jeedom_utils.ByteToHex(message[6]),16))
+		action['channel1'] = str((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.1)
+		action['channel2'] = str((int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 0.1)
+		action['channel3'] = str((int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 0.1)
+		action['power1'] = str(int((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 230) * 0.1)
+		action['power2'] = str(int((int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 230) * 0.1)
+		action['power3'] = str(int((int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 230) * 0.1)
 		if total <> 0:
 			action['total'] = str(total)
 		if totalW <> 0:
 			action['totalW'] = str(totalW)
-		action['signal'] = str(signal)
-		action['battery'] = str(battery)
-		jeedom_com.add_changes('devices::'+str(sensor_id+packettype),action);
+		action['signal'] = str(decodeSignal(message[19]))
+		action['battery'] = str( decodeBattery(message[19]))
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5C Power Sensors
 	# ---------------------------------------
 	if packettype == '5C':
-		sensor_id = id1 + id2
-		voltage = int(jeedom_utils.ByteToHex(message[6]),16)
-		current = (int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.01
-		power = (int(jeedom_utils.ByteToHex(message[9]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[10]),16)) * 0.1
-		energy = (int(jeedom_utils.ByteToHex(message[11]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]),16)) * 0.01
-		powerfactor = (int(jeedom_utils.ByteToHex(message[13]), 16)) * 0.01
-		freq = int(jeedom_utils.ByteToHex(message[14]), 16)
-		signal = decodeSignal(message[15])
-		action['id'] = str(sensor_id)
-		action['voltage'] = str(voltage)
-		action['current'] = str(current)
-		action['instantpower'] = str(instantpower)
-		action['totalusage'] = str(totalusage)
-		action['powerfactor'] = str(powerfactor)
-		action['frequency'] = str(frequency)
-		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+		action['id'] = str(id1 + id2)
+		action['voltage'] = str(int(jeedom_utils.ByteToHex(message[6]),16))
+		action['current'] = str((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.01)
+		action['powerfactor'] = str((int(jeedom_utils.ByteToHex(message[13]), 16)) * 0.01)
+		action['signal'] = str(decodeSignal(message[15]))
+		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x70 RFXsensor
 	# ---------------------------------------
 	if packettype == '70':
 		if subtype == '00':
-			temperature = float(decodeTemperature(message[5], message[6]))
-			temperature = temperature * 0.1
-		else:
-			temperature = 0
+			action['temperature'] = float(decodeTemperature(message[5], message[6])) * 0.1
 		if subtype == '01' or subtype == '02':
-			voltage_hi = int(jeedom_utils.ByteToHex(message[5]), 16) * 256
-			voltage_lo = int(jeedom_utils.ByteToHex(message[6]), 16)
-			voltage = voltage_hi + voltage_lo
-		else:
-			voltage = 0
-		signal = decodeSignal(message[7])
-		if subtype == '03':
-			sensor_message = RFXCOM_DECODE['packettype']['70']['msg']['3'][message[6]]
+			action['voltage'] = (int(jeedom_utils.ByteToHex(message[5]), 16) * 256) + int(jeedom_utils.ByteToHex(message[6]), 16)
 		action['id'] = str(id1)
-		if subtype == '00':
-			action['temperature'] = str(temperature)
-		if subtype == '01' or subtype == '02':
-			action['voltage'] = str(voltage)
-		if subtype == '03':
-			action['message'] = str(sensor_message)
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+str(id1+packettype),action);
+		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x71 RFXmeter
 	# ---------------------------------------
 	if packettype == '71':
-		sensor_id = id1 + id2
-		sensor_power = ''
 		try:
-			sensor_power = decodePower(message[7], message[8], message[9])
+			action['power'] = decodePower(message[7], message[8], message[9])
 		except Exception, e:
 			logging.error("Exception: %s" % str(e))
-		action['id'] = str(sensor_id)
-		action['power'] = str(sensor_power)
-		jeedom_com.add_changes('devices::'+str(sensor_id),action);
+		action['id'] = str(id1 + id2)
+		jeedom_com.add_changes('devices::'+action['id'],action);
 	return
 
 # ----------------------------------------------------------------------------
@@ -1023,11 +766,11 @@ def listen():
 	jeedom_socket.open()
 	jeedom_serial.flushOutput()
 	jeedom_serial.flushInput()
-	logging.debug("Send rfxcmd_reset")
+	logging.debug("Send rfxcomd_reset")
 	jeedom_serial.write("0d00000000000000000000000000".decode('hex'))
 	logging.debug("Sleep 1 sec")
 	time.sleep(1)
-	logging.debug("Send rfxcmd_status")
+	logging.debug("Send rfxcomd_status")
 	jeedom_serial.write("0d00000002000000000000000000".decode('hex'))
 	logging.debug("Sleep 1 sec")
 	time.sleep(1)
@@ -1083,7 +826,7 @@ _apikey = ''
 _callback = ''
 _serial_rate = 38400
 _serial_timeout = 9
-_cycle = 0.3;
+_cycle = 0.5;
 _protocol = None;
 
 for arg in sys.argv:
