@@ -247,7 +247,6 @@ def decodePacket(message):
 			for x in string.whitespace:
 				indata = indata.replace(x,"")
 			action['message'] = str( indata[4:])
-		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x10 Lighting1
 	# ---------------------------------------
@@ -264,9 +263,8 @@ def decodePacket(message):
 			action['command'] = "Error: Unknown command"
 			logging.error("Unknown command received, %s" % str(err))
 			pass
-		signal = decodeSignal(message[7])
+		action['signal'] = str(decodeSignal(message[7]))
 		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16))
-		jeedom_com.add_changes('devices::'+action['housecode']+action['unitcode'],action);
 	# ---------------------------------------
 	# 0x11 Lighting2
 	# ---------------------------------------
@@ -276,7 +274,6 @@ def decodePacket(message):
 		action['command'] = str(RFXCOM_DECODE['packettype']['11']['cmd'][jeedom_utils.ByteToHex(message[9])])
 		action['dimlevel'] = str(RFXCOM_DECODE['packettype']['11']['dimlevel'][jeedom_utils.ByteToHex(message[10])])
 		action['signal'] = str(decodeSignal(message[11]))
-		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x12 Lighting3
 	# ---------------------------------------
@@ -307,7 +304,6 @@ def decodePacket(message):
 		action['command'] = RFXCOM_DECODE['packettype']['12']['cmd'][jeedom_utils.ByteToHex(message[7])]
 		action['signal'] = str(decodeSignal(message[8]))
 		action['battery'] = str(decodeBattery(message[8]))
-		jeedom_com.add_changes('devices::'+str(packettype),action);
 	# ---------------------------------------
 	# 0x13 Lighting4
 	# ---------------------------------------
@@ -328,7 +324,6 @@ def decodePacket(message):
 		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16) + 1)
 		action['pulse'] = str(((int(jeedom_utils.ByteToHex(message[7]),16) * 256) + int(jeedom_utils.ByteToHex(message[8]),16)))
 		action['signal'] = str(decodeSignal(message[9])  )
-		jeedom_com.add_changes('devices::'+str(action['id']),action);
 	# ---------------------------------------
 	# 0x14 Lighting5
 	# ---------------------------------------
@@ -344,7 +339,6 @@ def decodePacket(message):
 			action['unitcode'] = 0
 		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
 		action['signal'] = str(decodeSignal(message[10]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x15 Lighting6
 	# ---------------------------------------
@@ -354,7 +348,6 @@ def decodePacket(message):
 		action['unitcode'] = str( int(jeedom_utils.ByteToHex(message[7]),16) )
 		action['command'] = str(RFXCOM_DECODE['packettype']['15']['cmd'][jeedom_utils.ByteToHex(message[8])])
 		action['signal'] = str(decodeSignal(message[11]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x16 Chime
 	# ---------------------------------------
@@ -362,7 +355,6 @@ def decodePacket(message):
 		action['id'] = str(id1 + id2)
 		action['command'] = str(RFXCOM_DECODE['packettype']['16']['cmd'][jeedom_utils.ByteToHex(message[6])])
 		action['signal'] = str(decodeSignal(message[7]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x19 Blinds1
 	# ---------------------------------------
@@ -370,7 +362,6 @@ def decodePacket(message):
 		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
 		action['unitcode'] = str(jeedom_utils.ByteToHex(message[8]))
 		action['signal'] = str(decodeSignal(message[9]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x1A RTS
 	# ---------------------------------------
@@ -390,7 +381,6 @@ def decodePacket(message):
 			pass
 		action['signal'] = decodeSignal(message[8])
 		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
-		jeedom_com.add_changes('devices::'+str(action['id']),action);
 	# ---------------------------------------
 	# 0x20 Security1
 	# ---------------------------------------
@@ -399,7 +389,6 @@ def decodePacket(message):
 		action['status'] = str(RFXCOM_DECODE['packettype']['20']['status'][jeedom_utils.ByteToHex(message[7])])
 		action['signal'] = str(decodeSignal(message[8]))
 		action['battery'] = str(decodeBattery(message[8]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x30 Remote control and IR
 	# ---------------------------------------
@@ -411,7 +400,6 @@ def decodePacket(message):
 		if subtype == '00' or subtype == '02' or subtype == '03':
 			action['signal'] = str(decodeSignal(message[6]))
 		action['id'] = str(id1)
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x40 - Thermostat1
 	# ---------------------------------------
@@ -426,7 +414,6 @@ def decodePacket(message):
 		action['temperatureset'] = str(int(jeedom_utils.ByteToHex(message[7]), 16))
 		action['status'] = str(RFXCOM_DECODE['packettype']['40']['status'][status_temp])
 		action['signal'] = str(decodeSignal(message[9]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x42 Thermostat3
 	# ---------------------------------------
@@ -443,7 +430,6 @@ def decodePacket(message):
 			action['command'] = '0'
 		action['signal'] = str(decodeSignal(message[8]))
 		action['id'] = str(id1 + id2)
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x50 - Temperature sensors
 	# ---------------------------------------
@@ -452,7 +438,6 @@ def decodePacket(message):
 		action['temperature'] = str(decodeTemperature(message[6], message[7]))
 		action['signal'] = str(decodeSignal(message[8]))
 		action['battery'] = str(decodeBattery(message[8]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x51 - Humidity sensors
 	# ---------------------------------------
@@ -461,7 +446,6 @@ def decodePacket(message):
 		action['humidity'] = str(int(jeedom_utils.ByteToHex(message[6]),16))
 		action['signal'] = str(decodeSignal(message[8]))
 		action['battery'] = str(decodeBattery(message[8]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x52 - Temperature and humidity sensors
 	# ---------------------------------------
@@ -471,7 +455,6 @@ def decodePacket(message):
 		action['humidity'] = str(int(jeedom_utils.ByteToHex(message[8]),16))
 		action['signal'] = str(decodeSignal(message[10]))
 		action['battery'] = str(decodeBattery(message[10]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x54 - Temperature, humidity and barometric sensors
 	# ---------------------------------------
@@ -486,7 +469,6 @@ def decodePacket(message):
 		action['barometric'] = str(( barometric_high + int(barometric_low,16)))
 		action['signal'] = str(decodeSignal(message[13]))
 		action['battery'] = str(decodeBattery(message[13]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x55 - Rain sensors
 	# ---------------------------------------
@@ -511,7 +493,6 @@ def decodePacket(message):
 		action['raintotal'] = str(raintotal)
 		action['signal'] = str(decodeSignal(message[11]))
 		action['battery'] = str(decodeBattery(message[11]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x56 - Wind sensors
 	# ---------------------------------------
@@ -526,7 +507,6 @@ def decodePacket(message):
 		action['direction'] = str(( ( int(jeedom_utils.ByteToHex(message[6]),16) * 256 ) + int(jeedom_utils.ByteToHex(message[7]),16) ))
 		action['signal'] = str(decodeSignal(message[16]))
 		action['battery'] = str(decodeBattery(message[16]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x57 UV Sensor
 	# ---------------------------------------
@@ -537,7 +517,6 @@ def decodePacket(message):
 		action['uv'] = str(int(jeedom_utils.ByteToHex(message[6]), 16) * 10)
 		action['signal'] = str(decodeSignal(message[9]))
 		action['battery'] = str(decodeBattery(message[9]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x58 Date/Time sensor
 	# ---------------------------------------
@@ -557,7 +536,6 @@ def decodePacket(message):
 		action['dow'] = str(int(jeedom_utils.ByteToHex(message[9]), 16))
 		action['signal'] = str(decodeSignal(message[13]))
 		action['battery'] = str(decodeBattery(message[13]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x59 Current Sensor
 	# ---------------------------------------
@@ -570,7 +548,6 @@ def decodePacket(message):
 		action['total'] = str(float ((int(jeedom_utils.ByteToHex(message[7]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[9]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[10]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[11]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]), 16) ) / 230))
 		action['signal'] = str(decodeSignal(message[13]))
 		action['battery'] = str(decodeBattery(message[13]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5A Energy sensor
 	# ---------------------------------------
@@ -583,7 +560,6 @@ def decodePacket(message):
 			action['total'] = str(usage)
 		action['signal'] = str(decodeSignal(message[17]))
 		action['battery'] = str(decodeBattery(message[17]))	
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5B Current Sensor
 	# ---------------------------------------
@@ -604,7 +580,6 @@ def decodePacket(message):
 			action['totalW'] = str(totalW)
 		action['signal'] = str(decodeSignal(message[19]))
 		action['battery'] = str( decodeBattery(message[19]))
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x5C Power Sensors
 	# ---------------------------------------
@@ -614,7 +589,6 @@ def decodePacket(message):
 		action['current'] = str((int(jeedom_utils.ByteToHex(message[7]),16) * 0x100 + int(jeedom_utils.ByteToHex(message[8]),16)) * 0.01)
 		action['powerfactor'] = str((int(jeedom_utils.ByteToHex(message[13]), 16)) * 0.01)
 		action['signal'] = str(decodeSignal(message[15]))
-		jeedom_com.add_changes('devices::'+action['id'],action);
 	# ---------------------------------------
 	# 0x70 RFXsensor
 	# ---------------------------------------
@@ -625,7 +599,6 @@ def decodePacket(message):
 			action['voltage'] = (int(jeedom_utils.ByteToHex(message[5]), 16) * 256) + int(jeedom_utils.ByteToHex(message[6]), 16)
 		action['id'] = str(id1)
 		action['signal'] = str(signal)
-		jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	# ---------------------------------------
 	# 0x71 RFXmeter
 	# ---------------------------------------
@@ -635,7 +608,13 @@ def decodePacket(message):
 		except Exception, e:
 			logging.error("Exception: %s" % str(e))
 		action['id'] = str(id1 + id2)
-		jeedom_com.add_changes('devices::'+action['id'],action);
+
+	logging.debug('Decode data : '+str(action))
+	try:
+		if len(action) > 2:
+			jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
+	except Exception, e:
+		pass
 	return
 
 # ----------------------------------------------------------------------------
@@ -828,6 +807,7 @@ _serial_rate = 38400
 _serial_timeout = 9
 _cycle = 0.5;
 _protocol = None;
+_test_decode = None
 
 for arg in sys.argv:
 	if arg.startswith("--loglevel="):
@@ -850,13 +830,15 @@ for arg in sys.argv:
 		temp, _protocol = arg.split("=")
 	elif arg.startswith("--serialrate="):
 		temp, _serial_rate = arg.split("=")
-
+	elif arg.startswith("--testdecode="):
+		temp, _test_decode = arg.split("=")
+		
 _socket_port = int(_socket_port)
 _cycle = float(_cycle)
 
 jeedom_utils.set_log_level(_log_level)
 
-logging.info('Start edisiod')
+logging.info('Start rfxcomd')
 logging.info('Log level : '+str(_log_level))
 logging.info('Socket port : '+str(_socket_port))
 logging.info('Socket host : '+str(_socket_host))
@@ -868,6 +850,10 @@ logging.info('Cycle : '+str(_cycle))
 logging.info('Serial rate : '+str(_serial_rate))
 logging.info('Serial timeout : '+str(_serial_timeout))
 logging.info('Protocol : '+str(_protocol))
+
+if _test_decode <> None:
+	decodePacket(jeedom_utils.HexToByte(_test_decode))
+	sys.exit(1)
 
 if _device == 'auto':
 	_device = jeedom_utils.find_tty_usb('0403','6001')
