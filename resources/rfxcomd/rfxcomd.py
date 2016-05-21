@@ -41,17 +41,14 @@ def decodeTemperature(message_high, message_low):
 	temp_high = jeedom_utils.ByteToHex(message_high)
 	temp_low = jeedom_utils.ByteToHex(message_low)
 	polarity = jeedom_utils.testBit(int(temp_high,16),7)
-		
 	if polarity == 128:
 		polarity_sign = "-"
 	else:
 		polarity_sign = ""
-			
 	temp_high = jeedom_utils.clearBit(int(temp_high,16),7)
 	temp_high = temp_high << 8
 	temperature = (temp_high + int(temp_low,16)) * 0.1
 	temperature_str = polarity_sign + str(temperature)
-
 	return temperature_str
 
 # ----------------------------------------------------------------------------
@@ -304,7 +301,6 @@ def decodePacket(message):
 		except Exception as err:
 			subtype = "Error: Unknown subtype"
 			logging.error("Unknown subtype received, %s" % str(err))
-			pass
 		action['housecode'] = str(housecode)
 		action['unitcode'] = str(unitcode)
 		action['command'] = str(command)
@@ -328,7 +324,6 @@ def decodePacket(message):
 	# 0x12 Lighting3
 	# ---------------------------------------
 	if packettype == '12':
-		decoded = True
 		system = jeedom_utils.ByteToHex(message[4])
 		if jeedom_utils.testBit(int(jeedom_utils.ByteToHex(message[5]),16),0) == 1:
 			channel = 1
@@ -543,12 +538,10 @@ def decodePacket(message):
 				cmndtype = "AUX4"
 			else:
 				cmndtype = "Unknown"
-
 		if subtype in RFXCOM_DECODE['packettype']['30']:
 			command = RFXCOM_DECODE['packettype']['30'][subtype][jeedom_utils.ByteToHex(message[5])]
 		else:
 			command = "Not implemented in RFXCMD"
-
 		toggle = jeedom_utils.ByteToHex(message[6])
 		if subtype == '00' or subtype == '02' or subtype == '03':
 			signal = decodeSignal(message[6])
@@ -565,7 +558,6 @@ def decodePacket(message):
 	# 0x40 - Thermostat1
 	# ---------------------------------------
 	if packettype == '40':
-		logging.debug("Decode packetType 0x" + str(packettype) + " - Start")
 		sensor_id = id1 + id2
 		temperature = int(jeedom_utils.ByteToHex(message[6]), 16)
 		temperature_set = int(jeedom_utils.ByteToHex(message[7]), 16)
@@ -730,8 +722,6 @@ def decodePacket(message):
 	# 0x57 UV Sensor
 	# ---------------------------------------
 	if packettype == '57':
-		decoded = True
-		# DATA
 		temperature = 0
 		sensor_id = id1 + id2
 		uv = int(jeedom_utils.ByteToHex(message[6]), 16) * 10
