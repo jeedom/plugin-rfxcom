@@ -417,7 +417,6 @@ class rfxcomCmd extends cmd {
 			socket_write($socket, trim($message), strlen(trim($message)));
 			socket_close($socket);
 		}
-		log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
 	}
 
 	/*     * **********************Getteur Setteur*************************** */

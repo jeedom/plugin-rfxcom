@@ -629,9 +629,15 @@ def read_socket():
 			return
 		if isinstance(message['data'], list):
 			for data in message['data']:
-				send_rfxcom(data);
+				try:
+					send_rfxcom(data);
+				except Exception, e:
+					logging.error('Send command to rfxcom error : '+str(e))
 		else:
-			send_rfxcom(message['data']);
+			try:
+				send_rfxcom(message['data']);
+			except Exception, e:
+				logging.error('Send command to rfxcom error : '+str(e))
 
 # ----------------------------------------------------------------------------	
 
@@ -646,7 +652,7 @@ def send_rfxcom(message):
 			logging.debug("Decode message")
 			decodePacket(message.decode('hex') )
 		except Exception, e:
-			logging.error("Unrecognizable packet."+' : '+str(e))
+			logging.error('Unrecognizable packet : '+str(e))
 	else:
 		logging.error("Invalid message from socket.")
 
