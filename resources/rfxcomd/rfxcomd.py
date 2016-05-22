@@ -806,8 +806,7 @@ _callback = ''
 _serial_rate = 38400
 _serial_timeout = 9
 _cycle = 0.5;
-_protocol = None;
-_test_decode = None
+_protocol = None
 
 for arg in sys.argv:
 	if arg.startswith("--loglevel="):
@@ -830,13 +829,16 @@ for arg in sys.argv:
 		temp, _protocol = arg.split("=")
 	elif arg.startswith("--serialrate="):
 		temp, _serial_rate = arg.split("=")
-	elif arg.startswith("--testdecode="):
-		temp, _test_decode = arg.split("=")
+	elif arg.startswith("--simulate="):
+		temp, _simulate = arg.split("=")
+		jeedom_utils.set_log_level('debug')
+		decodePacket(jeedom_utils.HexToByte(_simulate))
+		sys.exit(1)
 		
 _socket_port = int(_socket_port)
 _cycle = float(_cycle)
 
-jeedom_utils.set_log_level(_log_level)
+
 
 logging.info('Start rfxcomd')
 logging.info('Log level : '+str(_log_level))
@@ -850,10 +852,6 @@ logging.info('Cycle : '+str(_cycle))
 logging.info('Serial rate : '+str(_serial_rate))
 logging.info('Serial timeout : '+str(_serial_timeout))
 logging.info('Protocol : '+str(_protocol))
-
-if _test_decode <> None:
-	decodePacket(jeedom_utils.HexToByte(_test_decode))
-	sys.exit(1)
 
 if _device == 'auto':
 	_device = jeedom_utils.find_tty_usb('0403','6001')
