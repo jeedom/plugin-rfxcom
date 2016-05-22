@@ -5,7 +5,7 @@
     <licence>AGPL</licence>
     <author>Loïc Gevrey</author>
     <installation>N'oubliez pas d'activer les protocoles dont vous avez besoin (sinon le démon refusera de démarrer)</installation>
-    <require>2.0</require>
+    <require>2.3</require>
     <category>automation protocol</category>
     <allowRemote>1</allowRemote>
     <hasOwnDeamon>1</hasOwnDeamon>
