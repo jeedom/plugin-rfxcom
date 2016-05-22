@@ -403,24 +403,19 @@ class rfxcomCmd extends cmd {
 		$values = explode('&&', $value);
 		if (config::byKey('jeeNetwork::mode') == 'master') {
 			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
-				foreach ($values as $value) {
-					$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $value)));
-					$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-					socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
-					socket_write($socket, trim($message), strlen(trim($message)));
-					socket_close($socket);
-				}
-				sleep(1);
-			}
-		}
-		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
-			foreach ($values as $value) {
-				$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $value)));
+				$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $values)));
 				$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-				socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
+				socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
 				socket_write($socket, trim($message), strlen(trim($message)));
 				socket_close($socket);
 			}
+		}
+		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
+			$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $values)));
+			$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+			socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
+			socket_write($socket, trim($message), strlen(trim($message)));
+			socket_close($socket);
 		}
 		log::add('rfxcom', 'debug', 'Début fonction d\'envoi commandes rfxcom');
 	}

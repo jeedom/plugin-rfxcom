@@ -106,7 +106,7 @@ def decodePacket(message):
 		logging.error("Packet has wrong length, discarding : "+str(len(message))+' <> '+str(RFXCOM_DECODE[packettype]['lenght']))
 		return
 
-	action = {'packettype' : str(packettype), 'subtype' : str(subtype)}
+	action = {'packettype' : str(packettype), 'subtype' : str(subtype), 'raw' : str(raw_message)}
 	# ---------------------------------------
 	# 0x01 - Interface Message
 	# ---------------------------------------
@@ -611,7 +611,7 @@ def decodePacket(message):
 
 	logging.debug('Decode data : '+str(action))
 	try:
-		if len(action) > 2:
+		if len(action) > 3:
 			jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
 	except Exception, e:
 		pass
@@ -627,19 +627,28 @@ def read_socket():
 		if message['apikey'] != _apikey:
 			logging.error("Invalid apikey from socket : " + str(message))
 			return
-		if test_rfxcom(message['data']):
-			jeedom_serial.flushOutput()
-			jeedom_serial.flushInput()
-			logging.debug("Write message to serial port")
-			jeedom_serial.write( message['data'].decode('hex') )
-			logging.debug("Write message ok : "+ jeedom_utils.ByteToHex( message['data'].decode('hex')))
-			try:
-				logging.debug("Decode message")
-				decodePacket( message['data'].decode('hex') )
-			except Exception, e:
-				logging.error("Unrecognizable packet."+' : '+str(e))
+		if isinstance(message['data'], list):
+			for data in message['data']:
+				send_rfxcom(data);
 		else:
-			logging.error("Invalid message from socket.")
+			send_rfxcom(message['data']);
+
+# ----------------------------------------------------------------------------	
+
+def send_rfxcom(message):
+	if test_rfxcom(message):
+		jeedom_serial.flushOutput()
+		jeedom_serial.flushInput()
+		logging.debug("Write message to serial port")
+		jeedom_serial.write(message.decode('hex') )
+		logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
+		try:
+			logging.debug("Decode message")
+			decodePacket(message.decode('hex') )
+		except Exception, e:
+			logging.error("Unrecognizable packet."+' : '+str(e))
+	else:
+		logging.error("Invalid message from socket.")
 
 # ----------------------------------------------------------------------------
 
@@ -838,7 +847,7 @@ for arg in sys.argv:
 _socket_port = int(_socket_port)
 _cycle = float(_cycle)
 
-
+jeedom_utils.set_log_level(_log_level)
 
 logging.info('Start rfxcomd')
 logging.info('Log level : '+str(_log_level))
