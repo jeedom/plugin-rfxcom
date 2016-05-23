@@ -16,6 +16,7 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 
+header('Content-Type: application/json');
 try {
 	require_once dirname(__FILE__) . '/../../../../core/php/core.inc.php';
 	include_file('core', 'authentification', 'php');
@@ -41,7 +42,7 @@ try {
 		$from->remove();
 		ajax::success();
 	}
-	
+
 	if (init('action') == 'is_valid_image') {
 		ajax::success($result = rfxcom::is_valid_image(init('image')));
 	}
