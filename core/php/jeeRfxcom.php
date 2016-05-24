@@ -16,7 +16,6 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
-
 if (!jeedom::apiAccess(init('apikey'))) {
 	connection::failed();
 	echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeRfxcom)';
@@ -83,7 +82,7 @@ if (isset($result['devices'])) {
 		if (!is_object($rfxcom)) {
 			$rfxcom = rfxcom::createFromDef($datas);
 			if (!is_object($rfxcom)) {
-				log::add('rfxcom', 'debug', 'Aucun équipement trouvé pour : ' . secureXSS($datas['id']));
+				log::add('rfxcom', 'debug', __('Aucun équipement trouvé pour : ', __FILE__) . secureXSS($datas['id']));
 				continue;
 			}
 			event::add('jeedom::alert', array(
