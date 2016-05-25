@@ -181,8 +181,8 @@ class rfxcom extends eqLogic {
 		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcomd.py';
 		$cmd .= ' --device=' . $port;
 		$cmd .= ' --loglevel=' . log::convertLogLevel(log::getLogLevel('rfxcom'));
-		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom', 55000);
-		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom', 38400);
+		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom');
+		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom');
 		$cmd .= ' --protocol=' . $protocol;
 		if (config::byKey('jeeNetwork::mode') == 'slave') {
 			$cmd .= ' --sockethost=' . network::getNetworkAccess('internal', 'ip', '127.0.0.1');
@@ -220,7 +220,7 @@ class rfxcom extends eqLogic {
 			system::kill($pid);
 		}
 		system::kill('rfxcomd.py');
-		system::fuserk(config::byKey('socketport', 'rfxcom', 55000));
+		system::fuserk(config::byKey('socketport', 'rfxcom'));
 		$port = config::byKey('port', 'rfxcom');
 		if ($port != 'auto') {
 			system::fuserk(jeedom::getUsbMapping($port));
