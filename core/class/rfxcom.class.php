@@ -220,7 +220,7 @@ class rfxcom extends eqLogic {
 			system::kill($pid);
 		}
 		system::kill('rfxcomd.py');
-		system::fuserk(config::byKey('socketport', 'rfxcom', 55005));
+		system::fuserk(config::byKey('socketport', 'rfxcom', 55000));
 		$port = config::byKey('port', 'rfxcom');
 		if ($port != 'auto') {
 			system::fuserk(jeedom::getUsbMapping($port));
