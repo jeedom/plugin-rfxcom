@@ -78,7 +78,7 @@ def decodePower(message_1, message_2, message_3):
 	return power_str
 
 def decodePacket(message):
-	global RFXCOM_DECODE;
+	global RFXCOM_DECODE
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
 	if not test_rfxcom( jeedom_utils.ByteToHex(message) ):
 		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
@@ -612,7 +612,7 @@ def decodePacket(message):
 	logging.debug('Decode data : '+str(action))
 	try:
 		if len(action) > 3:
-			jeedom_com.add_changes('devices::'+action['id']+str(packettype),action);
+			jeedom_com.add_changes('devices::'+action['id']+str(packettype),action)
 	except Exception, e:
 		pass
 	return
@@ -630,12 +630,12 @@ def read_socket():
 		if isinstance(message['data'], list):
 			for data in message['data']:
 				try:
-					send_rfxcom(data);
+					send_rfxcom(data)
 				except Exception, e:
 					logging.error('Send command to rfxcom error : '+str(e))
 		else:
 			try:
-				send_rfxcom(message['data']);
+				send_rfxcom(message['data'])
 			except Exception, e:
 				logging.error('Send command to rfxcom error : '+str(e))
 
@@ -820,7 +820,7 @@ _apikey = ''
 _callback = ''
 _serial_rate = 38400
 _serial_timeout = 9
-_cycle = 0.5;
+_cycle = 0.3
 _protocol = None
 
 for arg in sys.argv:
