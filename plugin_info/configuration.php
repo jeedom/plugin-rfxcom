@@ -129,12 +129,12 @@ foreach ($jeeNetwork->sendRawRequest('jeedom::getUsbMapping') as $name => $value
 <script>
     $('.bt_manageRfxComProtocole').on('click', function () {
        var slave_id = $(this).closest('.slaveConfig').attr('data-slave_id');
-       $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
-       $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole&slave_id='+slave_id).dialog('open');
+       $('#md_modal2').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
+       $('#md_modal2').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole&slave_id='+slave_id).dialog('open');
    });
 
     $('#bt_manageRfxComProtocole').on('click', function () {
-        $('#md_modal').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
-        $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
+        $('#md_modal2').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
+        $('#md_modal2').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
     });
 </script>
