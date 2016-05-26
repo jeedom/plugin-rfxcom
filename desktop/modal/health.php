@@ -24,6 +24,7 @@ $eqLogics = rfxcom::byType('rfxcom');
 <table class="table table-condensed tablesorter" id="table_healthrfxcom">
 	<thead>
 		<tr>
+			<th>{{Image}}</th>
 			<th>{{Module}}</th>
 			<th>{{ID}}</th>
 			<th>{{Statut}}</th>
@@ -37,12 +38,21 @@ $eqLogics = rfxcom::byType('rfxcom');
 	<tbody>
 	 <?php
 foreach ($eqLogics as $eqLogic) {
+	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
+	$id_full = str_replace('::', '_', $eqLogic->getConfiguration('device'));
+	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $id_full . '.jpg')) {
+		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $id_full . '.jpg" height="65" width="55" />';
+	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
+		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="65" width="55" />';
+	} else {
+		$img = '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="65" width="55" />';
+	}
 	$signalcmd = rfxcomCmd::byEqLogicIdAndLogicalId($eqLogic->getId(), 'signal');
 	$signal = '';
 	if (is_object($signalcmd)) {
 		$signal = $signalcmd->execCmd();
 	}
-	echo '<tr><td><a href="' . $eqLogic->getLinkToConfiguration() . '" style="text-decoration: none;">' . $eqLogic->getHumanName(true) . '</a></td>';
+	echo '<tr><td>'.$img.'</td><td><a href="' . $eqLogic->getLinkToConfiguration() . '" style="text-decoration: none;">' . $eqLogic->getHumanName(true) . '</a></td>';
 	echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getId() . '</span></td>';
 	$status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
 	if ($eqLogic->getStatus('state') == 'nok') {
