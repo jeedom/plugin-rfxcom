@@ -64,7 +64,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
         <div class="form-group expertModeVisible">
             <label class="col-sm-4 control-label">{{Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)}}</label>
             <div class="col-sm-2">
-                <input class="configKey form-control" data-l1key="socketport" value='55000' />
+                <input class="configKey form-control" data-l1key="socketport" />
             </div>
         </div>
         <div class="form-group">
@@ -100,7 +100,7 @@ foreach ($jeeNetwork->sendRawRequest('jeedom::getUsbMapping') as $name => $value
         <div class="form-group expertModeVisible">
             <label class="col-lg-4 control-label">{{Port socket interne (modification dangereuse, doit etre le meme surtout les esclaves)}}</label>
             <div class="col-lg-2">
-                <input class="slaveConfigKey form-control" data-l1key="socketport" value='55000' />
+                <input class="slaveConfigKey form-control" data-l1key="socketport" />
             </div>
         </div>
         <div class="form-group">

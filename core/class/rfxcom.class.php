@@ -405,7 +405,7 @@ class rfxcomCmd extends cmd {
 			foreach (jeeNetwork::byPlugin('rfxcom') as $jeeNetwork) {
 				$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $values)));
 				$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-				socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom', 55000));
+				socket_connect($socket, $jeeNetwork->getRealIp(), config::byKey('socketport', 'rfxcom'));
 				socket_write($socket, trim($message), strlen(trim($message)));
 				socket_close($socket);
 			}
@@ -413,7 +413,7 @@ class rfxcomCmd extends cmd {
 		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
 			$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $values)));
 			$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-			socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom', 55000));
+			socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
 			socket_write($socket, trim($message), strlen(trim($message)));
 			socket_close($socket);
 		}
