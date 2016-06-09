@@ -239,10 +239,6 @@ echo '</optgroup>';
 <div class="col-sm-2 hasBatterie">
   <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
 </div>
-<label class="col-sm-1 control-label hasCommunication tooltips" title = "Délai entre deux messages">{{Délai}}</label>
-<div class="col-sm-2 hasCommunication">
-  <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" style="font-size : 1em;cursor : default;" data-l2key="time_between_message" title="{{Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin}}"></span> s
-</div>
 </div>
 <center>
   <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/doc/images/rfxcom_icon.png'"/>
