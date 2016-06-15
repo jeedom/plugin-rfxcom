@@ -1,4 +1,4 @@
-Depuis la sortie du nouveau module RFXcom RFXtrx433E, il est désormais possible de piloter ses périphériques Somfy RTS (RFY) depuis Jeedom. (Qui prend en charge ce module via le plugin RFXcom)
+Depuis la sortie du nouveau module RFXcom RFXtrx433E, il est désormais possible de piloter ses périphériques Somfy RTS (RFY/RFU) depuis Jeedom. (Qui prend en charge ce module via le plugin RFXcom)
 
 Pour ajouter un nouveau périphérique, se rendre dans le menu Plugins > Protocole Domotique > RFXcom
 
