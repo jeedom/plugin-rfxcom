@@ -137,7 +137,7 @@
             }
             $(".modelList").show();
             $(".listModel").html(options);
-            $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+initImg+'.jpg');
+            $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').change();
         }
     });
 }
