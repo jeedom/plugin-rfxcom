@@ -78,12 +78,13 @@ foreach ($eqLogics as $eqLogic) {
 	$opacity = ($eqLogic->getIsEnable()) ? '' : jeedom::getConfiguration('eqLogic:style:noactive');
 	echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
 	echo "<center>";
-	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $id_full . '.jpg')) {
-		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $id_full . '.jpg" height="105" width="95" />';
-	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
-		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="105" width="95" />';
+	$alternateImg = $eqLogic->getConfiguration('iconModel');
+	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $alternateImg . '.jpg')) {
+		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $alternateImg . '.jpg" height="105" width="95" />';
+	} elseif (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg')) {
+		echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg" height="105" width="95" />';
 	} else {
-		echo '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="105" width="95" />';
+		echo '<img class="lazy" src="plugins/rfxcom/doc/images/edisio_icon.png" height="105" width="95" />';
 	}
 	echo "</center>";
 	echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;"><center>' . $eqLogic->getHumanName(true, true) . '</center></span>';
@@ -219,6 +220,13 @@ echo '</optgroup>';
     </select>
   </div>
 </div>
+<div class="form-group modelList" style="display:none;">
+  <label class="col-sm-3 control-label">{{Modèle}}</label>
+  <div class="col-sm-6">
+   <select class="eqLogicAttr form-control listModel" data-l1key="configuration" data-l2key="iconModel">
+   </select>
+ </div>
+</div>
 <div id="div_instruction"></div>
 <div class="form-group expertModeVisible">
   <label class="col-sm-3 control-label">{{Création}}</label>
@@ -240,6 +248,7 @@ echo '</optgroup>';
   <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
 </div>
 </div>
+
 <center>
   <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/doc/images/rfxcom_icon.png'"/>
 </center>

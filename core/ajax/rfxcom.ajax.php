@@ -44,8 +44,12 @@ try {
 		ajax::success();
 	}
 
-	if (init('action') == 'is_valid_image') {
-		ajax::success($result = rfxcom::is_valid_image(init('image')));
+	if (init('action') == 'getModelList') {
+		$rfxcom = rfxcom::byId(init('id'));
+		if (!is_object($rfxcom)) {
+			ajax::success(array());
+		}
+		ajax::success($rfxcom->getModelList(init('conf')));
 	}
 
 	throw new Exception('Aucune méthode correspondante');

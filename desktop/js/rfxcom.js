@@ -15,6 +15,24 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 
+ $(document).ready(function() {
+    $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
+      if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
+        getModelList($(this).value(),$('.li_eqLogic.active').attr('data-eqlogic_id'));
+        $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
+    }else{
+        $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
+    }  
+});
+
+    $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').on('change', function () {
+      if($(this).value() != '' && $(this).value() != null){
+        $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
+    }
+});
+
+});
+
  $("#md_changeBattery").dialog({
     autoOpen: false,
     modal: true,
@@ -43,9 +61,9 @@
 
  $('#bt_valideChangeBattery').on('click',function(){
     $("#md_changeBattery").dialog('close');
- $.ajax({// fonction permettant de faire de l'ajax
-        type: "POST", // methode de transmission des données au fichier php
-        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+    $.ajax({
+        type: "POST",
+        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", 
         data: {
             action: "changeBattery",
             from: $('#span_eqLogicFromId').value(),
@@ -55,22 +73,22 @@
         error: function (request, status, error) {
             handleAjaxError(request, status, error);
         },
-        success: function (data) { // si l'appel a bien fonctionné
-        if (data.state != 'ok') {
-            $('#div_alert').showAlert({message: data.result, level: 'danger'});
-            return;
-        }
-        var vars = getUrlVars();
-        var url = 'index.php?';
-        for (var i in vars) {
-            if (i != 'id' && i != 'saveSuccessFull' && i != 'removeSuccessFull') {
-                url += i + '=' + vars[i].replace('#', '') + '&';
+        success: function (data) {
+            if (data.state != 'ok') {
+                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                return;
             }
+            var vars = getUrlVars();
+            var url = 'index.php?';
+            for (var i in vars) {
+                if (i != 'id' && i != 'saveSuccessFull' && i != 'removeSuccessFull') {
+                    url += i + '=' + vars[i].replace('#', '') + '&';
+                }
+            }
+            url += 'id=' +  $('#sel_eqLogicToId').value();
+            window.location.href = url;
         }
-        url += 'id=' +  $('#sel_eqLogicToId').value();
-        window.location.href = url;
-    }
-});
+    });
 });
 
  $('#bt_healthrfx').on('click', function () {
@@ -84,41 +102,47 @@
     if(instruction != '' && instruction != undefined){
      $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
  }
+});
 
- if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != null){
-	 var parts = $(this).value().split("::");
-	 var result = parts[parts.length-2];
-	 var specific = parts[parts.length-1];
-     $.ajax({// fonction permettant de faire de l'ajax
-        type: "POST", // methode de transmission des données au fichier php
-        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", // url du fichier php
+ function getModelList(_conf,_id) {
+    $.ajax({
+        type: "POST", 
+        url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php", 
         data: {
-            action: "is_valid_image",
-            image: result+'_'+specific,
+            action: "getModelList",
+            conf: _conf,
+            id: _id,
         },
         dataType: 'json',
+        global: false,
         error: function (request, status, error) {
             handleAjaxError(request, status, error);
         },
-        success: function (data) { // si l'appel a bien fonctionné
-        if (data.state != 'ok') {
-            $('#div_alert').showAlert({message: data.result, level: 'danger'});
-            return;
+        success: function (data) {
+            if (data.state != 'ok') {
+                $('#div_alert').showAlert({message: data.result, level: 'danger'});
+                return;
+            }
+            var options = '';
+            var initImg = _conf;
+            for (var i in data.result) {
+                var value = data.result[i]['value'];
+                var selected = data.result[i]['selected'];
+                if (selected == 1){
+                    initImg = i;
+                    options += '<option value="'+i+'" selected>'+value+'</option>';
+                } else {
+                    options += '<option value="'+i+'">'+value+'</option>';
+                }
+            }
+            $(".modelList").show();
+            $(".listModel").html(options);
+            $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+initImg+'.jpg');
         }
-		if (data.result != false) {
-			$('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+data.result);
-		} else {
-			$('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
-		}
-       
-		}
-	});
-}else{
-    $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
+    });
 }
-});
 
- $('body').delegate('.cmd .cmdAttr[data-l1key=type]', 'change', function () {
+$('body').delegate('.cmd .cmdAttr[data-l1key=type]', 'change', function () {
     if ($(this).value() == 'action') {
         $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=id]').show();
         $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=group]').show();
@@ -129,10 +153,10 @@
 });
 
 
- $("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
+$("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
 
 
- function addCmdToTable(_cmd) {
+function addCmdToTable(_cmd) {
     if (!isset(_cmd)) {
         var _cmd = {configuration: {}};
     }
