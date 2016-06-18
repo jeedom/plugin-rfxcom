@@ -99,7 +99,6 @@ class rfxcom extends eqLogic {
 
 			}
 		}
-
 		if (isset($_device) && $_device != '') {
 			if (isset($return[$_device])) {
 				return $return[$_device];
