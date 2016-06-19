@@ -100,8 +100,8 @@
     var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
     $('#div_instruction').empty();
     if(instruction != '' && instruction != undefined){
-     $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
- }
+       $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
+   }
 });
 
  function getModelList(_conf,_id) {
@@ -124,15 +124,12 @@
                 return;
             }
             var options = '';
-            var initImg = _conf;
+            var options = '';
             for (var i in data.result) {
-                var value = data.result[i]['value'];
-                var selected = data.result[i]['selected'];
-                if (selected == 1){
-                    initImg = i;
-                    options += '<option value="'+i+'" selected>'+value+'</option>';
+                if (data.result[i]['selected'] == 1){
+                    options += '<option value="'+i+'" selected>'+data.result[i]['value']+'</option>';
                 } else {
-                    options += '<option value="'+i+'">'+value+'</option>';
+                    options += '<option value="'+i+'">'+data.result[i]['value']+'</option>';
                 }
             }
             $(".modelList").show();
