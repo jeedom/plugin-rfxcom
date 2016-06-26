@@ -173,11 +173,11 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
 <div class="col-sm-6">
   <form class="form-horizontal">
     <fieldset>
-      <legend><i class="fa fa-info-circle"></i>  Informations
+      <legend><i class="fa fa-info-circle"></i>  {{Informations}}
         <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Récupérer ID (changement de pile)}}</a>
       </legend>
       <div class="form-group">
-        <label class="col-sm-3 control-label">Equipement</label>
+        <label class="col-sm-3 control-label">{{Equipement}}</label>
         <div class="col-sm-6">
           <select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
             <option value="">Aucun</option>
@@ -240,11 +240,11 @@ echo '</optgroup>';
 </div>
 <div class="form-group expertModeVisible">
  <label class="col-sm-3 control-label">{{Statut}}</label>
- <div class="col-sm-2">
+ <div class="col-sm-3">
   <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="state"></span>
 </div>
-<label class="col-sm-1 control-label hasBatterie">{{Batterie}}</label>
-<div class="col-sm-2 hasBatterie">
+<label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
+<div class="col-sm-3 hasBatterie">
   <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
 </div>
 </div>
