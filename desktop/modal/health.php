@@ -29,7 +29,6 @@ $eqLogics = rfxcom::byType('rfxcom');
 			<th>{{ID}}</th>
 			<th>{{Statut}}</th>
 			<th>{{Batterie}}</th>
-			<th>{{Délai}}</th>
 			<th>{{Signal}}</th>
 			<th>{{Dernière communication}}</th>
 			<th>{{Date création}}</th>
@@ -52,7 +51,7 @@ foreach ($eqLogics as $eqLogic) {
 	if (is_object($signalcmd)) {
 		$signal = $signalcmd->execCmd();
 	}
-	echo '<tr><td>'.$img.'</td><td><a href="' . $eqLogic->getLinkToConfiguration() . '" style="text-decoration: none;">' . $eqLogic->getHumanName(true) . '</a></td>';
+	echo '<tr><td>' . $img . '</td><td><a href="' . $eqLogic->getLinkToConfiguration() . '" style="text-decoration: none;">' . $eqLogic->getHumanName(true) . '</a></td>';
 	echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getId() . '</span></td>';
 	$status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
 	if ($eqLogic->getStatus('state') == 'nok') {
@@ -66,11 +65,6 @@ foreach ($eqLogics as $eqLogic) {
 		$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
 	}
 	echo '<td>' . $battery_status . '</td>';
-	if ($eqLogic->getConfiguration('time_between_message') != '') {
-		echo '<td><span class="label label-info" style="font-size : 1em;">' . $eqLogic->getConfiguration('time_between_message') . 's</span></td>';
-	} else {
-		echo '<td></td>';
-	}
 	$signalLevel = 'success';
 	if ($signal <= 2) {
 		$signalLevel = 'danger';
