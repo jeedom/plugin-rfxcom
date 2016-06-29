@@ -62,7 +62,7 @@ Vous retrouvez ici :
 - un bouton pour créer un équipement manuellement
 - un bouton pour passer en inclusion
 - un bouton pour afficher la configuration du plugin
-- un bouton qui vous donne l'état de santé de tous vos équipements Edisio
+- un bouton qui vous donne l'état de santé de tous vos équipements RFXcom
 - enfin en dessous vous retrouvez la liste de vos équipements
 
 Une fois que vous cliquez sur l'un d'eux, vous obtenez : 
