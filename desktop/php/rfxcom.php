@@ -116,13 +116,13 @@ foreach ($eqLogics as $eqLogic) {
               <input type="text" class="eqLogicAttr form-control" data-l1key="logicalId" placeholder="Logical ID"/>
             </div>
           </div>
-          <div class="form-group">
-            <label class="col-sm-3 control-label"></label>
-            <div class="col-sm-8">
-              <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-label-text="{{Activer}}" data-l1key="isEnable" checked/>
-              <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-label-text="{{Visible}}" data-l1key="isVisible" checked/>
-            </div>
-          </div>
+<div class="form-group">
+        <label class="col-sm-3 control-label"></label>
+        <div class="col-sm-9">
+            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked/>{{Activer}}</label>
+            <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked/>{{Visible}}</label>
+        </div>
+    </div>
           <div class="form-group">
             <label class="col-sm-3 control-label">{{Objet parent}}</label>
             <div class="col-sm-4">
@@ -150,15 +150,15 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
          </div>
        </div>
        <div class="form-group expertModeVisible">
-        <label class="col-sm-3 control-label">{{Ne pas vérifier la batterie}}</label>
-        <div class="col-sm-1">
-          <input type="checkbox" class="eqLogicAttr bootstrapSwitch" data-l1key="configuration" data-l2key="noBatterieCheck"/>
+        <label class="col-sm-3 control-label"></label>
+        <div class="col-sm-9">
+        <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>{{Ne pas verifier la batterie}}</label>
         </div>
       </div>
       <div class="form-group expertModeVisible">
         <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
         <div class="col-sm-4">
-          <input class="eqLogicAttr form-control bootstrapSwitch" data-l1key="timeout" />
+          <input class="eqLogicAttr form-control" data-l1key="timeout" />
         </div>
       </div>
       <div class="form-group">

@@ -119,6 +119,6 @@ image::../images/rfxcom3.png[]
 ** Sur la fenêtre, dans le menu déroulant choisir l'ancienne sonde,
 ** Valider
 
-=== Inclusion d'un équipement RFXcom
+== Inclusion d'un équipement RFXcom
 
 L'ajout d'un équipement RFXcom est très simple, il faut juste passer en mode inclusion et attendre que l'équipement envoi un message, quand ca sera le cas Jeedom vous indiquera qu'il a inclus un nouvel équipement et creera celui-ci automatiquement.
