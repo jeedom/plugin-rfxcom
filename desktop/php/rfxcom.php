@@ -231,21 +231,21 @@ echo '</optgroup>';
 <div class="form-group expertModeVisible">
   <label class="col-sm-3 control-label">{{Création}}</label>
   <div class="col-sm-3">
-    <span class="eqLogicAttr label label-default tooltips" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;cursor : default;"></span>
+    <span class="eqLogicAttr label label-default" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;cursor : default;"></span>
   </div>
   <label class="col-sm-3 control-label">{{Communication}}</label>
   <div class="col-sm-3">
-    <span class="eqLogicAttr label label-default tooltips" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;cursor : default;"></span>
+    <span class="eqLogicAttr label label-default" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;cursor : default;"></span>
   </div>
 </div>
 <div class="form-group expertModeVisible">
  <label class="col-sm-3 control-label">{{Statut}}</label>
  <div class="col-sm-3">
-  <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="state"></span>
+  <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="state"></span>
 </div>
 <label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
 <div class="col-sm-3 hasBatterie">
-  <span class="eqLogicAttr label label-default tooltips" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
+  <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
 </div>
 </div>
 
