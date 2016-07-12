@@ -430,12 +430,11 @@ class rfxcomCmd extends cmd {
 		$value = trim(str_replace("#ID#", $logicalId, $value));
 		$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
 		if (strpos($value, '#SeqNbr#') !== false) {
-			$seqNbr = $this->getConfiguration('SeqNbr', 17);
+			$seqNbr = $this->getCache('SeqNbr', 17);
 			if ($seqNbr > 255) {
 				$seqNbr = 16;
 			}
-			$this->setConfiguration('SeqNbr', $seqNbr + 1);
-			$this->save();
+			$this->setCache('SeqNbr', $seqNbr + 1);
 			$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
 		}
 		switch ($this->getSubType()) {
