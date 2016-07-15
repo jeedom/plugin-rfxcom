@@ -39,12 +39,13 @@ $eqLogics = rfxcom::byType('rfxcom');
 foreach ($eqLogics as $eqLogic) {
 	$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
 	$id_full = str_replace('::', '_', $eqLogic->getConfiguration('device'));
-	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $id_full . '.jpg')) {
-		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $id_full . '.jpg" height="65" width="55" />';
-	} else if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $device_id . '.jpg')) {
-		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $device_id . '.jpg" height="65" width="55" />';
+	$alternateImg = $eqLogic->getConfiguration('iconModel');
+	if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $alternateImg . '.jpg')) {
+		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $alternateImg . '.jpg" height="105" width="95" />';
+	} elseif (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg')) {
+		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg" height="105" width="95" />';
 	} else {
-		$img = '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="65" width="55" />';
+		$img = '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="105" width="95" />';
 	}
 	$signalcmd = rfxcomCmd::byEqLogicIdAndLogicalId($eqLogic->getId(), 'signal');
 	$signal = '';
