@@ -264,6 +264,7 @@ def decodePacket(message):
 			pass
 		action['signal'] = str(decodeSignal(message[7]))
 		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16))
+		action['id']=str(action['housecode'] + action['unitcode'])
 	# ---------------------------------------
 	# 0x11 Lighting2
 	# ---------------------------------------
