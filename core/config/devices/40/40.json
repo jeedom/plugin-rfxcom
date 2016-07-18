@@ -8,14 +8,12 @@
                     {
                         "name": "Etat",
                         "type": "info",
-                        "subtype": "numeric",
+                        "subtype": "binary",
                         "display": {
 		                    "generic_type": "OPENING"
 		                },
                         "isVisible": 1,
                         "isHistorized": 1,
-                        "unite": "°C",
-                        
                         "logicalId": "command"
                     },
                     {
@@ -28,7 +26,6 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
                         "logicalId": "signal"
                     },
                     {
@@ -41,7 +38,6 @@
                         "isVisible": 0,
                         "isHistorized": 0,
                         "unite": "",
-                        
                         "logicalId": "battery"
                     }
                 ]
