@@ -60,12 +60,15 @@ foreach ($eqLogics as $eqLogic) {
 	}
 	echo '<td>' . $status . '</td>';
 	$battery_status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
-	if ($eqLogic->getCache('batteryStatus') == 0 && $signal != '') {
-		$battery_status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
-	} elseif ($eqLogic->getCache('batteryStatus') == '' && $signal == '') {
+	if ($eqLogic->getCache('batteryStatus') < 20 && $eqLogic->getCache('batteryStatus') != '') {
+		$battery_status = '<span class="label label-danger" style="font-size : 1em;">' . $eqLogic->getCache('batteryStatus') . '%</span>';
+	} elseif ($eqLogic->getCache('batteryStatus') < 60 && $eqLogic->getCache('batteryStatus') != '') {
+		$battery_status = '<span class="label label-warning" style="font-size : 1em;">' . $eqLogic->getCache('batteryStatus') . '%</span>';
+	} elseif ($eqLogic->getCache('batteryStatus') > 60 && $eqLogic->getCache('batteryStatus') != '') {
+		$battery_status = '<span class="label label-success" style="font-size : 1em;">' . $eqLogic->getCache('batteryStatus') . '%</span>';
+	} else {
 		$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
 	}
-	echo '<td>' . $battery_status . '</td>';
 	$signalLevel = 'success';
 	if ($signal <= 2) {
 		$signalLevel = 'danger';
