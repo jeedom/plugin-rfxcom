@@ -47,7 +47,7 @@ foreach ($eqLogics as $eqLogic) {
 	} else {
 		$img = '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="105" width="95" />';
 	}
-	$signalcmd = rfxcomCmd::byEqLogicIdAndLogicalId($eqLogic->getId(), 'signal');
+	$signalcmd = $eqLogic->getCmd('info', 'signal');
 	$signal = '';
 	if (is_object($signalcmd)) {
 		$signal = $signalcmd->execCmd();
@@ -60,9 +60,9 @@ foreach ($eqLogics as $eqLogic) {
 	}
 	echo '<td>' . $status . '</td>';
 	$battery_status = '<span class="label label-success" style="font-size : 1em;">{{OK}}</span>';
-	if ($eqLogic->getConfiguration('batteryStatus') == 0 && $signal != '') {
+	if ($eqLogic->getCache('batteryStatus') == 0 && $signal != '') {
 		$battery_status = '<span class="label label-danger" style="font-size : 1em;">{{NOK}}</span>';
-	} elseif ($eqLogic->getConfiguration('batteryStatus') == '' && $signal == '') {
+	} elseif ($eqLogic->getCache('batteryStatus') == '' && $signal == '') {
 		$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
 	}
 	echo '<td>' . $battery_status . '</td>';
