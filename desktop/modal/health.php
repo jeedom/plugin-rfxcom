@@ -69,7 +69,7 @@ foreach ($eqLogics as $eqLogic) {
 	} else {
 		$battery_status = '<span class="label label-primary" style="font-size : 1em;" title="{{Secteur}}"><i class="fa fa-plug"></i></span>';
 	}
-	echo '<td>' . $batteryStatus . '</td>';
+	echo '<td>' . $battery_status . '</td>';
 	$signalLevel = 'success';
 	if ($signal <= 2) {
 		$signalLevel = 'danger';
