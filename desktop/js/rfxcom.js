@@ -34,6 +34,7 @@
 });
 
  $("#md_changeBattery").dialog({
+    closeText: '',
     autoOpen: false,
     modal: true,
     height: 400,
