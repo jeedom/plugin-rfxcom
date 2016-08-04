@@ -42,7 +42,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
         </tr>
         <tr>
             <td>1</td>
-            <td>RFU</td>
+            <td>RFU (Opus XT300 /Imagintronix Soil sensor)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::1" /></td>
         </tr>
         <tr>
@@ -97,7 +97,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
         </tr>
         <tr>
             <td>12</td>
-            <td>LaCrosse (Alecto – WS1200/La Crosse- TX2, TX3, TX3P, TX4, TX7, TX17, WS2300/Opus XT300 /Imagintronix Soil sensor)</td>
+            <td>LaCrosse (Alecto – WS1200/La Crosse- TX2, TX3, TX3P, TX4, TX7, TX17, WS2300)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::12" /></td>
         </tr>
         <tr>
