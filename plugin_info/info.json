@@ -1,0 +1,12 @@
+{
+	"id" : "rfxcom",
+	"name" : "RFXcom",
+	"description" : "Plugin permettant la gestion du protocol RFXcom",
+	"licence" : "AGPL",
+	"author" : "Loïc",
+	"require" : "2.3",
+	"category" : "automation protocol",
+	"hasDependency" : true,
+	"hasOwnDeamon" : true,
+	"allowRemote" : true
+}
