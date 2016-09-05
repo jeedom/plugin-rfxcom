@@ -7,6 +7,5 @@
 	"require" : "2.3",
 	"category" : "automation protocol",
 	"hasDependency" : true,
-	"hasOwnDeamon" : true,
-	"allowRemote" : true
+	"hasOwnDeamon" : true
 }

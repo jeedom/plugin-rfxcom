@@ -193,15 +193,9 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom');
 		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom');
 		$cmd .= ' --protocol=' . $protocol;
-		if (config::byKey('jeeNetwork::mode') == 'slave') {
-			$cmd .= ' --sockethost=' . network::getNetworkAccess('internal', 'ip', '127.0.0.1');
-			$cmd .= ' --callback=' . config::byKey('jeeNetwork::master::ip') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-			$cmd .= ' --apikey=' . config::byKey('jeeNetwork::master::apikey');
-		} else {
-			$cmd .= ' --sockethost=127.0.0.1';
-			$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-			$cmd .= ' --apikey=' . config::byKey('api');
-		}
+		$cmd .= ' --sockethost=127.0.0.1';
+		$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+		$cmd .= ' --apikey=' . config::byKey('api');
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
 		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;
