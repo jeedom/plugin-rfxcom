@@ -155,7 +155,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
             <td>X10 (Digimax/Ebode/Prego P-8426/RFXSensor/RFXMeter/Sunvic TLX1206/Sunvic TLX7506/X10 Ninja/Robocam/X10 PC REMOTE/X10 RTS10/X10 RFS10/X10 lighting/X10 security)</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::23" /></td>
         </tr>
-         <tr>
+        <tr>
             <td>24</td>
             <td>HomeConfort</td>
             <td><input type="checkbox" class="configKey" data-l1key="protocol::24" /></td>
@@ -165,88 +165,42 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 
 <script>
     initTableSorter();
-    if(manageProtocol_slaveId != ''){
-        jeedom.jeeNetwork.loadConfig({
-            configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-            plugin: 'rfxcom',
-            id: manageProtocol_slaveId,
-            error: function (error) {
-                $('#div_alert').showAlert({message: error.message, level: 'danger'});
-            },
-            success: function (data) {
-                $('#table_rfxcomProtocole').setValues(data, '.configKey');
-                modifyWithoutSave = false;
-            }
-        });
-
-
-        $("#bt_saveRfxProtocole").on('click', function (event) {
-            $.hideAlert();
-            jeedom.jeeNetwork.saveConfig({
-                configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-                id: manageProtocol_slaveId,
-                plugin: 'rfxcom',
-                error: function (error) {
-                    $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-                },
-                success: function () {
-                    $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
-                    jeedom.plugin.deamonStart({
-                        id : 'rfxcom',
-                        slave_id: manageProtocol_slaveId,
-                        forceRestart: 1,
-                        error: function (error) {
-                            $('#div_alert').showAlert({message: error.message, level: 'danger'});
-                        },
-                        success: function (data) {
-                            $("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
-                        }
-                    });
-                }
-            });
-});
-
-
-}else{
- jeedom.config.load({
-    configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-    plugin: 'rfxcom',
-    error: function (error) {
-        $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-    },
-    success: function (data) {
-        $('#table_rfxcomProtocole').setValues(data, '.configKey');
-        modifyWithoutSave = false;
-    }
-});
-
-
- $("#bt_saveRfxProtocole").on('click', function (event) {
-    $.hideAlert();
-    jeedom.config.save({
+    jeedom.config.load({
         configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
         plugin: 'rfxcom',
         error: function (error) {
             $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
         },
-        success: function () {
-            $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
-            jeedom.plugin.deamonStart({
-                id : 'rfxcom',
-                slave_id: 0,
-                forceRestart: 1,
-                error: function (error) {
-                    $('#div_alert').showAlert({message: error.message, level: 'danger'});
-                },
-                success: function (data) {
-                    $("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
-                }
-            });
+        success: function (data) {
+            $('#table_rfxcomProtocole').setValues(data, '.configKey');
+            modifyWithoutSave = false;
         }
     });
-});
-}
 
 
+    $("#bt_saveRfxProtocole").on('click', function (event) {
+        $.hideAlert();
+        jeedom.config.save({
+            configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
+            plugin: 'rfxcom',
+            error: function (error) {
+                $('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
+            },
+            success: function () {
+                $('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
+                jeedom.plugin.deamonStart({
+                    id : 'rfxcom',
+                    slave_id: 0,
+                    forceRestart: 1,
+                    error: function (error) {
+                        $('#div_alert').showAlert({message: error.message, level: 'danger'});
+                    },
+                    success: function (data) {
+                        $("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
+                    }
+                });
+            }
+        });
+    });
 </script>
 
