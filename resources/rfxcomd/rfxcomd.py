@@ -718,7 +718,7 @@ def read_rfxcom():
 					return rawcmd
 				else:
 					logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
-	except Exception, e:
+	except OSError, e:
 		logging.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
 
 # ----------------------------------------------------------------------------
