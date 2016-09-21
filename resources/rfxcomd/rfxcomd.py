@@ -697,7 +697,13 @@ def test_rfxcom( message ):
 
 def read_rfxcom():
 	message = None
-	byte = jeedom_serial.read()
+	try:
+		byte = jeedom_serial.read()
+	except Exception, e:
+		logging.error("Error in read_rfxcom: " + str(e))
+		if str(e) == '[Errno 5] Input/output error':
+			logging.error("Exit 1 because this exeption is fatal")
+			shutdown()
 	try:
 		if byte:
 			message = byte + jeedom_serial.readbytes(ord(byte))
@@ -712,8 +718,8 @@ def read_rfxcom():
 					return rawcmd
 				else:
 					logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
-	except OSError, e:
-		logging.error("Error in message: " + str(jeedom_utils.ByteToHex(message)) + "")
+	except Exception, e:
+		logging.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
 
 # ----------------------------------------------------------------------------
 
