@@ -39,7 +39,11 @@
         "Statut": "Status",
         "Délai entre 2 messages (s)": "Zeit zwischen 2 Nachrichten",
         "Temps entre 2 messages": "Zeit zwischen 2 Nachrichten",
-        "Récupérer ID (changement de pile)": "Récupérer ID (changement de pile)"
+        "Récupérer ID (changement de pile)": "Finde ID (Batteriewechsel)",
+        "Activer": "aktivieren",
+        "Visible": "Sichtbar",
+        "Actionneur": "Aktor",
+        "Capteur": "Sensor"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "Die RFXcom Daemon läuft",
@@ -84,12 +88,15 @@
         "Rfxcom en mode debug": "Rfxcom im Debug-Modus",
         "Peut être normale si vous etes en deporté": "Kann normal sein, wenn Sie verschoben sind",
         "Général": "Allgemein",
-        "Bannir les IDs suivants": "Bannir les IDs suivants",
-        "Enregistrer tous les messages (cela peut ralentir le système)": "Enregistrer tous les messages (cela peut ralentir le système)",
-        "Vitesse de communication (bauds)": "Vitesse de communication (bauds)",
-        "Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)": "Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)",
-        "Gestion des protocoles RFXcom": "Gestion des protocoles RFXcom",
-        "Fréquence de répétition des messages (min)": "Fréquence de répétition des messages (min)"
+        "Bannir les IDs suivants": "Die folgenden IDs verbannen",
+        "Enregistrer tous les messages (cela peut ralentir le système)": "Alle Nachrichten Speichern (kann das das System verlangsamen)",
+        "Vitesse de communication (bauds)": "Übertragungsgeschwindigkeit (Baud)",
+        "Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)": "Intern socket port (Gefährliche Änderung: Geben Sie den gleichen Wert auf alle Jeedom mit RFXCOM ausgewiesen)",
+        "Gestion des protocoles RFXcom": "RFXCOM Verwaltungsprotokolle",
+        "Fréquence de répétition des messages (min)": "Nachricht Wiederholungsrate (min)",
+        "Retour local": "lokale Zurück",
+        "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Prüfen Sie die Konfiguration auf der Netzwerkkonfigurationsseite, sie ist nicht korrekt, der Dämon kann nicht mit Jeedom kommunizieren",
+        "Retour distant": "Remote Zurück"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Plugin, um den USB RFXCOM zu verwenden",
@@ -112,13 +119,25 @@
         "Vous devez d\\'abord sélectionner une configuration à partager": "Sie müssen zuerst eine Konfiguration teilen",
         "Valeur retour d\\'état": "Statuswert zurück",
         "Durée avant retour d\\'état (min)": "Zustand vor Rückkehr gedauert (min)",
-        "Groupe": "Gruppe"
+        "Groupe": "Gruppe",
+        "Commande": "Befehl",
+        "ID": "ID",
+        "Historiser": "historisieren",
+        "Afficher": "anzeigen",
+        "Evénement": "Ereignis",
+        "Inverser": "umgekehrt"
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
-        "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles",
+        "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Achtung, nicht alle Protokolle gleichzeitig aktivieren, manche unter ihnen sind unvereinbar oder kann die Leistungen der anderen Protokolle verringern",
         "Protocole": "Protokolle",
         "Nom": "Name",
         "Actif": "Aktiv",
-        "Sauvegarde réussie. Le démon va être relancé": "Sauvegarde réussie. Le démon va être relancé"
+        "Sauvegarde réussie. Le démon va être relancé": "Erfolgreichen Sicherung. Der Daemon wird neu gestartet"
+    },
+    "plugins/rfxcom/core/class/rfxcom.class.php": {
+        "Démon local": "Lokal Daemon",
+        "OK": "OK",
+        "Peut être normal si vous êtes en déporté": "Kann normal sein, wenn Sie verschoben sind",
+        "NOK": "NOK"
     }
 }
