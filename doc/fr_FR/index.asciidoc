@@ -15,3 +15,7 @@ include::addOutlet.asciidoc[]
 include::addSomfy.asciidoc[]
 
 include::faq.asciidoc[]
+
+'''
+
+include::changelog.asciidoc[]
