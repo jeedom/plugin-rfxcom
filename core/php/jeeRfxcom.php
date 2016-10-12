@@ -16,7 +16,7 @@
  * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
-if (!jeedom::apiAccess(init('apikey'))) {
+if (!jeedom::apiAccess(init('apikey'), 'rfxcom')) {
 	echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeRfxcom)';
 	die();
 }

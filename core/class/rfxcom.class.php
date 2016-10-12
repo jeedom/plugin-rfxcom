@@ -195,7 +195,7 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --protocol=' . $protocol;
 		$cmd .= ' --sockethost=127.0.0.1';
 		$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-		$cmd .= ' --apikey=' . config::byKey('api');
+		$cmd .= ' --apikey=' . jeedom::getApiKey('rfxcom');
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
 		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;
@@ -441,7 +441,7 @@ class rfxcomCmd extends cmd {
 		}
 		$values = explode('&&', $value);
 		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
-			$message = trim(json_encode(array('apikey' => config::byKey('api'), 'data' => $values)));
+			$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'data' => $values)));
 			$socket = socket_create(AF_INET, SOCK_STREAM, 0);
 			socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
 			socket_write($socket, trim($message), strlen(trim($message)));
