@@ -782,6 +782,7 @@ def listen():
 	except Exception as err:
 		logging.error("Could not create protocol message")
 		pass
+	logging.debug("Start deamon")
 	try:
 		while 1:
 			time.sleep(0.02)
