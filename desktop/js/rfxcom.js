@@ -243,7 +243,7 @@ $('.changeIncludeState').on('click', function () {
             $('.changeIncludeState.card').css('background-color','#8000FF');
             $('.changeIncludeState.card span center').text('{{Arrêter l\'inclusion}}');
             $('.changeIncludeState:not(.card)').html('<i class="fa fa-sign-in fa-rotate-90"></i> {{Arreter inclusion}}');
-            $('#div_inclusionAlert').showAlert({message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
+            $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
         } else {
             $.hideAlert();
             $('.changeIncludeState:not(.card)').addClass('btn-default').removeClass('btn-success btn-danger');
