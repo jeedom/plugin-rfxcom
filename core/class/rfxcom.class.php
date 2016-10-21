@@ -193,7 +193,6 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom');
 		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom');
 		$cmd .= ' --protocol=' . $protocol;
-		$cmd .= ' --sockethost=127.0.0.1';
 		$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
 		$cmd .= ' --apikey=' . jeedom::getApiKey('rfxcom');
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
