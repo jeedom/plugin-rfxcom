@@ -98,22 +98,20 @@ foreach ($eqLogics as $eqLogic) {
 <div class="col-lg-10 col-md-9 col-sm-8 eqLogic" style="border-left: solid 1px #EEE; padding-left: 25px;display: none;">
  <a class="btn btn-success eqLogicAction pull-right" data-action="save"><i class="fa fa-check-circle"></i> {{Sauvegarder}}</a>
  <a class="btn btn-danger eqLogicAction pull-right" data-action="remove"><i class="fa fa-minus-circle"></i> {{Supprimer}}</a>
-
+ <a class="btn btn-default eqLogicAction pull-right" data-action="configure"><i class="fa fa-cogs"></i> {{Configuration avancée}}</a>
+ <a class="btn btn-default eqLogicAction pull-right" data-action="copy"><i class="fa fa-files-o"></i> {{Dupliquer}}</a>
  <ul class="nav nav-tabs" role="tablist">
+  <li role="presentation"><a href="#" class="eqLogicAction" aria-controls="home" role="tab" data-toggle="tab" data-action="returnToThumbnailDisplay"><i class="fa fa-arrow-circle-left"></i></a></li>
   <li role="presentation" class="active"><a href="#eqlogictab" aria-controls="home" role="tab" data-toggle="tab"><i class="fa fa-tachometer"></i> {{Equipement}}</a></li>
   <li role="presentation"><a href="#commandtab" aria-controls="profile" role="tab" data-toggle="tab"><i class="fa fa-list-alt"></i> {{Commandes}}</a></li>
 </ul>
-
 <div class="tab-content" style="height:calc(100% - 50px);overflow:auto;overflow-x: hidden;">
   <div role="tabpanel" class="tab-pane active" id="eqlogictab">
+    <br/>
     <div class="row">
       <div class="col-sm-6">
         <form class="form-horizontal">
           <fieldset>
-            <legend><i class="fa fa-arrow-circle-left eqLogicAction cursor" data-action="returnToThumbnailDisplay"></i> {{Général}}
-              <i class='fa fa-cogs eqLogicAction pull-right cursor expertModeVisible' data-action='configure'></i>
-              <a class="btn btn-xs btn-default pull-right eqLogicAction" data-action="copy"><i class="fa fa-files-o"></i> {{Dupliquer}}</a>
-            </legend>
             <div class="form-group">
               <label class="col-sm-3 control-label">{{Nom de l'équipement RFXcom}}</label>
               <div class="col-sm-4">
@@ -184,9 +182,12 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
   <div class="col-sm-6">
     <form class="form-horizontal">
       <fieldset>
-        <legend><i class="fa fa-info-circle"></i>  {{Informations}}
-          <a id="bt_changeBatteryTo" class="btn btn-default btn-xs pull-right"><i class="fa fa-bolt"></i> {{Récupérer ID (changement de pile)}}</a>
-        </legend>
+        <div class="form-group">
+          <label class="col-sm-3 control-label">{{Changement de pile}}</label>
+          <div class="col-sm-6">
+            <a id="bt_changeBatteryTo" class="btn btn-default"><i class="fa fa-bolt"></i> {{Récupérer ID}}</a>
+          </div>
+        </div>
         <div class="form-group">
           <label class="col-sm-3 control-label">{{Equipement}}</label>
           <div class="col-sm-6">
@@ -272,15 +273,15 @@ echo '</optgroup>';
 </div>
 <div role="tabpanel" class="tab-pane" id="commandtab">
 
-  <a class="btn btn-success btn-sm cmdAction pull-right" data-action="add"><i class="fa fa-plus-circle"></i> Ajouter une commande</a><br/><br/>
+<a class="btn btn-success btn-sm cmdAction pull-right" data-action="add" style="margin-top:5px;"><i class="fa fa-plus-circle"></i> {{Ajouter une commande}}</a><br/><br/>
   <table id="table_cmd" class="table table-bordered table-condensed">
     <thead>
       <tr>
-        <th style="width: 300px;">Nom</th>
-        <th style="width: 130px;" class="expertModeVisible">Type</th>
-        <th class="expertModeVisible">Logical ID (info) ou Commande brute (action)</th>
-        <th >Paramètres</th>
-        <th style="width: 100px;">Options</th>
+        <th style="width: 300px;">{{Nom}}</th>
+        <th style="width: 130px;" class="expertModeVisible">{{Type}}</th>
+        <th class="expertModeVisible">{{Logical ID (info) ou Commande brute (action)}}</th>
+        <th >{{Paramètres}}</th>
+        <th style="width: 100px;">{{Options}}</th>
         <th></th>
       </tr>
     </thead>
