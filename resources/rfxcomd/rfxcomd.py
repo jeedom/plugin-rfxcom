@@ -252,15 +252,15 @@ def decodePacket(message):
 	if packettype == '10':
 		try:
 			action['housecode'] = RFXCOM_DECODE['packettype']['10']['housecode'][jeedom_utils.ByteToHex(message[4])]
-		except Exception as err:
+		except Exception as e:
 			action['housecode'] = "Error: Unknown housecode"
-			logging.error("Unknown house command received, %s" % str(err))
+			logging.error("Unknown house command received, %s" % str(e))
 			pass
 		try:
 			action['command'] = RFXCOM_DECODE['packettype']['10']['cmd'][jeedom_utils.ByteToHex(message[6])]
-		except Exception as err:
+		except Exception as e:
 			action['command'] = "Error: Unknown command"
-			logging.error("Unknown command received, %s" % str(err))
+			logging.error("Unknown command received, %s" % str(e))
 			pass
 		action['signal'] = str(decodeSignal(message[7]))
 		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16))
@@ -310,15 +310,15 @@ def decodePacket(message):
 	if packettype == '13':
 		try:
 			action['housecode'] = RFXCOM_DECODE['packettype']['13']['housecode'][jeedom_utils.ByteToHex(message[4])]
-		except Exception as err:
+		except Exception as e:
 			action['housecode'] = ""
-			logging.error("Unknown house command received, " + str(err))
+			logging.error("Unknown house command received, " + str(e))
 			pass
 		try:
 			action['command'] = RFXCOM_DECODE['packettype']['13']['cmd'][jeedom_utils.ByteToHex(message[6])]
-		except Exception as err:
+		except Exception as e:
 			action['command'] = ""
-			logging.error("Unknown command received, " + str(err)+" => "+str(message))
+			logging.error("Unknown command received, " + str(e)+" => "+str(message))
 			pass
 		action['id'] = str(jeedom_utils.ByteToHex(message[4]) + jeedom_utils.ByteToHex(message[5]) + jeedom_utils.ByteToHex(message[6]) )
 		action['unitcode'] = str(int(jeedom_utils.ByteToHex(message[5]), 16) + 1)
@@ -376,7 +376,7 @@ def decodePacket(message):
 			action['unitcode'] = str(jeedom_utils.ByteToHex(message[6]))
 		try:
 			action['command'] = RFXCOM_DECODE['packettype']['1A']['cmd'][jeedom_utils.ByteToHex(message[8])]
-		except Exception as err:
+		except Exception as e:
 			action['command'] = "Error: Unknown command received"
 			pass
 		action['signal'] = decodeSignal(message[8])
@@ -606,7 +606,7 @@ def decodePacket(message):
 		try:
 			action['power'] = decodePower(message[7], message[8], message[9])
 		except Exception, e:
-			logging.error("Exception: %s" % str(e))
+			logging.error('Exception: '+str(e))
 		action['id'] = str(id1 + id2)
 
 	logging.debug('Decode data : '+str(action))
@@ -665,13 +665,13 @@ def test_rfxcom( message ):
 	# Remove any whitespaces
 	try:
 		message = message.replace(' ', '')
-	except Exception:
+	except Exception, e:
 		logging.debug("Error: Removing white spaces")
 		return False
 	# Test the string if it is hex format
 	try:
 		int(message,16)
-	except Exception:
+	except Exception, e:
 		logging.debug("Error: Packet not hex format")
 		return False
 	# Check that length is even
@@ -748,8 +748,8 @@ def setprotocol(protocol):
 		msg5_bin = str(msg[16]) + str(msg[17]) + str(msg[18]) + str(msg[19]) + str(msg[20]) + str(msg[21]) + str(msg[22]) + str(msg[23])
 		msg5_int = int(msg5_bin,2)
 		msg5_hex = hex(msg5_int)[2:].zfill(2)
-	except Exception as err:
-		logging.error("Error: %s" % str(err))
+	except Exception as e:
+		logging.error("Error: %s" % str(e))
 		sys.exit(1)
 	logging.debug("msg3: %s / %s" % (str(msg3), msg3_hex))
 	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
@@ -779,7 +779,7 @@ def listen():
 		setprotocol(string.split(_protocol, ','))
 		logging.debug("Sleep 1 sec")
 		time.sleep(1)
-	except Exception as err:
+	except Exception as e:
 		logging.error("Could not create protocol message")
 		pass
 	logging.debug("Start deamon")
@@ -893,6 +893,6 @@ try:
 	jeedom_serial = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
 	jeedom_socket = jeedom_socket(port=_socket_port,address=_socket_host)
 	listen()
-except Exception,e:
+except Exception, e:
 	logging.error('Fatal error : '+str(e))
 	shutdown()
