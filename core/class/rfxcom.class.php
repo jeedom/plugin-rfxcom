@@ -195,6 +195,7 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --protocol=' . $protocol;
 		$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
 		$cmd .= ' --apikey=' . jeedom::getApiKey('rfxcom');
+		$cmd .= ' --cycle=' . config::byKey('cycle', 'rfxcom');
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
 		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;

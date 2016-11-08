@@ -58,17 +58,22 @@ foreach (ls('/dev/', 'tty*') as $value) {
         </div>
     </div>
     <div class="form-group expertModeVisible">
-        <label class="col-sm-4 control-label">{{Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)}}</label>
+        <label class="col-sm-4 control-label">{{Port socket interne}}</label>
         <div class="col-sm-2">
             <input class="configKey form-control" data-l1key="socketport" />
         </div>
     </div>
-    <div class="form-group">
-        <label class="col-sm-4 control-label">{{Protocoles}}</label>
-        <div class="col-sm-2">
-            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
-        </div>
+    <label class="col-sm-4 control-label">{{Cycle (s)}}</label>
+    <div class="col-sm-2">
+        <input class="configKey form-control" data-l1key="cycle" />
     </div>
+</div>
+<div class="form-group">
+    <label class="col-sm-4 control-label">{{Protocoles}}</label>
+    <div class="col-sm-2">
+        <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
+    </div>
+</div>
 </fieldset>
 </form>
 
