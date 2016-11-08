@@ -831,7 +831,7 @@ _serial_timeout = 9
 _cycle = 0.3
 _protocol = None
 
-parser = argparse.ArgumentParser(description='Edisio Daemon for Jeedom plugin')
+parser = argparse.ArgumentParser(description='Rfxcom Daemon for Jeedom plugin')
 parser.add_argument("--device", help="Device", type=str)
 parser.add_argument("--socketport", help="Socketport for server", type=str)
 parser.add_argument("--loglevel", help="Log Level for the daemon", type=str)
@@ -855,7 +855,7 @@ if args.apikey:
 if args.protocol:
 	_protocol = args.protocol
 if args.serialrate:
-	_serialrate = args.serialrate
+	_serial_rate = int(args.serialrate)
 if args.cycle:
 	_cycle = float(args.cycle)
 
