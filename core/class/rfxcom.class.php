@@ -188,14 +188,14 @@ class rfxcom extends eqLogic {
 		}
 		$protocol = trim($protocol, ',');
 		$cmd = '/usr/bin/python ' . $rfxcom_path . '/rfxcomd.py';
-		$cmd .= ' --device=' . $port;
-		$cmd .= ' --loglevel=' . log::convertLogLevel(log::getLogLevel('rfxcom'));
-		$cmd .= ' --socketport=' . config::byKey('socketport', 'rfxcom');
-		$cmd .= ' --serialrate=' . config::byKey('serial_rate', 'rfxcom');
-		$cmd .= ' --protocol=' . $protocol;
-		$cmd .= ' --callback=' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
-		$cmd .= ' --apikey=' . jeedom::getApiKey('rfxcom');
-		$cmd .= ' --cycle=' . config::byKey('cycle', 'rfxcom');
+		$cmd .= ' --device ' . $port;
+		$cmd .= ' --loglevel ' . log::convertLogLevel(log::getLogLevel('rfxcom'));
+		$cmd .= ' --socketport ' . config::byKey('socketport', 'rfxcom');
+		$cmd .= ' --serialrate ' . config::byKey('serial_rate', 'rfxcom');
+		$cmd .= ' --protocol ' . $protocol;
+		$cmd .= ' --callback ' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
+		$cmd .= ' --apikey ' . jeedom::getApiKey('rfxcom');
+		$cmd .= ' --cycle ' . config::byKey('cycle', 'rfxcom');
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
 		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;
