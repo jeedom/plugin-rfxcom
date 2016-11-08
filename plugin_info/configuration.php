@@ -63,17 +63,18 @@ foreach (ls('/dev/', 'tty*') as $value) {
             <input class="configKey form-control" data-l1key="socketport" />
         </div>
     </div>
-    <label class="col-sm-4 control-label">{{Cycle (s)}}</label>
-    <div class="col-sm-2">
-        <input class="configKey form-control" data-l1key="cycle" />
+    <div>
+        <label class="col-sm-4 control-label">{{Cycle (s)}}</label>
+        <div class="col-sm-2">
+            <input class="configKey form-control" data-l1key="cycle" />
+        </div>
     </div>
-</div>
-<div class="form-group">
-    <label class="col-sm-4 control-label">{{Protocoles}}</label>
-    <div class="col-sm-2">
-        <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
+    <div class="form-group">
+        <label class="col-sm-4 control-label">{{Protocoles}}</label>
+        <div class="col-sm-2">
+            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
+        </div>
     </div>
-</div>
 </fieldset>
 </form>
 
