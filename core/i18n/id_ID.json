@@ -43,7 +43,29 @@
         "Activer": "Mengaktifkan",
         "Visible": "Terlihat",
         "Actionneur": "Aktuator",
-        "Capteur": "Sensor"
+        "Capteur": "Sensor",
+        "Gestion": "Manajemen",
+        "Mode inclusion": "Modus Inklusi",
+        "Configuration": "Konfigurasi",
+        "Santé": "Bidang Kesehatan",
+        "Nom de l'équipement RFXcom": "Nom de l'équipement RFXcom",
+        "ID": "ID",
+        "Objet parent": "Objek induk",
+        "Catégorie": "Kategori",
+        "Informations": "Informasi",
+        "Equipement": "Peralatan",
+        "Modèle": "Model",
+        "Sauvegarder": "Menyimpan",
+        "Commandes": "Perintah",
+        "Configuration avancée": "Configuration avancée",
+        "Changement de pile": "Changement de pile",
+        "Récupérer ID": "Récupérer ID",
+        "Ajouter une commande": "Tambahan pesanan",
+        "Nom": "Nama",
+        "Type": "Jenis",
+        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) ou Commande brute (action)",
+        "Paramètres": "Parameter²",
+        "Options": "Pilihan"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "Le démon RFXcom est en marche",
@@ -96,7 +118,9 @@
         "Fréquence de répétition des messages (min)": "Fréquence de répétition des messages (min)",
         "Retour local": "Retour local",
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom",
-        "Retour distant": "Retour distant"
+        "Retour distant": "Retour distant",
+        "Port socket interne": "Port socket interne",
+        "Cycle (s)": "Cycle (s)"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Plugin pour utiliser le RFXcom USB",
@@ -125,7 +149,15 @@
         "Historiser": "Historicize",
         "Afficher": "Memenitikan",
         "Evénement": "Peristiwa",
-        "Inverser": "Membalikkan"
+        "Inverser": "Membalikkan",
+        "Santé Rfxcom": "Santé Rfxcom",
+        "Arrêter l\\'inclusion": "Arrêter l\\'inclusion",
+        "Arreter inclusion": "Arreter inclusion",
+        "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
+        "Mode inclusion": "Modus Inklusi",
+        "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page": "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page",
+        "Icône": "Icon",
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode"
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles",
@@ -138,6 +170,22 @@
         "Démon local": "Layanan lokal",
         "OK": "OK",
         "Peut être normal si vous êtes en déporté": "Peut être normal si vous êtes en déporté",
-        "NOK": "NOK"
+        "NOK": "NOK",
+        "Défaut": "Défaut"
+    },
+    "plugins/rfxcom/desktop/modal/health.php": {
+        "Image": "Image",
+        "Module": "Modul",
+        "ID": "ID",
+        "Statut": "Status",
+        "Batterie": "Baterai",
+        "Signal": "Signal",
+        "Dernière communication": "Dernière communication",
+        "Date création": "Date création",
+        "OK": "OK",
+        "Secteur": "Secteur"
+    },
+    "plugins/rfxcom/plugin_info/info.json": {
+        "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"
     }
 }
