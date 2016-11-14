@@ -68,6 +68,12 @@ $convert_logicalid = array(
 	'end_panic' => 'panic',
 );
 
+if (isset($result['include_mode'])) {
+	config::save('include_mode', $result['include_mode'], 'rfxcom');
+	event::add('rfxcom::include_mode', array('state' => $result['include_mode']));
+	die();
+}
+
 if (isset($result['devices'])) {
 	foreach ($result['devices'] as $key => $datas) {
 		if (!isset($datas['id'])) {
@@ -110,7 +116,7 @@ if (isset($result['devices'])) {
 				}
 			}
 			$cmd = $rfxcom->getCmd('info', $logicalId);
-			if (!is_object($cmd) && config::byKey('autoDiscoverEqLogic', 'rfxcom') != 0) {
+			if (!is_object($cmd)) {
 				$cmd = new rfxcomCmd();
 				$config = array(
 					'name' => $logicalId,

@@ -25,10 +25,6 @@ class rfxcom extends eqLogic {
 	/*     * ***********************Methode static*************************** */
 
 	public static function createFromDef($_def) {
-		if (config::byKey('autoDiscoverEqLogic', 'rfxcom') == 0) {
-			return false;
-		}
-		config::save('autoDiscoverEqLogic', 0, 'rfxcom');
 		event::add('jeedom::alert', array(
 			'level' => 'warning',
 			'page' => 'rfxcom',
@@ -212,6 +208,9 @@ class rfxcom extends eqLogic {
 			return false;
 		}
 		message::removeAll('rfxcom', 'unableStartDeamon');
+		sleep(2);
+		self::sendIdToDeamon();
+		config::save('include_mode', 0, 'rfxcom');
 		log::add('rfxcom', 'info', 'Démon RFXcom lancé');
 		return true;
 	}
@@ -229,6 +228,21 @@ class rfxcom extends eqLogic {
 			system::fuserk(jeedom::getUsbMapping($port));
 		}
 		sleep(1);
+	}
+
+	public static function sendIdToDeamon() {
+		foreach (self::byType('rfxcom') as $eqLogic) {
+			$eqLogic->allowDevice();
+			usleep(300);
+		}
+	}
+
+	public static function changeIncludeState($_state) {
+		$value = json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'include_mode', 'state' => $_state));
+		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+		socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
+		socket_write($socket, $value, strlen($value));
+		socket_close($socket);
 	}
 
 /*     * *********************Methode d'instance************************* */
@@ -279,6 +293,10 @@ class rfxcom extends eqLogic {
 		return $modelList;
 	}
 
+	public function preRemove() {
+		$this->disallowDevice();
+	}
+
 	public function preInsert() {
 		if ($this->getLogicalId() == '') {
 			for ($i = 0; $i < 20; $i++) {
@@ -289,13 +307,39 @@ class rfxcom extends eqLogic {
 					break;
 				}
 			}
+			$this->allowDevice();
 		}
 	}
 
 	public function postSave() {
 		if ($this->getConfiguration('applyDevice') != $this->getConfiguration('device')) {
 			$this->applyModuleConfiguration();
+		} else {
+			$this->allowDevice();
 		}
+	}
+
+	public function allowDevice() {
+		$value = array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'add');
+		$value['device'] = array(
+			'id' => $this->getLogicalId(),
+		);
+		$value = json_encode($value);
+		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+		socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
+		socket_write($socket, $value, strlen($value));
+		socket_close($socket);
+	}
+
+	public function disallowDevice() {
+		if ($this->getLogicalId() == '') {
+			return;
+		}
+		$value = json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'remove', 'device' => array('id' => $this->getLogicalId())));
+		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+		socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
+		socket_write($socket, $value, strlen($value));
+		socket_close($socket);
 	}
 
 	public function applyModuleConfiguration() {
@@ -440,13 +484,11 @@ class rfxcomCmd extends cmd {
 				break;
 		}
 		$values = explode('&&', $value);
-		if (config::byKey('port', 'rfxcom', 'none') != 'none') {
-			$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'data' => $values)));
-			$socket = socket_create(AF_INET, SOCK_STREAM, 0);
-			socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
-			socket_write($socket, trim($message), strlen(trim($message)));
-			socket_close($socket);
-		}
+		$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'send', 'data' => $values)));
+		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
+		socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
+		socket_write($socket, trim($message), strlen(trim($message)));
+		socket_close($socket);
 	}
 
 	/*     * **********************Getteur Setteur*************************** */

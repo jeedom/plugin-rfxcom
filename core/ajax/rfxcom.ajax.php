@@ -26,6 +26,11 @@ try {
 
 	ajax::init();
 
+	if (init('action') == 'changeIncludeState') {
+		rfxcom::changeIncludeState(init('state'));
+		ajax::success();
+	}
+
 	if (init('action') == 'changeBattery') {
 		if (init('from') == init('to')) {
 			throw new Exception(__('La source ne peut etre la cible', __FILE__));

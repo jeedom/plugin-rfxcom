@@ -13,6 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
+import globals
 import logging
 import string
 import sys
@@ -613,8 +614,14 @@ def decodePacket(message):
 
 	logging.debug('Decode data : '+str(action))
 	try:
-		if len(action) > 3:
-			jeedom_com.add_changes('devices::'+action['id']+str(packettype),action)
+		if len(action) <= 3:
+			return
+		if action['id'] not in globals.KNOWN_DEVICES:
+			if not globals.INCLUDE_MODE:
+				return
+			globals.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
+			globals.INCLUDE_MODE = False
+		globals.JEEDOM_COM.add_changes('devices::'+action['id']+str(packettype),action)
 	except Exception, e:
 		pass
 	return
@@ -622,24 +629,47 @@ def decodePacket(message):
 # ----------------------------------------------------------------------------
 
 def read_socket():
-	global JEEDOM_SOCKET_MESSAGE
-	if not JEEDOM_SOCKET_MESSAGE.empty():
-		logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
-		message = json.loads(jeedom_utils.stripped(JEEDOM_SOCKET_MESSAGE.get()))
-		if message['apikey'] != _apikey:
-			logging.error("Invalid apikey from socket : " + str(message))
-			return
-		if isinstance(message['data'], list):
-			for data in message['data']:
-				try:
-					send_rfxcom(data)
-				except Exception, e:
-					logging.error('Send command to rfxcom error : '+str(e))
-		else:
-			try:
-				send_rfxcom(message['data'])
-			except Exception, e:
-				logging.error('Send command to rfxcom error : '+str(e))
+	try:
+		global JEEDOM_SOCKET_MESSAGE
+		if not JEEDOM_SOCKET_MESSAGE.empty():
+			logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
+			message = json.loads(jeedom_utils.stripped(JEEDOM_SOCKET_MESSAGE.get()))
+			if message['apikey'] != _apikey:
+				logging.error("Invalid apikey from socket : " + str(message))
+				return
+			if message['apikey'] != _apikey:
+					logging.error("Invalid apikey from socket : " + str(message))
+					return
+			if message['cmd'] == 'add':
+				logging.debug('Add device : '+str(message['device']))
+				if 'id' in message['device'] :
+					globals.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
+			elif message['cmd'] == 'remove':
+				logging.debug('Remove device : '+str(message['device']))
+				if 'id' in message['device'] and message['device']['id'] in globals.KNOWN_DEVICES :
+					del globals.KNOWN_DEVICES[message['device']['id']]
+			elif message['cmd'] == 'include_mode':
+				if message['state'] == 1:
+					logging.debug('Enter in include mode')
+					globals.INCLUDE_MODE = True
+				else :
+					logging.debug('Leave in include mode')
+					globals.INCLUDE_MODE = False
+				globals.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
+			elif message['cmd'] == 'send':
+				if isinstance(message['data'], list):
+					for data in message['data']:
+						try:
+							send_rfxcom(data)
+						except Exception, e:
+							logging.error('Send command to rfxcom error : '+str(e))
+				else:
+					try:
+						send_rfxcom(message['data'])
+					except Exception, e:
+						logging.error('Send command to rfxcom error : '+str(e))
+	except Exception,e:
+		logging.error('Error on read socket : '+str(e))
 
 # ----------------------------------------------------------------------------	
 
@@ -662,33 +692,26 @@ def send_rfxcom(message):
 
 def test_rfxcom( message ):
 	logging.debug("Test message: " + message)
-	# Remove all invalid characters
 	message = jeedom_utils.stripped(message)
-	# Remove any whitespaces
 	try:
 		message = message.replace(' ', '')
 	except Exception, e:
 		logging.debug("Error: Removing white spaces")
 		return False
-	# Test the string if it is hex format
 	try:
 		int(message,16)
 	except Exception, e:
 		logging.debug("Error: Packet not hex format")
 		return False
-	# Check that length is even
 	if len(message) % 2:
 		logging.debug("Error: Packet length not even")
 		return False
-	# Check that first byte is not 00
 	if jeedom_utils.ByteToHex(message.decode('hex')[0]) == "00":
 		logging.debug("Error: Packet first byte is 00")
 		return False
-	# Length more than one byte
 	if not len(message.decode('hex')) > 1:
 		logging.debug("Error: Packet is not longer than one byte")
 		return False
-	# Check if string is the length that it reports to be
 	cmd_len = int( jeedom_utils.ByteToHex( message.decode('hex')[0]),16 )
 	if not len(message.decode('hex')) == (cmd_len + 1):
 		logging.debug("Error: Packet length is not valid")
@@ -888,8 +911,8 @@ signal.signal(signal.SIGTERM, handler)
 
 try:
 	jeedom_utils.write_pid(str(_pidfile))
-	jeedom_com = jeedom_com(apikey = _apikey,url = _callback,cycle=_cycle)
-	if not jeedom_com.test():
+	globals.JEEDOM_COM = jeedom_com(apikey = _apikey,url = _callback,cycle=_cycle)
+	if not globals.JEEDOM_COM.test():
 		logging.error('Network communication issues. Please fixe your Jeedom network configuration.')
 		shutdown()
 	jeedom_serial = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
