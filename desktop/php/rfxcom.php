@@ -257,7 +257,7 @@ echo '</optgroup>';
 </div>
 <label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
 <div class="col-sm-3 hasBatterie">
-  <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="configuration" data-l2key="batteryStatus"></span> %
+  <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="battery"></span> %
 </div>
 </div>
 
