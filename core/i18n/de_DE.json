@@ -63,7 +63,7 @@
         "Ajouter une commande": "Kommando hinzufügen",
         "Nom": "Name",
         "Type": "Typ",
-        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) ou Commande brute (action)",
+        "Logical ID (info) ou Commande brute (action)": "Logische ID (Info) oder Befehl (Aktion)",
         "Paramètres": "Parameter",
         "Options": "Optionen"
     },
@@ -119,8 +119,8 @@
         "Retour local": "lokale Zurück",
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Prüfen Sie die Konfiguration auf der Netzwerkkonfigurationsseite, sie ist nicht korrekt, der Dämon kann nicht mit Jeedom kommunizieren",
         "Retour distant": "Remote Zurück",
-        "Port socket interne": "Port socket interne",
-        "Cycle (s)": "Cycle (s)"
+        "Port socket interne": "Interner Socket Port ",
+        "Cycle (s)": "Zyklus (s)"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Plugin, um den USB RFXCOM zu verwenden",
