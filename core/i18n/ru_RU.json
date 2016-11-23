@@ -170,7 +170,7 @@
         "Démon local": "Локальный демон",
         "OK": "ОК",
         "Peut être normal si vous êtes en déporté": "Peut être normal si vous êtes en déporté",
-        "NOK": "NOK",
+        "NOK": "Неактивен",
         "Défaut": "По умолчанию"
     },
     "plugins/rfxcom/desktop/modal/health.php": {
