@@ -30,7 +30,11 @@ if (!isConnect('admin')) {
                 <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
             </div>
         </div>
-        <legend><i class="icon loisir-darth"></i> {{Démon local}}</legend>
+    </fieldset>
+</form>
+<form class="form-horizontal">
+    <fieldset>
+    <legend><i class="icon loisir-darth"></i> {{Démon}}</legend>
         <div class="form-group">
             <label class="col-sm-4 control-label">{{Port RFXcom}}</label>
             <div class="col-sm-4">
