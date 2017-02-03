@@ -18,7 +18,16 @@
 
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
+function rfxcom_install() {
+	if (config::byKey('api::rfxcom::mode') == '') {
+		config::save('api::rfxcom::mode', 'localhost');
+	}
+}
+
 function rfxcom_update() {
+	if (config::byKey('api::rfxcom::mode') == '') {
+		config::save('api::rfxcom::mode', 'localhost');
+	}
 	foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 		$device_type = explode('::', $eqLogic->getConfiguration('device'));
 		$packettype = $device_type[0];
