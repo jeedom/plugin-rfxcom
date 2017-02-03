@@ -17,7 +17,11 @@
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
 if (!jeedom::apiAccess(init('apikey'), 'rfxcom')) {
-	echo 'Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeRfxcom)';
+	echo __('Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeRfxcom)', __FILE__);
+	die();
+}
+if (getClientIp() != '127.0.0.1') {
+	echo __('Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (jeeRfxcom)', __FILE__);
 	die();
 }
 if (isset($_GET['test'])) {
