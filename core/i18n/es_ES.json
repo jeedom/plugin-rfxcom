@@ -58,8 +58,8 @@
         "Sauvegarder": "Guardar",
         "Commandes": "Órdenes",
         "Configuration avancée": "Configuración avanzada",
-        "Changement de pile": "Changement de pile",
-        "Récupérer ID": "Récupérer ID",
+        "Changement de pile": "Cambio de batería",
+        "Récupérer ID": "Recuperar ID",
         "Ajouter une commande": "Añadir una orden",
         "Nom": "Nombre",
         "Type": "Tipo",
@@ -157,7 +157,7 @@
         "Mode inclusion": "Modo inclusión",
         "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page": "Un dispositivo acaba de ser incluido/excluido. Por favor, actualice la página",
         "Icône": "Icono",
-        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode"
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Estás en modo inclusión. Vuelva a hacer clic en el botón de inclusión para salir de este modo"
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Recuerde de no activar todos los protocolos al mismo tiempo, algunos son incompatibles entre ellos o pueden disminuir el rendimiento de otros protocolos",
@@ -186,6 +186,6 @@
         "Secteur": "Sector"
     },
     "plugins/rfxcom/plugin_info/info.json": {
-        "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"
+        "Plugin permettant la gestion du protocol RFXcom": "Plugin que permite la gestión de protocolo RFXcom"
     }
 }
