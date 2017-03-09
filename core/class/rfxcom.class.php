@@ -382,7 +382,6 @@ class rfxcomCmd extends cmd {
 			return;
 		}
 		$eqLogic = $this->getEqlogic();
-		$logicalId = null;
 		$device_type = explode('::', $this->getConfiguration('device'));
 		if (isset($device_type[0])) {
 			$path_file = dirname(__FILE__) . '/../config/devices/' . $device_type[0] . '/' . $device_type[0] . '.php';
@@ -395,32 +394,33 @@ class rfxcomCmd extends cmd {
 				}
 			}
 		}
-		if ($logicalId == null) {
-			$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
-			$value = $this->getLogicalId();
-			if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
-				$value = "0B11002F#ID##BTN##VALUE#0F70";
-				$value = trim(str_replace("#BTN#", $matches[1], $value));
-				$value = trim(str_replace("#VALUE#", $matches[2], $value));
+		$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
+		$value = $this->getLogicalId();
+		if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
+			$value = "0B11002F#ID##BTN##VALUE#0F70";
+			$value = trim(str_replace("#BTN#", $matches[1], $value));
+			$value = trim(str_replace("#VALUE#", $matches[2], $value));
+		}
+		$value = trim(str_replace("#ID#", $logicalId, $value));
+		$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
+		if (strpos($value, '#SeqNbr#') !== false) {
+			$seqNbr = $this->getCache('SeqNbr', 17);
+			if ($seqNbr > 255) {
+				$seqNbr = 16;
 			}
-			$value = trim(str_replace("#ID#", $logicalId, $value));
-			$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
-			if (strpos($value, '#SeqNbr#') !== false) {
-				$seqNbr = $this->getCache('SeqNbr', 17);
-				if ($seqNbr > 255) {
-					$seqNbr = 16;
-				}
-				$this->setCache('SeqNbr', $seqNbr + 1);
-				$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
-			}
-			switch ($this->getSubType()) {
-				case 'slider':
-					$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
-					break;
-				case 'color':
-					$value = str_replace('#color#', $_options['color'], $value);
-					break;
-			}
+			$this->setCache('SeqNbr', $seqNbr + 1);
+			$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
+		}
+		switch ($this->getSubType()) {
+			case 'slider':
+				$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
+				break;
+			case 'color':
+				$value = str_replace('#color#', $_options['color'], $value);
+				break;
+			case 'message':
+				$value = str_replace('#message#', $_options['message'], $value);
+				break;
 		}
 		$values = explode('&&', $value);
 		$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'send', 'data' => $values)));
