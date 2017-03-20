@@ -141,7 +141,7 @@ class rfxcom extends eqLogic {
 		$return = array();
 		$return['log'] = 'rfxcom';
 		$return['state'] = 'nok';
-		$pid_file = '/tmp/rfxcomd.pid';
+		$pid_file = jeedom::getTmpFolder('rfxcom') . '/deamon.pid';
 		if (file_exists($pid_file)) {
 			$pid = trim(file_get_contents($pid_file));
 			if (is_numeric($pid) && posix_getsid($pid)) {
@@ -190,6 +190,7 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --callback ' . network::getNetworkAccess('internal', 'proto:127.0.0.1:port:comp') . '/plugins/rfxcom/core/php/jeeRfxcom.php';
 		$cmd .= ' --apikey ' . jeedom::getApiKey('rfxcom');
 		$cmd .= ' --cycle ' . config::byKey('cycle', 'rfxcom');
+		$cmd .= ' --pid ' . jeedom::getTmpFolder('rfxcom') . '/deamon.pid';
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
 		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
 		$i = 0;
@@ -214,7 +215,7 @@ class rfxcom extends eqLogic {
 	}
 
 	public static function deamon_stop() {
-		$pid_file = '/tmp/rfxcomd.pid';
+		$pid_file = jeedom::getTmpFolder('rfxcom') . '/deamon.pid';
 		if (file_exists($pid_file)) {
 			$pid = intval(trim(file_get_contents($pid_file)));
 			system::kill($pid);

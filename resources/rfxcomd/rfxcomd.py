@@ -864,6 +864,7 @@ parser.add_argument("--apikey", help="Apikey", type=str)
 parser.add_argument("--cycle", help="Cycle to send event", type=str)
 parser.add_argument("--protocol", help="Protocol to enable", type=str)
 parser.add_argument("--serialrate", help="Device serial rate", type=str)
+parser.add_argument("--pid", help="Pid file", type=str)
 args = parser.parse_args()
 
 if args.device:
@@ -876,6 +877,8 @@ if args.callback:
 	_callback = args.callback
 if args.apikey:
 	_apikey = args.apikey
+if args.pid:
+	_pidfile = args.pid
 if args.protocol:
 	_protocol = args.protocol
 if args.serialrate:
