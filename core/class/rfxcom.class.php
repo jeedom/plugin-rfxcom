@@ -292,6 +292,10 @@ class rfxcom extends eqLogic {
 		return $modelList;
 	}
 
+	public function getImage() {
+		return 'plugins/rfxcom/core/config/devices/' . $this->getConfiguration('iconModel') . '.jpg';
+	}
+
 	public function preRemove() {
 		$this->disallowDevice();
 	}
