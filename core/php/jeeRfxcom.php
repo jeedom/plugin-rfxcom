@@ -124,18 +124,36 @@ if (isset($result['devices'])) {
 					'subtype' => 'binary',
 					'isVisible' => 1,
 					'isHistorized' => 0,
-					'unite' => '',
-					'eventOnly' => 1,
 					'logicalId' => $logicalId,
+					'eqLogic_id' => $rfxcom->getId(),
 				);
-				$cmd->setEqLogic_id($rfxcom->getId());
 				utils::a2o($cmd, $config);
 				$cmd->save();
+			}
+			if (in_array($datas['command'], array('On', 'Off'))) {
+				$action = $rfxcom->getCmd('info', $datas['command']);
+				if (!is_object($cmd)) {
+					$action = new rfxcomCmd();
+					$config = array(
+						'name' => $datas['command'],
+						'type' => 'action',
+						'subtype' => 'other',
+						'isVisible' => 1,
+						'isHistorized' => 0,
+						'logicalId' => $datas['raw'],
+						'eqLogic_id' => $rfxcom->getId(),
+						'configuration' => array(
+							'updateCmdId' => $cmd->getId(),
+							'updateCmdToValue' => (in_array($datas['command'], array('On'))) ? 1 : 0,
+						),
+					);
+					utils::a2o($action, $config);
+					$action->save();
+				}
 			}
 			if (is_object($cmd)) {
 				$cmd->event($value);
 			}
-
 			$logicalId = "toggle_bt" . $datas['unitcode'] . "_" . $datas['command'];
 			$cmd = $rfxcom->getCmd('info', $logicalId);
 			if (is_object($cmd) == 1) {
