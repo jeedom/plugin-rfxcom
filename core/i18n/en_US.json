@@ -48,7 +48,7 @@
         "Mode inclusion": "Inclusion mode",
         "Configuration": "Setup",
         "Santé": "Health",
-        "Nom de l'équipement RFXcom": "Nom de l'équipement RFXcom",
+        "Nom de l'équipement RFXcom": "Rfxcom equipment name",
         "ID": "ID",
         "Objet parent": "Parent object",
         "Catégorie": "Category",
@@ -58,8 +58,8 @@
         "Sauvegarder": "Save",
         "Commandes": "Commands",
         "Configuration avancée": "Advanced configuration",
-        "Changement de pile": "Changement de pile",
-        "Récupérer ID": "Récupérer ID",
+        "Changement de pile": "Battery replacement",
+        "Récupérer ID": "Get ID",
         "Ajouter une commande": "Add a command",
         "Nom": "Name",
         "Type": "Type",
@@ -150,14 +150,14 @@
         "Afficher": "Show",
         "Evénement": "Event",
         "Inverser": "Invert",
-        "Santé Rfxcom": "Santé Rfxcom",
+        "Santé Rfxcom": "Rfxcom health",
         "Arrêter l\\'inclusion": "Stop inclusion",
         "Arreter inclusion": "Stop inclusion",
         "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "You are in inclusion mode. Click again on the button to exit this mode.",
         "Mode inclusion": "Inclusion mode",
         "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page": "A device has been included/excluded. Please reload the page.",
         "Icône": "Icon",
-        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode"
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "You are in inclusion mode. Please click again on the inclusion button to exit this mode."
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Warning : do not activate all protocols simultaneously. Some of them are incompatible with one another, or can reduce the performance of other protocols.",
@@ -186,6 +186,6 @@
         "Secteur": "Sector"
     },
     "plugins/rfxcom/plugin_info/info.json": {
-        "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"
+        "Plugin permettant la gestion du protocol RFXcom": "Plugin enabling the RFX protocol"
     }
 }
