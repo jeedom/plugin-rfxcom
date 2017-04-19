@@ -388,8 +388,9 @@ class rfxcomCmd extends cmd {
 		if ($this->getType() != 'action') {
 			return;
 		}
+		$value = '';
 		$eqLogic = $this->getEqlogic();
-		$device_type = explode('::', $this->getConfiguration('device'));
+		$device_type = explode('::', $eqLogic->getConfiguration('device'));
 		if (isset($device_type[0])) {
 			$path_file = dirname(__FILE__) . '/../config/devices/' . $device_type[0] . '/' . $device_type[0] . '.php';
 			if (file_exists($path_file)) {
@@ -401,22 +402,24 @@ class rfxcomCmd extends cmd {
 				}
 			}
 		}
-		$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
-		$value = $this->getLogicalId();
-		if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
-			$value = "0B11002F#ID##BTN##VALUE#0F70";
-			$value = trim(str_replace("#BTN#", $matches[1], $value));
-			$value = trim(str_replace("#VALUE#", $matches[2], $value));
-		}
-		$value = trim(str_replace("#ID#", $logicalId, $value));
-		$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
-		if (strpos($value, '#SeqNbr#') !== false) {
-			$seqNbr = $this->getCache('SeqNbr', 17);
-			if ($seqNbr > 255) {
-				$seqNbr = 16;
+		if ($value == '') {
+			$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
+			$value = $this->getLogicalId();
+			if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
+				$value = "0B11002F#ID##BTN##VALUE#0F70";
+				$value = trim(str_replace("#BTN#", $matches[1], $value));
+				$value = trim(str_replace("#VALUE#", $matches[2], $value));
 			}
-			$this->setCache('SeqNbr', $seqNbr + 1);
-			$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
+			$value = trim(str_replace("#ID#", $logicalId, $value));
+			$value = trim(str_replace("#GROUP#", $this->getConfiguration('group'), $value));
+			if (strpos($value, '#SeqNbr#') !== false) {
+				$seqNbr = $this->getCache('SeqNbr', 17);
+				if ($seqNbr > 255) {
+					$seqNbr = 16;
+				}
+				$this->setCache('SeqNbr', $seqNbr + 1);
+				$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
+			}
 		}
 		switch ($this->getSubType()) {
 			case 'slider':

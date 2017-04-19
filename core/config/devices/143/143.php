@@ -1,7 +1,7 @@
 <?php
 function execCmd143($_cmd, $_options) {
-	$eqLogic = $cmd->getEqLogic();
-	$device_type = explode('::', $this->getConfiguration('device'));
+	$eqLogic = $_cmd->getEqLogic();
+	$device_type = explode('::', $eqLogic->getConfiguration('device'));
 
 	$fan = $eqLogic->getCmd('fan');
 	$fan = $eqLogic->getCmd('fan');
