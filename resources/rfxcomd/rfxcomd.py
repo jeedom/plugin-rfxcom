@@ -649,7 +649,7 @@ def read_socket():
 				if 'id' in message['device'] and message['device']['id'] in globals.KNOWN_DEVICES :
 					del globals.KNOWN_DEVICES[message['device']['id']]
 			elif message['cmd'] == 'include_mode':
-				if message['state'] == 1:
+				if int(message['state']) == 1:
 					logging.debug('Enter in include mode')
 					globals.INCLUDE_MODE = True
 				else :
