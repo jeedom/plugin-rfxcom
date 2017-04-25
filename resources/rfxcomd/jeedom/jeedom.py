@@ -69,8 +69,10 @@ class jeedom_com():
 			dt = datetime.datetime.now() - start_time
 			ms = (dt.days * 24 * 60 * 60 + dt.seconds) * 1000 + dt.microseconds / 1000.0
 			timer_duration = self.cycle - ms
-			if timer_duration < 0.1:
+			if timer_duration < 0.1 :
 				timer_duration = 0.1
+			if timer_duration > self.cycle:
+				timer_duration = self.cycle
 			resend_changes = threading.Timer(timer_duration, self.send_changes_async)
 			resend_changes.start() 
 		except Exception as error:
