@@ -674,17 +674,19 @@ def read_socket():
 # ----------------------------------------------------------------------------	
 
 def send_rfxcom(message):
-	jeedom_serial.flushOutput()
-	jeedom_serial.flushInput()
-	logging.debug("Write message to serial port")
-	jeedom_serial.write(message.decode('hex') )
-	logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
-	try:
-		logging.debug("Decode message")
-		decodePacket(message.decode('hex') )
-	except Exception, e:
-		logging.error('Unrecognizable packet : '+str(e))
-	
+	if test_rfxcom(message):
+		jeedom_serial.flushOutput()
+		jeedom_serial.flushInput()
+		logging.debug("Write message to serial port")
+		jeedom_serial.write(message.decode('hex') )
+		logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
+		try:
+			logging.debug("Decode message")
+			decodePacket(message.decode('hex') )
+		except Exception, e:
+			logging.error('Unrecognizable packet : '+str(e))
+	else:
+		logging.error("Invalid message from socket.")
 
 # ----------------------------------------------------------------------------
 
