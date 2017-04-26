@@ -16,6 +16,11 @@ function execCmd143($_cmd, $_options) {
 	}
 	$return .= $eqLogic->getCache('previousValueFan', '01');
 
+	if ($_cmd->getLogicalId() == 'fan2') {
+		$eqLogic->setCache('previousValueFan2', '0' . $_options['slider']);
+	}
+	$return .= $eqLogic->getCache('previousValueFan2', '01');
+
 	if ($_cmd->getLogicalId() == 'flame') {
 		$eqLogic->setCache('previousValueFlame', '0' . $_options['slider']);
 	}
