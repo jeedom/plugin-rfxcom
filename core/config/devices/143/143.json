@@ -73,6 +73,17 @@
                         "logicalId": "fan"
                     },
                     {
+                        "name": "Ventilateur 2",
+                        "type": "action",
+                        "subtype": "slider",
+                        "configuration" : {
+                            "minValue" : 1,
+                            "maxValue" : 6
+                        },
+                        "isVisible": 1,
+                        "logicalId": "fan2"
+                    },
+                    {
                         "name": "Flamme",
                         "type": "action",
                         "subtype": "slider",
