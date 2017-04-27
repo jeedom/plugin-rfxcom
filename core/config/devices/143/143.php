@@ -14,12 +14,12 @@ function execCmd143($_cmd, $_options) {
 	if ($_cmd->getLogicalId() == 'fan') {
 		$eqLogic->setCache('previousValueFan', '0' . $_options['slider']);
 	}
-	$return .= $eqLogic->getCache('previousValueFan', '01');
+	$return .= $eqLogic->getCache('previousValueFan', '00');
 
 	if ($_cmd->getLogicalId() == 'fan2') {
 		$eqLogic->setCache('previousValueFan2', '0' . $_options['slider']);
 	}
-	$return .= $eqLogic->getCache('previousValueFan2', '01');
+	$return .= $eqLogic->getCache('previousValueFan2', '00');
 
 	if ($_cmd->getLogicalId() == 'flame') {
 		$eqLogic->setCache('previousValueFlame', '0' . $_options['slider']);
