@@ -1,16 +1,22 @@
 <?php
 function execCmd143($_cmd, $_options) {
+	if ($_cmd->getLogicalId() == 'bipon') {
+		$eqLogic->setCache('previousValueBip', '01');
+		return null;
+	}
+	if ($_cmd->getLogicalId() == 'bipoff') {
+		$eqLogic->setCache('previousValueBip', '00');
+		return null;
+	}
+
 	$eqLogic = $_cmd->getEqLogic();
 	$device_type = explode('::', $eqLogic->getConfiguration('device'));
-
-	$fan = $eqLogic->getCmd('fan');
-	$fan = $eqLogic->getCmd('fan');
 
 	$return = '0C43';
 	$return .= isset($device_type[1]) ? $device_type[1] : '00';
 	$return .= '02';
 	$return .= $eqLogic->getLogicalId();
-	$return .= '01';
+	$return .= $eqLogic->getCache('previousValueBip', '01');
 	if ($_cmd->getLogicalId() == 'fan') {
 		$eqLogic->setCache('previousValueFan', '0' . $_options['slider']);
 	}

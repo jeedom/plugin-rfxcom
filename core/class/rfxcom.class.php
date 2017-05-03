@@ -399,6 +399,9 @@ class rfxcomCmd extends cmd {
 				if (function_exists($function)) {
 					$value = $function($this, $_options);
 					log::add('rfxcom', 'debug', 'Special function ' . $function . ' return  : ' . $value);
+					if ($value === null) {
+						return;
+					}
 				}
 			}
 		}
