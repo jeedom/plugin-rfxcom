@@ -279,7 +279,7 @@ $('.changeIncludeState').on('click', function () {
 });
 
 
-$('body').on('rfxcom::include_mode', function (_event,_options) {
+$('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_event,_options) {
     if (_options['state'] == 1) {
         if($('.include').attr('data-state') != 0){
             $.hideAlert();
@@ -302,7 +302,7 @@ $('body').on('rfxcom::include_mode', function (_event,_options) {
     }
 });
 
-$('body').on('rfxcom::includeDevice', function (_event,_options) {
+$('body').off('rfxcom::includeDevice').on('rfxcom::includeDevice', function (_event,_options) {
     if (modifyWithoutSave) {
         $('#div_inclusionAlert').showAlert({message: '{{Un périphérique vient d\'être inclu/exclu. Veuillez réactualiser la page}}', level: 'warning'});
     } else {
