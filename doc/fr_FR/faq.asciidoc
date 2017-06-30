@@ -72,3 +72,10 @@ Sur les autres solutions domotiques il suffit souvent juste de cliquer sur les b
 Jeedom dissocie la télécommande de la prise, avec la méthode précédente vos boutons doivent piloter la prise, et si vous cassez l'association entre la prise et la télécommande la solution domotique ne peut plus piloter la prise.
 
 Sous Jeedom c'est différent : l'association est plus complexe mais il n'est plus nécessaire que la télécommande ait X boutons monopolisés par la commande de la prise. Ces boutons peuvent servir à piloter un groupe de prise mixant plusieurs technologies (Z-Wwave, Enocean et RFXcom par exemple).
+
+'''
+
+Ma prise DIO ne veut pas s'associer avec Jeedom::
+Cela arrive généralement quand la mémoire interne de la prise est saturée.
+Pour effacer la mémoire des prises DIO/Chacon (elles n'acceptent pas plus de 3 codes différents) sous Jeedom, il faut créé une commande "reset" avec la valeur 0B110006#ID#09030070
+A ce moment, la led rouge clignote deux fois, et la prise peut accepter une nouvelle association avec Jeedom.
