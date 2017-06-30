@@ -1049,6 +1049,17 @@ On peut aussi mettre le cavalier sur 2-3 et n&#8217;utiliser que la première co
 <p>Sous Jeedom c&#8217;est différent : l&#8217;association est plus complexe mais il n&#8217;est plus nécessaire que la télécommande ait X boutons monopolisés par la commande de la prise. Ces boutons peuvent servir à piloter un groupe de prise mixant plusieurs technologies (Z-Wwave, Enocean et RFXcom par exemple).</p>
 </div>
 <hr>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Ma prise DIO ne veut pas s&#8217;associer avec Jeedom</dt>
+<dd>
+<p>Cela arrive généralement quand la mémoire interne de la prise est saturée.
+Pour effacer la mémoire des prises DIO/Chacon (elles n&#8217;acceptent pas plus de 3 codes différents) sous Jeedom, il faut créé une commande "reset" avec la valeur 0B110006#ID#09030070
+A ce moment, la led rouge clignote deux fois, et la prise peut accepter une nouvelle association avec Jeedom.</p>
+</dd>
+</dl>
+</div>
+<hr>
 <div class="ulist">
 <ul>
 <li>
