@@ -245,10 +245,6 @@ echo '</optgroup>';
   </div>
 </div>
 <div class="form-group expertModeVisible">
- <label class="col-sm-3 control-label">{{Statut}}</label>
- <div class="col-sm-3">
-  <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="state"></span>
-</div>
 <label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
 <div class="col-sm-3 hasBatterie">
   <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="battery"></span> %
