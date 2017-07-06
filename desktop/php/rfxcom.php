@@ -250,7 +250,6 @@ echo '</optgroup>';
   <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="battery"></span> %
 </div>
 </div>
-
 <center>
   <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/doc/images/rfxcom_icon.png'"/>
 </center>
@@ -258,8 +257,6 @@ echo '</optgroup>';
 </form>
 </div>
 </div>
-
-
 </div>
 <div role="tabpanel" class="tab-pane" id="commandtab">
 
