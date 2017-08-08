@@ -5,20 +5,13 @@ Le plugin RFXcom permet de dialoguer avec l'ensemble des périphériques compati
 Après installation du plugin, il vous suffit de l'activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n'avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
 Voici le détail (certains paramètres peuvent n'être visibles qu'en mode expert) :
 
-image::../images/rfxcom1.png[]
-
-image::../images/rfxcom12.png[]
-
 * *Dépendances* : cette partie vous donne le statut des dépendances, si elles ne sont pas OK vous pouvez soit les lancer à la main soit attendre 5min, Jeedom les lancera de lui même. 
 
 * *Démon* : cette partie vous donne le statut du démon (aussi bien en local qu'en déporté), si il n'est pas OK vous pouvez soit le lancer à la main soit attendre 5min, Jeedom le lancera de lui même. 
 
-[TIP]
-Si vous êtes en mode déporté, le démon local peut être arrêté, c'est tout à fait normal.
-
 * *Configuration* : cette partie permet de configurer les paramètres généraux du plugin.
 ** _Bannir les IDs suivants_ : permet de donner une liste d'identifiants RFXcom à Jeedom pour que celui-ci ne crée pas les équipements correspondants. Les identifiants doivent être séparés par des espaces. Exemple : "1356AD87 DB54AF".
-* *Démon local* ou *Démon XXX* : paramètres de configuration locale (ou déportée, en fonction de l'intitulé) du démon.
+* *Démon* : paramètres de configuration locale (ou déportée, en fonction de l'intitulé) du démon.
 ** _Port RFXcom_ : le port USB sur lequel votre interface RFXcom est connectée.
 [TIP]
 Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto". Mais attention certain modules peuvent entrer en conflit avec la decouverte auto (type téléinfo) et la selection automatique ne marchera pas
@@ -31,31 +24,19 @@ A laisser à la valeur par défaut à moins d'utiliser un ancien modèle.
 [IMPORTANT]
 A ne changer que si vous savez ce que vous faites.
 
-** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface RFXcom :
+** _Protocoles_ : permet d'indiquer les protocoles actifs de l'interface RFXcom
 
-image::../images/rfxcom_screenshot2.JPG[]
-
+[IMPORTANT]
 Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilitée : 
-
-image::../images/rfxcom11.png[]
 
 Pour lancer le démon en debug il suffit au niveau de la configuration des logs du plugin de mettre en debug, de sauvegarder et de relancer le démon.
 
 [IMPORTANT]
-Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode debug !! : 
+Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode debug !! 
 
 == Configuration des équipements
 
-La configuration des équipements RFXcom est accessible à partir du menu plugin : 
-
-image::../images/rfxcom10.png[]
-
-Voilà à quoi ressemble la page du plugin RFXcom (ici avec déjà 4 équipements) : 
-
-image::../images/rfxcom2.png[]
-
-[TIP]
-Comme à beaucoup d'endroit sur Jeedom, mettre la souris tout à gauche permet de faire apparaître un menu d'accès rapide (vous pouvez à partir de votre profils le laisser toujours visible)
+La configuration des équipements RFXcom est accessible à partir du menu plugin puis protocoles domotique
 
 Vous retrouvez ici : 
 
@@ -64,11 +45,6 @@ Vous retrouvez ici :
 - un bouton pour afficher la configuration du plugin
 - un bouton qui vous donne l'état de santé de tous vos équipements RFXcom
 - enfin en dessous vous retrouvez la liste de vos équipements
-
-Une fois que vous cliquez sur l'un d'eux, vous obtenez : 
-
-image::../images/rfxcom3.png[]
-
 
 Vous retrouvez ici toute la configuration de votre équipement : 
 
@@ -112,10 +88,7 @@ En haut de votre page de configuration pour l'équipement, vous avez 3 boutons q
 * Récupérer ID (changement de pile) : le RFXcom a la particularité de changer l'ID de la sonde lors du changement de pile, Jeedom propose un assistant pour faciliter l'opération. Vous devez : 
 ** changer la pile de votre sonde
 ** attendre sa création du Jeedom et aller sur la nouvelle sonde créée
-** appuyer sur le bouton "Récupérer ID (changement de pile)" : 
-
-image::../images/rfxcom3.png[]
-
+** appuyer sur le bouton "Récupérer ID (changement de pile)" 
 ** Sur la fenêtre, dans le menu déroulant choisir l'ancienne sonde,
 ** Valider
 
