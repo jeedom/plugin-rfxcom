@@ -1,5 +1,6 @@
 <?php
 function execCmd143($_cmd, $_options) {
+	$eqLogic = $_cmd->getEqLogic();
 	if ($_cmd->getLogicalId() == 'bipon') {
 		$eqLogic->setCache('previousValueBip', '01');
 		return null;
@@ -8,10 +9,7 @@ function execCmd143($_cmd, $_options) {
 		$eqLogic->setCache('previousValueBip', '00');
 		return null;
 	}
-
-	$eqLogic = $_cmd->getEqLogic();
 	$device_type = explode('::', $eqLogic->getConfiguration('device'));
-
 	$return = '0C43';
 	$return .= isset($device_type[1]) ? $device_type[1] : '00';
 	$return .= '02';
