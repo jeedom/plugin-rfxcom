@@ -4,7 +4,7 @@
 	"description" : "Plugin permettant la gestion du protocol RFXcom",
 	"licence" : "AGPL",
 	"author" : "Loïc",
-	"require" : "2.4",
+	"require" : "3.1",
 	"category" : "automation protocol",
 	"hasDependency" : true,
 	"hasOwnDeamon" : true
