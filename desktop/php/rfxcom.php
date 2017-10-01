@@ -158,13 +158,13 @@ foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
 
            </div>
          </div>
-         <div class="form-group expertModeVisible">
+         <div class="form-group">
           <label class="col-sm-3 control-label"></label>
           <div class="col-sm-9">
             <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck"/>{{Ne pas verifier la batterie}}</label>
           </div>
         </div>
-        <div class="form-group expertModeVisible">
+        <div class="form-group">
           <label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
           <div class="col-sm-4">
             <input class="eqLogicAttr form-control" data-l1key="timeout" />
@@ -234,7 +234,7 @@ echo '</optgroup>';
    </div>
  </div>
  <div id="div_instruction"></div>
- <div class="form-group expertModeVisible">
+ <div class="form-group">
   <label class="col-sm-3 control-label">{{Création}}</label>
   <div class="col-sm-3">
     <span class="eqLogicAttr label label-default" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;cursor : default;"></span>
@@ -244,7 +244,7 @@ echo '</optgroup>';
     <span class="eqLogicAttr label label-default" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;cursor : default;"></span>
   </div>
 </div>
-<div class="form-group expertModeVisible">
+<div class="form-group">
   <label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
   <div class="col-sm-3 hasBatterie">
     <span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="battery"></span> %
@@ -265,8 +265,8 @@ echo '</optgroup>';
     <thead>
       <tr>
         <th style="width: 300px;">{{Nom}}</th>
-        <th style="width: 130px;" class="expertModeVisible">{{Type}}</th>
-        <th class="expertModeVisible">{{Logical ID (info) ou Commande brute (action)}}</th>
+        <th style="width: 130px;">{{Type}}</th>
+        <th>{{Logical ID (info) ou Commande brute (action)}}</th>
         <th >{{Paramètres}}</th>
         <th style="width: 100px;">{{Options}}</th>
         <th></th>
