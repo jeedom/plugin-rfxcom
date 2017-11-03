@@ -1,7 +1,7 @@
 = RFXcom
 
 Plugin permettant d'utiliser une clef RFXcom avec Jeedom.
-Ce plugin fonctionne aussi bien en local qu'en déporté (mode esclave).
+Ce plugin fonctionne aussi bien en local qu'en déporté (Jeedom Link)
 
 include::configuration.asciidoc[]
 
