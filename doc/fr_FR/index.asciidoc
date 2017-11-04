@@ -1,11 +1,11 @@
 = RFXcom
 
 Plugin permettant d'utiliser une clef RFXcom avec Jeedom.
-Ce plugin fonctionne aussi bien en local qu'en déporté (Jeedom Link)
+Ce plugin fonctionne aussi bien en local qu'en déporté (avec le plugin Jeedom Link)
 
 include::configuration.asciidoc[]
 
-== Liste des modules compatible
+== Liste des modules compatibles
 Vous trouverez la liste des modules compatibles link:https://jeedom.com/doc/documentation/rfxcom-modules/fr_FR/doc-rfxcom-modules-equipement.compatible.html[ici]
 
 == Ajouter une prise
