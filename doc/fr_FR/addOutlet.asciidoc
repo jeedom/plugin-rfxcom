@@ -1,12 +1,13 @@
-Ce mode opératoire est valable pour les prises, récepteurs luminaires, etc...
-Rendez vous dans le menu "Plugin", puis "Protocole domotique" et enfin "RFXcom".
+Ce mode opératoire est valable pour les prises, récepteurs luminaires, etc.
+Rendez-vous dans le menu "Plugins" puis "Protocole domotique" et enfin "RFXcom".
 
 Cliquez sur "Ajouter" pour ajouter un module, nommez votre module et cliquez sur "D'accord".
 
 Sélectionnez "Prise - Défaut" dans "Equipement", puis cliquez sur "Sauvegarder".
 
+- Allez sur l'onglet "Commandes"
 - Mettre votre module/prise en mode apprentissage. (Cliquez sur le bouton apprentissage de votre module/prise. Certaines prises ne possèdent pas de bouton, il suffit de débrancher la prise, puis de la rebrancher et pendant les 3 premières secondes suivant le branchement la prise est en mode apprentissage).
-- Cliquez sur "Tester".
+- Cliquez sur "Tester" d'une commande.
 - Si la connexion s'est bien déroulée, vous pouvez cliquer sur "Sauvegarder", dans le cas contraire vous pouvez recommencer cette étape.
 
 Votre module/prise est maintenant connecté(e) avec JEEDOM, pensez à l'activer et à le rendre visible pour le voir apparaître sur le Dashboard.
