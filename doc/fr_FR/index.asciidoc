@@ -6,7 +6,7 @@ Ce plugin fonctionne aussi bien en local qu'en déporté (avec le plugin Jeedom 
 include::configuration.asciidoc[]
 
 == Liste des modules compatibles
-Vous trouverez la liste des modules compatibles link:https://jeedom.com/doc/documentation/rfxcom-modules/fr_FR/doc-rfxcom-modules-equipement.compatible.html[ici]
+Vous trouverez la liste des modules compatibles link:https://github.com/jeedom/documentation/blob/master/rfxcom/fr_FR/equipement.compatible.asciidoc[ici]
 
 == Ajouter une prise
 include::addOutlet.asciidoc[]
