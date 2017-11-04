@@ -37,17 +37,18 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 == Configuration des équipements
 
 La configuration des équipements RFXcom est accessible à partir du menu plugins puis protocole domotique
-
 Vous retrouvez ici :
+
 - un bouton pour créer un équipement manuellement
 - un bouton pour passer en mode inclusion
 - un bouton pour afficher la configuration du plugin
 - un bouton qui vous donne l'état de santé de tous vos équipements RFXcom
 - enfin en dessous vous retrouvez la liste de vos équipements
 
-En cliquant sur un de vos équipements vous arrivez sur la page configuration de votre équipement comprenant 2 onglets, équipement et commandes.  
+En cliquant sur un de vos équipements vous arrivez sur la page configuration de votre équipement comprenant 2 onglets, équipement et commandes.
 
-Onglet Equipement :
+* *Onglet Equipement* :
+
 * *Nom de l'équipement RFXcom* : nom de votre équipement RFXcom
 * *ID* : l'id de votre sonde (à ne modifier qu'en connaissance de cause)
 * *Activer* : permet de rendre votre équipement actif
@@ -68,7 +69,8 @@ Onglet Equipement :
 * *Batterie* : niveau de batterie de l'équipement
 * *Statut* : statut de l'équipement (peut être timeout par exemple)
 
-Onglet Commandes : 
+* *Onglet Commandes* : 
+
 * le nom affiché sur le dashboard
 * le type et le sous-type
 * la clef de l'information si c'est une info, ou alors le code hexadécimal à envoyer lorsque c'est une action. Les configurations permettent de remplir ces champs automatiquement (il faut créer l'équipement, choisir la configuration puis sauvegarder)
