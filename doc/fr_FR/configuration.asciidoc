@@ -27,7 +27,7 @@ A ne changer que si vous savez ce que vous faites.
 ** _Protocoles_ : permet de sélectionner les protocoles actifs de l'interface RFXcom.
 
 [IMPORTANT]
-Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilitée : 
+Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilité : 
 
 Pour lancer le démon en debug il suffit au niveau de la configuration des logs du plugin de mettre en debug, de sauvegarder et de relancer le démon.
 
