@@ -435,7 +435,7 @@ class rfxcomCmd extends cmd {
 				$value = str_replace('#message#', $_options['message'], $value);
 				break;
 		}
-		$values = explode('&&', $value);
+		$values = explode('&&', str_replace(' ', '', $value));
 		$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'send', 'data' => $values)));
 		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
 		socket_connect($socket, '127.0.0.1', config::byKey('socketport', 'rfxcom'));
