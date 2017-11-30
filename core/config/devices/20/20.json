@@ -308,7 +308,7 @@
 		                    "generic_type": "DONT"
 		                },
                         "isVisible": 1,
-                        "logicalId": "08200333#ID#0670"
+                        "logicalId": "08200333 #ID# 0670"
                     },
                     {
                         "name": "Signal",
@@ -387,7 +387,7 @@
                         "isVisible": 1,
                         "isHistorized": 0,
                         "unite": "",
-                        "logicalId": "08200306#ID#0600",
+                        "logicalId": "08200306 #ID# 0600",
                         "display": {
                             "icon": "icon jeedom-alerte2"
                         }

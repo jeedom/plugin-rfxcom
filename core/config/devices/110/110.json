@@ -15,7 +15,7 @@
 		                    "generic_type": "ENERGY_ON"
 		                },
                         "isVisible": 0,
-                        "logicalId": "0A14041D#ID##GROUP#010079",
+                        "logicalId": "0A14041D #ID# #GROUP# 010079",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "1",
@@ -30,7 +30,7 @@
 		                    "generic_type": "ENERGY_OFF"
 		                },
                         "isVisible": 1,
-                        "logicalId": "0A14041E#ID##GROUP#000079",
+                        "logicalId": "0A14041E #ID# #GROUP# 000079",
                         "configuration" : {
                             "updateCmdId": "Etat",
                             "updateCmdToValue": "0",

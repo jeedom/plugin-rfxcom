@@ -14,7 +14,7 @@
 	                    "generic_type": "FLAP_UP"
 	                },
                     "isVisible": 1,
-                    "logicalId": "09190300#ID#000000",
+                    "logicalId": "09190300 #ID# 000000",
                     "display": {
                         "icon": "<i class=\"fa fa-arrow-up\"><\/i>"
                     }
@@ -27,7 +27,7 @@
 	                    "generic_type": "FLAP_STOP"
 	                },
                     "isVisible": 1,
-                    "logicalId": "09190300#ID#000200",
+                    "logicalId": "09190300 #ID# 000200",
                     "display": {
                         "icon": "<i class=\"fa fa-stop\"><\/i>"
                     }
@@ -40,7 +40,7 @@
 	                    "generic_type": "FLAP_DOWN"
 	                },
                     "isVisible": 1,
-                    "logicalId": "09190300#ID#000100",
+                    "logicalId": "09190300 #ID# 000100",
                     "display": {
                         "icon": "<i class=\"fa fa-arrow-down\"><\/i>"
                     }
@@ -53,7 +53,7 @@
 	                    "generic_type": "DONT"
 	                },
                     "isVisible": 0,
-                    "logicalId": "09190300#ID#000300",
+                    "logicalId": "09190300 #ID# 000300",
                     "updateCmdId": "Etat",
                     "updateCmdToValue": "1"
                 }

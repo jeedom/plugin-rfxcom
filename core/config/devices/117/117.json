@@ -14,7 +14,7 @@
 		                    "generic_type": "ENERGY_ON"
 		                },
                         "isVisible": 1,
-                        "logicalId": "08200804#ID#0690",
+                        "logicalId": "08200804 #ID# 0690",
                         "updateCmdId": "Etat",
                         "updateCmdToValue": "1"
                     },
@@ -26,7 +26,7 @@
 		                    "generic_type": "ENERGY_OFF"
 		                },
                         "isVisible": 1,
-                        "logicalId": "08200804#ID#0990",
+                        "logicalId": "08200804 #ID# 0990",
                         "updateCmdId": "Etat",
                         "updateCmdToValue": "0"
                     },

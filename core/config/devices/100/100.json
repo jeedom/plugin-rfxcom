@@ -14,7 +14,7 @@
 		                    "generic_type": "POWER_ON"
 		                },
                         "isVisible": 0,
-                        "logicalId": "0B110000#ID#09010F90",
+                        "logicalId": "0B110000 #ID# 09010F90",
                         "updateCmdId": "Etat",
                         "updateCmdToValue": "1"
                     },
@@ -26,7 +26,7 @@
 		                    "generic_type": "POWER_OFF"
 		                },
                         "isVisible": 1,
-                        "logicalId": "0B110000#ID#09000090",
+                        "logicalId": "0B110000 #ID# 09000090",
                         "updateCmdId": "Etat",
                         "updateCmdToValue": "0"
                     },
