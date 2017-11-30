@@ -132,6 +132,7 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
+
 	public static function dependancy_install() {
 		log::remove(__CLASS__ . '_update');
 		return array('script' => dirname(__FILE__) . '/../../resources/install_#stype#.sh ' . jeedom::getTmpFolder('rfxcom') . '/dependance', 'log' => log::getPathToLog(__CLASS__ . '_update'));

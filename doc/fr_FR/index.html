@@ -420,10 +420,12 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <li><a href="#_configuration_des_équipements">2. Configuration des équipements</a></li>
 <li><a href="#_opération_sur_les_équipements_rfxcom">3. Opération sur les équipements RFXcom</a></li>
 <li><a href="#_inclusion_d_un_équipement_rfxcom">4. Inclusion d&#8217;un équipement RFXcom</a></li>
-<li><a href="#_liste_des_modules_compatible">5. Liste des modules compatible</a></li>
+<li><a href="#_liste_des_modules_compatibles">5. Liste des modules compatibles</a></li>
 <li><a href="#_ajouter_une_prise">6. Ajouter une prise</a></li>
 <li><a href="#_ajouter_un_store_somfy">7. Ajouter un store somfy</a></li>
-<li><a href="#_faq">8. FAQ</a></li>
+<li><a href="#_questions_fréquentes">8. Questions fréquentes</a></li>
+<li><a href="#_faq">9. FAQ</a></li>
+<li><a href="#_changelog">10. Changelog</a></li>
 </ul>
 </div>
 </div>
@@ -432,7 +434,7 @@ body.book #toc,body.book #preamble,body.book h1.sect0,body.book .sect1>h2{page-b
 <div class="sectionbody">
 <div class="paragraph">
 <p>Plugin permettant d&#8217;utiliser une clef RFXcom avec Jeedom.
-Ce plugin fonctionne aussi bien en local qu&#8217;en déporté (mode esclave).</p>
+Ce plugin fonctionne aussi bien en local qu&#8217;en déporté (avec le plugin Jeedom Link)</p>
 </div>
 <div class="paragraph">
 <p>Le plugin RFXcom permet de dialoguer avec l&#8217;ensemble des périphériques compatibles avec le module RFXCOM USB. Parmi ces périphériques on retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc.</p>
@@ -444,7 +446,7 @@ Ce plugin fonctionne aussi bien en local qu&#8217;en déporté (mode esclave).</
 <div class="sectionbody">
 <div class="paragraph">
 <p>Après installation du plugin, il vous suffit de l&#8217;activer et de mettre le port sur auto, après sauvegarde le démon devrait se lancer. Le plugin est déjà configuré par défaut ; vous n&#8217;avez donc rien à faire de plus. Cependant vous pouvez modifier cette configuration.
-Voici le détail (certains paramètres peuvent n&#8217;être visibles qu&#8217;en mode expert) :</p>
+Voici le détail des paramètres :</p>
 </div>
 <div class="ulist">
 <ul>
@@ -452,7 +454,7 @@ Voici le détail (certains paramètres peuvent n&#8217;être visibles qu&#8217;e
 <p><strong>Dépendances</strong> : cette partie vous donne le statut des dépendances, si elles ne sont pas OK vous pouvez soit les lancer à la main soit attendre 5min, Jeedom les lancera de lui même.</p>
 </li>
 <li>
-<p><strong>Démon</strong> : cette partie vous donne le statut du démon (aussi bien en local qu&#8217;en déporté), si il n&#8217;est pas OK vous pouvez soit le lancer à la main soit attendre 5min, Jeedom le lancera de lui même.</p>
+<p><strong>Démon</strong> : cette partie vous donne le statut du démon, si il n&#8217;est pas OK vous pouvez soit le lancer à la main soit attendre 5min, Jeedom le lancera de lui même.</p>
 </li>
 <li>
 <p><strong>Configuration</strong> : cette partie permet de configurer les paramètres généraux du plugin.</p>
@@ -465,7 +467,7 @@ Voici le détail (certains paramètres peuvent n&#8217;être visibles qu&#8217;e
 </div>
 </li>
 <li>
-<p><strong>Démon</strong> : paramètres de configuration locale (ou déportée, en fonction de l&#8217;intitulé) du démon.</p>
+<p><strong>Démon</strong> : paramètres de configuration du démon.</p>
 <div class="ulist">
 <ul>
 <li>
@@ -477,7 +479,7 @@ Voici le détail (certains paramètres peuvent n&#8217;être visibles qu&#8217;e
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto". Mais attention certain modules peuvent entrer en conflit avec la decouverte auto (type téléinfo) et la selection automatique ne marchera pas
+Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer "Auto". Mais attention certains modules peuvent entrer en conflit avec la decouverte auto (type téléinfo) et la selection automatique ne marchera pas.
 </td>
 </tr>
 </table>
@@ -492,14 +494,14 @@ Si vous ne savez pas quel port USB est utilisé, vous pouvez simplement indiquer
 <i class="fa icon-tip" title="Tip"></i>
 </td>
 <td class="content">
-A laisser à la valeur par défaut à moins d&#8217;utiliser un ancien modèle.
+A laisser à la valeur par défaut à moins d&#8217;utiliser un ancien modèle de contrôleur.
 </td>
 </tr>
 </table>
 </div>
 </li>
 <li>
-<p><em>Port socket interne (modification dangereuse, doit être la même valeur sur tous les Jeedom déportés RFXcom)</em> : permet de modifier le port de communication interne du démon.</p>
+<p>_Port socket interne (modification dangereuse : permet de modifier le port de communication interne du démon.</p>
 </li>
 </ul>
 </div>
@@ -521,7 +523,7 @@ A ne changer que si vous savez ce que vous faites.
 <div class="ulist">
 <ul>
 <li>
-<p><em>Protocoles</em> : permet d&#8217;indiquer les protocoles actifs de l&#8217;interface RFXcom</p>
+<p><em>Protocoles</em> : permet de sélectionner les protocoles actifs de l&#8217;interface RFXcom.</p>
 </li>
 </ul>
 </div>
@@ -532,7 +534,7 @@ A ne changer que si vous savez ce que vous faites.
 <i class="fa icon-important" title="Important"></i>
 </td>
 <td class="content">
-Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilitée :
+Ne pas tous les activer, certains étant incompatibles entre eux, voici la matrice de compatibilité :
 </td>
 </tr>
 </table>
@@ -558,10 +560,8 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <h2 id="_configuration_des_équipements">2. Configuration des équipements</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>La configuration des équipements RFXcom est accessible à partir du menu plugin puis protocoles domotique</p>
-</div>
-<div class="paragraph">
-<p>Vous retrouvez ici :</p>
+<p>La configuration des équipements RFXcom est accessible à partir du menu plugins puis protocole domotique.
+Vous retrouvez ici :</p>
 </div>
 <div class="ulist">
 <ul>
@@ -569,7 +569,7 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <p>un bouton pour créer un équipement manuellement</p>
 </li>
 <li>
-<p>un bouton pour passer en inclusion</p>
+<p>un bouton pour passer en mode inclusion</p>
 </li>
 <li>
 <p>un bouton pour afficher la configuration du plugin</p>
@@ -583,10 +583,13 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 </ul>
 </div>
 <div class="paragraph">
-<p>Vous retrouvez ici toute la configuration de votre équipement :</p>
+<p>En cliquant sur un de vos équipements vous arrivez sur la page configuration de votre équipement comprenant 2 onglets, équipement et commandes.</p>
 </div>
 <div class="ulist">
 <ul>
+<li>
+<p><strong>Onglet Equipement</strong> :</p>
+</li>
 <li>
 <p><strong>Nom de l&#8217;équipement RFXcom</strong> : nom de votre équipement RFXcom</p>
 </li>
@@ -609,10 +612,29 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <p><strong>Ne pas vérifier la batterie</strong> : indique à Jeedom de ne pas vous alerter si l&#8217;équipement envoie une trame de batterie faible (certains modules ne gèrent pas correctement cette info et génèrent de fausses alertes)</p>
 </li>
 <li>
-<p><strong>Délai maximum autorisé entre 2 messages (min)</strong> : le délai maximum autorisé entre 2 messages avant que Jeedom ne déclare l&#8217;équipement en "timeout". Attention ce paramètre nécessite d&#8217;avoir configuré l&#8217;option "Forcer la répétition des messages toutes les (min)" et il doit être supérieur à cette valeur</p>
+<p><strong>Délai maximum autorisé entre 2 messages (min)</strong> : le délai maximum autorisé entre 2 messages avant que Jeedom ne déclare l&#8217;équipement en "timeout".</p>
 </li>
 <li>
-<p><strong>Commentaire</strong> : vous permet de mettre des commentaires sur l&#8217;équipement (ex : pile changée le XX/XX/XXXX)</p>
+<p><strong>Récupérer ID (changement de pile)</strong> : le RFXcom a la particularité de changer l&#8217;ID de la sonde lors du changement de pile, Jeedom propose un assistant pour faciliter l&#8217;opération. Vous devez :</p>
+<div class="ulist">
+<ul>
+<li>
+<p>changer la pile de votre sonde</p>
+</li>
+<li>
+<p>attendre sa création du Jeedom et aller sur la nouvelle sonde créée</p>
+</li>
+<li>
+<p>appuyer sur le bouton "Récupérer ID (changement de pile)"</p>
+</li>
+<li>
+<p>Sur la fenêtre, dans le menu déroulant choisir l&#8217;ancienne sonde,</p>
+</li>
+<li>
+<p>Valider</p>
+</li>
+</ul>
+</div>
 </li>
 <li>
 <p><strong>Equipement</strong> : permet de définir le modèle de votre équipement (à ne configurer que pour une création manuelle d&#8217;un équipement, en automatique Jeedom configure ce champ tout seul)</p>
@@ -629,13 +651,9 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <li>
 <p><strong>Statut</strong> : statut de l&#8217;équipement (peut être timeout par exemple)</p>
 </li>
-</ul>
-</div>
-<div class="paragraph">
-<p>En dessous vous retrouvez la liste des commandes :</p>
-</div>
-<div class="ulist">
-<ul>
+<li>
+<p><strong>Onglet Commandes</strong> :</p>
+</li>
 <li>
 <p>le nom affiché sur le dashboard</p>
 </li>
@@ -691,29 +709,13 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <p>Dupliquer : permet de dupliquer l&#8217;équipement</p>
 </li>
 <li>
-<p>configurer (petites roues crantées) : même principe que pour les commandes, ça permet une configuration avancée de l&#8217;équipement</p>
+<p>Configuration avancée : même principe que pour les commandes, ça permet une configuration avancée de l&#8217;équipement</p>
 </li>
 <li>
-<p>Récupérer ID (changement de pile) : le RFXcom a la particularité de changer l&#8217;ID de la sonde lors du changement de pile, Jeedom propose un assistant pour faciliter l&#8217;opération. Vous devez :</p>
-<div class="ulist">
-<ul>
-<li>
-<p>changer la pile de votre sonde</p>
+<p>Supprimer : Supprime votre équipement</p>
 </li>
 <li>
-<p>attendre sa création du Jeedom et aller sur la nouvelle sonde créée</p>
-</li>
-<li>
-<p>appuyer sur le bouton "Récupérer ID (changement de pile)"</p>
-</li>
-<li>
-<p>Sur la fenêtre, dans le menu déroulant choisir l&#8217;ancienne sonde,</p>
-</li>
-<li>
-<p>Valider</p>
-</li>
-</ul>
-</div>
+<p>Sauvegarder : Sauvegarde votre équipement et les éventuelles modifications apportées</p>
 </li>
 </ul>
 </div>
@@ -723,15 +725,15 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <h2 id="_inclusion_d_un_équipement_rfxcom">4. Inclusion d&#8217;un équipement RFXcom</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>L&#8217;ajout d&#8217;un équipement RFXcom est très simple, il faut juste passer en mode inclusion et attendre que l&#8217;équipement envoi un message, quand ca sera le cas Jeedom vous indiquera qu&#8217;il a inclus un nouvel équipement et creera celui-ci automatiquement.</p>
+<p>L&#8217;ajout d&#8217;un équipement RFXcom est très simple, il faut juste passer en mode inclusion et attendre que l&#8217;équipement envoi un message, quand ca sera le cas Jeedom vous indiquera qu&#8217;il a inclus un nouvel équipement et créera celui-ci automatiquement.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_liste_des_modules_compatible">5. Liste des modules compatible</h2>
+<h2 id="_liste_des_modules_compatibles">5. Liste des modules compatibles</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Vous trouverez la liste des modules compatibles <a href="https://jeedom.com/doc/documentation/rfxcom-modules/fr_FR/doc-rfxcom-modules-equipement.compatible.html">ici</a></p>
+<p>Vous trouverez la liste non exhaustive des modules compatibles <a href="https://github.com/jeedom/documentation/blob/master/rfxcom/fr_FR/equipement.compatible.asciidoc">ici</a></p>
 </div>
 </div>
 </div>
@@ -739,8 +741,8 @@ Dans ce mode, le démon est très bavard. Une fois le debug terminé, il ne faut
 <h2 id="_ajouter_une_prise">6. Ajouter une prise</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>Ce mode opératoire est valable pour les prises, récepteurs luminaires, etc&#8230;&#8203;
-Rendez vous dans le menu "Plugin", puis "Protocole domotique" et enfin "RFXcom".</p>
+<p>Ce mode opératoire est valable pour les prises, récepteurs luminaires, etc.
+Rendez-vous dans le menu "Plugins" puis "Protocole domotique" et enfin "RFXcom".</p>
 </div>
 <div class="paragraph">
 <p>Cliquez sur "Ajouter" pour ajouter un module, nommez votre module et cliquez sur "D&#8217;accord".</p>
@@ -751,10 +753,13 @@ Rendez vous dans le menu "Plugin", puis "Protocole domotique" et enfin "RFXcom".
 <div class="ulist">
 <ul>
 <li>
+<p>Allez sur l&#8217;onglet "Commandes"</p>
+</li>
+<li>
 <p>Mettre votre module/prise en mode apprentissage. (Cliquez sur le bouton apprentissage de votre module/prise. Certaines prises ne possèdent pas de bouton, il suffit de débrancher la prise, puis de la rebrancher et pendant les 3 premières secondes suivant le branchement la prise est en mode apprentissage).</p>
 </li>
 <li>
-<p>Cliquez sur "Tester".</p>
+<p>Cliquez sur "Tester" d&#8217;une commande.</p>
 </li>
 <li>
 <p>Si la connexion s&#8217;est bien déroulée, vous pouvez cliquer sur "Sauvegarder", dans le cas contraire vous pouvez recommencer cette étape.</p>
@@ -779,7 +784,7 @@ Rendez vous dans le menu "Plugin", puis "Protocole domotique" et enfin "RFXcom".
 <p>Cliquez sur le bouton +Ajouter et donnez un nom à votre périphérique. Ex : « Volet Véranda ».</p>
 </div>
 <div class="paragraph">
-<p>Se rendre sur le nouveau Périphérique créé, et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut » , en profiter pour lui définir un objet parent, et une catégorie si vous le souhaitez, et cliquer sur enregistrer.</p>
+<p>Se rendre sur le nouveau Périphérique créé et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui définir un objet parent et une catégorie si vous le souhaitez et cliquer sur Enregistrer.</p>
 </div>
 <div class="paragraph">
 <p>Les commandes utiles pour gérer le volet roulant sont automatiquement générées. Il ne reste plus qu’à appairer le volet avec ce périphérique Jeedom.
@@ -803,7 +808,13 @@ Pour cela, appuyez sur le bouton d’appairage de la télécommande du volet que
 </div>
 </div>
 <div class="sect1">
-<h2 id="_faq">8. FAQ</h2>
+<h2 id="_questions_fréquentes">8. Questions fréquentes</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="_faq">9. FAQ</h2>
 <div class="sectionbody">
 <div class="dlist">
 <dl>
@@ -941,6 +952,11 @@ A ce moment, la led rouge clignote deux fois, et la prise peut accepter une nouv
 </dl>
 </div>
 <hr>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_changelog">10. Changelog</h2>
+<div class="sectionbody">
 <div class="ulist">
 <ul>
 <li>
