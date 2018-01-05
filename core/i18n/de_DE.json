@@ -84,10 +84,10 @@
         "Gestion du démon": "Management-Daemon",
         "(Re)démarrer": "Neustart",
         "Arrêter": "beenden",
-        "Lancer en mode debug": "Starten Sie in den Debug-Modus",
+        "Lancer en mode debug": "Starten im Debug-Modus",
         "Le démon a été correctement (re)démarré": "Der Dämon korrekt wieder gestartet()",
         "Le démon a été correctement arrêté": "Der Dämon wurde erfolgreich gestoppt",
-        "Gestion des protocoles RFXCOM": "RFXCOM Verwaltungsprotokolle",
+        "Gestion des protocoles RFXCOM": "Verwaltung des RFXcom-Protokolls",
         "Log des messages rfxcom": "Log-Meldungen von RFXCOM",
         "Etes-vous sur de vouloir lancer le démon en mode debug ? N\\'oubliez pas d\\arrêter/redemarrer le démon une fois terminé": "Sind Sie sicher, dass Sie den Daemon im Debug-Modus starten wollen? Vergessen Sie nicht, zu stoppen / starten Sie den Daemon, wenn Sie fertig sind",
         "RFXCOM en mode debug": "RFXCOM im Debug-Modus",
@@ -157,7 +157,7 @@
         "Mode inclusion": "Inclusions Modus",
         "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page": "Ein Gerät wurde includiert/excludiert. Laden Sie die Seite neu.",
         "Icône": "Symbol",
-        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode"
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Sie sind Inclusions Modus . Klicken Sie erneut auf die Schaltfläche Inclusion um diesen Modus zu verlassen"
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Achtung, nicht alle Protokolle gleichzeitig aktivieren, manche unter ihnen sind unvereinbar oder kann die Leistungen der anderen Protokolle verringern",
@@ -186,6 +186,6 @@
         "Secteur": "Sektor"
     },
     "plugins/rfxcom/plugin_info/info.json": {
-        "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"
+        "Plugin permettant la gestion du protocol RFXcom": "Plugin zum Verwalten des RFXcom-Protokolls"
     }
 }
