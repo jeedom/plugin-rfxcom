@@ -142,98 +142,126 @@ def decodePacket(message):
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),6) == 64:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['64']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),5) == 32:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['32']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),4) == 16:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['16']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),3) == 8:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['8']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),2) == 4:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['4']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),1) == 2:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['2']))
+
 		if jeedom_utils.testBit(int(data['msg3'],16),0) == 1:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['1']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),7) == 128:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['128']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),6) == 64:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['64']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),5) == 32:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['32']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),4) == 16:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['16']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),3) == 8:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['8']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),2) == 4:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['4']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),1) == 2:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['2']))
+
 		if jeedom_utils.testBit(int(data['msg4'],16),0) == 1:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['4']['1']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),7) == 128:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['128']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),6) == 64:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['64']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),5) == 32:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['32']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),4) == 16:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['16']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),3) == 8:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['8']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),2) == 4:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['4']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),1) == 2:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['2']))
+
 		if jeedom_utils.testBit(int(data['msg5'],16),0) == 1:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['5']['1']))
+
+		if jeedom_utils.testBit(int(data['msg6'],16),7) == 128:
+			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
+		else:
+			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
@@ -753,7 +781,8 @@ def setprotocol(protocol):
 	msg3 = []
 	msg4 = []
 	msg5 = []
-	for i in range(25): 
+	msg6 = []
+	for i in range(33): 
 		if str(i) in protocol:
 			logging.debug("Enable protocol "+str(i))
 			msg.insert(i, 1)
@@ -763,6 +792,7 @@ def setprotocol(protocol):
 	msg3 = msg[0:8]
 	msg4 = msg[8:16]
 	msg5 = msg[16:24]
+	msg6 = msg[24:32]
 	try:
 		msg3_bin = str(msg[0]) + str(msg[1]) + str(msg[2]) + str(msg[3]) + str(msg[4]) + str(msg[5]) + str(msg[6]) + str(msg[7])
 		msg3_int = int(msg3_bin,2)
@@ -773,13 +803,17 @@ def setprotocol(protocol):
 		msg5_bin = str(msg[16]) + str(msg[17]) + str(msg[18]) + str(msg[19]) + str(msg[20]) + str(msg[21]) + str(msg[22]) + str(msg[23])
 		msg5_int = int(msg5_bin,2)
 		msg5_hex = hex(msg5_int)[2:].zfill(2)
+		msg6_bin = str(msg[24]) + str(msg[25]) + str(msg[26]) + str(msg[27]) + str(msg[28]) + str(msg[29]) + str(msg[30]) + str(msg[31])
+		msg6_int = int(msg6_bin,2)
+		msg6_hex = hex(msg6_int)[2:].zfill(2)
 	except Exception as e:
 		logging.error("Error: %s" % str(e))
 		sys.exit(1)
 	logging.debug("msg3: %s / %s" % (str(msg3), msg3_hex))
 	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
 	logging.debug("msg5: %s / %s" % (str(msg5), msg5_hex))
-	command = "0D000000035300%s%s%s00000000" % (msg3_hex, msg4_hex, msg5_hex)
+	logging.debug("msg6: %s / %s" % (str(msg6), msg6_hex))
+	command = "0D000000035300%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
 	logging.debug("Command: %s" % command.upper())
 	jeedom_serial.write(command.decode('hex'))
 
