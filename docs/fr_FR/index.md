@@ -424,10 +424,4 @@ Ma prise DIO ne veut pas s’associer avec Jeedom
     moment, la led rouge clignote deux fois, et la prise peut accepter
     une nouvelle association avec Jeedom.
 
-Changelog 
-=========
-
--   Les commandes d’action pour les modules de type télécommande sont
-    automatiquement créées
-
 
