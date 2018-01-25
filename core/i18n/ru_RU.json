@@ -42,7 +42,7 @@
         "Récupérer ID (changement de pile)": "Сбор ID (замена батарей)",
         "Activer": "Активировать",
         "Visible": "Видимый",
-        "Actionneur": "Actionneur",
+        "Actionneur": "привод",
         "Capteur": "Датчик",
         "Gestion": "Управление",
         "Mode inclusion": "Режим включения",
@@ -63,7 +63,7 @@
         "Ajouter une commande": "Добавить команду",
         "Nom": "Имя",
         "Type": "Тип",
-        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) ou Commande brute (action)",
+        "Logical ID (info) ou Commande brute (action)": "Логический ID (информация) или брутто управления (доля)",
         "Paramètres": "Параметры",
         "Options": "Опции"
     },
@@ -116,11 +116,11 @@
         "Port socket interne (modification dangereuse : entrer la même valeur sur tous les Jeedom déportés avec RFXcom)": "Порт внутреннего сокета (опасное изменение: введите то же значение на всех Jeedom, оборудованных RFXCOM)",
         "Gestion des protocoles RFXcom": "Протоколы управления RFXCOM",
         "Fréquence de répétition des messages (min)": "Частота повторения сообщений (мин)",
-        "Retour local": "Retour local",
+        "Retour local": "местный Назад",
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom",
-        "Retour distant": "Retour distant",
-        "Port socket interne": "Port socket interne",
-        "Cycle (s)": "Cycle (s)"
+        "Retour distant": "удаленного Назад",
+        "Port socket interne": "Порт внутренний разъем",
+        "Cycle (s)": "Цикл (ы)"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Плагин для использования USB RFXCOM",
@@ -179,11 +179,11 @@
         "ID": "Идентификатор",
         "Statut": "Статус",
         "Batterie": "Аккумулятор",
-        "Signal": "Signal",
+        "Signal": "сигнал",
         "Dernière communication": "Последнее соединение",
-        "Date création": "Date création",
+        "Date création": "дата создания",
         "OK": "ОК",
-        "Secteur": "Secteur"
+        "Secteur": "сектор"
     },
     "plugins/rfxcom/plugin_info/info.json": {
         "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"

@@ -17,7 +17,7 @@
         "Nouvelle batterie": "Nouvelle batterie",
         "Changement de batterie": "Changement de batterie",
         "Source (attention cette sonde sera supprimé)": "Source (attention cette sonde sera supprimé)",
-        "Cible": "Cible",
+        "Cible": "bersaglio",
         "Attention le changement de batterie va copier l'ID de votre equipement source vers l'ID de votre équipement cible. Et surtout SUPPRIMER votre équipement source": "Attention le changement de batterie va copier l'ID de votre equipement source vers l'ID de votre équipement cible. Et surtout SUPPRIMER votre équipement source",
         "Valider": "Convalida",
         "Supprimer": "Elimina",
@@ -33,7 +33,7 @@
         "Communication": "Comunicazione",
         "Création": "Creazione",
         "Status": "Stato",
-        "Date de création de l'équipement": "Date de création de l'équipement",
+        "Date de création de l'équipement": "Data di creazione Attrezzature",
         "Date de dernière communication": "Data ultima comunicazione",
         "Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin": "Attention ceci est la valeur réel du temps entre les 2 derniers messages du capteurs et peut ne pas correspondre à la valeur des remontées dans Jeedom en fonction des paramètres de configuration du plugin",
         "Statut": "Stato",
@@ -63,7 +63,7 @@
         "Ajouter une commande": "Aggiungi un comando",
         "Nom": "Nome",
         "Type": "Tipo",
-        "Logical ID (info) ou Commande brute (action)": "Logical ID (info) ou Commande brute (action)",
+        "Logical ID (info) ou Commande brute (action)": "ID logico (info) o Control lordo (quota)",
         "Paramètres": "Parametri",
         "Options": "Opzioni"
     },
@@ -119,8 +119,8 @@
         "Retour local": "Ritorna locale",
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Controlla la tua configurazione nella pagina di configurazione della rete, se non corretta, il demone potrebbe non comunicare con Jeedom",
         "Retour distant": "Torna remoto",
-        "Port socket interne": "Port socket interne",
-        "Cycle (s)": "Cycle (s)"
+        "Port socket interne": "Presa interna Port",
+        "Cycle (s)": "Ciclo (s)"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Plugin pour utiliser le RFXcom USB",
@@ -179,9 +179,9 @@
         "ID": "ID",
         "Statut": "Stato",
         "Batterie": "Batteria",
-        "Signal": "Signal",
+        "Signal": "segnale",
         "Dernière communication": "Ultima comunicazione",
-        "Date création": "Date création",
+        "Date création": "data di creazione",
         "OK": "OK",
         "Secteur": "Settore"
     },

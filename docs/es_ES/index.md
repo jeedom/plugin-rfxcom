@@ -109,7 +109,7 @@ commandes.
 
 -   **Visible** : le rend visible sur le dashboard
 
--   **Objet parent** : indique l’objet parent auquel appartient
+-   **Objeto padre** : especifica el objeto padre al que pertenece
     l’équipement
 
 -   **Catégorie** : les catégories de l’équipement (il peut appartenir à
