@@ -65,7 +65,8 @@
         "Type": "タイプ",
         "Logical ID (info) ou Commande brute (action)": "論理ID（情報）または総コントロール（株）",
         "Paramètres": "設定",
-        "Options": "オプション"
+        "Options": "オプション",
+        "Rechercher": "検索"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "デーモンが実行されているRFXCOM",
@@ -120,7 +121,8 @@
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "ネットワーク設定ページで設定をチェックし、それが間違っていると悪魔がJeedomと通信できません",
         "Retour distant": "リモート戻ります",
         "Port socket interne": "ポートインナーソケット",
-        "Cycle (s)": "サイクル（S）"
+        "Cycle (s)": "サイクル（S）",
+        "Démon": "悪魔"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "USBを使用するためのプラグインRFXCOM",
@@ -171,7 +173,9 @@
         "OK": "OK",
         "Peut être normal si vous êtes en déporté": "あなたが強制送還されている場合は正常であることができます",
         "NOK": "NOK",
-        "Défaut": "欠陥"
+        "Défaut": "欠陥",
+        "Nouveau module detecté": "Nouveau module detecté",
+        "Module inclu avec succès": "Module inclu avec succès"
     },
     "plugins/rfxcom/desktop/modal/health.php": {
         "Image": "画像",

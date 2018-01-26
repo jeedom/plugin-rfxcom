@@ -65,7 +65,8 @@
         "Type": "Ceşit",
         "Logical ID (info) ou Commande brute (action)": "Logical ID (bilgi) yada brüt komuta (eylem)",
         "Paramètres": "Ayarlar ( Séçenekler )",
-        "Options": "Opsiyonlar"
+        "Options": "Opsiyonlar",
+        "Rechercher": "Arayın"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "RFXcom daemonu çalışiyor",
@@ -120,7 +121,8 @@
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "ağ yapılandırma sayfasında yapılandırmayı kontrol edin, yanlış ve şeytan Jeedom iletişim kuramaz",
         "Retour distant": "Uzak dönüş",
         "Port socket interne": "İç socket port",
-        "Cycle (s)": "Devir"
+        "Cycle (s)": "Devir",
+        "Démon": "Daemon"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "RFXcom USB yi kullanmak için eklenti",
@@ -171,7 +173,9 @@
         "OK": "OK",
         "Peut être normal si vous êtes en déporté": "Sürgün modunda iseniz normal olabilir",
         "NOK": "NOK",
-        "Défaut": "Varsayılan"
+        "Défaut": "Varsayılan",
+        "Nouveau module detecté": "Yeni modül tespit edildi",
+        "Module inclu avec succès": "Modül başarı ile içerildi"
     },
     "plugins/rfxcom/desktop/modal/health.php": {
         "Image": "Fotoğraf",

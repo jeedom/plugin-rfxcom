@@ -65,7 +65,8 @@
         "Type": "Тип",
         "Logical ID (info) ou Commande brute (action)": "Логический ID (информация) или брутто управления (доля)",
         "Paramètres": "Параметры",
-        "Options": "Опции"
+        "Options": "Опции",
+        "Rechercher": "поиск"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "Демон RFXcom работает",
@@ -120,7 +121,8 @@
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Проверьте конфигурацию на странице конфигурации сети, это неверно, и дьявол не может общаться с Jeedom",
         "Retour distant": "удаленного Назад",
         "Port socket interne": "Порт внутренний разъем",
-        "Cycle (s)": "Цикл (ы)"
+        "Cycle (s)": "Цикл (ы)",
+        "Démon": "Демон"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Плагин для использования USB RFXCOM",
@@ -171,7 +173,9 @@
         "OK": "ОК",
         "Peut être normal si vous êtes en déporté": "Может быть нормально, если вы депортированы",
         "NOK": "Неактивен",
-        "Défaut": "По умолчанию"
+        "Défaut": "По умолчанию",
+        "Nouveau module detecté": "Nouveau module detecté",
+        "Module inclu avec succès": "Module inclu avec succès"
     },
     "plugins/rfxcom/desktop/modal/health.php": {
         "Image": "Изображение",
