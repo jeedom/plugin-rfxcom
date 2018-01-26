@@ -48,7 +48,7 @@
         "Mode inclusion": "Режим включения",
         "Configuration": "Конфигурация",
         "Santé": "Здоровье",
-        "Nom de l'équipement RFXcom": "Nom de l'équipement RFXcom",
+        "Nom de l'équipement RFXcom": "Название RFXCOM оборудование",
         "ID": "Идентификатор",
         "Objet parent": "Родительский объект",
         "Catégorie": "Категория",
@@ -58,8 +58,8 @@
         "Sauvegarder": "Сохранить",
         "Commandes": "Команды",
         "Configuration avancée": "Расширенные настройки",
-        "Changement de pile": "Changement de pile",
-        "Récupérer ID": "Récupérer ID",
+        "Changement de pile": "замена элементов питания",
+        "Récupérer ID": "Получить идентификатор",
         "Ajouter une commande": "Добавить команду",
         "Nom": "Имя",
         "Type": "Тип",
@@ -117,7 +117,7 @@
         "Gestion des protocoles RFXcom": "Протоколы управления RFXCOM",
         "Fréquence de répétition des messages (min)": "Частота повторения сообщений (мин)",
         "Retour local": "местный Назад",
-        "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom",
+        "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Проверьте конфигурацию на странице конфигурации сети, это неверно, и дьявол не может общаться с Jeedom",
         "Retour distant": "удаленного Назад",
         "Port socket interne": "Порт внутренний разъем",
         "Cycle (s)": "Цикл (ы)"
@@ -150,14 +150,14 @@
         "Afficher": "Отобразить",
         "Evénement": "Событие",
         "Inverser": "Обратный",
-        "Santé Rfxcom": "Santé Rfxcom",
+        "Santé Rfxcom": "здоровье RFXCOM",
         "Arrêter l\\'inclusion": "Остановите включение",
         "Arreter inclusion": "Остановите включение",
         "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Вы в режиме включение. Нажмите еще раз на кнопку включения для выхода из этого режима",
         "Mode inclusion": "Режим включения",
         "Un périphérique vient d\\'être inclu/exclu. Veuillez réactualiser la page": "Устройство было включено / исключено. Пожалуйста, перезагрузите страницу",
         "Icône": "Иконка",
-        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode"
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Вы включение режима. Снова нажмите на кнопку \\ включения, чтобы выйти из этого режима"
     },
     "plugins/rfxcom/desktop/modal/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Будьте внимательны, не активируйте все протоколы одновременно, некоторые из них несовместимы друг с другом или могут снизить производительность других протоколов",
@@ -169,7 +169,7 @@
     "plugins/rfxcom/core/class/rfxcom.class.php": {
         "Démon local": "Локальный демон",
         "OK": "ОК",
-        "Peut être normal si vous êtes en déporté": "Peut être normal si vous êtes en déporté",
+        "Peut être normal si vous êtes en déporté": "Может быть нормально, если вы депортированы",
         "NOK": "Неактивен",
         "Défaut": "По умолчанию"
     },
@@ -186,6 +186,6 @@
         "Secteur": "сектор"
     },
     "plugins/rfxcom/plugin_info/info.json": {
-        "Plugin permettant la gestion du protocol RFXcom": "Plugin permettant la gestion du protocol RFXcom"
+        "Plugin permettant la gestion du protocol RFXcom": "Плагин для управления протоколом RFXCOM"
     }
 }
