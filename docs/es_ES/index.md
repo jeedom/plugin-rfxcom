@@ -77,7 +77,7 @@ démon.
 > ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode
 > debug !!
 
-Configuration des équipements 
+Configuración del dispositivo
 =============================
 
 La configuration des équipements RFXcom est accessible à partir du menu
@@ -112,7 +112,7 @@ commandes.
 -   **Objeto padre** : especifica el objeto padre al que pertenece
     l’équipement
 
--   **Catégorie** : les catégories de l’équipement (il peut appartenir à
+-   ** ** Categoría: categorías de equipos (que pueden pertenecer a
     plusieurs catégories)
 
 -   **Ne pas vérifier la batterie** : indique à Jeedom de ne pas vous
