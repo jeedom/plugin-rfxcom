@@ -7,7 +7,7 @@ compatibles avec le module RFXCOM USB. Parmi ces périphériques on
 retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O,
 Blyss, etc.
 
-Configuration du plugin 
+configuración del plugin
 =======================
 
 Après installation du plugin, il vous suffit de l’activer et de mettre
@@ -301,7 +301,7 @@ Vous pouvez désormais commander votre volet Somfy RTS avec Jeedom.
 Questions fréquentes 
 ====================
 
-FAQ 
+Preguntas frecuentes
 ===
 
 Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).
@@ -351,7 +351,7 @@ Je ne vois pas le port USB du rfxcom
 :   Vérifiez que vous n’avez pas brltty d’installer
     (`sudo apt-get remove brltty` pour le supprimer)
 
-<!-- -->
+<! - ->
 
 Au bout de quelques heures/jours je n’ai plus de mise à jour de mes sondes, une relance du démon corrige
 
@@ -360,7 +360,7 @@ Au bout de quelques heures/jours je n’ai plus de mise à jour de mes sondes, u
     verifiez aussi votre alimentation, un hub USB est fortement
     conseillé
 
-<!-- -->
+<! - ->
 
 J’ai un message m’indiquant que le port n’existe pas
 
@@ -368,7 +368,7 @@ J’ai un message m’indiquant que le port n’existe pas
     enregistrée (il faut sauvegarder sinon la modification n’est pas
     prise en compte).
 
-<!-- -->
+<! - ->
 
 Mes sondes ne sont pas vues
 
@@ -389,13 +389,13 @@ Lors du démarrage en mode debug j’ai le message : "can not bind socket addres
     le menu Général/administration/Configuration, section "Configuration
     réseau", puis "Accès interne" et Adresse URL ou IP.
 
-<!-- -->
+<! - ->
 
 Le démon refuse de démarrer
 
 :   Essayer de démarrer le démon en mode debug pour voir l’erreur.
 
-<!-- -->
+<! - ->
 
 Pourquoi l’association d’une prise est plus complexe sur Jeedom que sur d’autres solutions domotiques ?
 
