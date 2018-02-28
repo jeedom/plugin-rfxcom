@@ -46,6 +46,7 @@ try {
 		$to->setLogicalId($from->getLogicalId());
 		$to->save();
 		$from->remove();
+		rfxcom::deamon_start();
 		ajax::success();
 	}
 

@@ -422,7 +422,7 @@ class rfxcomCmd extends cmd {
 					$seqNbr = 16;
 				}
 				$this->setCache('SeqNbr', $seqNbr + 1);
-				$value = trim(str_replace("#seqNbr#", dechex($seqNbr), $value));
+				$value = trim(str_replace("#SeqNbr#", dechex($seqNbr), $value));
 			}
 		}
 		switch ($this->getSubType()) {

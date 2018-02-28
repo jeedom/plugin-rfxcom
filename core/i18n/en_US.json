@@ -65,7 +65,8 @@
         "Type": "Type",
         "Logical ID (info) ou Commande brute (action)": "Logical ID (info) or raw Command (action)",
         "Paramètres": "Settings",
-        "Options": "Options"
+        "Options": "Options",
+        "Rechercher": "Search"
     },
     "plugins/rfxcom/plugin_info/configuration.php": {
         "Le démon RFXcom est en marche": "RFXCOM daemon is running",
@@ -120,7 +121,8 @@
         "Vérifiez votre configuration sur la page de configuration réseaux, celle-ci est incorrecte et le démon ne pourra communiquer avec Jeedom": "Check your configuration on the network configuration page, it is incorrect and the daemon cannot communicate with Jeedom",
         "Retour distant": "Remote feedback",
         "Port socket interne": "Internal socket port",
-        "Cycle (s)": "Cycle(s)"
+        "Cycle (s)": "Cycle(s)",
+        "Démon": "Daemon"
     },
     "plugins/rfxcom/plugin_info/info.xml": {
         "Plugin pour utiliser le RFXcom USB": "Plugin to use USB RFXcom",
@@ -171,7 +173,9 @@
         "OK": "OK",
         "Peut être normal si vous êtes en déporté": "Can be normal if you are in remote mode",
         "NOK": "NOK",
-        "Défaut": "Default"
+        "Défaut": "Default",
+        "Nouveau module detecté": "New module detected",
+        "Module inclu avec succès": "Module included with success"
     },
     "plugins/rfxcom/desktop/modal/health.php": {
         "Image": "Picture",
