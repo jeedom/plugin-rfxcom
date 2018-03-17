@@ -410,6 +410,6 @@ FAQ
 >créé une commande "reset" avec la valeur 0B110006\#ID\#09030070 A ce
 >moment, la led rouge clignote deux fois, et la prise peut accepter une nouvelle association avec Jeedom.
 
->**La betterie de mes sondes ne remonte pas correctement**
+>**La batterie de mes sondes ne remonte pas correctement**
 >
 >Vérfiez que vous avez bien une commande batterie avec pour logicalId "battery" sur votre équipement
