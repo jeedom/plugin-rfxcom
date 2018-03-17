@@ -55,17 +55,17 @@ paramètres :
     -   \_Port socket interne (modification dangereuse : permet de
         modifier le port de communication interne du démon.
 
-> **Important**
->
-> A ne changer que si vous savez ce que vous faites.
+        > **Important**
+        >
+        > A ne changer que si vous savez ce que vous faites.
 
 -   *Protocoles* : permet de sélectionner les protocoles actifs de
     l’interface RFXcom.
 
-> **Important**
->
-> Ne pas tous les activer, certains étant incompatibles entre eux, voici
-> la matrice de compatibilité :
+    > **Important**
+    >
+    > Ne pas tous les activer, certains étant incompatibles entre eux, voici
+    > la matrice de compatibilité :
 
 Pour lancer le démon en debug il suffit au niveau de la configuration
 des logs du plugin de mettre en debug, de sauvegarder et de relancer le
