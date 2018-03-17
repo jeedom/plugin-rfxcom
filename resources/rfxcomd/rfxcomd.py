@@ -710,7 +710,7 @@ def send_rfxcom(message):
 		logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
 		try:
 			logging.debug("Decode message")
-			decodePacket(message.decode('hex') )
+			decodePacket(message.decode('hex'))
 		except Exception, e:
 			logging.error('Unrecognizable packet : '+str(e))
 	else:
