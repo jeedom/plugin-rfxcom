@@ -76,7 +76,7 @@ démon.
 > ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode
 > debug !!
 
-Configuration des équipements 
+Equipment configuration
 =============================
 
 La configuration des équipements RFXcom est accessible à partir du menu
@@ -104,14 +104,14 @@ commandes.
 -   **ID** : l’id de votre sonde (à ne modifier qu’en connaissance
     de cause)
 
--   **Activer** : permet de rendre votre équipement actif
+-   **Enable**: makes your equipment active
 
--   **Visible** : le rend visible sur le dashboard
+-   **Visible**: makes it visible on the dashboard
 
--   **Objet parent** : indique l’objet parent auquel appartient
-    l’équipement
+-   **Parent Object**: Specifies the parent object to which belongs
+    equipment
 
--   **Catégorie** : les catégories de l’équipement (il peut appartenir à
+-   **Category**: categories of equipment (it may belong to
     plusieurs catégories)
 
 -   **Ne pas vérifier la batterie** : indique à Jeedom de ne pas vous
@@ -191,7 +191,7 @@ commandes.
     la configuration avancée de la commande (méthode
     d’historisation, widget…​)
 
--   Tester : permet de tester la commande
+-   Test: test the command
 
 -   supprimer (signe -) : permet de supprimer la commande
 
@@ -300,7 +300,7 @@ Vous pouvez désormais commander votre volet Somfy RTS avec Jeedom.
 Questions fréquentes 
 ====================
 
-FAQ 
+FAQ
 ===
 
 >**Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).**
