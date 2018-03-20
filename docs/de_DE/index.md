@@ -41,8 +41,8 @@ paramètres :
         >
         > Si vous ne savez pas quel port USB est utilisé, vous pouvez
         > simplement indiquer "Auto". Mais attention certains modules
-        > peuvent entrer en conflit avec la decouverte auto
-        > (type téléinfo) et la selection automatique ne marchera pas.
+        > peuvent entrer en conflit avec la découverte auto
+        > (type téléinfo) et la sélection automatique ne marchera pas.
 
     -   *Vitesse de communication* : vitesse de communication du
         port RFXcom.
