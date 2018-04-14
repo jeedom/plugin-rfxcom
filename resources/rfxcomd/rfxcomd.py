@@ -649,7 +649,10 @@ def decodePacket(message):
 				return
 			globals.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
 			globals.INCLUDE_MODE = False
-		globals.JEEDOM_COM.add_changes('devices::'+action['id']+str(packettype),action)
+		key = 'devices::'+action['id']+str(packettype);
+		if 'unitcode' in action:
+			key += str(action['unitcode']);
+		globals.JEEDOM_COM.add_changes(key,action)
 	except Exception, e:
 		pass
 	return

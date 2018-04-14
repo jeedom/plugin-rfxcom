@@ -252,7 +252,7 @@ echo '</optgroup>';
   </div>
 </div>
 <center>
-  <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/doc/images/rfxcom_icon.png'"/>
+  <img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/plugin_info/rfxcom_icon.png'"/>
 </center>
 </fieldset>
 </form>

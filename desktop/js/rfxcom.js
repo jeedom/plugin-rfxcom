@@ -21,7 +21,7 @@
         getModelList($(this).value(),$('.li_eqLogic.active').attr('data-eqlogic_id'));
         $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
     }else{
-        $('#img_device').attr("src",'plugins/rfxcom/doc/images/rfxcom_icon.png');
+        $('#img_device').attr("src",'plugins/rfxcom/plugin_info/rfxcom_icon.png');
     }  
 });
 
