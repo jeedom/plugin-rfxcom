@@ -18,7 +18,8 @@
 if (!isConnect('admin')) {
 	throw new Exception('401 Unauthorized');
 }
-$eqLogics = rfxcom::byType('rfxcom');
+$plugin = plugin::byId('rfxcom');
+$eqLogics = eqLogic::byType($plugin->getId());
 ?>
 
 <table class="table table-condensed tablesorter" id="table_healthrfxcom">
@@ -45,7 +46,7 @@ foreach ($eqLogics as $eqLogic) {
 	} elseif (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg')) {
 		$img = '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg" height="65" width="55" />';
 	} else {
-		$img = '<img class="lazy" src="plugins/rfxcom/doc/images/rfxcom_icon.png" height="65" width="55" />';
+		$img = '<img class="lazy" src="' . $plugin->getPathImgIcon() . '" height="65" width="55" />';
 	}
 	$signalcmd = $eqLogic->getCmd('info', 'signal');
 	$signal = '';

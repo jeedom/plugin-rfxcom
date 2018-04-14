@@ -40,8 +40,8 @@ paramètres :
         >
         > Si vous ne savez pas quel port USB est utilisé, vous pouvez
         > simplement indiquer "Auto". Mais attention certains modules
-        > peuvent entrer en conflit avec la decouverte auto
-        > (type téléinfo) et la selection automatique ne marchera pas.
+        > peuvent entrer en conflit avec la découverte auto
+        > (type téléinfo) et la sélection automatique ne marchera pas.
 
     -   *Vitesse de communication* : vitesse de communication du
         port RFXcom.
@@ -54,17 +54,17 @@ paramètres :
     -   \_Port socket interne (modification dangereuse : permet de
         modifier le port de communication interne du démon.
 
-> **Important**
->
-> A ne changer que si vous savez ce que vous faites.
+        > **Important**
+        >
+        > A ne changer que si vous savez ce que vous faites.
 
 -   *Protocoles* : permet de sélectionner les protocoles actifs de
     l’interface RFXcom.
 
-> **Important**
->
-> Ne pas tous les activer, certains étant incompatibles entre eux, voici
-> la matrice de compatibilité :
+    > **Important**
+    >
+    > Ne pas tous les activer, certains étant incompatibles entre eux, voici
+    > la matrice de compatibilité :
 
 Pour lancer le démon en debug il suffit au niveau de la configuration
 des logs du plugin de mettre en debug, de sauvegarder et de relancer le
@@ -108,7 +108,7 @@ commandes.
 
 -   **Visible**: makes it visible on the dashboard
 
--   **Parent Object** : means the parent object the equipment depend
+-   **Parent Object**: Specifies the parent object to which belongs
     equipment
 
 -   **Category**: categories of equipment (it may belong to
@@ -303,124 +303,112 @@ Questions fréquentes
 FAQ
 ===
 
-Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).
+>**Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).**
+>
+>   **Programmation des télécommandes chinoises à code dans Jeedom**
+>
+>Au niveau du plugin RFXCom → Gestion des protocoles RFXCom :
+>
+>-   Ne PAS cocher Undecoded
+>
+>-   Cocher Lightning4
+>
+>Pour récupérer les codes de la télécommande : Activer l’option
+>"Enregistrer tous les messages" et récupérer les ID en appuyant sur les
+>touches des télécommandes qui ressemblent à Message :
+>0913004C410A24015970, Subtype = ARC, Id = 400A24 …​ Exemple"Messages"
+>d’une télécommande à 4 touches : 0913006D410A21015E70
+>0913006E410A22015970 0913006F410A24015970 09130070410A28015970
+>
+>Pour simuler un appui sur la commande (émission), il faut choisir un
+>équipement de type "Lightning4 (13) Defaut". Ensuite, ajouter une
+>commande de type Action / Défaut et mettre la valeur "Message" dans
+>Logicial ID (de type0913006D410A21015E70). Le bouton tester permet de
+>vérifier le bon fonctionnement.
+>
+>Pour la réception, il faut impérativement utiliser la commande auto
+>générée par Jeedom (une par touche) avec la valeur Id = 400A24 dans le
+>champ ID en haut à gauche, tout en sélectionnant un équipement de type
+>"Lightning4 (13) Defaut". C’est l’info "Pulse" qui est reçue à chaque
+>appui de la télécommande, et permet donc de déclencher des évènements
+>dans Jeedom.
+>
+>**Boitier relai chinois ak-rk01-12 piloté depuis Jeedom**
+>
+>Pour un pilotage relai depuis Jeedom en direct : mettre le cavalier en
+>position 1-2 (coté LED rouge et 3 borniers) pour activer le mode Latch
+>avec commande déparée ON et OFF. Au niveau de Jeedom, créer une commande
+>ON avec une valeur 09130038410B20015C70 (ce qui est important, c’est la
+>chaine au milieu 410B20 pour ON et 410B21 pour OFF. Il est possible de
+>varier les codes avec les 4 premières lettres 410B, mais conserver les
+>fins en 20 et 21 pour les commandes ON et OFF. On peut aussi mettre le
+>cavalier sur 2-3 et n’utiliser que la première commande pour inverser
+>l’état ON/OFF à chaque envoi de la commande
 
-:   **Programmation des télécommandes chinoises à code dans Jeedom**
-
-Au niveau du plugin RFXCom → Gestion des protocoles RFXCom :
-
--   Ne PAS cocher Undecoded
-
--   Cocher Lightning4
-
-Pour récupérer les codes de la télécommande : Activer l’option
-"Enregistrer tous les messages" et récupérer les ID en appuyant sur les
-touches des télécommandes qui ressemblent à Message :
-0913004C410A24015970, Subtype = ARC, Id = 400A24 …​ Exemple"Messages"
-d’une télécommande à 4 touches : 0913006D410A21015E70
-0913006E410A22015970 0913006F410A24015970 09130070410A28015970
-
-Pour simuler un appui sur la commande (émission), il faut choisir un
-équipement de type "Lightning4 (13) Defaut". Ensuite, ajouter une
-commande de type Action / Défaut et mettre la valeur "Message" dans
-Logicial ID (de type0913006D410A21015E70). Le bouton tester permet de
-vérifier le bon fonctionnement.
-
-Pour la réception, il faut impérativement utiliser la commande auto
-générée par Jeedom (une par touche) avec la valeur Id = 400A24 dans le
-champ ID en haut à gauche, tout en sélectionnant un équipement de type
-"Lightning4 (13) Defaut". C’est l’info "Pulse" qui est reçue à chaque
-appui de la télécommande, et permet donc de déclencher des évènements
-dans Jeedom.
-
-**Boitier relai chinois ak-rk01-12 piloté depuis Jeedom**
-
-Pour un pilotage relai depuis Jeedom en direct : mettre le cavalier en
-position 1-2 (coté LED rouge et 3 borniers) pour activer le mode Latch
-avec commande déparée ON et OFF. Au niveau de Jeedom, créer une commande
-ON avec une valeur 09130038410B20015C70 (ce qui est important, c’est la
-chaine au milieu 410B20 pour ON et 410B21 pour OFF. Il est possible de
-varier les codes avec les 4 premières lettres 410B, mais conserver les
-fins en 20 et 21 pour les commandes ON et OFF. On peut aussi mettre le
-cavalier sur 2-3 et n’utiliser que la première commande pour inverser
-l’état ON/OFF à chaque envoi de la commande
-
-Je ne vois pas le port USB du rfxcom
-
-:   Vérifiez que vous n’avez pas brltty d’installer
-    (`sudo apt-get remove brltty` pour le supprimer)
-
-<! - ->
-
-Au bout de quelques heures/jours je n’ai plus de mise à jour de mes sondes, une relance du démon corrige
-
-:   Vérifiez votre cable USB (un mauvais cable USB entraine souvent ce
-    genre de soucis, il ne faut pas qu’il soit trop long non plus),
-    verifiez aussi votre alimentation, un hub USB est fortement
-    conseillé
-
-<! - ->
-
-J’ai un message m’indiquant que le port n’existe pas
-
-:   Vérifiez que le port est bien configuré et que la configuration est
-    enregistrée (il faut sauvegarder sinon la modification n’est pas
-    prise en compte).
-
-<! - ->
-
-Mes sondes ne sont pas vues
-
-:   Bien s’assurer d’avoir bien coché la case pour la création
-    automatique des équipements.
-
-Vérifer que le démon est bien lancé.
-
-Il est aussi possible de redémarrer le démon en debug pour voir s’il
-reçoit bien les messages des sondes.
-
-Vérifier aussi que les bons protocoles sont activés (attention à ne pas
-trop en activer sinon ça ne fonctionnera pas non plus).
-
-Lors du démarrage en mode debug j’ai le message : "can not bind socket address" ou "Cannot assign requested address"
-
-:   Cela provient probablement d’une mauvaise adresse IP configurée dans
-    le menu Général/administration/Configuration, section "Configuration
-    réseau", puis "Accès interne" et Adresse URL ou IP.
-
-<! - ->
-
-Le démon refuse de démarrer
-
-:   Essayer de démarrer le démon en mode debug pour voir l’erreur.
-
-<! - ->
-
-Pourquoi l’association d’une prise est plus complexe sur Jeedom que sur d’autres solutions domotiques ?
-
-:   Sur les autres solutions domotiques il suffit souvent juste de
-    cliquer sur les boutons de la télécommande pour pouvoir piloter la
-    prise que la télécommande pilote, pourquoi ce n’est pas le cas sous
-    Jeedom ?
-
-Jeedom dissocie la télécommande de la prise, avec la méthode précédente
-vos boutons doivent piloter la prise, et si vous cassez l’association
-entre la prise et la télécommande la solution domotique ne peut plus
-piloter la prise.
-
-Sous Jeedom c’est différent : l’association est plus complexe mais il
-n’est plus nécessaire que la télécommande ait X boutons monopolisés par
-la commande de la prise. Ces boutons peuvent servir à piloter un groupe
-de prise mixant plusieurs technologies (Z-Wwave, Enocean et RFXcom par
-exemple).
-
-Ma prise DIO ne veut pas s’associer avec Jeedom
-
-:   Cela arrive généralement quand la mémoire interne de la prise est
-    saturée. Pour effacer la mémoire des prises DIO/Chacon (elles
-    n’acceptent pas plus de 3 codes différents) sous Jeedom, il faut
-    créé une commande "reset" avec la valeur 0B110006\#ID\#09030070 A ce
-    moment, la led rouge clignote deux fois, et la prise peut accepter
-    une nouvelle association avec Jeedom.
+>**Je ne vois pas le port USB du rfxcom**
+>
+>Vérifiez que vous n’avez pas brltty d’installer (`sudo apt-get remove brltty` pour le supprimer)
 
 
+>**Au bout de quelques heures/jours je n’ai plus de mise à jour de mes sondes, une relance du démon corrige**
+>
+>Vérifiez votre cable USB (un mauvais cable USB entraine souvent ce
+>genre de soucis, il ne faut pas qu’il soit trop long non plus),
+>verifiez aussi votre alimentation, un hub USB est fortement
+>conseillé
+
+>**J’ai un message m’indiquant que le port n’existe pas**
+>
+>Vérifiez que le port est bien configuré et que la configuration est
+>enregistrée (il faut sauvegarder sinon la modification n’est pas prise en compte).
+
+>**Mes sondes ne sont pas vues**
+>
+>Bien s’assurer d’avoir bien coché la case pour la création automatique des équipements.
+>
+>Vérifer que le démon est bien lancé.
+>
+>Il est aussi possible de redémarrer le démon en debug pour voir s’il
+>reçoit bien les messages des sondes.
+>
+>Vérifier aussi que les bons protocoles sont activés (attention à ne pas
+>trop en activer sinon ça ne fonctionnera pas non plus).
+
+>**Lors du démarrage en mode debug j’ai le message : "can not bind socket address" ou "Cannot assign requested address"**
+>
+>Cela provient probablement d’une mauvaise adresse IP configurée dans le menu Général/administration/Configuration, section "Configuration
+>réseau", puis "Accès interne" et Adresse URL ou IP.
+
+>**Le démon refuse de démarrer**
+>
+>Essayer de démarrer le démon en mode debug pour voir l’erreur.
+
+>**Pourquoi l’association d’une prise est plus complexe sur Jeedom que sur d’autres solutions domotiques ?**
+>
+>Sur les autres solutions domotiques il suffit souvent juste de
+>cliquer sur les boutons de la télécommande pour pouvoir piloter la
+>prise que la télécommande pilote, pourquoi ce n’est pas le cas sous
+>Jeedom ?
+>
+>Jeedom dissocie la télécommande de la prise, avec la méthode précédente
+>vos boutons doivent piloter la prise, et si vous cassez l’association
+>entre la prise et la télécommande la solution domotique ne peut plus
+>piloter la prise.
+>
+>Sous Jeedom c’est différent : l’association est plus complexe mais il
+>n’est plus nécessaire que la télécommande ait X boutons monopolisés par
+>la commande de la prise. Ces boutons peuvent servir à piloter un groupe
+>de prise mixant plusieurs technologies (Z-Wwave, Enocean et RFXcom par
+>exemple).
+
+>**Ma prise DIO ne veut pas s’associer avec Jeedom**
+>
+>Cela arrive généralement quand la mémoire interne de la prise est
+>saturée. Pour effacer la mémoire des prises DIO/Chacon (elles
+>n’acceptent pas plus de 3 codes différents) sous Jeedom, il faut
+>créé une commande "reset" avec la valeur 0B110006\#ID\#09030070 A ce
+>moment, la led rouge clignote deux fois, et la prise peut accepter une nouvelle association avec Jeedom.
+
+>**La batterie de mes sondes ne remonte pas correctement**
+>
+>Vérfiez que vous avez bien une commande batterie avec pour logicalId "battery" sur votre équipement

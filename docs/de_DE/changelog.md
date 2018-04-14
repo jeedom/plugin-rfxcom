@@ -1,3 +1,7 @@
+# 17/03/2018
+
+- Mise à jour de la doc
+
 # 28/02/2018
 
 - Correction d'un bug sur le changement de batterie
