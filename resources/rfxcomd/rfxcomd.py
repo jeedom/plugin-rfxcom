@@ -838,8 +838,6 @@ def listen():
 	time.sleep(1)
 	jeedom_serial.write("0d00000207000000000000000000".decode('hex'))
 	time.sleep(1)
-	jeedom_serial.write("0d00000003530080082700000000".decode('hex'))
-	time.sleep(1)
 	logging.debug("Send rfxcomd_status")
 	jeedom_serial.write("0d00000002000000000000000000".decode('hex'))
 	logging.debug("Sleep 1 sec")
