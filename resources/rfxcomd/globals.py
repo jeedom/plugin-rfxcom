@@ -1,3 +1,7 @@
+import time
 JEEDOM_COM = ''
 KNOWN_DEVICES = {}
 INCLUDE_MODE = False
+STATUS_PENDING = 0
+PENDING_TIME = int(time.time())
+JEEDOM_SERIAL =''

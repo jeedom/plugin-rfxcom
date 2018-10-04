@@ -35,35 +35,42 @@
                 "3": {
                     "1": "AE Blyss",
                     "128": "Undecoded",
-                    "16": "RSL",
-                    "2": "Rubicson",
-                    "32": "Byron SX",
+                    "16": "RSL,Revolt",
+                    "2": "Rubicson,Alecto,Banggood",
+                    "32": "Byron SX,SelectPlus",
                     "4": "FineOffset / Viking",
-                    "64": "RFU",
+                    "64": "Imagintronix,Opus",
                     "8": "Lightning4"
                 },
                 "4": {
                     "1": "Mertik",
                     "128": "Blinds T1/T2/T3/T4",
-                    "16": "FS20",
+                    "16": "Legrand CAD",
                     "2": "AD Lightwave RF",
-                    "32": "ProGuard",
-                    "4": "Hideki / UPM",
+                    "32": "",
+                    "4": "Hideki,TFA,Cresta,UPM",
                     "64": "Blinds T0",
                     "8": "La Crosse"
                 },
                 "5": {
                     "1": "X10",
                     "128": "Visonic",
-                    "16": "Meiantech",
+                    "16": "Meiantech,Atlantic",
                     "2": "ARC",
                     "32": "Oregon Scientific",
                     "4": "AC",
-                    "64": "ATI",
+                    "64": "ATI/cartelectronic",
                     "8": "HomeEasy EU"
                 },
                 "6": {
-                    "128": "HomeConfort"
+                    "1": "Keeloq",
+                    "128": "FunkBus",
+                    "16": "",
+                    "2": "HomeConfort",
+                    "32": "",
+                    "4": "",
+                    "64": "MCZ",
+                    "8": ""
                 }
             }
         },

@@ -131,6 +131,14 @@ def decodePacket(message):
 		}
 		if data['subtype'] == '00':
 			logging.debug("Subtype\t\t\t= Interface response")
+		elif data['subtype'] == '07':
+			logging.debug("Subtype\t\t\t= Interface response")
+			result =''
+			for x in message[5:]:
+				result = result +binascii.unhexlify(jeedom_utils.ByteToHex(x))
+			logging.debug('Response is ' + result)
+			globals.STATUS_PENDING = result
+			return
 		else:
 			logging.debug("Subtype\t\t\t= Unknown type (" + data['packettype'] + ")")
 		logging.debug("Sequence nbr\t\t= " + data['seqnbr'])
@@ -262,6 +270,7 @@ def decodePacket(message):
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
+		globals.STATUS_PENDING = message
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
@@ -659,57 +668,60 @@ def decodePacket(message):
 
 # ----------------------------------------------------------------------------
 
-def read_socket():
-	try:
-		global JEEDOM_SOCKET_MESSAGE
-		if not JEEDOM_SOCKET_MESSAGE.empty():
-			logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
-			message = json.loads(jeedom_utils.stripped(JEEDOM_SOCKET_MESSAGE.get()))
-			if message['apikey'] != _apikey:
-				logging.error("Invalid apikey from socket : " + str(message))
-				return
-			if message['apikey'] != _apikey:
+def read_socket(name):
+	jeedom_socket.open()
+	while 1:
+		time.sleep(0.02)
+		try:
+			global JEEDOM_SOCKET_MESSAGE
+			if not JEEDOM_SOCKET_MESSAGE.empty():
+				logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
+				message = json.loads(jeedom_utils.stripped(JEEDOM_SOCKET_MESSAGE.get()))
+				if message['apikey'] != _apikey:
 					logging.error("Invalid apikey from socket : " + str(message))
 					return
-			if message['cmd'] == 'add':
-				logging.debug('Add device : '+str(message['device']))
-				if 'id' in message['device'] :
-					globals.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
-			elif message['cmd'] == 'remove':
-				logging.debug('Remove device : '+str(message['device']))
-				if 'id' in message['device'] and message['device']['id'] in globals.KNOWN_DEVICES :
-					del globals.KNOWN_DEVICES[message['device']['id']]
-			elif message['cmd'] == 'include_mode':
-				if int(message['state']) == 1:
-					logging.debug('Enter in include mode')
-					globals.INCLUDE_MODE = True
-				else :
-					logging.debug('Leave in include mode')
-					globals.INCLUDE_MODE = False
-				globals.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
-			elif message['cmd'] == 'send':
-				if isinstance(message['data'], list):
-					for data in message['data']:
+				if message['apikey'] != _apikey:
+						logging.error("Invalid apikey from socket : " + str(message))
+						return
+				if message['cmd'] == 'add':
+					logging.debug('Add device : '+str(message['device']))
+					if 'id' in message['device'] :
+						globals.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
+				elif message['cmd'] == 'remove':
+					logging.debug('Remove device : '+str(message['device']))
+					if 'id' in message['device'] and message['device']['id'] in globals.KNOWN_DEVICES :
+						del globals.KNOWN_DEVICES[message['device']['id']]
+				elif message['cmd'] == 'include_mode':
+					if int(message['state']) == 1:
+						logging.debug('Enter in include mode')
+						globals.INCLUDE_MODE = True
+					else :
+						logging.debug('Leave in include mode')
+						globals.INCLUDE_MODE = False
+					globals.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
+				elif message['cmd'] == 'send':
+					if isinstance(message['data'], list):
+						for data in message['data']:
+							try:
+								send_rfxcom(data)
+							except Exception, e:
+								logging.error('Send command to rfxcom error : '+str(e))
+					else:
 						try:
-							send_rfxcom(data)
+							send_rfxcom(message['data'])
 						except Exception, e:
 							logging.error('Send command to rfxcom error : '+str(e))
-				else:
-					try:
-						send_rfxcom(message['data'])
-					except Exception, e:
-						logging.error('Send command to rfxcom error : '+str(e))
-	except Exception,e:
-		logging.error('Error on read socket : '+str(e))
+		except Exception,e:
+			logging.error('Error on read socket : '+str(e))
 
 # ----------------------------------------------------------------------------	
 
 def send_rfxcom(message):
 	if test_rfxcom(message):
-		jeedom_serial.flushOutput()
-		jeedom_serial.flushInput()
+		globals.JEEDOM_SERIAL.flushOutput()
+		globals.JEEDOM_SERIAL.flushInput()
 		logging.debug("Write message to serial port")
-		jeedom_serial.write(message.decode('hex') )
+		globals.JEEDOM_SERIAL.write(message.decode('hex') )
 		logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
 		try:
 			logging.debug("Decode message")
@@ -751,35 +763,40 @@ def test_rfxcom( message ):
 
 # ----------------------------------------------------------------------------
 
-def read_rfxcom():
-	message = None
-	try:
-		byte = jeedom_serial.read()
-	except Exception, e:
-		logging.error("Error in read_rfxcom: " + str(e))
-		if str(e) == '[Errno 5] Input/output error':
-			logging.error("Exit 1 because this exeption is fatal")
-			shutdown()
-	try:
-		if byte:
-			message = byte + jeedom_serial.readbytes(ord(byte))
-			logging.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
-			if jeedom_utils.ByteToHex(message[0]) <> "00":
-				if (len(message) - 1) == ord(message[0]):
-					try:
-						decodePacket(message)
-					except Exception, e:
-						logging.error("Error: unrecognizable packet (" + jeedom_utils.ByteToHex(message) + ")"+' : '+str(e))
-					rawcmd = jeedom_utils.ByteToHex(message).replace(' ', '')
-					return rawcmd
-				else:
-					logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
-	except OSError, e:
-		logging.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
+def read_rfxcom(name):
+	globals.JEEDOM_SERIAL.open()
+	globals.JEEDOM_SERIAL.flushOutput()
+	globals.JEEDOM_SERIAL.flushInput()
+	while 1:
+		time.sleep(0.02)
+		message = None
+		try:
+			byte = globals.JEEDOM_SERIAL.read()
+		except Exception, e:
+			logging.error("Error in read_rfxcom: " + str(e))
+			if str(e) == '[Errno 5] Input/output error':
+				logging.error("Exit 1 because this exeption is fatal")
+				shutdown()
+		try:
+			if byte:
+				message = byte + globals.JEEDOM_SERIAL.readbytes(ord(byte))
+				logging.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
+				if jeedom_utils.ByteToHex(message[0]) <> "00":
+					if (len(message) - 1) == ord(message[0]):
+						try:
+							decodePacket(message)
+						except Exception, e:
+							logging.error("Error: unrecognizable packet (" + jeedom_utils.ByteToHex(message) + ")"+' : '+str(e))
+						#rawcmd = jeedom_utils.ByteToHex(message).replace(' ', '')
+						#return rawcmd
+					else:
+						logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
+		except OSError, e:
+			logging.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
 
 # ----------------------------------------------------------------------------
 
-def setprotocol(protocol):
+def setprotocol(protocol,nosend = 0):
 	msg = []
 	msg3 = []
 	msg4 = []
@@ -816,49 +833,82 @@ def setprotocol(protocol):
 	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
 	logging.debug("msg5: %s / %s" % (str(msg5), msg5_hex))
 	logging.debug("msg6: %s / %s" % (str(msg6), msg6_hex))
-	command = "0D000000035300%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
-	logging.debug("Command: %s" % command.upper())
-	jeedom_serial.write(command.decode('hex'))
+	command = "0d000002035300%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
+	logging.debug("Command: %s" % command)
+	if nosend == 0:
+		globals.JEEDOM_SERIAL.write(command.decode('hex'))
+	else:
+		return command
 
 # ----------------------------------------------------------------------------
 
 def listen():
 	logging.debug("Start listening...")
-	jeedom_serial.open()
-	jeedom_socket.open()
-	jeedom_serial.flushOutput()
-	jeedom_serial.flushInput()
-	logging.debug("Send rfxcomd_reset")
-	jeedom_serial.write("0d00000000000000000000000000".decode('hex'))
-	logging.debug("Sleep 1 sec")
-	time.sleep(1)
-	jeedom_serial.flushInput()
-	logging.debug("Send test")
-	jeedom_serial.write("0d00000102000000000000000000".decode('hex'))
-	time.sleep(1)
-	jeedom_serial.write("0d00000207000000000000000000".decode('hex'))
-	time.sleep(1)
-	logging.debug("Send rfxcomd_status")
-	jeedom_serial.write("0d00000002000000000000000000".decode('hex'))
-	logging.debug("Sleep 1 sec")
-	time.sleep(1)
-	logging.debug("Protocol AutoStart activated")
 	try:
-		setprotocol(string.split(_protocol, ','))
-		logging.debug("Sleep 1 sec")
-		time.sleep(1)
+		thread.start_new_thread( read_socket, ('socket',))
+		logging.debug('Read Socket Thread Launched')
+		thread.start_new_thread( read_rfxcom, ('read',))
+		logging.debug('Read Device Thread Launched')
+	except KeyboardInterrupt:
+		logging.error("KeyboardInterrupt, shutdown")
+		shutdown()
+	time.sleep(1)
+	logging.debug("Send rfxcomd_reset")
+	globals.JEEDOM_SERIAL.write("0d00000000000000000000000000".decode('hex'))
+	logging.debug("Sleep 1 sec")
+	time.sleep(1)
+	globals.JEEDOM_SERIAL.flushInput()
+	logging.debug("Send get status test")
+	globals.JEEDOM_SERIAL.write("0d00000102000000000000000000".decode('hex'))
+	globals.STATUS_PENDING = 1
+	while globals.STATUS_PENDING == 1:
+		if (globals.PENDING_TIME + 29) > int(time.time()) :
+			time.sleep(1)
+		else :
+			logging.error("Timeout waiting status ")
+			shutdown()
+	try:
+		wantedprotocol = setprotocol(string.split(_protocol, ','),1)
 	except Exception as e:
 		logging.error("Could not create protocol message")
 		pass
-	logging.debug("Start deamon")
-	try:
-		while 1:
-			time.sleep(0.02)
-			read_rfxcom()
-			read_socket()
-	except KeyboardInterrupt:
+	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+	logging.debug("Wanted protocol " + wantedprotocol[14:22])
+	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+		logging.error("Setting protocols as we need to change it")
+		try:
+			setprotocol(string.split(_protocol, ','))
+		except Exception as e:
+			logging.error("Could not create protocol message")
+			pass
+		globals.STATUS_PENDING = 2
+		while globals.STATUS_PENDING == 2:
+			if (globals.PENDING_TIME + 29) > int(time.time()) :
+				time.sleep(1)
+			else :
+				logging.error("Timeout waiting status")
+				shutdown()
+		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+		logging.debug("Wanted protocol " + wantedprotocol[14:22])
+		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen, shutdown")
+			shutdown()
+	logging.debug("All is ok, sending start")
+	globals.JEEDOM_SERIAL.write("0d00000207000000000000000000".decode('hex'))
+	globals.STATUS_PENDING = 3
+	while globals.STATUS_PENDING == 3:
+		if (globals.PENDING_TIME + 29) > int(time.time()) :
+			time.sleep(1)
+		else :
+			logging.error("Timeout waiting status")
+			shutdown()
+	if globals.STATUS_PENDING == 'Copyright RFXCOM':
+		logging.debug("All is ok, Ready for operation")
+	else:
+		logging.error("RFXCom did not respond OK, look at debug !")
 		shutdown()
-
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
@@ -877,7 +927,7 @@ def shutdown():
 	except:
 		pass
 	try:
-		jeedom_serial.close()
+		globals.JEEDOM_SERIAL.close()
 	except:
 		pass
 	logging.debug("Exit 0")
@@ -961,7 +1011,7 @@ try:
 	if not globals.JEEDOM_COM.test():
 		logging.error('Network communication issues. Please fixe your Jeedom network configuration.')
 		shutdown()
-	jeedom_serial = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
+	globals.JEEDOM_SERIAL = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
 	jeedom_socket = jeedom_socket(port=_socket_port,address=_socket_host)
 	listen()
 except Exception, e:
