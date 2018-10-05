@@ -671,8 +671,7 @@ def decodePacket(message):
 
 # ----------------------------------------------------------------------------
 
-def read_socket():
-	jeedom_socket.open()
+def read_socket(name):
 	while 1:
 		time.sleep(0.02)
 		try:
@@ -767,9 +766,6 @@ def test_rfxcom( message ):
 # ----------------------------------------------------------------------------
 
 def read_rfxcom(name):
-	globals.JEEDOM_SERIAL.open()
-	globals.JEEDOM_SERIAL.flushOutput()
-	globals.JEEDOM_SERIAL.flushInput()
 	while 1:
 		time.sleep(0.02)
 		message = None
@@ -847,7 +843,13 @@ def setprotocol(protocol,nosend = 0):
 
 def listen():
 	logging.debug("Start listening...")
+	jeedom_socket.open()
+	globals.JEEDOM_SERIAL.open()
+	globals.JEEDOM_SERIAL.flushOutput()
+	globals.JEEDOM_SERIAL.flushInput()
 	try:
+		thread.start_new_thread( read_socket, ('socket',))
+		logging.debug('Read Socket Thread Launched')
 		thread.start_new_thread( read_rfxcom, ('read',))
 		logging.debug('Read Device Thread Launched')
 	except KeyboardInterrupt:
@@ -924,7 +926,6 @@ def listen():
 		else:
 			logging.error("RFXCom did not respond OK, look at debug !")
 			shutdown()
-	read_socket()
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
