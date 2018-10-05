@@ -25,6 +25,7 @@ import binascii
 import re
 import signal
 import traceback
+import thread
 import xml.dom.minidom as minidom
 from optparse import OptionParser
 from os.path import join
@@ -671,7 +672,7 @@ def decodePacket(message):
 
 # ----------------------------------------------------------------------------
 
-def read_socket():
+def read_socket(name):
 	jeedom_socket.open()
 	while 1:
 		time.sleep(0.02)
@@ -848,6 +849,8 @@ def setprotocol(protocol,nosend = 0):
 def listen():
 	logging.debug("Start listening...")
 	try:
+		thread.start_new_thread( read_socket, ('socket',))
+		logging.debug('Read Socket Thread Launched')
 		thread.start_new_thread( read_rfxcom, ('read',))
 		logging.debug('Read Device Thread Launched')
 	except KeyboardInterrupt:
@@ -924,7 +927,6 @@ def listen():
 		else:
 			logging.error("RFXCom did not respond OK, look at debug !")
 			shutdown()
-	read_socket()
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
