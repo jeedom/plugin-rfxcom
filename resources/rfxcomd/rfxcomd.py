@@ -137,7 +137,8 @@ def decodePacket(message):
 			for x in message[5:]:
 				result = result +binascii.unhexlify(jeedom_utils.ByteToHex(x))
 			logging.debug('Response is ' + result)
-			globals.STATUS_PENDING = result
+			if globals.STATUS_PENDING == 3:
+				globals.STATUS_PENDING = result
 			return
 		else:
 			logging.debug("Subtype\t\t\t= Unknown type (" + data['packettype'] + ")")
@@ -270,7 +271,8 @@ def decodePacket(message):
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
-		globals.STATUS_PENDING = message
+		if globals.STATUS_PENDING in [1,2]:
+			globals.STATUS_PENDING = message
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
@@ -875,7 +877,7 @@ def listen():
 	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
 	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
 	logging.debug("Wanted protocol " + wantedprotocol[14:22])
-	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:20] != wantedprotocol[14:20]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 		logging.error("Setting protocols as we need to change it")
 		try:
 			setprotocol(string.split(_protocol, ','))
@@ -892,8 +894,8 @@ def listen():
 		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
 		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
 		logging.debug("Wanted protocol " + wantedprotocol[14:22])
-		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen, shutdown")
+		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:20] != wantedprotocol[14:20]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
 			shutdown()
 	logging.debug("All is ok, sending start")
 	globals.JEEDOM_SERIAL.write("0d00000207000000000000000000".decode('hex'))
