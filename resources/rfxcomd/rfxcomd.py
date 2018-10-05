@@ -147,6 +147,8 @@ def decodePacket(message):
 		logging.debug("Transceiver type\t= " + RFXCOM_DECODE['packettype']['01']['msg']['1'][data['msg1']])
 		logging.debug("Firmware version\t= " + str(int(data['msg2'],16)))
 		globals.DEVICE_FIRMWARE = int(data['msg2'],16)
+		if len(message)>14:
+			globals.DEVICE_TYPE = int(jeedom_utils.ByteToHex(message[14]),16)
 		logging.debug("Protocols:")
 		if jeedom_utils.testBit(int(data['msg3'],16),7) == 128:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
@@ -871,7 +873,8 @@ def listen():
 			logging.error("Timeout waiting status ")
 			shutdown()
 	logging.debug("Firmware is " + str(globals.DEVICE_FIRMWARE))
-	if globals.DEVICE_FIRMWARE < 248:
+	logging.debug("Type is " + str(globals.DEVICE_TYPE))
+	if globals.DEVICE_FIRMWARE < 248 and globals.DEVICE_TYPE != 16:
 		try:
 			setprotocol(string.split(_protocol, ','))
 			logging.debug("All is ok, Ready for operation")
