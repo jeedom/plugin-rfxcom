@@ -877,6 +877,10 @@ def listen():
 	if globals.DEVICE_FIRMWARE < 248 and globals.DEVICE_TYPE != 16:
 		try:
 			setprotocol(string.split(_protocol, ','))
+			time.sleep(1)
+			logging.debug("All is ok, sending start")
+			globals.JEEDOM_SERIAL.write("0d00000207000000000000000000".decode('hex'))
+			time.sleep(1)
 			logging.debug("All is ok, Ready for operation")
 		except Exception as e:
 			logging.error("Could not create protocol message")
