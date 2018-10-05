@@ -146,6 +146,7 @@ def decodePacket(message):
 		logging.debug("Response on cmnd\t= " + RFXCOM_DECODE['cmd'][data['cmnd']])
 		logging.debug("Transceiver type\t= " + RFXCOM_DECODE['packettype']['01']['msg']['1'][data['msg1']])
 		logging.debug("Firmware version\t= " + str(int(data['msg2'],16)))
+		globals.DEVICE_FIRMWARE = int(data['msg2'],16)
 		logging.debug("Protocols:")
 		if jeedom_utils.testBit(int(data['msg3'],16),7) == 128:
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['3']['128']))
@@ -869,48 +870,56 @@ def listen():
 		else :
 			logging.error("Timeout waiting status ")
 			shutdown()
-	try:
-		wantedprotocol = setprotocol(string.split(_protocol, ','),1)
-	except Exception as e:
-		logging.error("Could not create protocol message")
-		pass
-	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
-	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
-	logging.debug("Wanted protocol " + wantedprotocol[14:22])
-	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:20] != wantedprotocol[14:20]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-		logging.error("Setting protocols as we need to change it")
+	if globals.DEVICE_FIRMWARE < 248:
 		try:
 			setprotocol(string.split(_protocol, ','))
+			logging.debug("All is ok, Ready for operation")
 		except Exception as e:
 			logging.error("Could not create protocol message")
 			pass
-		globals.STATUS_PENDING = 2
-		while globals.STATUS_PENDING == 2:
+	else:
+		try:
+			wantedprotocol = setprotocol(string.split(_protocol, ','),1)
+		except Exception as e:
+			logging.error("Could not create protocol message")
+			pass
+		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+		logging.debug("Wanted protocol " + wantedprotocol[14:22])
+		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+			logging.error("Setting protocols as we need to change it")
+			try:
+				setprotocol(string.split(_protocol, ','))
+			except Exception as e:
+				logging.error("Could not create protocol message")
+				pass
+			globals.STATUS_PENDING = 2
+			while globals.STATUS_PENDING == 2:
+				if (globals.PENDING_TIME + 29) > int(time.time()) :
+					time.sleep(1)
+				else :
+					logging.error("Timeout waiting status")
+					shutdown()
+			logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+			logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+			logging.debug("Wanted protocol " + wantedprotocol[14:22])
+			if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+				logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
+				shutdown()
+		logging.debug("All is ok, sending start")
+		globals.JEEDOM_SERIAL.write("0d00000207000000000000000000".decode('hex'))
+		globals.STATUS_PENDING = 3
+		while globals.STATUS_PENDING == 3:
 			if (globals.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
 				logging.error("Timeout waiting status")
 				shutdown()
-		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
-		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
-		logging.debug("Wanted protocol " + wantedprotocol[14:22])
-		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:20] != wantedprotocol[14:20]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
+		if globals.STATUS_PENDING == 'Copyright RFXCOM':
+			logging.debug("All is ok, Ready for operation")
+		else:
+			logging.error("RFXCom did not respond OK, look at debug !")
 			shutdown()
-	logging.debug("All is ok, sending start")
-	globals.JEEDOM_SERIAL.write("0d00000207000000000000000000".decode('hex'))
-	globals.STATUS_PENDING = 3
-	while globals.STATUS_PENDING == 3:
-		if (globals.PENDING_TIME + 29) > int(time.time()) :
-			time.sleep(1)
-		else :
-			logging.error("Timeout waiting status")
-			shutdown()
-	if globals.STATUS_PENDING == 'Copyright RFXCOM':
-		logging.debug("All is ok, Ready for operation")
-	else:
-		logging.error("RFXCom did not respond OK, look at debug !")
-		shutdown()
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
