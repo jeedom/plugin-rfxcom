@@ -137,8 +137,7 @@ def decodePacket(message):
 			for x in message[5:]:
 				result = result +binascii.unhexlify(jeedom_utils.ByteToHex(x))
 			logging.debug('Response is ' + result)
-			if globals.STATUS_PENDING == 3:
-				globals.STATUS_PENDING = result
+			globals.STATUS_PENDING = result
 			return
 		else:
 			logging.debug("Subtype\t\t\t= Unknown type (" + data['packettype'] + ")")
@@ -274,8 +273,7 @@ def decodePacket(message):
 			logging.debug("%-25s Enabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
 		else:
 			logging.debug("%-25s Disabled" % str(RFXCOM_DECODE['packettype']['01']['msg']['6']['128']))
-		if globals.STATUS_PENDING in [1,2]:
-			globals.STATUS_PENDING = message
+		globals.STATUS_PENDING = message
 	# ---------------------------------------
 	# 0x03 - Undecoded Message
 	# ---------------------------------------
