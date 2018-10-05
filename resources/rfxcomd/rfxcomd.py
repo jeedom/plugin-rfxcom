@@ -870,6 +870,7 @@ def listen():
 		else :
 			logging.error("Timeout waiting status ")
 			shutdown()
+	logging.debug("Firmware is " + str(globals.DEVICE_FIRMWARE))
 	if globals.DEVICE_FIRMWARE < 248:
 		try:
 			setprotocol(string.split(_protocol, ','))
