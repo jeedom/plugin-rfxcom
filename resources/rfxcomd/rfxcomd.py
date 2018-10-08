@@ -889,10 +889,10 @@ def listen():
 		except Exception as e:
 			logging.error("Could not create protocol message")
 			pass
-		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower())
 		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
-		logging.debug("Wanted protocol " + wantedprotocol[14:22])
-		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+		logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
+		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 			logging.error("Setting protocols as we need to change it")
 			try:
 				setprotocol(string.split(_protocol, ','))
@@ -906,10 +906,10 @@ def listen():
 				else :
 					logging.error("Timeout waiting status")
 					shutdown()
-			logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22])
+			logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower())
 			logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
-			logging.debug("Wanted protocol " + wantedprotocol[14:22])
-			if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22] != wantedprotocol[14:22]) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+			logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
+			if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 				logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
 				shutdown()
 		logging.debug("All is ok, sending start")
