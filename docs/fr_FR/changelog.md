@@ -1,5 +1,9 @@
 # 08/10/2018
 
+- Fix comparaison expected et wanted protocols en lowercase
+
+# 08/10/2018
+
 - Revu du démarrage du démon (by Sarakha)
 - Compatible avec le derniere RFXCOM (by Sarakha)
 - Séparation en thread de l'écoute socket et clef RFXCOM (by Sarakha)
