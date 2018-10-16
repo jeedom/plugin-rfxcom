@@ -1,3 +1,5 @@
+- Support du MCZ 3 fan
+
 # 08/10/2018
 
 - Fix comparaison expected et wanted protocols en lowercase
