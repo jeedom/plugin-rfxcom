@@ -1,3 +1,4 @@
+- Correction d'un bug si le niveau de log est sur aucun
 - Support du MCZ 3 fan
 
 # 08/10/2018
