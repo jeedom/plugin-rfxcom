@@ -7,7 +7,7 @@ compatibles avec le module RFXCOM USB. Parmi ces périphériques on
 retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O,
 Blyss, etc.
 
-configuración del plugin
+Configuration du plugin
 =======================
 
 Après installation du plugin, il vous suffit de l’activer et de mettre
@@ -77,7 +77,7 @@ démon.
 > ne faut pas oublier de cliquer sur "Redémarrer" pour sortir du mode
 > debug !!
 
-Configuración del dispositivo
+Configuration des équipements
 =============================
 
 La configuration des équipements RFXcom est accessible à partir du menu
@@ -196,7 +196,7 @@ commandes.
 
 -   supprimer (signe -) : permet de supprimer la commande
 
-Opération sur les équipements RFXcom 
+Opération sur les équipements RFXcom
 ====================================
 
 En haut de votre page de configuration pour l’équipement, vous avez 3
@@ -212,7 +212,7 @@ boutons qui permettent de réaliser certaines options :
 -   Sauvegarder : Sauvegarde votre équipement et les éventuelles
     modifications apportées
 
-Inclusion d’un équipement RFXcom 
+Inclusion d’un équipement RFXcom
 ================================
 
 L’ajout d’un équipement RFXcom est très simple, il faut juste passer en
@@ -220,13 +220,13 @@ mode inclusion et attendre que l’équipement envoi un message, quand ca
 sera le cas Jeedom vous indiquera qu’il a inclus un nouvel équipement et
 créera celui-ci automatiquement.
 
-Liste des modules compatibles 
+Liste des modules compatibles
 =============================
 
 Vous trouverez la liste non exhaustive des modules compatibles
 [ici](https://github.com/jeedom/documentation/blob/master/rfxcom/fr_FR/equipement.compatible.asciidoc)
 
-Ajouter une prise 
+Ajouter une prise
 =================
 
 Ce mode opératoire est valable pour les prises, récepteurs luminaires,
@@ -257,7 +257,7 @@ Votre module/prise est maintenant connecté(e) avec JEEDOM, pensez à
 l’activer et à le rendre visible pour le voir apparaître sur le
 Dashboard.
 
-Ajouter un store somfy 
+Ajouter un store somfy
 ======================
 
 Depuis la sortie du nouveau module RFXcom RFXtrx433E, il est désormais
@@ -298,10 +298,10 @@ dashboard.
 
 Vous pouvez désormais commander votre volet Somfy RTS avec Jeedom.
 
-Questions fréquentes 
+Questions fréquentes
 ====================
 
-Preguntas frecuentes
+FAQ
 ===
 
 >**Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).**
@@ -413,3 +413,7 @@ Preguntas frecuentes
 >**La batterie de mes sondes ne remonte pas correctement**
 >
 >Vérfiez que vous avez bien une commande batterie avec pour logicalId "battery" sur votre équipement
+
+>**J'ai l'erreur [Errno 5] Input/output error**
+>
+>Cette erreur est malheureusement matériel (problème de communication avec le RFXcom). Souvent c'est du à un soucis d'alimentation ou de câble USB, vous pouvez donc essayer en changent le câble USB et/ou en passant par un hub USB alimenté
