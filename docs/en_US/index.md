@@ -7,7 +7,7 @@ compatibles avec le module RFXCOM USB. Parmi ces périphériques on
 retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O,
 Blyss, etc.
 
-Configuration du plugin
+Plugin configuration
 =======================
 
 Après installation du plugin, il vous suffit de l’activer et de mettre
