@@ -333,7 +333,7 @@ FAQ
 >"Lightning4 (13) Defaut". C’est l’info "Pulse" qui est reçue à chaque
 >appui de la télécommande, et permet donc de déclencher des évènements
 >dans Jeedom.
->
+
 >**Boitier relai chinois ak-rk01-12 piloté depuis Jeedom**
 >
 >Pour un pilotage relai depuis Jeedom en direct : mettre le cavalier en
@@ -366,12 +366,9 @@ FAQ
 >**Mes sondes ne sont pas vues**
 >
 >Bien s’assurer d’avoir bien coché la case pour la création automatique des équipements.
->
 >Vérifer que le démon est bien lancé.
->
 >Il est aussi possible de redémarrer le démon en debug pour voir s’il
 >reçoit bien les messages des sondes.
->
 >Vérifier aussi que les bons protocoles sont activés (attention à ne pas
 >trop en activer sinon ça ne fonctionnera pas non plus).
 
@@ -417,3 +414,7 @@ FAQ
 >**J'ai l'erreur [Errno 5] Input/output error**
 >
 >Cette erreur est malheureusement matériel (problème de communication avec le RFXcom). Souvent c'est du à un soucis d'alimentation ou de câble USB, vous pouvez donc essayer en changent le câble USB et/ou en passant par un hub USB alimenté
+
+>**Je n'arrive pas a faire reconnaitre certain capteur malgrès l'activation du bon protocole**
+>
+> Verifiez que le firmware est à jour. Puis si c'est toujours pas bon il faut tester avec le rfxmng
