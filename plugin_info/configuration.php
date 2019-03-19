@@ -23,7 +23,7 @@ if (!isConnect('admin')) {
 ?>
 <form class="form-horizontal">
     <fieldset>
-        <legend><i class="fa fa-list-alt"></i> {{Général}}</legend>
+        <legend><i class="fas fa-list-alt"></i> {{Général}}</legend>
         <div class="form-group">
             <label class="col-sm-4 control-label">{{Bannir les IDs suivants}}</label>
             <div class="col-sm-8">
