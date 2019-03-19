@@ -21,7 +21,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 		<div class="eqLogicThumbnailContainer">
 			<div class="cursor eqLogicAction logoPrimary" data-action="add" style="background-color : #ffffff; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
 				<center>
-					<i class="fa fa-plus-circle" style="font-size : 6em;color:#94ca02;"></i>
+					<i class="fas fa-plus-circle" style="font-size : 6em;color:#94ca02;"></i>
 				</center>
 				<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>Ajouter</center></span>
 			</div>
@@ -44,7 +44,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 			?>
 			<div class="cursor eqLogicAction logoSecondary" data-action="gotoPluginConf" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;">
 				<center>
-					<i class="fa fa-wrench" style="font-size : 6em;color:#767676;"></i>
+					<i class="fas fa-wrench" style="font-size : 6em;color:#767676;"></i>
 				</center>
 				<span ><center>{{Configuration}}</center></span>
 			</div>
@@ -247,7 +247,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 			</div>
 			<div role="tabpanel" class="tab-pane" id="commandtab">
 				
-				<a class="btn btn-success btn-sm cmdAction pull-right" data-action="add" style="margin-top:5px;"><i class="fa fa-plus-circle"></i> {{Ajouter une commande}}</a><br/><br/>
+				<a class="btn btn-success btn-sm cmdAction pull-right" data-action="add" style="margin-top:5px;"><i class="fas fa-plus-circle"></i> {{Ajouter une commande}}</a><br/><br/>
 				<table id="table_cmd" class="table table-bordered table-condensed">
 					<thead>
 						<tr>
