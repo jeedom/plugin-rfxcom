@@ -16,7 +16,7 @@
                     "isVisible": 1,
                     "logicalId": "09190300 #ID# 000000",
                     "display": {
-                        "icon": "<i class=\"fa fa-arrow-up\"><\/i>"
+                        "icon": "<i class=\"fas fa-arrow-up\"><\/i>"
                     }
                 },
                 {
@@ -42,7 +42,7 @@
                     "isVisible": 1,
                     "logicalId": "09190300 #ID# 000100",
                     "display": {
-                        "icon": "<i class=\"fa fa-arrow-down\"><\/i>"
+                        "icon": "<i class=\"fas fa-arrow-down\"><\/i>"
                     }
                 },
                 {

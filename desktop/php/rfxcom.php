@@ -84,7 +84,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 	<div class="col-xs-12 eqLogic" style="display: none;">
 		<div class="input-group pull-right" style="display:inline-flex">
 			<span class="input-group-btn">
-				<a class="btn btn-default btn-sm eqLogicAction roundedLeft" data-action="configure"><i class="fa fa-cogs"></i> {{Configuration avancée}}</a><a class="btn btn-default btn-sm eqLogicAction" data-action="copy"><i class="fas fa-copy"></i> {{Dupliquer}}</a><a class="btn btn-sm btn-success eqLogicAction" data-action="save"><i class="fas fa-check-circle"></i> {{Sauvegarder}}</a><a class="btn btn-danger btn-sm eqLogicAction roundedRight" data-action="remove"><i class="fas fa-minus-circle"></i> {{Supprimer}}</a>
+				<a class="btn btn-default btn-sm eqLogicAction roundedLeft" data-action="configure"><i class="fas fa-cogs"></i> {{Configuration avancée}}</a><a class="btn btn-default btn-sm eqLogicAction" data-action="copy"><i class="fas fa-copy"></i> {{Dupliquer}}</a><a class="btn btn-sm btn-success eqLogicAction" data-action="save"><i class="fas fa-check-circle"></i> {{Sauvegarder}}</a><a class="btn btn-danger btn-sm eqLogicAction roundedRight" data-action="remove"><i class="fas fa-minus-circle"></i> {{Supprimer}}</a>
 			</span>
 		</div>
 		<ul class="nav nav-tabs" role="tablist">
@@ -299,8 +299,8 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 			
 		</fieldset>
 	</form>
-	<a class="btn btn-success pull-right" id="bt_valideChangeBattery"><i class="fa fa-check"></i> {{Valider}}</a>
-	<a class="btn btn-danger pull-right" id="bt_cancelChangeBattery"><i class="fa fa-times"></i> {{Annuler}}</a>
+	<a class="btn btn-success pull-right" id="bt_valideChangeBattery"><i class="fas fa-check"></i> {{Valider}}</a>
+	<a class="btn btn-danger pull-right" id="bt_cancelChangeBattery"><i class="fas fa-times"></i> {{Annuler}}</a>
 </div>
 
 <?php include_file('desktop', 'rfxcom', 'js', 'rfxcom');?>

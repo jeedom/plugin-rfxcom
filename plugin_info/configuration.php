@@ -76,7 +76,7 @@ foreach (ls('/dev/', 'tty*') as $value) {
     <div class="form-group">
         <label class="col-sm-4 control-label">{{Protocoles}}</label>
         <div class="col-sm-2">
-            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fa fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
+            <a class="btn btn-default" id="bt_manageRfxComProtocole" ><i class="fas fa-cogs"></i> {{Gestion des protocoles RFXcom}}</a>
         </div>
     </div>
 </fieldset>
