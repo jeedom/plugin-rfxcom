@@ -42,13 +42,13 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 				echo '</div>';
 			}
 			?>
-			<div class="cursor eqLogicAction logoSecondary" data-action="gotoPluginConf" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;">
+			<div class="cursor eqLogicAction logoSecondary" data-action="gotoPluginConf" >
 				<center>
 					<i class="fas fa-wrench" style="font-size : 6em;color:#767676;"></i>
 				</center>
 				<span ><center>{{Configuration}}</center></span>
 			</div>
-			<div class="cursor" id="bt_healthrfx" style="background-color : #ffffff; height : 120px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
+			<div class="cursor" id="bt_healthrfx"  >
 				<center>
 					<i class="fas fa-medkit" style="font-size : 6em;color:#767676;"></i>
 				</center>
