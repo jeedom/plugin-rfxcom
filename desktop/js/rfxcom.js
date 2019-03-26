@@ -17,8 +17,8 @@
 
 $(document).ready(function() {
   $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
-    if($('.li_eqLogic.active').attr('data-eqlogic_id') != ''){
-      getModelList($(this).value(),$('.li_eqLogic.active').attr('data-eqlogic_id'));
+    if($('.eqLogicAttr[data-l1key=id]').value() != ''){
+      getModelList($(this).value(),$('.eqLogicAttr[data-l1key=id]').value());
       $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
     }else{
       $('#img_device').attr("src",'plugins/rfxcom/plugin_info/rfxcom_icon.png');
@@ -240,19 +240,15 @@ $('.changeIncludeState').on('click', function () {
     success: function () {
       if (el.attr('data-state') == 1) {
         $.hideAlert();
-        $('.changeIncludeState:not(.card)').removeClass('btn-default').addClass('btn-success');
         $('.changeIncludeState').attr('data-state', 0);
-        $('.changeIncludeState.card').css('background-color','#8000FF');
         $('.changeIncludeState.card span center').text('{{Arrêter l\'inclusion}}');
         $('.changeIncludeState:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Arreter inclusion}}');
         $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
       } else {
         $.hideAlert();
-        $('.changeIncludeState:not(.card)').addClass('btn-default').removeClass('btn-success btn-danger');
         $('.changeIncludeState').attr('data-state', 1);
         $('.changeIncludeState:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Mode inclusion}}');
         $('.changeIncludeState.card span center').text('{{Mode inclusion}}');
-        $('.changeIncludeState.card').css('background-color','#ffffff');
         $('#div_inclusionAlert').hideAlert();
       }
     }

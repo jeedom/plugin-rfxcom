@@ -17,42 +17,37 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 
 <div class="row row-overflow">
 	<div class="col-xs-12 eqLogicThumbnailDisplay">
-		<legend><i class="fas fa-cog"></i>  {{Gestion}}</legend>
+		<legend><i class="fas fa-cog"></i> {{Gestion}}</legend>
 		<div class="eqLogicThumbnailContainer">
-			<div class="cursor eqLogicAction logoPrimary" data-action="add" style="background-color : #ffffff; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >
-				<center>
-					<i class="fas fa-plus-circle" style="font-size : 6em;color:#94ca02;"></i>
-				</center>
-				<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>Ajouter</center></span>
+			<div class="cursor eqLogicAction logoPrimary" data-action="add">
+				<i class="fas fa-plus-circle"></i>
+				<br/>
+				<span>{{Ajouter}}</span>
 			</div>
 			<?php
 			if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
-				echo '<div class="cursor changeIncludeState include card" data-mode="1" data-state="0" style="background-color : #8000FF; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
-				echo '<center>';
-				echo '<i class="fas fa-sign-in-alt fa-rotate-90" style="font-size : 6em;color:#94ca02;"></i>';
-				echo '</center>';
-				echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>{{Arrêter inclusion}}</center></span>';
+				echo '<div class="cursor changeIncludeState include card logoSecondary" data-mode="1" data-state="0">';
+				echo '<i class="fas fa-sign-in-alt fa-rotate-90"></i>';
+				echo '<br/>';
+				echo '<span>{{Arrêter inclusion}}</span>';
 				echo '</div>';
 			} else {
-				echo '<div class="cursor changeIncludeState include card" data-mode="1" data-state="1" style="background-color : #ffffff; height : 140px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;" >';
-				echo '<center>';
-				echo '<i class="fas fa-sign-in-alt fa-rotate-90" style="font-size : 6em;color:#94ca02;"></i>';
-				echo '</center>';
-				echo '<span style="font-size : 1.1em;position:relative; top : 15px;word-break: break-all;white-space: pre-wrap;word-wrap: break-word;color:#94ca02"><center>{{Mode inclusion}}</center></span>';
+				echo '<div class="cursor changeIncludeState include card logoSecondary" data-mode="1" data-state="1">';
+				echo '<i class="fas fa-sign-in-alt fa-rotate-90"></i>';
+				echo '<br/>';
+				echo '<span>{{Mode inclusion}}</span>';
 				echo '</div>';
 			}
 			?>
-			<div class="cursor eqLogicAction logoSecondary" data-action="gotoPluginConf" >
-				<center>
-					<i class="fas fa-wrench" style="font-size : 6em;color:#767676;"></i>
-				</center>
-				<span ><center>{{Configuration}}</center></span>
+			<div class="cursor eqLogicAction logoSecondary" data-action="gotoPluginConf">
+				<i class="fas fa-wrench"></i>
+				<br/>
+				<span>{{Configuration}}</span>
 			</div>
-			<div class="cursor" id="bt_healthrfx"  >
-				<center>
-					<i class="fas fa-medkit" style="font-size : 6em;color:#767676;"></i>
-				</center>
-				<span ><center>{{Santé}}</center></span>
+			<div class="cursor logoSecondary" id="bt_healthrfx">
+				<i class="fas fa-medkit"></i>
+				<br/>
+				<span>{{Santé}}</span>
 			</div>
 		</div>
 		<legend><i class="fas fa-table"></i>  {{Mes équipements RFXcom}}</legend>
@@ -63,8 +58,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 				$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
 				$id_full = str_replace('::', '_', $eqLogic->getConfiguration('device'));
 				$opacity = ($eqLogic->getIsEnable()) ? '' : 'disableCard';
-				echo '<div class="eqLogicDisplayCard cursor" data-eqLogic_id="' . $eqLogic->getId() . '" style="background-color : #ffffff; height : 200px;margin-bottom : 10px;padding : 5px;border-radius: 2px;width : 160px;margin-left : 10px;' . $opacity . '" >';
-				echo "<center>";
+				echo '<div class="eqLogicDisplayCard cursor '.$opacity.'" data-eqLogic_id="' . $eqLogic->getId() . '">';
 				$alternateImg = $eqLogic->getConfiguration('iconModel');
 				if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $alternateImg . '.jpg')) {
 					echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $alternateImg . '.jpg"/>';
@@ -73,8 +67,8 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 				} else {
 					echo '<img src="' . $plugin->getPathImgIcon() . '"/>';
 				}
-				echo "</center>";
-				echo '<span class="name"><center>' . $eqLogic->getHumanName(true, true) . '</center></span>';
+				echo '<br/>';
+				echo '<span class="name">' . $eqLogic->getHumanName(true, true) . '</span>';
 				echo '</div>';
 			}
 			?>
