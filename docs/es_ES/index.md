@@ -7,7 +7,7 @@ compatibles avec le module RFXCOM USB. Parmi ces périphériques on
 retrouve les marques suivantes : Oregon, LaCross, Chacon, X10, DI-O,
 Blyss, etc.
 
-Configuration du plugin
+Configuración de plugin
 =======================
 
 Après installation du plugin, il vous suffit de l’activer et de mettre
@@ -301,7 +301,7 @@ Vous pouvez désormais commander votre volet Somfy RTS avec Jeedom.
 Questions fréquentes
 ====================
 
-FAQ
+Preguntas frecuentes
 ===
 
 >**Simuler/reconnaître une télécommande rfxcom chinoise (undecoded).**
