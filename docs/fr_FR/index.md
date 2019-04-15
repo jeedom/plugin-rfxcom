@@ -418,3 +418,9 @@ FAQ
 >**Je n'arrive pas a faire reconnaitre certain capteur malgrès l'activation du bon protocole**
 >
 > Verifiez que le firmware est à jour. Puis si c'est toujours pas bon il faut tester avec le rfxmng
+
+>**J'ai l'erreur Timeout waiting status**
+>
+> Cela arrive en général dans 2 cas :
+>- Votre module RFXCOM n'est pas à jour, voir [ici](http://www.rfxcom.com/epages/78165469.sf/nl_NL/?ObjectPath=/Shops/78165469/Categories/Downloads)
+>- Vous avez pris le plugin RFXCOM alors que vous avez un RFPLAYER, il faut donc la prendre le plugin RFPLAYER
