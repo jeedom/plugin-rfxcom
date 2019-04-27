@@ -224,7 +224,7 @@ Liste des modules compatibles
 =============================
 
 Vous trouverez la liste non exhaustive des modules compatibles
-[ici](https://github.com/jeedom/documentation/blob/master/rfxcom/fr_FR/equipement.compatible.asciidoc)
+[ici](https://jeedom.github.io/documentation/rfxcom/fr_FR/equipement.compatible)
 
 Ajouter une prise
 =================
