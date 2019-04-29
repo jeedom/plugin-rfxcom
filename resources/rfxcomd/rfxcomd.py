@@ -591,6 +591,15 @@ def decodePacket(message):
 		action['total'] = str(float ((int(jeedom_utils.ByteToHex(message[7]), 16) * 0x10000000000 + int(jeedom_utils.ByteToHex(message[8]), 16) * 0x100000000 +int(jeedom_utils.ByteToHex(message[9]), 16) * 0x1000000 + int(jeedom_utils.ByteToHex(message[10]), 16) * 0x10000 + int(jeedom_utils.ByteToHex(message[11]), 16) * 0x100 + int(jeedom_utils.ByteToHex(message[12]), 16) ) / 230))
 		action['signal'] = str(decodeSignal(message[13]))
 		action['battery'] = str(decodeBattery(message[13]))
+        #----------------------------------------
+        # 0x60 Counters
+        #----------------------------------------
+        if packettype == '60':
+                action['id'] = str(id1 + id2)
+                action['counter1'] = str(int(jeedom_utils.ByteToHex(message[8]),32))
+                action['counter2'] = str(int(jeedom_utils.ByteToHex(message[12]),32))
+                action['signal'] = str(decodeSignal(message[17]))
+                action['battery'] = str(decodeBattery(message[17]))
 	# ---------------------------------------
 	# 0x5A Energy sensor
 	# ---------------------------------------

@@ -1,3 +1,9 @@
+# 29/04/2019
+
+- Correction d'un bug si le niveau de log est sur aucun
+- Support du MCZ 3 fan
+- Mise à jour de la doc
+
 # 08/10/2018
 
 - Fix comparaison expected et wanted protocols en lowercase

@@ -1,3 +1,16 @@
+- Correction d'un bug si le niveau de log est sur aucun
+- Support du MCZ 3 fan
+
+# 08/10/2018
+
+- Fix comparaison expected et wanted protocols en lowercase
+
+# 08/10/2018
+
+- Revu du démarrage du démon (by Sarakha)
+- Compatible avec le derniere RFXCOM (by Sarakha)
+- Séparation en thread de l'écoute socket et clef RFXCOM (by Sarakha)
+
 # 14/04/2018
 
 - Correction d'un bug ou le démon pouvez rater certain message si ceux-ci arrivaient avant l'envoi à Jeedom en meme temps avec le meme packet type
