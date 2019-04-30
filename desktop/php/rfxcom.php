@@ -247,10 +247,10 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 						<tr>
 							<th style="width: 300px;">{{Nom}}</th>
 							<th style="width: 130px;">{{Type}}</th>
-							<th>{{Logical ID (info) ou Commande brute (action)}}</th>
+							<th>{{Logical ID}}</th>
 							<th >{{Paramètres}}</th>
-							<th style="width: 100px;">{{Options}}</th>
-							<th></th>
+							<th style="width:300px;">{{Options}}</th>
+							<th style="width: 150px;"></th>
 						</tr>
 					</thead>
 					<tbody>
