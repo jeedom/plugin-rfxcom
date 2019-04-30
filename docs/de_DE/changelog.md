@@ -1,5 +1,8 @@
+# 29/04/2019
+
 - Correction d'un bug si le niveau de log est sur aucun
 - Support du MCZ 3 fan
+- Aktualisierung des Dokuments
 
 # 08/10/2018
 
