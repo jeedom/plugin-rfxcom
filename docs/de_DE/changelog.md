@@ -1,3 +1,7 @@
+# 30/04/2019
+
+- Correction bug
+
 # 29/04/2019
 
 - Correction d'un bug si le niveau de log est sur aucun
