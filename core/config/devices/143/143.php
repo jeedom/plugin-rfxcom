@@ -10,11 +10,7 @@ function execCmd143($_cmd, $_options) {
 		return null;
 	}
 	$device_type = explode('::', $eqLogic->getConfiguration('device'));
-<<<<<<< HEAD
 	$return = '0C43';
-=======
-	$return = '0D43';
->>>>>>> 4f4e38eef6c9de25b994a3fd71a17e7f3e716c6c
 	$return .= isset($device_type[1]) ? $device_type[1] : '00';
 	$return .= '02';
 	$return .= $eqLogic->getLogicalId();
