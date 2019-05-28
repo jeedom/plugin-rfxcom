@@ -1,3 +1,11 @@
+# 16/05/2019
+
+- Correction bug interface
+
+# 03/05/2019
+
+- Suppresion du suport MCZ 3 fan
+
 # 30/04/2019
 
 - Correction bug
