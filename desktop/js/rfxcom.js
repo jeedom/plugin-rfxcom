@@ -56,11 +56,11 @@ $('#bt_changeBatteryTo').on('click',function(){
   $("#md_changeBattery").dialog('open');
 });
 
-$('#bt_cancelChangeBattery').on('click',function(){
+$('#bt_cancelChangeBattery').off('clic').on('click',function(){
   $("#md_changeBattery").dialog('close');
 });
 
-$('#bt_valideChangeBattery').on('click',function(){
+$('#bt_valideChangeBattery').off('clic').on('click',function(){
   $("#md_changeBattery").dialog('close');
   $.ajax({
     type: "POST",
@@ -92,7 +92,7 @@ $('#bt_valideChangeBattery').on('click',function(){
   });
 });
 
-$('#bt_healthrfx').on('click', function () {
+$('#bt_healthrfx').off('clic').on('click', function () {
   $('#md_modal').dialog({title: "{{Santé Rfxcom}}"});
   $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
@@ -228,7 +228,7 @@ function addCmdToTable(_cmd) {
   });
 }
 
-$('.changeIncludeState').on('click', function () {
+$('.changeIncludeState').off('clic').on('click', function () {
   var el = $(this);
   jeedom.config.save({
     plugin : 'rfxcom',
@@ -254,7 +254,7 @@ $('.changeIncludeState').on('click', function () {
   });
 });
 
-$('.changeIncludeState').on('click', function () {
+$('.changeIncludeState').off('clic').on('click', function () {
   $.ajax({
     type: "POST",
     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php",
