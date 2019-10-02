@@ -4,12 +4,12 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
-# 
+#
 # Jeedom is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 # GNU General Public License for more details.
-# 
+#
 # You should have received a copy of the GNU General Public License
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
@@ -36,7 +36,7 @@ except ImportError:
 	print "Error: importing module jeedom.jeedom"
 	sys.exit(1)
 
-with open(os.path.dirname(__file__)+'/decode.json') as data_file:    
+with open(os.path.dirname(__file__)+'/decode.json') as data_file:
     RFXCOM_DECODE = json.load(data_file)
 
 def decodeTemperature(message_high, message_low):
@@ -611,7 +611,7 @@ def decodePacket(message):
 		if usage <> 0:
 			action['total'] = str(usage)
 		action['signal'] = str(decodeSignal(message[17]))
-		action['battery'] = str(decodeBattery(message[17]))	
+		action['battery'] = str(decodeBattery(message[17]))
 	# ---------------------------------------
 	# 0x5B Current Sensor
 	# ---------------------------------------
@@ -725,7 +725,7 @@ def read_socket(name):
 		except Exception,e:
 			logging.error('Error on read socket : '+str(e))
 
-# ----------------------------------------------------------------------------	
+# ----------------------------------------------------------------------------
 
 def send_rfxcom(message):
 	if test_rfxcom(message):
@@ -810,7 +810,7 @@ def setprotocol(protocol,nosend = 0):
 	msg4 = []
 	msg5 = []
 	msg6 = []
-	for i in range(33): 
+	for i in range(33):
 		if str(i) in protocol:
 			logging.debug("Enable protocol "+str(i))
 			msg.insert(i, 1)
@@ -1022,14 +1022,18 @@ logging.info('Protocol : '+str(_protocol))
 
 if _device == 'auto':
 	_device = jeedom_utils.find_tty_usb('0403','6001','rfx')
-	logging.info('Find device : '+str(_device))
+	if _device is None:
+		_device = jeedom_utils.find_tty_usb('0403','6015','rfx')
+
 
 if _device is None:
 	logging.error('No device found')
-	shutdown()	
+	shutdown()
+
+logging.info('Find device : '+str(_device))
 
 signal.signal(signal.SIGINT, handler)
-signal.signal(signal.SIGTERM, handler)	
+signal.signal(signal.SIGTERM, handler)
 
 try:
 	jeedom_utils.write_pid(str(_pidfile))
