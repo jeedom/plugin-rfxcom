@@ -48,7 +48,7 @@ $("#md_changeBattery").dialog({
   }
 });
 
-$('#bt_changeBatteryTo').on('click',function(){
+$('#bt_changeBatteryTo').off('click').on('click',function(){
   $('#span_eqLogicFromId').value($('.eqLogicAttr[data-l1key=id]').value());
   $('#span_eqLogicFromName').value($('.eqLogicAttr[data-l1key=name]').value());
   $('#sel_eqLogicToId option').show();
@@ -56,11 +56,11 @@ $('#bt_changeBatteryTo').on('click',function(){
   $("#md_changeBattery").dialog('open');
 });
 
-$('#bt_cancelChangeBattery').on('click',function(){
+$('#bt_cancelChangeBattery').off('click').on('click',function(){
   $("#md_changeBattery").dialog('close');
 });
 
-$('#bt_valideChangeBattery').on('click',function(){
+$('#bt_valideChangeBattery').off('click').on('click',function(){
   $("#md_changeBattery").dialog('close');
   $.ajax({
     type: "POST",
@@ -92,7 +92,7 @@ $('#bt_valideChangeBattery').on('click',function(){
   });
 });
 
-$('#bt_healthrfx').on('click', function () {
+$('#bt_healthrfx').off('click').on('click', function () {
   $('#md_modal').dialog({title: "{{Santé Rfxcom}}"});
   $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
@@ -228,7 +228,7 @@ function addCmdToTable(_cmd) {
   });
 }
 
-$('.changeIncludeState').on('click', function () {
+$('.changeIncludeState').off('click').on('click', function () {
   var el = $(this);
   jeedom.config.save({
     plugin : 'rfxcom',
@@ -240,21 +240,19 @@ $('.changeIncludeState').on('click', function () {
       if (el.attr('data-state') == 1) {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 0);
-        $('.changeIncludeState.card span center').text('{{Arrêter l\'inclusion}}');
-        $('.changeIncludeState:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Arreter inclusion}}');
+        $('.changeIncludeState.card span').text('{{Arrêter l\'inclusion}}');
         $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
       } else {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 1);
-        $('.changeIncludeState:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Mode inclusion}}');
-        $('.changeIncludeState.card span center').text('{{Mode inclusion}}');
+        $('.changeIncludeState.card span').text('{{Mode inclusion}}');
         $('#div_inclusionAlert').hideAlert();
       }
     }
   });
 });
 
-$('.changeIncludeState').on('click', function () {
+$('.changeIncludeState').off('click').on('click', function () {
   $.ajax({
     type: "POST",
     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php",
@@ -280,23 +278,16 @@ $('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_even
   if (_options['state'] == 1) {
     if($('.include').attr('data-state') != 0){
       $.hideAlert();
-      $('.include:not(.card)').removeClass('btn-default').addClass('btn-success');
       $('.include').attr('data-state', 0);
-      $('.include.card').css('background-color','#8000FF');
-      $('.include.card span center').text('{{Arrêter l\'inclusion}}');
-      $('.include:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Arreter inclusion}}');
+      $('.include.card span').text('{{Arrêter l\'inclusion}}');
       $('#div_inclusionAlert').showAlert({message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
     }
-  } else {
-    if($('.include').attr('data-state') != 1){
-      $.hideAlert();
-      $('.include:not(.card)').addClass('btn-default').removeClass('btn-success btn-danger');
-      $('.include').attr('data-state', 1);
-      $('.include:not(.card)').html('<i class="fas fa-sign-in-alt fa-rotate-90"></i> {{Mode inclusion}}');
-      $('.include.card span center').text('{{Mode inclusion}}');
-      $('.include.card').css('background-color','#ffffff');
-    }
+  } else if($('.include').attr('data-state') != 1){
+    $.hideAlert();
+    $('.include').attr('data-state', 1);
+    $('.include.card span').text('{{Mode inclusion}}');
   }
+}
 });
 
 $('body').off('rfxcom::includeDevice').on('rfxcom::includeDevice', function (_event,_options) {

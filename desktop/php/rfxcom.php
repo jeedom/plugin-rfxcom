@@ -266,7 +266,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 
 <div title="{{Changement de batterie}}" id="md_changeBattery">
 	<div class="alert alert-danger">
-		{{Attention le changement de batterie va copier l'ID de votre equipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER</strong> votre équipement source}}
+		{{Attention le changement de batterie va copier l'ID de votre équipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER</strong> votre équipement source}}
 	</div>
 	<form class="form-horizontal">
 		<fieldset>

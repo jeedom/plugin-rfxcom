@@ -1,20 +1,20 @@
 <?php
 
 /* This file is part of Jeedom.
- *
- * Jeedom is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Jeedom is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
- */
+*
+* Jeedom is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* Jeedom is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
+*/
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
 if (!jeedom::apiAccess(init('apikey'), 'rfxcom')) {
 	echo __('Vous n\'etes pas autorisé à effectuer cette action', __FILE__);
@@ -101,7 +101,7 @@ if (isset($result['devices'])) {
 			continue;
 		}
 		if ($datas['packettype'] == 10 || $datas['packettype'] == 11 || $datas['packettype'] == 14 || $datas['packettype'] == 15 || $datas['packettype'] == 16 || $datas['packettype'] == 17 || $datas['packettype'] == 19) {
-			$logicalId = (strpos($datas['command'], 'Group') !== false) ? 'gr' : 'bt';
+			$logicalId = (isset($datas['command']) && strpos($datas['command'], 'Group') !== false) ? 'gr' : 'bt';
 			$logicalId .= (isset($datas['unitcode'])) ? $datas['unitcode'] : '1';
 			if (!isset($datas['command'])) {
 				$datas['command'] = 'On';
