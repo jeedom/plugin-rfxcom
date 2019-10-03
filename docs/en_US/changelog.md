@@ -1,3 +1,7 @@
+# 02/10/2019
+
+- Amélioration de la fonction de detection du port du rfxcom
+
 # 16/05/2019
 
 - Correction bug interface
