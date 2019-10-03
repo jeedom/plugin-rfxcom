@@ -287,7 +287,6 @@ $('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_even
     $('.include').attr('data-state', 1);
     $('.include.card span').text('{{Mode inclusion}}');
   }
-}
 });
 
 $('body').off('rfxcom::includeDevice').on('rfxcom::includeDevice', function (_event,_options) {
