@@ -378,7 +378,7 @@ def decodePacket(message):
 			action['command'] = "Unknown"
 		if subtype == "00":
 			action['level'] = str(jeedom_utils.ByteToHex(message[9]))
-		if subtype <> '03' and subtype <> '05':
+		if subtype <> '03' and subtype <> '04' and subtype <> '05':
 			action['unitcode'] = 0
 		action['id'] = str(id1 + id2 + jeedom_utils.ByteToHex(message[6]))
 		action['signal'] = str(decodeSignal(message[10]))
