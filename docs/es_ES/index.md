@@ -424,3 +424,7 @@ Preguntas frecuentes
 > Cela arrive en général dans 2 cas :
 >- Votre module RFXCOM n'est pas à jour, voir [ici](http://www.rfxcom.com/epages/78165469.sf/nl_NL/?ObjectPath=/Shops/78165469/Categories/Downloads)
 >- Vous avez pris le plugin RFXCOM alors que vous avez un RFPLAYER, il faut donc la prendre le plugin RFPLAYER
+
+>**J'ai des soucis de remonté des capteurs et la seule solution est de tout redemarrer**
+>
+> Il faut à l'aide de windows et du rfxmanager mettre en dur dans le rfxcom l'activation ou non des differents protocoles
