@@ -193,7 +193,8 @@
       "cmd": {
         "14": "no_motion",
         "15": "motion",
-        "47": "motion"
+        "47": "motion",
+        "4C":"motion"
       },
       "housecode": {
         "00": "A",
