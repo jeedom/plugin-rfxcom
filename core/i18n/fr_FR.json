@@ -1,5 +1,5 @@
 {
-    "plugin_info\/configuration.php": {
+    "plugins\/rfxcom\/plugin_info\/configuration.php": {
         "401 - Accès non autorisé": "401 - Accès non autorisé",
         "Général": "Général",
         "Bannir les IDs suivants": "Bannir les IDs suivants",
@@ -14,7 +14,7 @@
         "Gestion des protocoles RFXcom": "Gestion des protocoles RFXcom",
         "Gestion des protocoles RFXCOM": "Gestion des protocoles RFXCOM"
     },
-    "desktop\/modal\/health.php": {
+    "plugins\/rfxcom\/desktop\/modal\/health.php": {
         "Image": "Image",
         "Module": "Module",
         "ID": "ID",
@@ -27,36 +27,14 @@
         "NOK": "NOK",
         "Secteur": "Secteur"
     },
-    "desktop\/modal\/manage.protocole.php": {
+    "plugins\/rfxcom\/desktop\/modal\/manage.protocole.php": {
         "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles",
         "Protocole": "Protocole",
         "Nom": "Nom",
         "Actif": "Actif",
         "Sauvegarde réussie. Le démon va être relancé": "Sauvegarde réussie. Le démon va être relancé"
     },
-    "desktop\/js\/rfxcom.js": {
-        "Santé Rfxcom": "Santé Rfxcom",
-        "Icône": "Icône",
-        "Commande": "Commande",
-        "ID": "ID",
-        "Groupe": "Groupe",
-        "Valeur retour d\\'état": "Valeur retour d\\'état",
-        "Durée avant retour d\\'état (min)": "Durée avant retour d\\'état (min)",
-        "Min": "Min",
-        "Max": "Max",
-        "Unité": "Unité",
-        "Liste de valeur|texte séparé par ;": "Liste de valeur|texte séparé par ;",
-        "Liste": "Liste",
-        "Afficher": "Afficher",
-        "Historiser": "Historiser",
-        "Inverser": "Inverser",
-        "Arrêter l\\'inclusion": "Arrêter l\\'inclusion",
-        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
-        "Mode inclusion": "Mode inclusion",
-        "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
-        "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page": "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page"
-    },
-    "desktop\/php\/rfxcom.php": {
+    "plugins\/rfxcom\/desktop\/php\/rfxcom.php": {
         "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
         "Gestion": "Gestion",
         "Ajouter": "Ajouter",
@@ -104,16 +82,38 @@
         "Valider": "Valider",
         "Annuler": "Annuler"
     },
-    "core\/ajax\/rfxcom.ajax.php": {
+    "plugins\/rfxcom\/desktop\/js\/rfxcom.js": {
+        "Santé Rfxcom": "Santé Rfxcom",
+        "Icône": "Icône",
+        "Commande": "Commande",
+        "ID": "ID",
+        "Groupe": "Groupe",
+        "Valeur retour d\\'état": "Valeur retour d\\'état",
+        "Durée avant retour d\\'état (min)": "Durée avant retour d\\'état (min)",
+        "Min": "Min",
+        "Max": "Max",
+        "Unité": "Unité",
+        "Liste de valeur|texte séparé par ;": "Liste de valeur|texte séparé par ;",
+        "Liste": "Liste",
+        "Afficher": "Afficher",
+        "Historiser": "Historiser",
+        "Inverser": "Inverser",
+        "Arrêter l\\'inclusion": "Arrêter l\\'inclusion",
+        "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous êtes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
+        "Mode inclusion": "Mode inclusion",
+        "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode",
+        "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page": "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page"
+    },
+    "plugins\/rfxcom\/core\/php\/jeeRfxcom.php": {
+        "Vous n\\'etes pas autorisé à effectuer cette action": "Vous n\\'etes pas autorisé à effectuer cette action",
+        "Aucun équipement trouvé pour : ": "Aucun équipement trouvé pour : "
+    },
+    "plugins\/rfxcom\/core\/ajax\/rfxcom.ajax.php": {
         "La source ne peut etre la cible": "La source ne peut etre la cible",
         "Equipement source non trouvé": "Equipement source non trouvé",
         "Equipement cible non trouvé": "Equipement cible non trouvé"
     },
-    "core\/php\/jeeRfxcom.php": {
-        "Vous n\\'etes pas autorisé à effectuer cette action": "Vous n\\'etes pas autorisé à effectuer cette action",
-        "Aucun équipement trouvé pour : ": "Aucun équipement trouvé pour : "
-    },
-    "core\/class\/rfxcom.class.php": {
+    "plugins\/rfxcom\/core\/class\/rfxcom.class.php": {
         "Nouveau module detecté": "Nouveau module detecté",
         "Le module a un id banni. Inclusion impossible": "Le module a un id banni. Inclusion impossible",
         "Information manquante pour ajouter l\\'équipement. Inclusion impossible": "Information manquante pour ajouter l\\'équipement. Inclusion impossible",
@@ -123,7 +123,7 @@
         "Veuillez vérifier la configuration": "Veuillez vérifier la configuration",
         "Défaut": "Défaut"
     },
-    "core\/api\/rfxcom.api.php": {
+    "plugins\/rfxcom\/core\/api\/rfxcom.api.php": {
         "JSONRPC object not defined": "JSONRPC object not defined",
         "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()": "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()"
     }
