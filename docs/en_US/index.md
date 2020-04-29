@@ -1,111 +1,111 @@
-. 
+Plugin to use an RFXcom key with Jeedom. This plugin
+works both locally and remotely (with the Jeedom plugin
+Link)
 
-
-
-
-. 
- : ,
-.
+The RFXcom plugin allows you to communicate with all the peripherals
+compatible with the RFXCOM USB module. Among these devices are
+find the following brands : Oregon, LaCross, Chacon, X10, DI-O,
+Blyss, etc.
 
 Plugin configuration
 =======================
 
-
-. The plugin
-.
-. 
+After installing the plugin, you just need to activate it and put
+port on auto, after saving the daemon should launch. The plugin
+is already configured by default; you don't have to do anything more.
+However you can modify this configuration. Here is the detail of
 Settings :
 
--   **Dependencies** : ,
-    
-    .
+-   **Dependencies** : this part gives you the status of dependencies,
+    if they are not OK you can either launch them by hand or
+    wait 5 min, Jeedom will launch them by itself.
 
--   **Daemon** : 
-    ,
-    .
+-   **Daemon** : this part gives you the status of the demon, if it is not
+    not OK you can either launch it by hand or wait 5min,
+    Jeedom will launch it by itself.
 
--   **Setup** : 
-    .
+-   **Configuration** : this part allows you to configure the parameters
+    plugin general.
 
-    -   ** : 
-        
-        . 
-        . Example : "".
+    -   *Ban the following IDs* : allows to give a list
+        of RFXcom identifiers to Jeedom so that it does not create
+        corresponding equipment. The identifiers must be
+        separated by spaces. Example : "1356AD87 DB54AF".
 
--   **Daemon** : .
+-   **Daemon** : daemon configuration settings.
 
-    -   ** : 
-        .
-
-        > **Tip**
-        >
-        > 
-        > ". 
-        > 
-        > .
-
-    -   ** : 
-        .
+    -   *RFXcom port* : the USB port on which your RFXcom interface
+        is connected.
 
         > **Tip**
         >
-        > 
-        > .
+        > If you don't know which USB port is used, you can
+        > simply indicate "Auto". But beware some modules
+        > may conflict with auto discovery
+        > (teleinfo type) and automatic selection will not work.
 
-    -    : allows
-        .
+    -   *Communication speed* : communication speed of
+        RFXcom port.
+
+        > **Tip**
+        >
+        > Leave at default unless using an old one
+        > controller model.
+
+    -   \_Internal socket port (dangerous modification : allows
+        modify the internal communication port of the daemon.
 
         > **Important**
         >
-        > .
+        > Change only if you know what you are doing.
 
--   ** : 
-    .
+-   *Protocoles* : allows to select the active protocols of
+    the RFXcom interface.
 
     > **Important**
     >
-    > 
-    >  :
+    > Do not activate them all, some being incompatible with each other, here is
+    > the compatibility matrix :
 
-
-
+To launch the daemon in Debug it is enough at the configuration level
+plugin logs to Debug, save and relaunch the
 Daemon.
 
 > **Important**
 >
-> . 
-> 
+> In this mode, the demon is very talkative. Once the Debug is over, it
+> do not forget to click on "Restart" to exit the mode
 > Debug !!
 
 Equipment configuration
 =============================
 
+The configuration of the RFXcom equipment is accessible from the menu
+plugins then home automation protocol. You will find here :
 
-.  :
+-   a button to manually create an equipment
 
--   
+-   a button to switch to inclusion mode
 
--   
+-   a button to display the configuration of the plugin
 
--   
+-   a button that gives you the health status of all your equipment
+    RFXcom
 
--   
-    
+-   finally below you find the list of your equipment
 
--   
+By clicking on one of your equipment you arrive on the page
+configuration of your equipment including 2 tabs, equipment and
+commandes.
 
+-   **Equipment tab** :
 
+-   **Name of the RFXcom device** : name of your RFXcom equipment
 
-Commands.
+-   **ID** : the id of your probe (to be changed only with knowledge
+    cause)
 
--   **** :
-
--   **** : 
-
--   **ID** : 
-    
-
--   **Activate** : makes your equipment active
+-   **Activer** : makes your equipment active
 
 -   **Visible** : makes it visible on the Dashboard
 
@@ -115,43 +115,43 @@ Commands.
 -   **Category** : equipment categories (it may belong to
     multiple categories)
 
--   **Do not check battery** : 
-    
-    
-    
+-   **Do not check battery** : tell Jeedom not to tell you
+    alert if the equipment sends a low battery frame
+    (some modules do not handle this info correctly and generate
+    false alerts)
 
--   **Maximum allowed delay between 2 messages (min)** : 
-    
-    ".
+-   **Maximum allowed delay between 2 messages (min)** : the maximum delay
+    allowed between 2 messages before Jeedom declares the equipment
+    in timeout".
 
--   **** : 
-    
-    .  :
+-   **Recover ID (battery change)** : the RFXcom has the particularity
+    to change the probe ID when changing the battery, Jeedom
+    offers an assistant to facilitate the operation. You have to :
 
-    -   
+    -   change the battery of your probe
 
-    -   
-        
+    -   wait for its creation of Jeedom and go to the new probe
+        created
 
-    -   "
+    -   press the "Recover ID (change battery) button"
 
-    -   ,
+    -   On the window, in the drop-down menu choose the old probe,
 
     -   Validate
 
--   **Equipment** : 
-    
-    
+-   **Equipement** : allows you to define the model of your equipment (at
+    configure only for manual creation of equipment,
+    automatic Jeedom configures this field alone)
 
--   **Creation** : 
+-   **Creation** : gives you the date of creation of the equipment
 
--   **Communication** : 
-    
+-   **Communication** : gives you the date of last communication
+    with the equipment (can be empty in the case of a socket
     for example)
 
--   **Drums** : 
+-   **Batterie** : equipment battery level
 
--   **Status** : 
+-   **Statut** : equipment status (can be timeout for example)
 
 -   **Orders Tab** :
 
@@ -159,30 +159,30 @@ Commands.
 
 -   type and subtype
 
--   
-    . 
-    
-    
+-   the key to the information if it is an info, or the code
+    hexadecimal to send when it is an action. The configurations
+    allow these fields to be filled in automatically (you must create
+    the equipment, choose the configuration then save)
 
--   
-    . 
-    
+-   The group allows easy management for equipment supporting
+    the notion of group. This replaces the tag \#GROUP \# in the string
+    hexadecimal when executing the command
 
 -   "Status feedback value "and" Duration before status feedback" : allows
     to indicate to Jeedom that after a change in the information
     value must return to Y, X min after the change. Example : IN
     the case of a presence detector which emits only during a
     presence detection, it is useful to set for example 0
-    
-    
-    
+    value and 4 in duration, so that 4 min after a detection of
+    movement (and if there has been no news since) Jeedom
+    resets the value of the information to 0 (no more movement detected)
 
 -   Historize : allows to historize the data
 
 -   Show : allows to display the data on the Dashboard
 
--   Event : in the case of  this box must always be
-    checked because you cannot query an  module
+-   Event : in the case of RFXcom this box must always be
+    checked because you cannot query an RFXcom module
 
 -   Unit : data unit (can be empty)
 
@@ -196,235 +196,235 @@ Commands.
 
 -   delete (sign -) : allows to delete the command
 
-
+Operation on RFXcom equipment
 ====================================
 
+At the top of your equipment configuration page, you have 3
+buttons that allow you to perform certain options :
 
- :
+-   Duplicate : duplicates equipment
 
--   Duplicate : 
+-   Advanced configuration : same principle as for the orders, that
+    allows advanced equipment configuration
 
--   Advanced configuration : 
-    
+-   Delete : Remove your equipment
 
--   Delete : 
+-   Save : Backs up your equipment and any
+    modifications made
 
--   Save : 
-    
-
-
+Inclusion of RFXcom equipment
 ================================
 
+Adding RFXcom equipment is very simple, you just have to
+inclusion mode and wait for the equipment to send a message, when it
+will be the case Jeedom will tell you that it has included new equipment and
+will create this one automatically.
 
-
-
-.
-
-
+List of compatible modules
 =============================
 
+You will find the non-exhaustive list of compatible modules
+[here](https://jeedom.github.io/documentation/rfxcom/fr_FR/equipement.compatible)
 
-[ici](https://jeedom.github.io/documentation/rfxcom/fr_FR/equipement.compatible)
-
-
+Add an outlet
 =================
 
-,
+This operating mode is valid for sockets, light receivers,
+etc. Go to the "Plugins" menu then "Home automation protocol" and
+finally "RFXcom".
 
-".
+Click on "Add" to add a module, name your module and
+click on "Okay".
 
+Select "Outlet - Default" in "Equipment", then click on
+"Sauvegarder".
 
-".
+-   Go to the "Orders" tab"
 
+-   Put your module / socket in learning mode. (Click on the
+    learning button for your module / socket. Some takes
+    have no button, just unplug the plug, then
+    reconnect it and for the first 3 seconds after
+    plug in socket is in learning mode).
 
-"Save".
+-   Click on "Test" an order.
 
--   "
+-   If the connection went well, you can click on
+    "Save ", otherwise you can start again
+    This step.
 
--   . 
-    . 
-    
-    
-    .
-
--   .
-
--   
-    "
-    .
-
-
-
+Your module / socket is now connected with JEEDOM, remember to
+activate it and make it visible to see it appear on the
 Dashboard.
 
-
+Add a somfy store
 ======================
 
+Since the release of the new RFXcom RFXtrx433E module, it is now
+possible to control Somfy RTS devices (RFY / RFU) from Jeedom.
+(Who supports this module via the RFXcom plugin)
 
-.
+To add a new device, go to the Plugins menu
+&gt; Protocole Domotique &gt; RFXcom
 
+Click the + Add button and give your device a name. Ex
+: « Veranda shutter ».
 
+Go to the newly created Device and in the drop-down menu
+Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui
+define a parent object and a category if you wish and click
+on Save.
 
-&gt; Protocole Domotique &gt; 
+The commands useful for managing the roller shutter are automatically
+generated. It only remains to pair the shutter with this device
+Jeedom. To do this, press the pairing button on the remote control
+of the shutter you wish to order for 2 to 3 seconds, until
+the flap make a slight return trip.
 
+Once the shutter has indicated that it is awaiting an order for
+pairing, click on the Test button corresponding to the order
+Program in Jeedom.
 
-: «  ».
+To validate the learning of the new command, the shutter will then
+make a short return trip.
 
-
-Equipment, choisir « RTS Store Somfy – Défaut », en profiter pour lui
-
-.
-
-
-
-
-
-.
-
-
-
-.
-
-
-.
-
-
+In order to test right away, you can click on the Test buttons
 correspondants aux Commands « Monter, Descendre, Stop ». Le bouton « My
-» .
+» corresponds to the Stop command.
 
+Activate and make visible the device with the check boxes
+in order to be able to view it and use it in the
+dashboard.
 
+You can now order your Somfy RTS component with Jeedom.
 
-Dashboard.
-
-.
-
-
+Frequently asked Questions
 ====================
 
 FAQ
 ===
 
->**.**
+>**Simulate / recognize a Chinese rfxcom remote control (undecoded).**
 >
->   ****
+>   **Programming of Chinese code remote controls in Jeedom**
 >
-> :
+>At the RFXCom plugin → Management of RFXCom protocols :
 >
->-   
+>-   Do NOT check Undecoded
 >
->-   
+>-   Check Lightning4
 >
-> : 
->"
-> :
->"
-> : 
+>To retrieve the codes from the remote control : Activate the option
+>"Save all messages "and retrieve IDs by pressing
+>Remote control keys that look like Message :
+>0913004C410A24015970, Subtype = ARC, Id = 400A24… Example "Messages"
+>a 4-button remote control : 0913006D410A21015E70
+>0913006E410A22015970 0913006F410A24015970 09130070410A28015970
 >
+>To simulate pressing the command (send), choose a
+>"Lightning4 (13) Default equipment". Then add a
+>Action / Fault type command and set the value "Message" in
+>Logicial ID (type0913006D410A21015E70). The test button allows you to
+>verify proper operation.
 >
->
->". 
->
->. 
->.
->
->
->
->
->"". 
->
->.
+>For reception, it is imperative to use the auto command
+>generated by Jeedom (one per key) with the value Id = 400A24 in the
+>ID field at the top left, while selecting a type of equipment
+>"Lightning4 (13) Default". It is the "Pulse" info that is received at each
+>press the remote control, and therefore allows you to trigger events
+>in Jeedom.
 
->****
+>**Chinese relay box ak-rk01-12 piloted from Jeedom**
 >
-> : 
->
->. 
->
->. 
->
->. 
->
->
+>For relay control from Jeedom live : put the rider in
+>position 1-2 (red LED side and 3 terminal blocks) to activate Latch mode
+>with separate ON and OFF control. At Jeedom, create an order
+>ON with a value 09130038410B20015C70 (what is important is the
+>chain in the middle 410B20 for ON and 410B21 for OFF. It is possible to
+>vary the codes with the first 4 letters 410B, but keep the
+>ends in 20 and 21 for ON and OFF commands. We can also put the
+>jumper on 2-3 and use only the first command to reverse
+>ON / OFF status each time the order is sent
 
->****
+>**I don't see the rfxcom USB port**
 >
->
+>Make sure you don't have brltty to install (`sudo apt-get remove brltty` to remove it)
 
 
->****
+>**After a few hours / days I no longer have any updates to my probes, a revival of the demon corrects**
 >
->
->,
->
->Recommended
+>Check your USB cable (a bad USB cable often results in
+>kind of worries, it shouldn't be too long either),
+>also check your power supply, a USB hub is strongly
+>conseillé
 
->****
+>**I have a message telling me that the port does not exist**
 >
->
->.
+>Check that the port is configured correctly and that the configuration is
+>saved (you must save otherwise the modification is not taken into account).
 
->****
+>**My probes are not seen**
 >
->.
->.
->
->.
->
->.
+>Make sure you have checked the box for automatic creation of equipment.
+>Check that the demon is launched.
+>It is also possible to restart the Debug daemon to see if it
+>receives messages from probes.
+>Also check that the correct protocols are activated (be careful not to
+>activate too much otherwise it won't work either).
 
->** : ""**
+>**When starting in Debug mode I get the message : "can not bind socket address "or" Cannot assign requested address"**
 >
->
->.
+>This is probably due to a wrong IP address configured in the General / administration / Setup menu, "Configuration" section
+>network ", then" Internal access "and URL or IP address.
 
->****
+>**The demon refuses to start**
 >
->.
+>Try to start the daemon in Debug mode to see the error.
 
->** ?**
+>**Why the association of a socket is more complex on Jeedom than on other home automation solutions ?**
 >
->
->
->
+>On other home automation solutions it is often enough just to
+>click on the buttons on the remote control to be able to control the
+>socket that the remote control pilot, why it is not the case under
 >Jeedom ?
 >
+>Jeedom dissociates the remote control from the socket, with the previous method
+>your buttons must control the socket, and if you break the association
+>between the socket and the remote control the home automation solution can no longer
+>control the outlet.
 >
->
->
->.
->
-> : 
->
->. 
->
->.
+>Under Jeedom it's different : the association is more complex but it
+>it is no longer necessary for the remote control to have X buttons monopolized by
+>plug control. These buttons can be used to control a group
+>plug mixing several technologies (Z-Wwave, Enocean and RFXcom by
+>exemple).
 
->****
+>**My DIO plug does not want to associate with Jeedom**
 >
->
->
->
->
->.
+>This usually happens when the internal memory of the outlet is
+>saturated. To erase the memory of the DIO / Chacon sockets (they
+>do not accept more than 3 different codes) under Jeedom, you must
+>created a "reset" command with the value 0B110006 \#ID \# 09030070 At this
+>moment, the red led flashes twice, and the socket can accept a new association with Jeedom.
 
->****
+>**The battery of my probes does not go up correctly**
 >
->
+>Check that you have a battery order with logicalId "battery" on your equipment
 
->****
+>**I have the error [Errno 5] Input / output error**
 >
->. 
+>This error is unfortunately hardware (communication problem with RFXcom). Often this is due to a problem with the power supply or the USB cable, so you can try changing the USB cable and / or going through a powered USB hub
 
->****
+>**I can not recognize some sensor despite the activation of the correct protocol**
 >
-> . 
+> Check that the firmware is up to date. Then if it's still not good you have to test with rfxmng
 
->****
+>**I have the error Timeout waiting status**
 >
->  :
->- :?
->- 
+> This usually happens in 2 cases :
+>- Your RFXCOM module is not up to date, see [here](http://www.rfxcom.com/epages/78165469.sf/nl_NL/?ObjectPath=/Shops/78165469/Categories/Downloads)
+>- You took the RFXCOM plugin while you have an RFPLAYER, so you must take the RFPLAYER plugin
 
->****
+>**I have problems reassembling the sensors and the only solution is to restart everything**
 >
-> 
+> With the help of windows and the rfxmanager it is necessary to harden in the rfxcom the activation or not of the different protocols
