@@ -68,7 +68,7 @@ Settings :
     > the compatibility matrix :
 
 To launch the daemon in Debug it is enough at the configuration level
-plugin logs to Debug, save and relaunch the
+plugin logs to debug, save and relaunch the
 Daemon.
 
 > **Important**
@@ -107,7 +107,7 @@ commandes.
 
 -   **Activer** : makes your equipment active
 
--   **Visible** : makes it visible on the Dashboard
+-   **Visible** : makes it visible on the dashboard
 
 -   **Parent object** : indicates the parent object to which belongs
     equipment
@@ -137,7 +137,7 @@ commandes.
 
     -   On the window, in the drop-down menu choose the old probe,
 
-    -   Validate
+    -   Valider
 
 -   **Equipement** : allows you to define the model of your equipment (at
     configure only for manual creation of equipment,
@@ -155,7 +155,7 @@ commandes.
 
 -   **Orders Tab** :
 
--   the name displayed on the Dashboard
+-   the name displayed on the dashboard
 
 -   type and subtype
 
@@ -168,9 +168,9 @@ commandes.
     the notion of group. This replaces the tag \#GROUP \# in the string
     hexadecimal when executing the command
 
--   "Status feedback value "and" Duration before status feedback" : allows
+-   "Status feedback value "and" Duration before status feedback" : permet
     to indicate to Jeedom that after a change in the information
-    value must return to Y, X min after the change. Example : IN
+    value must return to Y, X min after the change. Example : dans
     the case of a presence detector which emits only during a
     presence detection, it is useful to set for example 0
     value and 4 in duration, so that 4 min after a detection of
@@ -179,7 +179,7 @@ commandes.
 
 -   Historize : allows to historize the data
 
--   Show : allows to display the data on the Dashboard
+-   Show : allows to display the data on the dashboard
 
 -   Event : in the case of RFXcom this box must always be
     checked because you cannot query an RFXcom module

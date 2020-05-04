@@ -137,7 +137,7 @@ commandes.
 
     -   En la ventana, en el menú desplegable, elija la sonda anterior,
 
-    -   Validar
+    -   Valider
 
 -   **Equipement** : le permite definir el modelo de su equipo (en
     configurar solo para la creación manual de equipos,
@@ -168,9 +168,9 @@ commandes.
     la noción de grupo. Esto reemplaza la etiqueta \#GROUP \# en la cadena
     hexadecimal al ejecutar el comando
 
--   "Valor de retroalimentación de estado "y" Duración antes de la retroalimentación de estado" : permite
+-   "Valor de retroalimentación de estado "y" Duración antes de la retroalimentación de estado" : permet
     para indicarle a Jeedom que después de un cambio en la información
-    el valor debe volver a Y, X min después del cambio. Ejemplo : DENTRO
+    el valor debe volver a Y, X min después del cambio. Ejemplo : dans
     el caso de un detector de presencia que emite solo durante un
     detección de presencia, es útil establecer por ejemplo 0
     valor y 4 en duración, de modo que 4 minutos después de una detección de

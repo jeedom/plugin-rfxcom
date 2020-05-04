@@ -27,7 +27,7 @@ Einstellungen :
 -   **Configuration** : In diesem Teil können Sie die Parameter konfigurieren
     Plugin allgemein.
 
-    -   *Verbieten Sie die folgenden Identifikations* : erlaubt eine Liste zu geben
+    -   *Verbieten Sie die folgenden IDs* : erlaubt eine Liste zu geben
         von RFXcom-Kennungen zu Jeedom, damit es nicht erstellt
         entsprechende Ausrüstung. Die Bezeichner müssen sein
         durch Leerzeichen getrennt. Beispiel : "1356AD87 DB54AF".
@@ -137,7 +137,7 @@ commandes.
 
     -   Wählen Sie im Fenster im Dropdown-Menü die alte Sonde,
 
-    -   Validate
+    -   Valider
 
 -   **Equipement** : Mit dieser Option können Sie das Modell Ihrer Ausrüstung definieren (unter
     nur für die manuelle Erstellung von Geräten konfigurieren,
@@ -168,9 +168,9 @@ commandes.
     der Begriff der Gruppe. Dies ersetzt das Tag \#GROUP \# in der Zeichenfolge
     hexadezimal bei der Ausführung des Befehls
 
--   "Statusrückmeldungswert "und" Dauer vor Statusrückmeldung" : erlaubt
+-   "Statusrückmeldungswert "und" Dauer vor Statusrückmeldung" : permet
     Jeedom darauf hinzuweisen, dass nach einer Änderung der Informationen
-    Der Wert muss nach der Änderung auf Y, X min zurückkehren. Beispiel : IN
+    Der Wert muss nach der Änderung auf Y, X min zurückkehren. Beispiel : dans
     der Fall eines Anwesenheitsdetektors, der nur während a emittiert
     Anwesenheitserkennung ist es nützlich, zum Beispiel 0 zu setzen
     Wert und 4 in der Dauer, so dass 4 min nach einem Nachweis von
@@ -179,7 +179,7 @@ commandes.
 
 -   Chronik : ermöglicht das Historisieren der Daten
 
--   Anzeige : ermöglicht die Anzeige der Daten im Armaturenbrett
+-   Anzeige : ermöglicht die Anzeige der Daten im Dashboard
 
 -   Ereignis : Bei RFXcom muss diese Box immer sein
     aktiviert, da Sie kein RFXcom-Modul abfragen können
@@ -315,7 +315,7 @@ FAQ
 >-   Überprüfen Sie Lightning4
 >
 >So rufen Sie die Codes von der Fernbedienung ab : Aktivieren Sie die Option
->"Alle Nachrichten speichern "und Identifikations durch Drücken von abrufen
+>"Alle Nachrichten speichern "und IDs durch Drücken von abrufen
 >Fernbedienungstasten, die wie eine Nachricht aussehen :
 >0913004C410A24015970, Subtyp = ARC, Id = 400A24… Beispiel "Nachrichten"
 >eine 4-Tasten-Fernbedienung : 0913006D410A21015E70

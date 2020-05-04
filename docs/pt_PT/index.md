@@ -137,7 +137,7 @@ commandes.
 
     -   Na janela, no menu suspenso, escolha a sonda antiga,
 
-    -   Validar
+    -   Valider
 
 -   **Equipement** : permite definir o modelo do seu equipamento (em
     configure apenas para criação manual de equipamentos,
@@ -168,9 +168,9 @@ commandes.
     a noção de grupo. Isso substitui a tag \#GROUP \# na string
     hexadecimal ao executar o comando
 
--   "Valor do feedback do status "e" Duração antes do feedback do status" : permite
+-   "Valor do feedback do status "e" Duração antes do feedback do status" : permet
     para indicar a Jeedom que após uma alteração nas informações
-    O valor deve retornar para Y, X min após a alteração. Exemplo : Dans
+    O valor deve retornar para Y, X min após a alteração. Exemplo : dans
     no caso de um detector de presença que emite apenas durante um
     detecção de presença, é útil definir, por exemplo, 0
     valor e 4 de duração, de modo que 4 minutos após a detecção de
