@@ -2,45 +2,45 @@
 
 Complemento para usar una clave RFXcom con Jeedom. Este complemento funciona tanto local como remotamente (con el complemento Jeedom Link)
 
-El complemento RFXcom le permite comunicarse con todos los periféricos compatibles con el módulo USB RFXCOM. Entre estos periféricos se encuentran las siguientes marcas : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc..
+El complemento RFXcom le permite comunicarse con todos los periféricos compatibles con el módulo USB RFXCOM. Entre estos periféricos se encuentran las siguientes marcas : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc.
 
 # Configuración del plugin
 
-Después de instalar el complemento, solo necesita activarlo y configurar el puerto en automático, después de guardar el demonio debería iniciarse. El complemento ya está configurado de manera predeterminada; no tienes que hacer nada más. Sin embargo, puede modificar esta configuración. Aquí está el detalle de los parámetros. :
+Después de instalar el complemento, solo necesita activarlo y configurar el puerto en automático, después de guardar el demonio debería iniciarse. El complemento ya está configurado de manera predeterminada; no tienes que hacer nada más. Sin embargo, puede modificar esta configuración. Aquí está el detalle de los parámetros :
 
--   **Dependencias** : Esta parte le proporciona el estado de las dependencias. Si no están bien, puede iniciarlas manualmente o esperar 5 minutos, Jeedom las iniciará por sí mismo..
+-   **Dependencias** : Esta parte le proporciona el estado de las dependencias. Si no están bien, puede iniciarlas manualmente o esperar 5 minutos, Jeedom las iniciará por sí mismo.
 -   **Demonio** : esta parte te da el estado del demonio, si no está bien puedes lanzarlo a mano o esperar 5 minutos, Jeedom lo lanzará solo.
--   **Configuration** : Esta parte le permite configurar los parámetros generales del complemento.
+-   **Configuración** : Esta parte le permite configurar los parámetros generales del complemento.
     -   *Prohibir las siguientes identificaciones* : permite dar una lista de identificadores RFXcom a Jeedom para que no cree el equipo correspondiente. Los identificadores deben estar separados por espacios. Ejemplo : "1356AD87 DB54AF".
 -   **Demonio** : ajustes de configuración de daemon.
     -   *Puerto RFXcom* : el puerto USB al que está conectada su interfaz RFXcom.
-        > **Tip**
+        > **Punta**
         >
-        > Si no sabe qué puerto USB se utiliza, simplemente puede indicar "Auto". Pero tenga cuidado, algunos módulos pueden entrar en conflicto con el descubrimiento automático (tipo teleinfo) y la selección automática no funcionará..
+        > Si no sabe qué puerto USB se utiliza, simplemente puede indicar "Auto". Pero tenga cuidado, algunos módulos pueden entrar en conflicto con el descubrimiento automático (tipo teleinfo) y la selección automática no funcionará.
 
     -   *Velocidad de comunicación* : velocidad de comunicación de
         Puerto RFXcom.
 
-        > **Tip**
+        > **Punta**
         >
         > Deje por defecto a menos que use un modelo de controlador anterior.
 
     -   \_Puerto de zócalo interno (modificación peligrosa : permite modificar el puerto de comunicación interna del demonio.
-        > **Important**
+        > **Importante**
         >
         > Cambie solo si sabe lo que está haciendo.
 
--   *Protocoles* : le permite seleccionar los protocolos activos de la interfaz RFXcom.
+-   *Protocolos* : le permite seleccionar los protocolos activos de la interfaz RFXcom.
 
-    > **Important**
+    > **Importante**
     >
     > No los active a todos, algunos son incompatibles entre sí, aquí está la matriz de compatibilidad :
 
 Para iniciar el demonio en depuración es suficiente a nivel de la configuración de los registros del complemento para poner en depuración, guardar y volver a iniciar el demonio.
 
-> **Important**
+> **Importante**
 >
-> En este modo, el demonio es muy hablador.. Una vez que finalice la depuración, no olvide hacer clic en "Reiniciar" para salir del modo de depuración !!
+> En este modo, el demonio es muy hablador. Una vez que finalice la depuración, no olvide hacer clic en "Reiniciar" para salir del modo de depuración !!
 
 # Configuración del equipo
 
@@ -56,8 +56,8 @@ Al hacer clic en uno de sus equipos, llega a la página de configuración de su 
 
 -   **Pestaña del equipo** :
 -   **Nombre del dispositivo RFXcom** : nombre de su equipo RFXcom
--   **ID** : la ID de su sonda (se cambiará solo a sabiendas)
--   **Activer** : activa su equipo
+-   **Identificación** : la ID de su sonda (se cambiará solo a sabiendas)
+-   **Activar** : activa su equipo
 -   **Visible** : lo hace visible en el tablero
 -   **Objeto padre** : indica el objeto padre al que pertenece el equipo
 -   **Categoría** : categorías de equipos (puede pertenecer a varias categorías)
@@ -69,11 +69,11 @@ Al hacer clic en uno de sus equipos, llega a la página de configuración de su 
     -   presione el botón "Recuperar ID (cambiar batería)"
     -   En la ventana, en el menú desplegable, elija la sonda anterior,
     -   Valider
--   **Equipement** : le permite definir el modelo de su equipo (que se configurará solo para la creación manual del equipo, en Jeedom automático configura este campo solo)
+-   **Dispositivos** : le permite definir el modelo de su equipo (que se configurará solo para la creación manual del equipo, en Jeedom automático configura este campo solo)
 -   **Creación** : le da la fecha de creación del equipo
--   **Communication** : le da la fecha de la última comunicación con el equipo (por ejemplo, puede estar vacío en el caso de un enchufe)
--   **Batterie** : nivel de batería del equipo
--   **Statut** : estado del equipo (puede ser tiempo de espera, por ejemplo)
+-   **Comunicación** : le da la fecha de la última comunicación con el equipo (por ejemplo, puede estar vacío en el caso de un enchufe)
+-   **Batería** : nivel de batería del equipo
+-   **Estado** : estado del equipo (puede ser tiempo de espera, por ejemplo)
 -   **Pestaña de pedidos** :
   -   el nombre que se muestra en el tablero
   -   tipo y subtipo
@@ -102,14 +102,14 @@ En la parte superior de la página de configuración de su equipo, tiene 3 boton
 
 Agregar equipo RFXcom es muy simple, solo tiene que entrar en modo de inclusión y esperar a que el equipo envíe un mensaje, cuando este sea el caso Jeedom le dirá que ha incluido equipo nuevo y lo creará automáticamente.
 
-# Lista de módulos compatibles.
+# Lista de módulos compatibles
 
-Encontrará la lista no exhaustiva de módulos compatibles.
+Encontrará la lista no exhaustiva de módulos compatibles
 [aquí](https://doc.jeedom.com/es_ES/rfxcom/equipement.compatible)
 
 # Agregar una salida
 
-Este modo de funcionamiento es válido para enchufes, receptores de luz, etc.. Vaya al menú "Complementos", luego "Protocolo de automatización del hogar" y finalmente "RFXcom".
+Este modo de funcionamiento es válido para enchufes, receptores de luz, etc. Vaya al menú "Complementos", luego "Protocolo de automatización del hogar" y finalmente "RFXcom".
 
 Haga clic en "Agregar" para agregar un módulo, asigne un nombre a su módulo y haga clic en "Aceptar"".
 
@@ -132,7 +132,7 @@ Haga clic en el botón + Agregar y asigne un nombre a su dispositivo. Ex : « Ve
 
 Se rendre sur le nouveau Périphérique créé et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui définir un objet parent et une catégorie si vous le souhaitez et cliquer sur Enregistrer.
 
-Los comandos útiles para gestionar la persiana se generan automáticamente.. Solo queda emparejar el obturador con este dispositivo Jeedom. Para hacer esto, presione el botón de emparejamiento en el control remoto del obturador que desea controlar durante 2 a 3 segundos, hasta que el obturador haga un ligero disparo de regreso..
+Los comandos útiles para gestionar la persiana se generan automáticamente. Solo queda emparejar el obturador con este dispositivo Jeedom. Para hacer esto, presione el botón de emparejamiento en el control remoto del obturador que desea controlar durante 2 a 3 segundos, hasta que el obturador haga un ligero disparo de regreso.
 
 Una vez que el obturador haya indicado que está esperando una orden de emparejamiento, haga clic en el botón Prueba correspondiente al comando Programa en Jeedom.
 
@@ -165,7 +165,7 @@ Ahora puede pedir su componente Somfy RTS con Jeedom.
 
 >**Caja de relés china ak-rk01-12 pilotada desde Jeedom**
 >
->Para el control de relé de Jeedom live : coloque el puente en la posición 1-2 (lado del LED rojo y 3 bloques de terminales) para activar el modo Latch con el comando ON y OFF por separado. En Jeedom, cree un comando ON con un valor 09130038410B20015C70 (lo importante es la cadena en el medio 410B20 para ON y 410B21 para OFF. Es posible variar los códigos con las primeras 4 letras 410B, pero mantenga los extremos en 20 y 21 para los comandos ON y OFF. También puede establecer el puente en 2-3 y usar solo el primer comando para invertir el estado ON / OFF cada vez que se envía el comando.
+>Para el control de relé de Jeedom live : coloque el puente en la posición 1-2 (lado del LED rojo y 3 bloques de terminales) para activar el modo Latch con el comando ON y OFF por separado. En Jeedom, cree un comando ON con un valor 09130038410B20015C70 (lo importante es la cadena en el medio 410B20 para ON y 410B21 para OFF. Es posible variar los códigos con las primeras 4 letras 410B, pero mantenga los extremos en 20 y 21 para los comandos ON y OFF. También puede establecer el puente en 2-3 y usar solo el primer comando para invertir el estado ON / OFF cada vez que se envía el comando
 
 >**No veo el puerto USB rfxcom**
 >
@@ -188,7 +188,7 @@ Ahora puede pedir su componente Somfy RTS con Jeedom.
 >
 >Esto probablemente se deba a una dirección IP incorrecta configurada en el menú General / administración / Configuración, sección "Configuración de red", luego "Acceso interno" y URL o dirección IP.
 
->**El demonio se niega a comenzar.**
+>**El demonio se niega a comenzar**
 >
 >Intenta iniciar el demonio en modo de depuración para ver el error.
 

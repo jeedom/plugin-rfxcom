@@ -10,13 +10,13 @@ After installing the plugin, you just need to activate it and set the port to au
 
 -   **Dependencies** : this part gives you the status of the dependencies, if they are not OK you can either launch them by hand or wait 5 min, Jeedom will launch them by itself.
 -   **Daemon** : this part gives you the status of the demon, if it is not OK you can either launch it by hand or wait 5min, Jeedom will launch it by itself.
--   **Configuration** : This part allows you to configure the general parameters of the plugin.
+-   **Setup** : This part allows you to configure the general parameters of the plugin.
     -   *Ban the following IDs* : allows to give a list of RFXcom identifiers to Jeedom so that it does not create the corresponding equipment. Identifiers must be separated by spaces. Example : "1356AD87 DB54AF".
 -   **Daemon** : daemon configuration settings.
     -   *RFXcom port* : the USB port to which your RFXcom interface is connected.
         > **Tip**
         >
-        > If you do not know which USB port is used, you can simply indicate "Auto". But be careful, some modules may conflict with auto discovery (teleinfo type) and automatic selection will not work..
+        > If you do not know which USB port is used, you can simply indicate "Auto". But be careful, some modules may conflict with auto discovery (teleinfo type) and automatic selection will not work.
 
     -   *Communication speed* : communication speed of
         RFXcom port.
@@ -30,7 +30,7 @@ After installing the plugin, you just need to activate it and set the port to au
         >
         > Change only if you know what you are doing.
 
--   *Protocoles* : allows you to select the active protocols of the RFXcom interface.
+-   *Protocols* : allows you to select the active protocols of the RFXcom interface.
 
     > **Important**
     >
@@ -57,7 +57,7 @@ By clicking on one of your equipment you arrive on the configuration page of you
 -   **Equipment tab** :
 -   **Name of the RFXcom device** : name of your RFXcom equipment
 -   **ID** : the ID of your probe (to be changed only knowingly)
--   **Activer** : makes your equipment active
+-   **Activate** : makes your equipment active
 -   **Visible** : makes it visible on the dashboard
 -   **Parent object** : indicates the parent object to which the equipment belongs
 -   **Category** : equipment categories (it can belong to several categories)
@@ -69,11 +69,11 @@ By clicking on one of your equipment you arrive on the configuration page of you
     -   press the "Recover ID (change battery) button"
     -   On the window, in the drop-down menu choose the old probe,
     -   Valider
--   **Equipement** : allows you to define the model of your equipment (to be configured only for manual creation of equipment, in automatic Jeedom configures this field alone)
+-   **Equipment** : allows you to define the model of your equipment (to be configured only for manual creation of equipment, in automatic Jeedom configures this field alone)
 -   **Creation** : gives you the date of creation of the equipment
 -   **Communication** : gives you the date of last communication with the equipment (can be empty in the case of a socket for example)
--   **Batterie** : equipment battery level
--   **Statut** : equipment status (can be timeout for example)
+-   **Drums** : equipment battery level
+-   **Status** : equipment status (can be timeout for example)
 -   **Orders Tab** :
   -   the name displayed on the dashboard
   -   type and subtype
@@ -109,7 +109,7 @@ You will find the non-exhaustive list of compatible modules
 
 # Add an outlet
 
-This operating mode is valid for sockets, light receivers, etc.. Go to the "Plugins" menu then "Home automation protocol" and finally "RFXcom".
+This operating mode is valid for sockets, light receivers, etc. Go to the "Plugins" menu then "Home automation protocol" and finally "RFXcom".
 
 Click on "Add" to add a module, name your module and click on "Okay"".
 
@@ -132,7 +132,7 @@ Click the + Add button and give a name to your device. Ex : « Veranda shutter �
 
 Se rendre sur le nouveau Périphérique créé et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui définir un objet parent et une catégorie si vous le souhaitez et cliquer sur Enregistrer.
 
-The commands useful for managing the roller shutter are automatically generated. It only remains to pair the shutter with this Jeedom device. To do this, press the pairing button on the remote control of the shutter you wish to control for 2 to 3 seconds, until the shutter makes a slight return trip..
+The commands useful for managing the roller shutter are automatically generated. It only remains to pair the shutter with this Jeedom device. To do this, press the pairing button on the remote control of the shutter you wish to control for 2 to 3 seconds, until the shutter makes a slight return trip.
 
 Once the shutter has signified that it is awaiting an order for pairing, click on the Test button corresponding to the Program command in Jeedom.
 
@@ -165,7 +165,7 @@ You can now order your Somfy RTS component with Jeedom.
 
 >**Chinese relay box ak-rk01-12 piloted from Jeedom**
 >
->For relay control from Jeedom live : put the jumper in position 1-2 (red LED side and 3 terminal blocks) to activate the Latch mode with separate ON and OFF command. At Jeedom, create an ON command with a value 09130038410B20015C70 (what is important is the chain in the middle 410B20 for ON and 410B21 for OFF. It is possible to vary the codes with the first 4 letters 410B, but keep the ends in 20 and 21 for the ON and OFF commands. You can also set the jumper to 2-3 and use only the first command to reverse the ON / OFF state each time the command is sent.
+>For relay control from Jeedom live : put the jumper in position 1-2 (red LED side and 3 terminal blocks) to activate the Latch mode with separate ON and OFF command. At Jeedom, create an ON command with a value 09130038410B20015C70 (what is important is the chain in the middle 410B20 for ON and 410B21 for OFF. It is possible to vary the codes with the first 4 letters 410B, but keep the ends in 20 and 21 for the ON and OFF commands. You can also set the jumper to 2-3 and use only the first command to reverse the ON / OFF state each time the command is sent
 
 >**I don't see the rfxcom USB port**
 >

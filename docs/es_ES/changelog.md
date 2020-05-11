@@ -1,6 +1,6 @@
->**IMPORTANT**
+>**Importante**
 >
->Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto.
+>Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto
 
 # 10/02/2019
 
@@ -44,7 +44,7 @@
 
 # 28/02/2018
 
-- Corrección de un error en el cambio de batería.
+- Corrección de un error en el cambio de batería
 
 # 2017-12-01
 

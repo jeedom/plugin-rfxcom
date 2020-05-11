@@ -10,35 +10,35 @@ Depois de instalar o plug-in, você só precisa ativá-lo e configurar a porta c
 
 -   **Dependências** : esta parte fornece o status das dependências; se elas não estiverem corretas, você pode iniciá-las manualmente ou esperar 5 minutos; o Jeedom as iniciará por si só.
 -   **Demônio** : esta parte fornece o status do demônio, se não estiver bom, você pode iniciá-lo manualmente ou esperar 5 minutos, o Jeedom o iniciará sozinho.
--   **Configuration** : Esta parte permite que você configure os parâmetros gerais do plugin.
+-   **Configuração** : Esta parte permite que você configure os parâmetros gerais do plugin.
     -   *Proibir os seguintes IDs* : permite fornecer uma lista de identificadores de RFXcom à Jeedom para que não crie o equipamento correspondente. Identificadores devem ser separados por espaços. Exemplo : "1356AD87 DB54AF".
 -   **Demônio** : definições de configuração do daemon.
     -   *Porta RFXcom* : a porta USB à qual sua interface RFXcom está conectada.
-        > **Tip**
+        > **Dica**
         >
-        > Se você não souber qual porta USB é usada, basta indicar "Auto". Mas tenha cuidado, alguns módulos podem entrar em conflito com a descoberta automática (tipo teleinfo) e a seleção automática não funcionará..
+        > Se você não souber qual porta USB é usada, basta indicar "Auto". Mas tenha cuidado, alguns módulos podem entrar em conflito com a descoberta automática (tipo teleinfo) e a seleção automática não funcionará.
 
     -   *Velocidade de comunicação* : velocidade de comunicação de
         Porta RFXcom.
 
-        > **Tip**
+        > **Dica**
         >
         > Deixe como padrão, a menos que esteja usando um modelo de controlador mais antigo.
 
     -   \_Porta de soquete interna (modificação perigosa : permite modificar a porta de comunicação interna do daemon.
-        > **Important**
+        > **IMPORTANTE**
         >
         > Mude apenas se você souber o que está fazendo.
 
--   *Protocoles* : permite selecionar os protocolos ativos da interface RFXcom.
+-   *Protocolos* : permite selecionar os protocolos ativos da interface RFXcom.
 
-    > **Important**
+    > **IMPORTANTE**
     >
     > Não ative todos, alguns sendo incompatíveis entre si, aqui está a matriz de compatibilidade :
 
 Para iniciar o daemon em debug, basta no nível da configuração dos logs do plug-in colocar em debug, salvar e reiniciar o daemon.
 
-> **Important**
+> **IMPORTANTE**
 >
 > Nesse modo, o demônio é muito falador. Quando a depuração estiver concluída, não se esqueça de clicar em "Reiniciar" para sair do modo de depuração !!
 
@@ -57,8 +57,8 @@ Ao clicar em um dos seus equipamentos, você chega na página de configuração 
 -   **Guia Equipamento** :
 -   **Nome do dispositivo RFXcom** : nome do seu equipamento RFXcom
 -   **ID** : o ID do seu probe (a ser alterado apenas conscientemente)
--   **Activer** : torna seu equipamento ativo
--   **Visible** : torna visível no painel
+-   **Ativar** : torna seu equipamento ativo
+-   **Visivél** : torna visível no painel
 -   **Objeto pai** : indica o objeto pai ao qual o equipamento pertence
 -   **Categoria** : categorias de equipamentos (pode pertencer a várias categorias)
 -   **Não verificar a bateria** : diz à Jeedom para não alertá-lo se o equipamento enviar uma estrutura de bateria fraca (alguns módulos não lidam com essas informações corretamente e geram alertas falsos)
@@ -69,11 +69,11 @@ Ao clicar em um dos seus equipamentos, você chega na página de configuração 
     -   pressione o botão "Recuperar ID (trocar bateria)"
     -   Na janela, no menu suspenso, escolha a sonda antiga,
     -   Valider
--   **Equipement** : permite definir o modelo do seu equipamento (a ser configurado apenas para criação manual de equipamentos, no Jeedom automático configura esse campo sozinho)
+-   **Equipamento** : permite definir o modelo do seu equipamento (a ser configurado apenas para criação manual de equipamentos, no Jeedom automático configura esse campo sozinho)
 -   **Criação** : fornece a data de criação do equipamento
--   **Communication** : fornece a data da última comunicação com o equipamento (pode estar vazio no caso de uma tomada, por exemplo)
--   **Batterie** : nível de bateria do equipamento
--   **Statut** : status do equipamento (pode ser o tempo limite, por exemplo)
+-   **Comunicação** : fornece a data da última comunicação com o equipamento (pode estar vazio no caso de uma tomada, por exemplo)
+-   **Bateria** : nível de bateria do equipamento
+-   **Estado** : status do equipamento (pode ser o tempo limite, por exemplo)
 -   **Guia Pedidos** :
   -   o nome exibido no painel
   -   tipo e subtipo
@@ -109,7 +109,7 @@ Você encontrará a lista não exaustiva de módulos compatíveis
 
 # Adicionar uma tomada
 
-Este modo de operação é válido para tomadas, receptores de luz etc.. Vá para o menu "Plug-ins", depois "Protocolo de automação residencial" e, finalmente, "RFXcom".
+Este modo de operação é válido para tomadas, receptores de luz etc. Vá para o menu "Plug-ins", depois "Protocolo de automação residencial" e, finalmente, "RFXcom".
 
 Clique em "Adicionar" para adicionar um módulo, nomeie seu módulo e clique em "OK"".
 
@@ -132,7 +132,7 @@ Clique no botão + Adicionar e dê um nome ao seu dispositivo. Ex : « Veneziana
 
 Se rendre sur le nouveau Périphérique créé et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui définir un objet parent et une catégorie si vous le souhaitez et cliquer sur Enregistrer.
 
-Os comandos úteis para gerenciar a persiana são gerados automaticamente. Resta apenas emparelhar o obturador com este dispositivo Jeedom. Para fazer isso, pressione o botão de emparelhamento no controle remoto do obturador que você deseja controlar por 2 a 3 segundos, até que o obturador faça um pequeno retorno..
+Os comandos úteis para gerenciar a persiana são gerados automaticamente. Resta apenas emparelhar o obturador com este dispositivo Jeedom. Para fazer isso, pressione o botão de emparelhamento no controle remoto do obturador que você deseja controlar por 2 a 3 segundos, até que o obturador faça um pequeno retorno.
 
 Depois que o obturador indicar que está aguardando um pedido de emparelhamento, clique no botão Teste correspondente ao comando Programa no Jeedom.
 
@@ -161,11 +161,11 @@ Agora você pode solicitar o seu componente Somfy RTS com o Jeedom.
 >
 >Para simular uma pressão no comando (emissão), você deve escolher um tipo de equipamento "Lightning4 (13) Padrão". Em seguida, adicione um comando do tipo Ação / Falha e insira o valor "Mensagem" no Logicial ID (do tipo0913006D410A21015E70). O botão de teste permite verificar a operação correta.
 >
->Para recepção, é imperativo usar o comando automático gerado pelo Jeedom (um por chave) com o valor Id = 400A24 no campo ID no canto superior esquerdo, ao selecionar um tipo de equipamento "Lightning4 (13) Default". É a informação "Pulse" que é recebida toda vez que o controle remoto é pressionado e, portanto, possibilita o acionamento de eventos no Jeedom..
+>Para recepção, é imperativo usar o comando automático gerado pelo Jeedom (um por chave) com o valor Id = 400A24 no campo ID no canto superior esquerdo, ao selecionar um tipo de equipamento "Lightning4 (13) Default". É a informação "Pulse" que é recebida toda vez que o controle remoto é pressionado e, portanto, possibilita o acionamento de eventos no Jeedom.
 
 >**Caixa de revezamento chinesa ak-rk01-12 pilotada a partir de Jeedom**
 >
->Para controle de relé do Jeedom live : coloque o jumper na posição 1-2 (lado vermelho do LED e 3 blocos de terminais) para ativar o modo Trava com os comandos ON e OFF separados. Na Jeedom, crie um comando ON com um valor 09130038410B20015C70 (o que é importante é a cadeia no meio 410B20 para ON e 410B21 para OFF. É possível variar os códigos com as 4 primeiras letras 410B, mas mantenha as extremidades em 20 e 21 para os comandos ON e OFF. Você também pode definir o jumper para 2-3 e usar apenas o primeiro comando para reverter o estado ON / OFF toda vez que o comando for enviado.
+>Para controle de relé do Jeedom live : coloque o jumper na posição 1-2 (lado vermelho do LED e 3 blocos de terminais) para ativar o modo Trava com os comandos ON e OFF separados. Na Jeedom, crie um comando ON com um valor 09130038410B20015C70 (o que é importante é a cadeia no meio 410B20 para ON e 410B21 para OFF. É possível variar os códigos com as 4 primeiras letras 410B, mas mantenha as extremidades em 20 e 21 para os comandos ON e OFF. Você também pode definir o jumper para 2-3 e usar apenas o primeiro comando para reverter o estado ON / OFF toda vez que o comando for enviado
 
 >**Não vejo a porta USB do rfxcom**
 >
@@ -196,7 +196,7 @@ Agora você pode solicitar o seu componente Somfy RTS com o Jeedom.
 >
 >Em outras soluções de automação residencial, basta clicar nos botões do controle remoto para poder controlar o soquete que o controle remoto controla, por que esse não é o caso do Jeedom ?
 >
->Jeedom desassocia o controle remoto do soquete. Com o método anterior, seus botões devem controlar o soquete. Se você interromper a associação entre o soquete e o controle remoto, a solução de automação residencial não poderá mais controlar o soquete..
+>Jeedom desassocia o controle remoto do soquete. Com o método anterior, seus botões devem controlar o soquete. Se você interromper a associação entre o soquete e o controle remoto, a solução de automação residencial não poderá mais controlar o soquete.
 >
 >Sob Jeedom é diferente : a associação é mais complexa, mas não é mais necessário que o controle remoto tenha botões X monopolizados pelo controle do soquete. Esses botões podem ser usados para controlar um grupo de tomadas que mistura várias tecnologias (Z-Wwave, Enocean e RFXcom, por exemplo).
 

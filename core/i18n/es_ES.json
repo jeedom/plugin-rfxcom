@@ -105,7 +105,7 @@
         "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page": "Un dispositivo acaba de ser incluido \/ excluido. Por favor actualiza la página"
     },
     "plugins\/rfxcom\/core\/php\/jeeRfxcom.php": {
-        "Vous n\\'etes pas autorisé à effectuer cette action": "No tiene autorización para realizar esta acción.",
+        "Vous n\\'etes pas autorisé à effectuer cette action": "No tiene autorización para realizar esta acción",
         "Aucun équipement trouvé pour : ": "No se encontraron equipos para:"
     },
     "plugins\/rfxcom\/core\/ajax\/rfxcom.ajax.php": {
