@@ -1,308 +1,150 @@
-Complemento para usar una clave RFXcom con Jeedom. Este complemento
-funciona tanto local como remotamente (con el complemento Jeedom
-Link)
+# Complemento RFXcom
 
-El complemento RFXcom le permite comunicarse con todos los periféricos.
-compatible con el módulo USB RFXCOM. Entre estos dispositivos están
-encuentra las siguientes marcas : Oregón, LaCross, Chacon, X10, DI-O,
-Blyss, etc..
+Complemento para usar una clave RFXcom con Jeedom. Este complemento funciona tanto local como remotamente (con el complemento Jeedom Link)
 
-Configuración del plugin
-=======================
+El complemento RFXcom le permite comunicarse con todos los periféricos compatibles con el módulo USB RFXCOM. Entre estos periféricos se encuentran las siguientes marcas : Oregon, LaCross, Chacon, X10, DI-O, Blyss, etc..
 
-Después de instalar el complemento, solo necesita activarlo y poner
-puerto en auto, después de guardar el demonio debería iniciarse. El complemento
-ya está configurado por defecto; no tienes que hacer nada más.
-Sin embargo, puede modificar esta configuración. Aquí está el detalle de
-Configuraciones :
+# Configuración del plugin
 
--   **Dependencias** : esta parte le da el estado de las dependencias,
-    si no están bien, puede iniciarlos a mano o
-    espera 5 min, Jeedom los lanzará solo.
+Después de instalar el complemento, solo necesita activarlo y configurar el puerto en automático, después de guardar el demonio debería iniciarse. El complemento ya está configurado de manera predeterminada; no tienes que hacer nada más. Sin embargo, puede modificar esta configuración. Aquí está el detalle de los parámetros. :
 
--   **Demonio** : esta parte te da el estado del demonio, si no es
-    no está bien, puede iniciarlo a mano o esperar 5 minutos,
-    Jeedom lo lanzará solo.
-
--   **Configuration** : esta parte le permite configurar los parámetros
-    plugin general.
-
-    -   *Prohibir las siguientes identificaciones* : permite dar una lista
-        de identificadores RFXcom a Jeedom para que no cree
-        equipo correspondiente. Los identificadores deben ser
-        separados por espacios. Ejemplo : "1356AD87 DB54AF".
-
+-   **Dependencias** : Esta parte le proporciona el estado de las dependencias. Si no están bien, puede iniciarlas manualmente o esperar 5 minutos, Jeedom las iniciará por sí mismo..
+-   **Demonio** : esta parte te da el estado del demonio, si no está bien puedes lanzarlo a mano o esperar 5 minutos, Jeedom lo lanzará solo.
+-   **Configuration** : Esta parte le permite configurar los parámetros generales del complemento.
+    -   *Prohibir las siguientes identificaciones* : permite dar una lista de identificadores RFXcom a Jeedom para que no cree el equipo correspondiente. Los identificadores deben estar separados por espacios. Ejemplo : "1356AD87 DB54AF".
 -   **Demonio** : ajustes de configuración de daemon.
-
-    -   *Puerto RFXcom* : el puerto USB en el cual su interfaz RFXcom
-        está conectado.
-
+    -   *Puerto RFXcom* : el puerto USB al que está conectada su interfaz RFXcom.
         > **Tip**
         >
-        > Si no sabe qué puerto USB se utiliza, puede
-        > simplemente indique "Auto". Pero cuidado con algunos módulos
-        > puede entrar en conflicto con el descubrimiento automático
-        > (tipo teleinfo) y la selección automática no funcionará.
+        > Si no sabe qué puerto USB se utiliza, simplemente puede indicar "Auto". Pero tenga cuidado, algunos módulos pueden entrar en conflicto con el descubrimiento automático (tipo teleinfo) y la selección automática no funcionará..
 
     -   *Velocidad de comunicación* : velocidad de comunicación de
         Puerto RFXcom.
 
         > **Tip**
         >
-        > Dejar por defecto a menos que use uno antiguo
-        > modelo de controlador.
+        > Deje por defecto a menos que use un modelo de controlador anterior.
 
-    -   \_Puerto de zócalo interno (modificación peligrosa : permite
-        modificar el puerto de comunicación interna del demonio.
-
+    -   \_Puerto de zócalo interno (modificación peligrosa : permite modificar el puerto de comunicación interna del demonio.
         > **Important**
         >
         > Cambie solo si sabe lo que está haciendo.
 
--   *Protocoles* : permite seleccionar los protocolos activos de
-    la interfaz RFXcom.
+-   *Protocoles* : le permite seleccionar los protocolos activos de la interfaz RFXcom.
 
     > **Important**
     >
-    > No los active a todos, algunos son incompatibles entre sí, aquí está
-    > la matriz de compatibilidad :
+    > No los active a todos, algunos son incompatibles entre sí, aquí está la matriz de compatibilidad :
 
-Para iniciar el demonio en depuración es suficiente en el nivel de configuración
-registros de complementos para depurar, guardar y relanzar el
-Demonio.
+Para iniciar el demonio en depuración es suficiente a nivel de la configuración de los registros del complemento para poner en depuración, guardar y volver a iniciar el demonio.
 
 > **Important**
 >
-> En este modo, el demonio es muy hablador.. Una vez que finaliza la depuración, se
-> no olvides hacer clic en "Reiniciar" para salir del modo
-> Depurar !!
+> En este modo, el demonio es muy hablador.. Una vez que finalice la depuración, no olvide hacer clic en "Reiniciar" para salir del modo de depuración !!
 
-Configuración del equipo
-=============================
+# Configuración del equipo
 
-Se puede acceder a la configuración del equipo RFXcom desde el menú
-plugins luego protocolo de automatización del hogar. Lo encuentras aqui :
+Se puede acceder a la configuración del equipo RFXcom desde el menú de complementos y luego desde el protocolo de automatización del hogar. Lo encuentras aqui :
 
 -   un botón para crear equipos manualmente
-
 -   un botón para cambiar al modo de inclusión
-
 -   un botón para mostrar la configuración del complemento
-
--   un botón que le da el estado de salud de todo su equipo
-    RFXcom
-
+-   un botón que le brinda el estado de salud de todos sus equipos RFXcom
 -   finalmente a continuación encontrará la lista de su equipo
 
-Al hacer clic en uno de sus equipos, llega a la página
-configuración de su equipo que incluye 2 pestañas, equipo y
-commandes.
+Al hacer clic en uno de sus equipos, llega a la página de configuración de su equipo, que incluye 2 pestañas, equipos y controles.
 
 -   **Pestaña del equipo** :
-
 -   **Nombre del dispositivo RFXcom** : nombre de su equipo RFXcom
-
--   **ID** : la identificación de su sonda (se debe cambiar solo con conocimiento
-    causa)
-
+-   **ID** : la ID de su sonda (se cambiará solo a sabiendas)
 -   **Activer** : activa su equipo
-
 -   **Visible** : lo hace visible en el tablero
-
--   **Objeto padre** : indica el objeto padre al que pertenece
-    equipo
-
--   **Categoría** : categorías de equipos (puede pertenecer a
-    categorías múltiples)
-
--   **No comprobar la batería** : dile a Jeedom que no te diga
-    alerta si el equipo envía un marco de batería baja
-    (algunos módulos no manejan esta información correctamente y generan
-    alertas falsas)
-
--   **Tiempo máximo permitido entre 2 mensajes (min)** : el retraso máximo
-    permitido entre 2 mensajes antes de que Jeedom declare el equipo
-    en tiempo de espera".
-
--   **Recuperar Identificación (cambio de batería)** : el RFXcom tiene la particularidad
-    cambiar la Identificación de la sonda al cambiar la batería, Jeedom
-    ofrece un asistente para facilitar la operación. Usted debe :
-
+-   **Objeto padre** : indica el objeto padre al que pertenece el equipo
+-   **Categoría** : categorías de equipos (puede pertenecer a varias categorías)
+-   **No comprobar la batería** : le dice a Jeedom que no le avise si el equipo envía un marco de batería baja (algunos módulos no manejan esta información correctamente y generan alertas falsas)
+-   **Tiempo máximo permitido entre 2 mensajes (min)** : El tiempo máximo permitido entre 2 mensajes antes de que Jeedom declare el equipo como tiempo de espera".
+-   **Recuperar ID (cambio de batería)** : el RFXcom tiene la particularidad de cambiar la ID de la sonda al cambiar la batería, Jeedom ofrece un asistente para facilitar la operación. Usted debe :
     -   cambie la batería de su sonda
-
-    -   espera a que se cree Jeedom y ve a la nueva sonda
-        creado
-
-    -   presione el botón "Recuperar Identificación (cambiar batería)"
-
+    -   espere su creación de Jeedom y vaya a la nueva sonda creada
+    -   presione el botón "Recuperar ID (cambiar batería)"
     -   En la ventana, en el menú desplegable, elija la sonda anterior,
-
     -   Valider
-
--   **Equipement** : le permite definir el modelo de su equipo (en
-    configurar solo para la creación manual de equipos,
-    Jeedom automático configura este campo solo)
-
+-   **Equipement** : le permite definir el modelo de su equipo (que se configurará solo para la creación manual del equipo, en Jeedom automático configura este campo solo)
 -   **Creación** : le da la fecha de creación del equipo
-
--   **Communication** : le da la fecha de la última comunicación
-    con el equipo (puede estar vacío en el caso de un enchufe
-    por ejemplo)
-
+-   **Communication** : le da la fecha de la última comunicación con el equipo (por ejemplo, puede estar vacío en el caso de un enchufe)
 -   **Batterie** : nivel de batería del equipo
-
 -   **Statut** : estado del equipo (puede ser tiempo de espera, por ejemplo)
-
 -   **Pestaña de pedidos** :
+  -   el nombre que se muestra en el tablero
+  -   tipo y subtipo
+  -   la clave de información si es una información, o el código hexadecimal para enviar cuando es una acción. Las configuraciones permiten que estos campos se completen automáticamente (debe crear el equipo, elegir la configuración y luego guardar)
+  -   El grupo permite una fácil administración de equipos que soportan la noción de grupo. Esto reemplaza la etiqueta \#GROUP\# en la cadena hexadecimal al ejecutar el comando
+  -   "Valor de retroalimentación de estado "y" Duración antes de la retroalimentación de estado" : permite indicar a Jeedom que después de un cambio en la información, su valor debe volver a Y, X min después del cambio. Ejemplo : en el caso de un detector de presencia que emite solo durante una detección de presencia, es útil establecer, por ejemplo, 0 en valor y 4 en duración, de modo que 4 minutos después de una detección de movimiento (y s ' no ha habido noticias desde entonces) Jeedom restablece el valor de la información a 0 (no se detecta más movimiento)
+  -   Guardar historial : permite historizar los datos
+  -   Mostrar : permite mostrar los datos en el tablero
+  -   Evento : en el caso de RFXcom, esta casilla siempre debe estar marcada porque no puede interrogar a un módulo RFXcom
+  -   Unidad : unidad de datos (puede estar vacía)
+  -   min / max : límites de datos (pueden estar vacíos)
+  -   configuración avanzada (ruedas con muescas pequeñas) : muestra la configuración avanzada del comando (método de registro, widget, etc.)
+  -   Probar : Se usa para probar el comando
+  -   eliminar (firmar -) : permite eliminar el comando
 
--   el nombre que se muestra en el tablero
+# Operación en equipos RFXcom
 
--   tipo y subtipo
-
--   la clave de la información si es una información o el código
-    hexadecimal para enviar cuando es una acción. Las configuraciones
-    permitir que estos campos se completen automáticamente (debe crear
-    el equipo, elija la configuración y luego guarde)
-
--   El grupo permite una gestión fácil de los equipos de soporte
-    la noción de grupo. Esto reemplaza la etiqueta \#GROUP \# en la cadena
-    hexadecimal al ejecutar el comando
-
--   "Valor de retroalimentación de estado "y" Duración antes de la retroalimentación de estado" : permet
-    para indicarle a Jeedom que después de un cambio en la información
-    el valor debe volver a Y, X min después del cambio. Ejemplo : dans
-    el caso de un detector de presencia que emite solo durante un
-    detección de presencia, es útil establecer por ejemplo 0
-    valor y 4 en duración, de modo que 4 minutos después de una detección de
-    movimiento (y si no ha habido noticias desde entonces) Jeedom
-    restablece el valor de la información a 0 (no se detecta más movimiento)
-
--   Guardar historial : permite historizar los datos
-
--   Mostrar : permite mostrar los datos en el tablero
-
--   Evento : en el caso de RFXcom, esta casilla siempre debe ser
-    marcado porque no puede consultar un módulo RFXcom
-
--   Unidad : unidad de datos (puede estar vacía)
-
--   min / max : límites de datos (pueden estar vacíos)
-
--   configuración avanzada (ruedas con muescas pequeñas) : Muestra
-    La configuración avanzada del comando (método
-    historia, widget ...)
-
--   Probar : Se usa para probar el comando
-
--   eliminar (firmar -) : permite eliminar el comando
-
-Operación en equipos RFXcom
-====================================
-
-En la parte superior de la página de configuración de su equipo, tiene 3
-botones que le permiten realizar ciertas opciones :
+En la parte superior de la página de configuración de su equipo, tiene 3 botones que le permiten realizar ciertas opciones :
 
 -   Duplicar : equipo duplicado
-
--   Configuración avanzada : mismo principio que para las órdenes, que
-    permite la configuración avanzada de equipos
-
+-   Configuración avanzada : mismo principio que para los comandos, permite una configuración avanzada del equipo
 -   Borrar : Retira tu equipo
+-   Guardar : Realiza una copia de seguridad de su equipo y cualquier cambio realizado
 
--   Guardar : Realiza una copia de seguridad de su equipo y cualquier
-    cambios realizados
+# Inclusión de equipos RFXcom
 
-Inclusión de equipos RFXcom
-================================
+Agregar equipo RFXcom es muy simple, solo tiene que entrar en modo de inclusión y esperar a que el equipo envíe un mensaje, cuando este sea el caso Jeedom le dirá que ha incluido equipo nuevo y lo creará automáticamente.
 
-Agregar equipos RFXcom es muy simple, solo tiene que
-modo de inclusión y espere a que el equipo envíe un mensaje, cuando
-será el caso Jeedom le dirá que ha incluido nuevos equipos y
-creará este automáticamente.
-
-Lista de módulos compatibles.
-=============================
+# Lista de módulos compatibles.
 
 Encontrará la lista no exhaustiva de módulos compatibles.
-[aquí](https://jeedom.github.io/documentation/rfxcom/fr_FR/equipement.compatible)
+[aquí](https://doc.jeedom.com/es_ES/rfxcom/equipement.compatible)
 
-Agregar una salida
-=================
+# Agregar una salida
 
-Este modo de funcionamiento es válido para enchufes, receptores de luz.,
-etc. Vaya al menú "Complementos", luego "Protocolo de automatización del hogar" y
-finalmente "RFXcom".
+Este modo de funcionamiento es válido para enchufes, receptores de luz, etc.. Vaya al menú "Complementos", luego "Protocolo de automatización del hogar" y finalmente "RFXcom".
 
-Haga clic en "Agregar" para agregar un módulo, nombre su módulo y
-haga clic en "Ok".
+Haga clic en "Agregar" para agregar un módulo, asigne un nombre a su módulo y haga clic en "Aceptar"".
 
-Seleccione "Outlet - Predeterminado" en "Equipo", luego haga clic en
-"Sauvegarder".
+Seleccione "Plug - Fault" en "Equipo", luego haga clic en "Guardar".
 
 -   Vaya a la pestaña "Pedidos""
-
--   Pon tu módulo / socket en modo de aprendizaje. (Haga clic en el
-    botón de aprendizaje para su módulo / socket. Algunas tomas
-    no tiene botón, solo desenchufe el enchufe, luego
-    vuelva a conectarlo y durante los primeros 3 segundos después
-    el enchufe está en modo de aprendizaje).
-
+-   Pon tu módulo / socket en modo de aprendizaje. (Haga clic en el botón de aprendizaje en su módulo / socket. Algunos enchufes no tienen un botón, simplemente desconecte el enchufe, luego vuelva a enchufarlo y durante los primeros 3 segundos después de enchufar el enchufe está en modo de aprendizaje).
 -   Haga clic en "Probar" un pedido.
+-   Si la conexión fue buena, puede hacer clic en "Guardar", de lo contrario puede repetir este paso.
 
--   Si la conexión salió bien, puede hacer clic en
-    "Guardar ", de lo contrario puede comenzar de nuevo
-    Este paso.
+Su módulo / socket ahora está conectado con JEEDOM, recuerde activarlo y hacerlo visible para verlo aparecer en el Tablero.
 
-Su módulo / socket ahora está conectado con JEEDOM, recuerde
-activarlo y hacerlo visible para verlo aparecer en el
-Dashboard.
+# Agregar una tienda somfy
 
-Agregar una tienda somfy
-======================
+Desde el lanzamiento del nuevo módulo RFXcom RFXtrx433E, ahora es posible controlar sus dispositivos Somfy RTS (RFY / RFU) desde Jeedom. (Quién admite este módulo a través del complemento RFXcom)
 
-Desde el lanzamiento del nuevo módulo RFXcom RFXtrx433E, ahora es
-posible controlar dispositivos Somfy RTS (RFY / RFU) desde Jeedom.
-(Quién admite este módulo a través del complemento RFXcom)
+Pour ajouter un nouveau périphérique, se rendre dans le menu Plugins &gt; Protocole Domotique &gt; RFXcom
 
-Para agregar un nuevo dispositivo, vaya al menú Complementos
-&gt; Protocole Domotique &gt; RFXcom
+Haga clic en el botón + Agregar y asigne un nombre a su dispositivo. Ex : « Veranda persiana ».
 
-Haga clic en el botón + Agregar y asigne un nombre a su dispositivo. Ex
-: « Veranda persiana ».
+Se rendre sur le nouveau Périphérique créé et dans le menu déroulant Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui définir un objet parent et une catégorie si vous le souhaitez et cliquer sur Enregistrer.
 
-Vaya al dispositivo recién creado y en el menú desplegable
-Equipement, choisir « RTS Store Somfy – Défaut », en profiter pour lui
-defina un objeto principal y una categoría si lo desea y haga clic
-en Guardar.
+Los comandos útiles para gestionar la persiana se generan automáticamente.. Solo queda emparejar el obturador con este dispositivo Jeedom. Para hacer esto, presione el botón de emparejamiento en el control remoto del obturador que desea controlar durante 2 a 3 segundos, hasta que el obturador haga un ligero disparo de regreso..
 
-Los comandos útiles para gestionar la persiana son automáticamente
-generado. Solo queda emparejar el obturador con este dispositivo
-Jeedom Para hacer esto, presione el botón de emparejamiento en el control remoto
-del obturador que desea pedir durante 2 a 3 segundos, hasta
-la aleta hace un ligero viaje de regreso.
+Una vez que el obturador haya indicado que está esperando una orden de emparejamiento, haga clic en el botón Prueba correspondiente al comando Programa en Jeedom.
 
-Una vez que el obturador ha indicado que está esperando una orden para
-emparejamiento, haga clic en el botón Prueba correspondiente al pedido
-Programa en Jeedom.
+Para validar el aprendizaje del nuevo comando, el obturador realizará un breve viaje de regreso.
 
-Para validar el aprendizaje del nuevo comando, el obturador
-hacer un corto viaje de regreso.
+Afin de tester tout de suite, vous pouvez cliquer sur les boutons Probar correspondants aux commandes « Monter, Descendre, Stop ». Le bouton « My » correspond à la commande Stop.
 
-Para realizar la prueba de inmediato, puede hacer clic en los botones Prueba
-correspondants aux Comandos « Monter, Descendre, Stop ». Le bouton « My
-» corresponde al comando Stop.
-
-Active y haga visible el dispositivo con las casillas de verificación
-para poder verlo y usarlo en el
-dashboard.
+Active y haga visible el dispositivo con las casillas de verificación correspondientes para poder verlo y usarlo en el tablero.
 
 Ahora puede pedir su componente Somfy RTS con Jeedom.
 
-Preguntas frecuentes
-====================
-
-FAQ
-===
+# FAQ
 
 >**Simule / reconozca un control remoto chino rfxcom (sin codificar).**
 >
@@ -311,40 +153,19 @@ FAQ
 >En el complemento RFXCom → Gestión de protocolos RFXCom :
 >
 >-   NO marque Sin codificar
->
 >-   Compruebe Lightning4
 >
->Para recuperar los códigos del control remoto : Activa la opción
->"Guardar todos los mensajes "y recuperar Identificación presionando
->Teclas de control remoto que parecen mensaje :
->0913004C410A24015970, Subtipo = ARC, Id = 400A24 ... Ejemplo "Mensajes"
->un control remoto de 4 botones : 0913006D410A21015E70
->0913006E410A22015970 0913006F410A24015970 09130070410A28015970
+>Para recuperar los códigos del control remoto : Active la opción "Guardar todos los mensajes" y recupere las ID presionando el
+>Teclas de control remoto que parecen mensaje : 0913004C410A24015970, Subtipo = ARC, Id = 400A24 ... Ejemplo "Mensajes"
+>un control remoto de 4 botones : 0913006D410A21015E70 0913006E410A22015970 0913006F410A24015970 09130070410A28015970
 >
->Para simular presionar el comando (enviar), elija un
->"Lightning4 (13) Equipo predeterminado". Luego agregue un
->Comando de tipo Acción / Falla y establezca el valor "Mensaje" en
->Identificación Logicial (tipo0913006D410A21015E70). El botón de prueba te permite
->verificar el correcto funcionamiento.
+>Para simular una presión sobre el comando (emisión), debe elegir un tipo de equipo "Lightning4 (13) Predeterminado". A continuación, agregue un comando de tipo Acción / Falla y coloque el valor "Mensaje" en el ID logístico (de tipo0913006D410A21015E70). El botón de prueba le permite verificar la operación correcta.
 >
->Para la recepción, es imprescindible utilizar el comando automático
->generado por Jeedom (uno por clave) con el valor Id = 400A24 en el
->Campo Identificación en la parte superior izquierda, mientras selecciona un tipo de equipo
->"Lightning4 (13) Predeterminado". Es la información "Pulse" que se recibe en cada
->presione el control remoto y, por lo tanto, le permite activar eventos
->en Jeedom.
+>Para la recepción, es imprescindible utilizar el comando automático generado por Jeedom (uno por tecla) con el valor Id = 400A24 en el campo ID en la parte superior izquierda, mientras se selecciona un tipo de equipo "Lightning4 (13) Predeterminado". Es la información "Pulse" que se recibe cada vez que se presiona el control remoto y, por lo tanto, permite activar eventos en Jeedom.
 
 >**Caja de relés china ak-rk01-12 pilotada desde Jeedom**
 >
->Para el control de relé de Jeedom live : poner al jinete en
->posición 1-2 (lado LED rojo y 3 bloques de terminales) para activar el modo Latch
->con control de encendido y apagado separado. En Jeedom, crea un pedido
->ON con un valor 09130038410B20015C70 (lo importante es el
->cadena en el medio 410B20 para ON y 410B21 para OFF. Es posible
->varíe los códigos con las primeras 4 letras 410B, pero mantenga el
->termina en 20 y 21 para los comandos ON y OFF. También podemos poner el
->puentee en 2-3 y use solo el primer comando para revertir
->Estado ON / OFF cada vez que se envía el pedido
+>Para el control de relé de Jeedom live : coloque el puente en la posición 1-2 (lado del LED rojo y 3 bloques de terminales) para activar el modo Latch con el comando ON y OFF por separado. En Jeedom, cree un comando ON con un valor 09130038410B20015C70 (lo importante es la cadena en el medio 410B20 para ON y 410B21 para OFF. Es posible variar los códigos con las primeras 4 letras 410B, pero mantenga los extremos en 20 y 21 para los comandos ON y OFF. También puede establecer el puente en 2-3 y usar solo el primer comando para invertir el estado ON / OFF cada vez que se envía el comando.
 
 >**No veo el puerto USB rfxcom**
 >
@@ -353,29 +174,19 @@ FAQ
 
 >**Después de unas pocas horas / días ya no tengo actualizaciones para mis sondas, corrige un renacimiento del demonio**
 >
->Verifique su cable USB (un cable USB defectuoso a menudo resulta en
->tipo de preocupaciones, tampoco debería ser demasiado largo),
->También verifique su fuente de alimentación, un concentrador USB es fuertemente
->conseillé
+>Verifique su cable USB (un cable USB defectuoso a menudo causa este tipo de problema, tampoco debería ser demasiado largo), también verifique su fuente de alimentación, se recomienda encarecidamente un concentrador USB
 
 >**Tengo un mensaje que me dice que el puerto no existe**
 >
->Compruebe que el puerto está configurado correctamente y que la configuración es
->guardado (debe guardarlo; de lo contrario, la modificación no se tiene en cuenta).
+>Compruebe que el puerto está configurado correctamente y que la configuración está guardada (debe guardarse; de lo contrario, la modificación no se tiene en cuenta).
 
 >**Mis sondas no se ven**
 >
->Asegúrese de haber marcado la casilla para la creación automática de equipos.
->Comprueba que el demonio es lanzado.
->También es posible reiniciar el demonio de depuración para ver si
->recibe mensajes de sondas.
->También verifique que los protocolos correctos estén activados (tenga cuidado de no
->activar demasiado, de lo contrario tampoco funcionará).
+>Asegúrese de haber marcado la casilla para la creación automática de equipos. Comprueba que el demonio es lanzado. También es posible reiniciar el demonio de depuración para ver si recibe los mensajes de las sondas. También verifique que los protocolos correctos estén activados (tenga cuidado de no activar demasiados, de lo contrario tampoco funcionará).
 
 >**Al comenzar en modo de depuración me sale el mensaje : "no se puede vincular la dirección del socket "o" No se puede asignar la dirección solicitada"**
 >
->Esto probablemente se deba a una dirección IP incorrecta configurada en el menú General / administración / Configuración, sección "Configuración"
->red ", luego" Acceso interno "y URL o dirección IP.
+>Esto probablemente se deba a una dirección IP incorrecta configurada en el menú General / administración / Configuración, sección "Configuración de red", luego "Acceso interno" y URL o dirección IP.
 
 >**El demonio se niega a comenzar.**
 >
@@ -383,29 +194,15 @@ FAQ
 
 >**Por qué la asociación de un socket es más compleja en Jeedom que en otras soluciones de automatización del hogar ?**
 >
->En otras soluciones de automatización del hogar, a menudo es suficiente solo para
->haga clic en los botones del control remoto para poder controlar
->zócalo que el piloto de control remoto, por qué no es el caso bajo
->Jeedom ?
+>En otras soluciones de automatización del hogar, a menudo es suficiente hacer clic en los botones del control remoto para poder controlar el zócalo que controla el control remoto, por qué este no es el caso con Jeedom ?
 >
->Jeedom disocia el control remoto del zócalo, con el método anterior
->tus botones deben controlar el zócalo, y si rompes la asociación
->entre el zócalo y el control remoto, la solución de automatización del hogar ya no puede
->controlar la salida.
+>Jeedom disocia el control remoto del zócalo, con el método anterior, sus botones deben controlar el zócalo, y si rompe la asociación entre el zócalo y el control remoto, la solución de automatización del hogar ya no puede controlar el zócalo.
 >
->Bajo Jeedom es diferente : la asociación es más compleja pero
->ya no es necesario que el control remoto tenga botones X monopolizados por
->control de enchufe. Estos botones se pueden usar para controlar un grupo
->plug mezclando varias tecnologías (Z-Wwave, Enocean y RFXcom por
->exemple).
+>Bajo Jeedom es diferente : la asociación es más compleja pero ya no es necesario que el control remoto tenga botones X monopolizados por el control del zócalo. Estos botones se pueden usar para controlar un grupo de salida que mezcla varias tecnologías (Z-Wwave, Enocean y RFXcom, por ejemplo).
 
 >**Mi conector DIO no quiere asociarse con Jeedom**
 >
->Esto generalmente ocurre cuando la memoria interna de la salida es
->saturada Para borrar la memoria de los enchufes DIO / Chacon (ellos
->no acepte más de 3 códigos diferentes) bajo Jeedom, debe
->creó un comando "reset" con el valor 0B110006 \#Identificación \# 09030070 En este
->momento, el led rojo parpadea dos veces, y el zócalo puede aceptar una nueva asociación con Jeedom.
+>Esto suele ocurrir cuando la memoria interna de la salida está llena. Para borrar la memoria de los zócalos DIO / Chacon (no aceptan más de 3 códigos diferentes) bajo Jeedom, debe crear un comando "reset" con el valor 0B110006 \#ID\#09030070 En este momento, el LED rojo parpadea dos veces y el zócalo puede aceptar una nueva asociación con Jeedom.
 
 >**La batería de mis sondas no sube correctamente**
 >
