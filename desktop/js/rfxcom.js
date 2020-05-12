@@ -16,7 +16,7 @@
 */
 
 $(document).ready(function() {
-  $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
+  $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
     if($('.eqLogicAttr[data-l1key=id]').value() != ''){
       getModelList($(this).value(),$('.eqLogicAttr[data-l1key=id]').value());
       $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
@@ -25,7 +25,7 @@ $(document).ready(function() {
     }
   });
   
-  $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').on('change', function () {
+  $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').off('change').on('change', function () {
     if($(this).value() != '' && $(this).value() != null){
       $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
     }
@@ -97,7 +97,7 @@ $('#bt_healthrfx').off('click').on('click', function () {
   $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
 
-$('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').on('change', function () {
+$('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
   var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
   $('#div_instruction').empty();
   if(instruction != '' && instruction != undefined){
@@ -143,7 +143,7 @@ function getModelList(_conf,_id) {
   });
 }
 
-$('body').delegate('.cmd .cmdAttr[data-l1key=type]', 'change', function () {
+$('body').off('change','.cmd .cmdAttr[data-l1key=type]').on('change','.cmd .cmdAttr[data-l1key=type]',  function () {
   if ($(this).value() == 'action') {
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=id]').show();
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=group]').show();
@@ -250,9 +250,6 @@ $('.changeIncludeState').off('click').on('click', function () {
       }
     }
   });
-});
-
-$('.changeIncludeState').off('click').on('click', function () {
   $.ajax({
     type: "POST",
     url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php",
@@ -272,6 +269,7 @@ $('.changeIncludeState').off('click').on('click', function () {
     }
   });
 });
+
 
 
 $('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_event,_options) {
