@@ -1,10 +1,16 @@
+# Changelog RFXcom
+
+>**Important**
+>
+>As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text
+
 # 10/02/2019
 
 - Improvement of the rfxcom port detection function
 
 # 05/16/2019
 
-- Bug fix interface
+- Correction bug interface
 
 # 05/03/2019
 
