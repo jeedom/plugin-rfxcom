@@ -27,7 +27,7 @@ if (!isConnect('admin')) {
         <div class="form-group">
             <label class="col-sm-4 control-label">{{Bannir les IDs suivants}}</label>
             <div class="col-sm-8">
-                <textarea class="configKey form-control" data-l1key="banRfxId" rows="3"/>
+		    <textarea class="configKey form-control" data-l1key="banRfxId" rows="3" ></textarea>
             </div>
         </div>
     </fieldset>
