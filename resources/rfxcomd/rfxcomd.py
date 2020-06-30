@@ -474,6 +474,15 @@ def decodePacket(message):
 		action['signal'] = str(decodeSignal(message[8]))
 		action['id'] = str(id1 + id2)
 	# ---------------------------------------
+	# 0x4F - Rain sensors
+	# ---------------------------------------
+	if packettype == '4F':
+		action['id'] = str(id1 + id2)
+		action['temperature'] = str(decodeTemperature(message[6], message[7]))
+		action['raintotal'] = str(decodeTemperature(message[8], message[9]))
+		action['signal'] = str(decodeSignal(message[10]))
+		action['battery'] = str(decodeBattery(message[10]))
+	# ---------------------------------------
 	# 0x50 - Temperature sensors
 	# ---------------------------------------
 	if packettype == '50':
