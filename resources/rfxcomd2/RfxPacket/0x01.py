@@ -22,7 +22,7 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x01 :  Interface Response Message")
+logging.debug("Load decoder packet type 0x01 : Interface Response Message")
 
 subtype = {
 '0x00' : 'response on a mode command',
@@ -35,6 +35,42 @@ subtype = {
 '0x0C' : 'write TRX – reserved for internal use by RFXCOM',
 '0xFF' : 'wrong command received from the application'
 }
+
+def parse(message):
+	logging.debug("Start decoding packet type 0x01")
+	data = {
+	'packetlen' : jeedom_utils.dec2hex(message[0]),
+	'packettype' : jeedom_utils.dec2hex(message[1]),
+	'subtype' : jeedom_utils.dec2hex(message[2]),
+	'seqnbr' : jeedom_utils.dec2hex(message[3]),
+	'cmnd' : jeedom_utils.dec2hex(message[4]),
+	'msg1' : jeedom_utils.dec2hex(message[5]),
+	'msg2' : jeedom_utils.dec2hex(message[6]),
+	'msg3' : jeedom_utils.dec2hex(message[7]),
+	'msg4' : jeedom_utils.dec2hex(message[8]),
+	'msg5' : jeedom_utils.dec2hex(message[9]),
+	'msg6' : jeedom_utils.dec2hex(message[10]),
+	'msg7' : jeedom_utils.dec2hex(message[11]),
+	'msg8' : jeedom_utils.dec2hex(message[12]),
+	'msg9' : jeedom_utils.dec2hex(message[13]),
+	'msg10' : jeedom_utils.dec2hex(message[14]),
+	'msg11' : jeedom_utils.dec2hex(message[15]),
+	'msg12' : jeedom_utils.dec2hex(message[16]),
+	'msg13' : jeedom_utils.dec2hex(message[17]),
+	'msg14' : jeedom_utils.dec2hex(message[18]),
+	'msg15' : jeedom_utils.dec2hex(message[19]),
+	'msg16' : jeedom_utils.dec2hex(message[20])
+	}
+	logging.debug("Data : "+str(data))
+	if data['subtype'] in subtype :
+		logging.debug("Subtype = "+subtype[data['subtype']])
+	if data['subtype'] == '0x07':
+		globals.STATUS_PENDING = message[5:]
+		return None
+	if data['subtype'] == '0x00':
+		subtype_00(data)
+	globals.STATUS_PENDING = message
+	return None
 
 def subtype_00(data):
 	logging.debug("Firmware version = " + str(data['msg2']))
@@ -114,40 +150,4 @@ def subtype_00(data):
 	logging.debug("Honeywell Chime : "+str(binary_6[5]))
 	logging.debug("MCZ 434.50/Itho CVE ECO RFT : "+str(binary_6[6]))
 	logging.debug("FunkBus 433.42/Itho CVE RFT : "+str(binary_6[7]))
-
-
-def parse(message):
-	logging.debug("Start decoding packet type 0x01")
-	data = {
-	'packetlen' : jeedom_utils.dec2hex(message[0]),
-	'packettype' : jeedom_utils.dec2hex(message[1]),
-	'subtype' : jeedom_utils.dec2hex(message[2]),
-	'seqnbr' : jeedom_utils.dec2hex(message[3]),
-	'cmnd' : jeedom_utils.dec2hex(message[4]),
-	'msg1' : jeedom_utils.dec2hex(message[5]),
-	'msg2' : jeedom_utils.dec2hex(message[6]),
-	'msg3' : jeedom_utils.dec2hex(message[7]),
-	'msg4' : jeedom_utils.dec2hex(message[8]),
-	'msg5' : jeedom_utils.dec2hex(message[9]),
-	'msg6' : jeedom_utils.dec2hex(message[10]),
-	'msg7' : jeedom_utils.dec2hex(message[11]),
-	'msg8' : jeedom_utils.dec2hex(message[12]),
-	'msg9' : jeedom_utils.dec2hex(message[13]),
-	'msg10' : jeedom_utils.dec2hex(message[14]),
-	'msg11' : jeedom_utils.dec2hex(message[15]),
-	'msg12' : jeedom_utils.dec2hex(message[16]),
-	'msg13' : jeedom_utils.dec2hex(message[17]),
-	'msg14' : jeedom_utils.dec2hex(message[18]),
-	'msg15' : jeedom_utils.dec2hex(message[19]),
-	'msg16' : jeedom_utils.dec2hex(message[20])
-	}
-	logging.debug("Data : "+str(data))
-	if data['subtype'] in subtype :
-		logging.debug("Subtype = "+subtype[data['subtype']])
-	if data['subtype'] == '0x07':
-		globals.STATUS_PENDING = message[5:]
-		return
-	if data['subtype'] == '0x00':
-		subtype_00(data)
-	globals.STATUS_PENDING = message
-	return
+	return None
