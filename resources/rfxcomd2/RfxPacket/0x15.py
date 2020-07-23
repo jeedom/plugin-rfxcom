@@ -46,6 +46,12 @@ def parse(message):
 
 	data['id'] = (data['id1']+data['id2']+data['id3']).replace('0x','')
 
+	if data['groupcode'] in globals.RFXCOM_DECODE[packetype]['groupcode']:
+		data['groupcode'] = globals.RFXCOM_DECODE[packetype]['groupcode'][data['groupcode']]
+
+	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
+		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
+
 	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
 		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
 	logging.debug("Data : "+str(data))

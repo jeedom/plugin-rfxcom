@@ -43,7 +43,12 @@ def decodePacket(message):
 	if not test_rfxcom(jeedom_utils.ByteToHex(message)):
 		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
 	packetType = jeedom_utils.dec2hex(message[1]);
+	length = message[0]+1;
 	logging.debug("PacketType: " + str(packetType))
+	logging.debug("Length: " + str(length))
+	if packetType in globals.RFXCOM_DECODE and 'length' in globals.RFXCOM_DECODE[packetType] and globals.RFXCOM_DECODE[packetType]['length'] != length :
+		logging.error('Invalid packet lenght got '+str(length)+ ' expected : '+str(globals.RFXCOM_DECODE[packetType]['length']))
+		return
 	infos = None
 	if 'RfxPacket.'+str(packetType) in sys.modules:
 		infos = sys.modules['RfxPacket.'+str(packetType)].parse(message);
