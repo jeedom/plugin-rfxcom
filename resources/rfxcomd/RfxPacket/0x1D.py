@@ -56,8 +56,6 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': data['id'],
-	'unitcode': data['unitcode'],
-	'cmnd': data['cmnd'],
 	'battery': data['battery']*10,
 	'rssi': data['rssi']
 	}

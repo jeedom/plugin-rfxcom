@@ -63,6 +63,10 @@ def parse(message):
 	'id': data['id'],
 	'unitcode': data['unitcode'],
 	'cmnd': data['cmnd'],
+	'level': data['level'],
+	'R': data['R'],
+	'G': data['G'],
+	'B': data['B'],
 	'battery': data['battery']*10,
 	'rssi': data['rssi']
 	}

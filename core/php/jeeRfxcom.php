@@ -63,7 +63,7 @@ if (isset($result['devices'])) {
 		if (!$rfxcom->getIsEnable()) {
 			continue;
 		}
-		if (in_array($datas['packettype'],array('0x10','0x11','0x12','0x14','0x19','0x1C'))) {
+		if (isset($datas['unitcode']) || isset($datas['channel'])) {
 			$logicalId = 'bt';
 			$value = $datas['cmnd'];
 			if(in_array($datas['packettype'],array('0x11')) && isset($datas['cmnd']) && in_array($datas['cmnd'],array(3,4))){
