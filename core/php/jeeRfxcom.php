@@ -25,9 +25,12 @@ if (isset($_GET['test'])) {
 	die();
 }
 $result = json_decode(file_get_contents("php://input"), true);
+
+log::add('rfxcom','debug',json_encode($result));
 if (!is_array($result)) {
 	die();
 }
+
 
 $convert = array(
 	'alarm' => 1,
@@ -100,7 +103,7 @@ if (isset($result['devices'])) {
 		if (!$rfxcom->getIsEnable()) {
 			continue;
 		}
-		if ($datas['packettype'] == 10 || $datas['packettype'] == 11 || $datas['packettype'] == 14 || $datas['packettype'] == 15 || $datas['packettype'] == 16 || $datas['packettype'] == 17 || $datas['packettype'] == 19) {
+		if (in_array($datas['packettype'],array('0x10','0x11','0x14','0x16','0x17','0x19'))) {
 			$logicalId = (isset($datas['command']) && strpos($datas['command'], 'Group') !== false) ? 'gr' : 'bt';
 			$logicalId .= (isset($datas['unitcode'])) ? $datas['unitcode'] : '1';
 			if (!isset($datas['command'])) {

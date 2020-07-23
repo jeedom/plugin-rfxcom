@@ -56,11 +56,13 @@ def decodePacket(message):
 			logging.debug("Decoded info : " + str(infos))
 			try:
 				if infos['id'] not in globals.KNOWN_DEVICES:
+					logging.debug("unknown device id : " + str(infos['id']))
 					if not globals.INCLUDE_MODE:
 						return
 					globals.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
 					globals.INCLUDE_MODE = False
-				key = 'devices::'+infos['id']+str(infos['packettype']);
+				logging.debug("Device is known id : " + str(infos['id']))
+				key = 'devices::'+infos['id']+str(infos['packettype']).replace('0x','');
 				globals.JEEDOM_COM.add_changes(key,infos)
 			except Exception as e:
 				logging.error('Error on send info to Jeedom : '+str(e))

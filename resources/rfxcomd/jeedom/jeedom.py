@@ -192,7 +192,7 @@ class jeedom_utils():
 	def dec2hex(dec):
 		if dec is None:
 			return '0x00'
-		return "0x{:02x}".format(dec)
+		return "0x{:02X}".format(dec)
 
 	@staticmethod
 	def testBit(int_type, offset):

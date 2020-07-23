@@ -38,7 +38,7 @@ def parse(message):
     'id2' : jeedom_utils.dec2hex(message[5]),
 	'id3' : jeedom_utils.dec2hex(message[6]),
 	'id4' : jeedom_utils.dec2hex(message[7]),
-	'unitcode' : jeedom_utils.dec2hex(message[8]),
+	'unitcode' : message[8],
 	'cmnd' : jeedom_utils.dec2hex(message[9]),
 	'level' : message[10],
 	'filler2' : int("{0:08b}".format(message[11])[4:],2),
