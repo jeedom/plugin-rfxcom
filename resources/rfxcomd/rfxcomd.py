@@ -27,6 +27,7 @@ import signal
 import traceback
 from optparse import OptionParser
 from os.path import join
+import json
 
 try:
 	from jeedom.jeedom import *
