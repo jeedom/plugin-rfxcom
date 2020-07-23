@@ -28,7 +28,7 @@ subtype = {
 	"0x00" : "raw Classic KeeLoq packet",
 	"0x01" : "rolling code packet (not yet implemented)",
 	"0x02" : "raw AES KeeLoq (not yet implemented)",
-	"0x03" : "raw Classic KeeLoq packet, id10 = nbr of repeated RF packets",
+	"0x03" : "raw Classic KeeLoq packet, id10 = nbr of repeated RF packets"
 }
 
 def parse(message):

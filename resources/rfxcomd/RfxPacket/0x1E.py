@@ -25,7 +25,7 @@ except ImportError:
 logging.debug("Load decoder packet type 0x1E : Edisio")
 
 subtype = {
-  "0x00" : "Gira remote, wall switch"
+  "0x00" : "Gira remote, wall switch",
   "0x01" : "Insta remote, wall switch"
 }
 
