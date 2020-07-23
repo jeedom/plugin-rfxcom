@@ -22,12 +22,25 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-packetype = "0x17"
+logging.debug("Load decoder packet type 0x17 : Fan (Siemens SF01, Itho, LucciAir, SEAV,Westinghouse,Casafan,FT1211R,Novy)")
 
-logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
+subtype = {
+      "0x00" : "Siemens/Wave Design SF01 - LF959RA50/LF259RB50/LF959RB50 extractor hood (+receive)",
+      "0x01" : "Itho CVE RFT (868MHz)",
+      "0x02" : "Lucci Air fan",
+      "0x03" : "SEAV TXS4",
+      "0x04" : "Westinghouse 7226640",
+      "0x05" : "Lucci Air DC",
+      "0x06" : "Casafan",
+      "0x07" : "FT1211R fan controller",
+      "0x08" : "Falmec",
+      "0x09" : "Lucci Air DCII",
+      "0x0A" : "Itho CVE ECO RFT (868MHz + receive)",
+      "0x0B" : "Novy"
+    }
 
 def parse(message):
-	logging.debug("Start decoding packet type "+packetype)
+	logging.debug("Start decoding packet type 0x17")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -43,8 +56,8 @@ def parse(message):
 
 	data['id'] = (data['id1']+data['id2']+data['id3']).replace('0x','')
 
-	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
-		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
+	if data['subtype'] in subtype:
+		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {

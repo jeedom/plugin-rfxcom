@@ -22,12 +22,14 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-packetype = "0x12"
+logging.debug("Load decoder packet type 0x12 : Lighting3 (Koppla)")
 
-logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
+subtype = {
+      "0x00" : "Koppla"
+    }
 
 def parse(message):
-	logging.debug("Start decoding packet type "+packetype)
+	logging.debug("Start decoding packet type 0x12")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -65,8 +67,8 @@ def parse(message):
 	elif binary_channel10_9[7] == 1 :
 		data['channel'] = 9
 
-	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
-		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
+	if data['subtype'] in subtype:
+		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {

@@ -22,12 +22,19 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-packetype = "0x16"
+logging.debug("Load decoder packet type 0x16 : Chime (Byron SX, Byron MP001, SelectPlus, Envivo, Alfawise)")
 
-logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
+subtype = {
+      "0x00" : "Byron SX",
+      "0x01" : "Byron MP001",
+      "0x02" : "SelectPlus",
+      "0x04" : "Envivo",
+      "0x03" : "Byron BY",
+      "0x05" : "Alfawise, dBell"
+    }
 
 def parse(message):
-	logging.debug("Start decoding packet type "+packetype)
+	logging.debug("Start decoding packet type 0x16")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -42,8 +49,8 @@ def parse(message):
 
 	data['id'] = (data['id1']+data['id2']).replace('0x','')
 
-	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
-		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
+	if data['subtype'] in subtype:
+		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {

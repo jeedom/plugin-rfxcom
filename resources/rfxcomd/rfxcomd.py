@@ -27,16 +27,12 @@ import signal
 import traceback
 from optparse import OptionParser
 from os.path import join
-import json
 
 try:
 	from jeedom.jeedom import *
 except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
-
-with open(os.path.dirname(__file__)+'/decode.json') as data_file:
-    globals.RFXCOM_DECODE = json.load(data_file)
 
 def decodePacket(message):
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
@@ -46,9 +42,6 @@ def decodePacket(message):
 	length = message[0]+1;
 	logging.debug("PacketType: " + str(packetType))
 	logging.debug("Length: " + str(length))
-	if packetType in globals.RFXCOM_DECODE and 'length' in globals.RFXCOM_DECODE[packetType] and globals.RFXCOM_DECODE[packetType]['length'] != length :
-		logging.error('Invalid packet lenght got '+str(length)+ ' expected : '+str(globals.RFXCOM_DECODE[packetType]['length']))
-		return
 	infos = None
 	if 'RfxPacket.'+str(packetType) in sys.modules:
 		infos = sys.modules['RfxPacket.'+str(packetType)].parse(message);
