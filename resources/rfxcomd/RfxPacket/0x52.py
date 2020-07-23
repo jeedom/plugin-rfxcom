@@ -54,7 +54,7 @@ def parse(message):
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
 	'humidity' : message[8],
-	'humidity_status' : jeedom_utils.dec2hex(message[9]),
+	'humidity_status' : message[9],
 	'battery_level' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}

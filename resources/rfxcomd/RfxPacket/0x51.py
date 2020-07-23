@@ -22,7 +22,7 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x51 : Temperature and humidity sensors")
+logging.debug("Load decoder packet type 0x51 : Humidity sensors")
 
 subtype = {
 	"0x01" : "HUM1 is LaCrosse TX3, Davis, Alecto ACH2010",
@@ -40,7 +40,7 @@ def parse(message):
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
 	'humidity' : message[6],
-	'humidity_status' : jeedom_utils.dec2hex(message[7]),
+	'humidity_status' : message[7],
 	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}

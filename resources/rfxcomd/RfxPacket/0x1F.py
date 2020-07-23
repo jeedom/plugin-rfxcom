@@ -22,7 +22,7 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x1F :  Hunter Fan")
+logging.debug("Load decoder packet type 0x1F : Hunter Fan")
 
 subtype = {
   "0x00" : "Hunter fan"
