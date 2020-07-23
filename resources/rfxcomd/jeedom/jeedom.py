@@ -178,7 +178,7 @@ class jeedom_utils():
 
 	@staticmethod
 	def stripped(str):
-		return "".join([i for i in str if ord(i) in range(32, 127)])
+		return "".join([i for i in str if i in range(32, 127)])
 
 	@staticmethod
 	def ByteToHex( byteStr ):
@@ -297,7 +297,7 @@ class jeedom_socket_handler(StreamRequestHandler):
 		logging.debug("Client connected to [%s:%d]" % self.client_address)
 		lg = self.rfile.readline()
 		JEEDOM_SOCKET_MESSAGE.put(lg)
-		logging.debug("Message read from socket: " + lg.strip())
+		logging.debug("Message read from socket: " + str(lg.strip()))
 		self.netAdapterClientConnected = False
 		logging.debug("Client disconnected from [%s:%d]" % self.client_address)
 

@@ -79,7 +79,7 @@ def read_socket(name):
 			global JEEDOM_SOCKET_MESSAGE
 			if not JEEDOM_SOCKET_MESSAGE.empty():
 				logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
-				message = json.loads(jeedom_utils.stripped(JEEDOM_SOCKET_MESSAGE.get()))
+				message = json.loads(JEEDOM_SOCKET_MESSAGE.get())
 				if message['apikey'] != _apikey:
 					logging.error("Invalid apikey from socket : " + str(message))
 					return
@@ -158,8 +158,8 @@ def read_rfxcom(name):
 				logging.error("Exit 1 because this exeption is fatal")
 				shutdown()
 		try:
-			if byte:
-				message = byte + globals.JEEDOM_SERIAL.readbytes(ord(byte))
+			if byte != 0 and  byte != None :
+				message = byte + globals.JEEDOM_SERIAL.readbytes(int.from_bytes(byte,'big'))
 				logging.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
 				if jeedom_utils.dec2hex(message[0]) != "0x00":
 					if (len(message) - 1) == message[0]:
