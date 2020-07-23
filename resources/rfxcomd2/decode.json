@@ -1,0 +1,629 @@
+{
+  "0x00": {
+    "length": 14
+  },
+  "0x01": {
+    "length": 14
+  },
+  "0x02": {
+    "length": 5
+  },
+  "0x10": {
+    "name" : "Lighting1 (X10, ARC, ELRO, Waveman, EMW200, IMPULS,RisingSun, Philips, Energenie, GDR2, HQ, Oase)",
+    "length": 8,
+    "subtype": {
+      "0x00" : "X10 lighting",
+      "0x01" : "ARC",
+      "0x02" : "ELRO AB400D (Flamingo)",
+      "0x03" : "Waveman",
+      "0x04" : "Chacon EMW200",
+      "0x05" : "IMPULS",
+      "0x06" : "RisingSun",
+      "0x07" : "Philips SBC",
+      "0x08" : "Energenie ENER010",
+      "0x09" : "Energenie 5-gang",
+      "0x0A" : "COCO GDR2-2000R",
+      "0x0B" : "HQ COCO-20",
+      "0x0C" : "Oase Inscenio FM Master"
+    },
+    "cmnd": {
+      "0x00": "Off",
+      "0x01": "On",
+      "0x02": "Dim",
+      "0x03": "Bright",
+      "0x05": "All/Group_Off",
+      "0x06": "All/Group_On",
+      "0x07": "Chime",
+      "0xFF": "Illegal cmnd received"
+    },
+    "housecode": {
+      "0x41": "A",
+      "0x42": "B",
+      "0x43": "C",
+      "0x44": "D",
+      "0x45": "E",
+      "0x46": "F",
+      "0x47": "G",
+      "0x48": "H",
+      "0x49": "I",
+      "0x4A": "J",
+      "0x4B": "K",
+      "0x4C": "L",
+      "0x4D": "M",
+      "0x4E": "N",
+      "0x4F": "O",
+      "0x50": "P"
+    }
+  },
+  "0x11": {
+    "length": 12,
+    "name" : "Lighting2 (AC, HomeEasy EU, ANSLUT, Kambrook)",
+    "subtype": {
+      "0x00" : "AC (KlikAanKlikUit,HomeEasyUK,Chacon,NEXA,Intertechno…)",
+      "0x01" : "HomeEasy EU",
+      "0x02" : "ANSLUT",
+      "0x03" : "Kambrook RF3672 (Australia)"
+    },
+    "cmnd": {
+      "0x00": "Off",
+      "0x01": "On",
+      "0x02": "set level",
+      "0x03": "Group Off",
+      "0x04": "Group On",
+      "0x05": "Set group level"
+    }
+  },
+  "0x12": {
+    "length": 9,
+    "name" : "Lighting3 (Koppla)",
+    "subtype": {
+      "0x00" : "Koppla"
+    },
+    "cmnd": {
+      "0x00": "Bright",
+      "0x08": "Dim",
+      "0x10": "On",
+      "0x11": "Level 1",
+      "0x12": "Level 2",
+      "0x13": "Level 3",
+      "0x14": "Level 4",
+      "0x15": "Level 5",
+      "0x16": "Level 6",
+      "0x17": "Level 7",
+      "0x18": "Level 8",
+      "0x19": "Level 9",
+      "0x1A": "Off",
+      "0x1C": "Program"
+    }
+  },
+  "0x13": {
+    "length": 10,
+    "name" : "Lighting4 (PT2262)",
+    "subtype": {
+      "0x00" : "PT2262, EV1527 (433.92MHz)"
+    },
+    "cmnd": {
+      "0x14": "no_motion",
+      "0x15": "motion",
+      "0x04": "motion",
+      "0x47": "motion",
+      "0x4C":"no_motion"
+    },
+    "housecode": {
+      "0x00": "A",
+      "0x01": "I",
+      "0x04": "E",
+      "0x05": "M",
+      "0x10": "C",
+      "0x11": "K",
+      "0x14": "G",
+      "0x15": "O",
+      "0x40": "B",
+      "0x41": "J",
+      "0x44": "F",
+      "0x45": "N",
+      "0x50": "D",
+      "0x51": "L",
+      "0x54": "H",
+      "0x55": "P",
+      "0xA5": "D",
+      "0x22" : "F"
+    }
+  },
+  "0x14": {
+    "length": 11,
+    "name" : "Lighting5 ( LightwaveRF, Siemens, EMW100, BBSB, MDREMOTE,RSL2, OTIO, Livolo, RGB, Aoke relay, Eurodomest, RGB432W, Legrand,Avantek, IT, Kangtai)",
+    "subtype": {
+      "0x00" : "LightwaveRF, Siemens (AD protocol)",
+      "0x01" : "EMW100 GAO/Everflourish (Transmit only)",
+      "0x02" : "BBSB new types",
+      "0x03" : "MDREMOTE 106 LED dimmer (Transmit only, received in X10 to get the ID)",
+      "0x04" : "Conrad RSL2, OTIO",
+      "0x05" : "Livolo Dimmer or On/Off 1-3",
+      "0x06" : "RGB TRC02 (2 batt) (Transmit only, received in Type2-LightwaveRF to get the ID)",
+      "0x07" : "Aoke Relay (Transmit only, can also be controlled by ARC)",
+      "0x08" : "RGB TRC02_2 (3 batt) (Transmit only, received in Lighting4 to get the ID)",
+      "0x09" : "Eurodomest (Transmit only)",
+      "0x0A" : "Livolo 1-10",
+      "0x0B" : "RGB432W (Transmit only, received in Lighting4 to get the ID)",
+      "0x0C" : "MDREMOTE 107 LED dimmer (Transmit only, received in X10 to get the ID)",
+      "0x0D" : "Legrand CAD",
+      "0x0E" : "Avantek (Transmit only, received in Lighting4 to get the ID)",
+      "0x0F" : "IT (FA500,PROmax…) (Transmit only)",
+      "0x10" : "MDREMOTE 108 LED dimmer (Transmit only, received in Lighting4 to get the ID)",
+      "0x11" : "Kangtai,Cotech"
+    },
+    "cmnd": {
+      "0": {
+        "0x00": "Off",
+        "0x01": "On",
+        "0x02": "Group_off",
+        "0x03": "Mood1",
+        "0x04": "Mood2",
+        "0x05": "Mood3",
+        "0x06": "Mood4",
+        "0x07": "Mood5",
+        "0x08": "Reserved",
+        "0x09": "Reserved",
+        "0x0A": "Unlock",
+        "0x0B": "Lock",
+        "0x0C": "All lock",
+        "0x0D": "Close",
+        "0x0E": "Stop",
+        "0x0F": "Open",
+        "0x10": "Set level"
+      },
+      "1": {
+        "0x00": "Off",
+        "0x01": "On",
+        "0x02": "Learn"
+      },
+      "2": {
+        "0x00": "Off",
+        "0x01": "On",
+        "0x02": "Group_Off",
+        "0x03": "Group_On"
+      },
+      "3": {
+        "0x00": "Power",
+        "0x01": "Light",
+        "0x02": "Bright",
+        "0x03": "Dim",
+        "0x04": "100%",
+        "0x05": "50%",
+        "0x06": "25%",
+        "0x07": "Mode+",
+        "0x08": "Speed-",
+        "0x09": "Speed+",
+        "0x0A": "Mode-"
+      },
+      "4": {
+        "0x00": "Off",
+        "0x01": "On",
+        "0x02": "Group_Off",
+        "0x03": "Group_On"
+      },
+      "5": {
+        "0x00": "Group_Off",
+        "0x01": "On/Off dimmer or gang1",
+        "0x02": "Dim+ or gang2 on/off",
+        "0x03": "Dim- or gang3 on/off"
+      },
+      "6": {
+        "0x00": "Off",
+        "0x01": "On",
+        "0x02": "Bright",
+        "0x03": "Dim",
+        "0x04": "Color+",
+        "0x05": "Color-"
+      }
+    }
+  },
+  "0x15": {
+    "length": 12,
+    "name" : "Lighting6 (Blyss (AE), Cuveo)",
+    "subtype": {
+      "0x00" : "Blyss",
+      "0x01" : "Cuveo"
+    },
+    "cmnd": {
+      "0x00": "On",
+      "0x01": "Off",
+      "0x02": "Group_On",
+      "0x03": "Group_Off"
+    },
+    "groupcode": {
+      "0x17": "K",
+      "0x41": "A",
+      "0x42": "B",
+      "0x43": "C",
+      "0x44": "D",
+      "0x45": "E",
+      "0x46": "F",
+      "0x47": "G",
+      "0x48": "H",
+      "0x49": "I"
+    }
+  },
+  "0x16": {
+    "length": 8,
+    "name" : "",
+    "cmnd": {
+      "02": "On",
+      "06": "Off",
+      "0E": "On",
+      "69": "On"
+    }
+  },
+  "0x17": {
+    "length": 8,
+    "name" : ""
+    
+  },
+  "0x18": {
+    "length": 8,
+    "name" : ""
+  },
+  "0x19": {
+    "length": 10,
+    "name" : ""
+  },
+  "0x1A": {
+    "length": 13,
+    "name" : "",
+    "subtype": {
+      "00": "RTS",
+      "01": "RTS ext"
+    },
+    "cmnd": {
+      "00": "Stop",
+      "01": "Up",
+      "02": "Up+Stop",
+      "03": "Down",
+      "04": "Down+Stop",
+      "05": "Up+Down (Connect motor)",
+      "07": "Program",
+      "08": "Program > 2 seconds",
+      "09": "Program > 7 seconds",
+      "0A": "Stop > 2 seconds",
+      "0B": "Stop > 5 seconds",
+      "0C": "Up+Down > 5 seconds",
+      "0D": "Erase this RTS remote from RFXtrx",
+      "0E": "Erase all RTS remotes from the RFXtrx"
+    }
+  },
+  "0x20": {
+    "length": 9,
+    "name" : "",
+    "status": {
+      "00": "Normal",
+      "01": "Normal_delayed",
+      "02": "Alarm",
+      "03": "Alarm_delayed",
+      "04": "Motion",
+      "05": "No_motion",
+      "06": "Panic",
+      "07": "End_panic",
+      "08": "IR",
+      "09": "Arm_away",
+      "0A": "Arm_away_delayed",
+      "0B": "Arm_home",
+      "0C": "Arm_home_delayed",
+      "0D": "Disarm",
+      "10": "Light_1_off",
+      "11": "Light_1_on",
+      "12": "Light_2_off",
+      "13": "Light_2_on",
+      "14": "Dark_detected",
+      "15": "Light_detected",
+      "16": "Batlow",
+      "17": "Pair",
+      "80": "Normal_tamper",
+      "81": "Normal_delayed_tamper",
+      "82": "Alarm_tamper",
+      "83": "Normal_delayed_tamper",
+      "84": "Motion_tamper",
+      "85": "No_motion_tamper"
+    }
+  },
+  "0x28": {
+    "length": 7,
+    "name" : ""
+  },
+  "0x30": {
+    "length": 7,
+    "name" : "",
+    "00": {
+      "00": "A",
+      "01": "B",
+      "02": "Power",
+      "03": "TV",
+      "04": "DVD",
+      "05": "?",
+      "06": "Guide",
+      "07": "Drag",
+      "08": "VOL+",
+      "09": "VOL-",
+      "0A": "MUTE",
+      "0B": "CHAN+",
+      "0C": "CHAN-",
+      "0D": "1",
+      "0E": "2",
+      "0F": "3",
+      "10": "4",
+      "11": "5",
+      "12": "6",
+      "13": "7",
+      "14": "8",
+      "15": "9",
+      "16": "txt",
+      "17": "0",
+      "18": "Snapshot ESQ",
+      "19": "C",
+      "1A": "^",
+      "1B": "D",
+      "1C": "TV/RADIO",
+      "1D": "<",
+      "1E": "OK",
+      "1F": ">",
+      "20": "<-",
+      "21": "E",
+      "22": "v",
+      "23": "F",
+      "24": "Rewind",
+      "25": "Play",
+      "26": "Fast forward",
+      "27": "Record",
+      "28": "Stop",
+      "29": "Pause",
+      "2C": "TV",
+      "2D": "VCR",
+      "2E": "RADIO",
+      "2F": "TV Preview",
+      "30": "Channel list",
+      "31": "Video Desktop",
+      "32": "red",
+      "33": "green",
+      "34": "yellow",
+      "35": "blue",
+      "36": "rename TAB",
+      "37": "Acquire image",
+      "38": "edit image",
+      "39": "Full Screen",
+      "3A": "DVD Audio",
+      "70": "Cursor-left",
+      "71": "Cursor-right",
+      "72": "Cursor-up",
+      "73": "Cursor-down",
+      "74": "Cursor-up-left",
+      "75": "Cursor-up-right",
+      "76": "Cursor-down-right",
+      "77": "Cursor-down-left",
+      "78": "V",
+      "79": "V-End",
+      "7C": "X",
+      "7D": "X-End"
+    },
+    "02": {
+      "00": "Mute",
+      "01": "B",
+      "02": "Power",
+      "03": "TV",
+      "04": "DVD",
+      "05": "Photo",
+      "06": "Music",
+      "07": "Drag",
+      "08": "VOL-",
+      "09": "VOL+",
+      "0A": "MUTE",
+      "0B": "CHAN+",
+      "0C": "CHAN-",
+      "0D": "1",
+      "0E": "2",
+      "0F": "3",
+      "10": "4",
+      "11": "5",
+      "12": "6",
+      "13": "7",
+      "14": "8",
+      "15": "9",
+      "16": "txt",
+      "17": "0",
+      "18": "snapshot ESQ",
+      "19": "DVD MENU",
+      "1A": "^",
+      "1B": "Setup",
+      "1C": "TV/RADIO",
+      "1D": "<",
+      "1E": "OK",
+      "1F": ">",
+      "20": "<-",
+      "21": "E",
+      "22": "v",
+      "23": "F",
+      "24": "Rewind",
+      "25": "Play",
+      "26": "Fast forward",
+      "27": "Record",
+      "28": "Stop",
+      "29": "Pause",
+      "2C": "TV",
+      "2D": "VCR",
+      "2E": "RADIO",
+      "2F": "TV Preview",
+      "30": "Channel List",
+      "31": "Video desktop",
+      "32": "red",
+      "33": "green",
+      "34": "yellow",
+      "35": "blue",
+      "36": "rename TAB",
+      "37": "Acquire image",
+      "38": "edit image",
+      "39": "Full screen",
+      "3A": "DVD Audio",
+      "70": "Cursor-left",
+      "71": "Cursor-right",
+      "72": "Cursor-up",
+      "73": "Cursor-down",
+      "74": "Cursor-up-left",
+      "75": "Cursor-up-right",
+      "76": "Cursor-down-right",
+      "77": "Cursor-down-left",
+      "78": "V",
+      "79": "V-End",
+      "7C": "X",
+      "7D": "X-End"
+    }
+  },
+  "0x40": {
+    "length": 10,
+    "name" : "",
+    "mode": {
+      "0": "Heating",
+      "1": "Cooling"
+    },
+    "status": {
+      "0": "No status available",
+      "1": "Demand",
+      "2": "No demand",
+      "3": "Initializing"
+    }
+  },
+  "0x41": {
+    "length": 7,
+    "name" : ""
+  },
+  "0x42": {
+    "length": 9,
+    "name" : "",
+    "cmnd": {
+      "0": {
+        "00": "Off",
+        "01": "On",
+        "02": "Up",
+        "03": "Down",
+        "04": "Run Up",
+        "05": "Run Down",
+        "06": "Stop"
+      },
+      "1": {
+        "00": "Off",
+        "01": "On",
+        "02": "Up",
+        "03": "Down",
+        "04": "2nd Off",
+        "05": "2nd On"
+      }
+    }
+  },
+  "0x4E": {
+    "length": 11,
+    "name" : ""
+  },
+  "0x4F": {
+    "length": 11,
+    "name" : ""
+  },
+  "0x50": {
+    "length": 9,
+    "name" : ""
+  },
+  "0x51": {
+    "length": 9,
+    "name" : ""
+  },
+  "0x52": {
+    "length": 11,
+    "name" : "Temperature and humidity sensors",
+    "subtype" : {
+      "0x01" : "TH1 is THGN122/123, THGN132, THGR122/228/238/268",
+      "0x02" : "TH2 is THGR810, THGN800, THGN801",
+      "0x03" : "TH3 is RTGR328, THGN318, RTGR368, RTGR383",
+      "0x04" : "TH4 is THGR328",
+      "0x05" : "TH5 is WTGR800",
+      "0x06" : "TH6 is THGR918/928, THGRN228, THGN500",
+      "0x07" : "TH7 is TFA TS34C/Cresta/Honeywell TS33C",
+      "0x08" : "TH8 is WT260,WT260H,WT440H,WT450,WT450H",
+      "0x09" : "TH9 is Viking 02035,02038 (02035 has no humidity), Proove TSS320, 311501",
+      "0x0A" : "TH10 is Rubicson,IW008T,TX95,Xiron-EN6,WH5",
+      "0x0B" : "TH11 is EW109, SL109",
+      "0x0C" : "TH12 is Imagintronix/Opus XT300 Soil sensor",
+      "0x0D" : "TH13 is Alecto WS1700 and compatibles",
+      "0x0E" : "TH14 is Alecto WS3500, WS4500, Auriol H13726, Hama EWS1500, Meteoscan W155/W160,Ventus WS155"
+    },
+    "humidity_status" : {
+      "0x00" : "normal",
+      "0x01" : "comfort",
+      "0x02" : "dry",
+      "0x03" : "wet"
+    }
+  },
+  "0x53": {
+    "length": 10,
+    "name" : ""
+  },
+  "0x54": {
+    "length": 14,
+    "name" : ""
+  },
+  "0x55": {
+    "length": 12,
+    "name" : ""
+  },
+  "0x56": {
+    "length": 17,
+    "name" : ""
+  },
+  "0x57": {
+    "length": 10,
+    "name" : ""
+  },
+  "0x58": {
+    "length": 14,
+    "name" : ""
+  },
+  "0x59": {
+    "length": 14,
+    "name" : ""
+  },
+  "0x5A": {
+    "length": 18,
+    "name" : ""
+  },
+  "0x5B": {
+    "length": 20,
+    "name" : ""
+  },
+  "0x5C": {
+    "length": 16,
+    "name" : ""
+  },
+  "0x5D": {
+    "length": 9,
+    "name" : ""
+  },
+  "0x70": {
+    "length": 8,
+    "name" : "",
+    "msg": {
+      "3": {
+        "01": "Sensor addresses incremented",
+        "02": "Battery low detected",
+        "81": "No 1-wire device connected",
+        "82": "1-Wire ROM CRC error",
+        "83": "1-Wire device connected is not a DS18B20 or DS2438",
+        "84": "No end of read signal received from 1-Wire device",
+        "85": "1-Wire scratchpad CRC error"
+      }
+    }
+  },
+  "0x71": {
+    "length": 11,
+    "name" : ""
+  },
+  "0x72": {
+    "length": 10,
+    "name" : ""
+  }
+}

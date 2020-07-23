@@ -22,26 +22,12 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x10 : Lighting1 (X10, ARC, ELRO, Waveman, EMW200, IMPULS,RisingSun, Philips, Energenie, GDR2, HQ, Oase)")
+packetype = "0x10"
 
-subtype = {
-'0x00' : 'X10 lighting',
-'0x01' : 'ARC',
-'0x02' : 'ELRO AB400D (Flamingo)',
-'0x03' : 'Waveman',
-'0x04' : 'Chacon EMW200',
-'0x05' : 'IMPULS',
-'0x06' : 'RisingSun',
-'0x07' : 'Philips SBC',
-'0x08' : 'Energenie ENER010',
-'0x09' : 'Energenie 5-gang',
-'0x0A' : 'COCO GDR2-2000R',
-'0x0B' : 'HQ COCO-20',
-'0x0C' : 'Oase Inscenio FM Master',
-}
+logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x10")
+	logging.debug("Start decoding packet type "+packetype)
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -54,66 +40,20 @@ def parse(message):
     'rssi' : int("{0:08b}".format(message[7])[:4],2),
 	}
 
-	if data['housecode'] == '0x41' :
-		data['housecode'] = 'A'
-	elif data['housecode'] == '0x42' :
-		data['housecode'] = 'B'
-	elif data['housecode'] == '0x43' :
-		data['housecode'] = 'C'
-	elif data['housecode'] == '0x44' :
-		data['housecode'] = 'D'
-	elif data['housecode'] == '0x45' :
-		data['housecode'] = 'E'
-	elif data['housecode'] == '0x46' :
-		data['housecode'] = 'F'
-	elif data['housecode'] == '0x47' :
-		data['housecode'] = 'G'
-	elif data['housecode'] == '0x48' :
-		data['housecode'] = 'H'
-	elif data['housecode'] == '0x49' :
-		data['housecode'] = 'I'
-	elif data['housecode'] == '0x4A' :
-		data['housecode'] = 'J'
-	elif data['housecode'] == '0x4B' :
-		data['housecode'] = 'K'
-	elif data['housecode'] == '0x4C' :
-		data['housecode'] = 'L'
-	elif data['housecode'] == '0x4D' :
-		data['housecode'] = 'M'
-	elif data['housecode'] == '0x4E' :
-		data['housecode'] = 'N'
-	elif data['housecode'] == '0x4F' :
-		data['housecode'] = 'O'
-	elif data['housecode'] == '0x50' :
-		data['housecode'] = 'P'
+	if data['housecode'] in globals.RFXCOM_DECODE[packetype]['housecode']:
+		data['housecode'] = globals.RFXCOM_DECODE[packetype]['housecode'][data['housecode']]
+
+	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
+		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	data['id'] = (data['housecode']+data['unitcode']).replace('0x','')
 
-	if data['cmnd'] == '0x00' :
-		data['cmnd'] = 'Off'
-	elif data['cmnd'] == '0x01' :
-		data['cmnd'] = 'On'
-	elif data['cmnd'] == '0x02' :
-		data['cmnd'] = 'Dim'
-	elif data['cmnd'] == '0x03' :
-		data['cmnd'] = 'Bright'
-	elif data['cmnd'] == '0x04' :
-		data['cmnd'] = 'Program'
-	elif data['cmnd'] == '0x05' :
-		data['cmnd'] = 'All/group Off'
-	elif data['cmnd'] == '0x06' :
-		data['cmnd'] = 'All/group On'
-	elif data['cmnd'] == '0x07' :
-		data['cmnd'] = 'Chime'
-	elif data['cmnd'] == '0xFF' :
-		data['cmnd'] = 'Illegal cmnd received'
-
-	if data['subtype'] in subtype :
-		logging.debug("Subtype = "+subtype[data['subtype']])
+	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
+		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {
-	'packettype' : data['packettype'],
+	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'id': data['id'],
 	'unitcode': data['unitcode'],

@@ -22,17 +22,12 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x11 : Lighting2 (AC,HEU, Kambrook) ")
+packetype = "0x11"
 
-subtype = {
-'0x00' : 'AC (KlikAanKlikUit,HomeEasyUK,Chacon,NEXA,Intertechno…)',
-'0x01' : 'HomeEasy EU',
-'0x02' : 'ANSLUT',
-'0x03' : 'Kambrook RF3672 (Australia)',
-}
+logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x11")
+	logging.debug("Start decoding packet type "+packetype)
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -52,25 +47,15 @@ def parse(message):
 
 	data['id'] = (data['id1']+data['id2']+data['id3']+data['id4']).replace('0x','')
 
-	if data['cmnd'] == '0x00' :
-		data['cmnd'] = 'Off'
-	elif data['cmnd'] == '0x01' :
-		data['cmnd'] = 'On'
-	elif data['cmnd'] == '0x02' :
-		data['cmnd'] = 'set level'
-	elif data['cmnd'] == '0x03' :
-		data['cmnd'] = 'Group Off'
-	elif data['cmnd'] == '0x04' :
-		data['cmnd'] = 'Group On'
-	elif data['cmnd'] == '0x05' :
-		data['cmnd'] = 'Set group level'
+	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
+		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
-	if data['subtype'] in subtype :
-		logging.debug("Subtype = "+subtype[data['subtype']])
+	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
+		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {
-	'packettype' : data['packettype'],
+	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'id': data['id'],
 	'unitcode': data['unitcode'],

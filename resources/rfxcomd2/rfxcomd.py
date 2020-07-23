@@ -27,6 +27,7 @@ import signal
 import traceback
 from optparse import OptionParser
 from os.path import join
+import json
 
 try:
 	from jeedom.jeedom import *
@@ -34,17 +35,8 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-# ----------------------------------------------------------------------------
-
-def decodeSignal(message):
-	signal = int(jeedom_utils.ByteToHex(message),16) >> 4
-	return signal
-
-# ----------------------------------------------------------------------------
-
-def decodeBattery(message):
-	battery = int(jeedom_utils.ByteToHex(message),16) & 0xf
-	return battery
+with open(os.path.dirname(__file__)+'/decode.json') as data_file:
+    globals.RFXCOM_DECODE = json.load(data_file)
 
 def decodePacket(message):
 	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))

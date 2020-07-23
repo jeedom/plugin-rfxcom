@@ -22,14 +22,12 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x12 : Lighting3 (Koppla) ")
+packetype = "0x12"
 
-subtype = {
-'0x00' : 'Koppla'
-}
+logging.debug("Load decoder packet type "+packetype+" : "+globals.RFXCOM_DECODE[packetype]['name'])
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x12")
+	logging.debug("Start decoding packet type "+packetype)
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -39,39 +37,13 @@ def parse(message):
 	'channel8_1' : jeedom_utils.dec2hex(message[5]),
     'channel10_9' : jeedom_utils.dec2hex(message[6]),
 	'cmnd' : jeedom_utils.dec2hex(message[7]),
-	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,,
+	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	'channel' : ''
 	}
 
-	if data['cmnd'] == '0x00' :
-		data['cmnd'] = 'Bright'
-	elif data['cmnd'] == '0x08' :
-		data['cmnd'] = 'Dim'
-	elif data['cmnd'] == '0x10' :
-		data['cmnd'] = 'On'
-	elif data['cmnd'] == '0x11' :
-		data['cmnd'] = 'level 1'
-	elif data['cmnd'] == '0x12' :
-		data['cmnd'] = 'level 2'
-	elif data['cmnd'] == '0x13' :
-		data['cmnd'] = 'level 3'
-	elif data['cmnd'] == '0x14' :
-		data['cmnd'] = 'level 4'
-	elif data['cmnd'] == '0x15' :
-		data['cmnd'] = 'level 5'
-	elif data['cmnd'] == '0x16' :
-		data['cmnd'] = 'level 6'
-	elif data['cmnd'] == '0x17' :
-		data['cmnd'] = 'level 7'
-	elif data['cmnd'] == '0x18' :
-		data['cmnd'] = 'level 8'
-	elif data['cmnd'] == '0x19' :
-		data['cmnd'] = 'level 9'
-	elif data['cmnd'] == '0x1A' :
-		data['cmnd'] = 'Off'
-	elif data['cmnd'] == '0x1C' :
-		data['cmnd'] = 'Program'
+	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
+		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	binary_channel8_1 = "{0:08b}".format(int(data['channel8_1'], 16))
 	binary_channel10_9 = "{0:08b}".format(int(data['channel10_9'], 16))
@@ -96,12 +68,12 @@ def parse(message):
 	elif binary_channel10_9[7] == 1 :
 		data['channel'] = 9
 
-	if data['subtype'] in subtype :
-		logging.debug("Subtype = "+subtype[data['subtype']])
+	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
+		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
 	logging.debug("Data : "+str(data))
 
 	return {
-	'packettype' : data['packettype'],
+	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'channel': data['unitcode'],
 	'command': data['cmnd'],
