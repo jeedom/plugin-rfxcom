@@ -52,17 +52,17 @@ def parse(message):
 
 	data['id'] = (data['id1']+data['id2']+data['id3']+data['id4']).replace('0x','')
 
-	if jeedom_utils.dec2hex(message[9]) == '0x00' :
+	if data['cmnd'] == '0x00' :
 		data['cmnd'] = 'Off'
-	elif jeedom_utils.dec2hex(message[9]) == '0x01' :
+	elif data['cmnd'] == '0x01' :
 		data['cmnd'] = 'On'
-	elif jeedom_utils.dec2hex(message[9]) == '0x02' :
-		data['cmnd'] = 'set level '
-	elif jeedom_utils.dec2hex(message[9]) == '0x03' :
+	elif data['cmnd'] == '0x02' :
+		data['cmnd'] = 'set level'
+	elif data['cmnd'] == '0x03' :
 		data['cmnd'] = 'Group Off'
-	elif jeedom_utils.dec2hex(message[9]) == '0x04' :
+	elif data['cmnd'] == '0x04' :
 		data['cmnd'] = 'Group On'
-	elif jeedom_utils.dec2hex(message[9]) == '0x05' :
+	elif data['cmnd'] == '0x05' :
 		data['cmnd'] = 'Set group level'
 
 	if data['subtype'] in subtype :
@@ -75,6 +75,6 @@ def parse(message):
 	'id': data['id'],
 	'unitcode': data['unitcode'],
 	'command': data['cmnd'],
-	'dimlevel': (data['level']/15)*100,
+	'level': (data['level']/15)*100,
 	'rssi': data['rssi']
 	}

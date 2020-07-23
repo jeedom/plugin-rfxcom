@@ -54,18 +54,18 @@ def parse(message):
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
 	'humidity' : message[8],
-	'humidity_status' : '',
+	'humidity_status' : jeedom_utils.dec2hex(message[9]),
 	'battery_level' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
 
-	if jeedom_utils.dec2hex(message[9]) == '0x00' :
+	if data['humidity_status'] == '0x00' :
 		data['humidity_status'] = 'normal'
-	elif jeedom_utils.dec2hex(message[9]) == '0x01' :
+	elif data['humidity_status'] == '0x01' :
 		data['humidity_status'] = 'comfort'
-	elif jeedom_utils.dec2hex(message[9]) == '0x02' :
+	elif data['humidity_status'] == '0x02' :
 		data['humidity_status'] = 'dry'
-	elif jeedom_utils.dec2hex(message[9]) == '0x03' :
+	elif data['humidity_status'] == '0x03' :
 		data['humidity_status'] = 'wet'
 
 	if "{0:08b}".format(message[6])[7] == 1 :
@@ -76,7 +76,7 @@ def parse(message):
 	if data['subtype'] in subtype :
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
-	
+
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
