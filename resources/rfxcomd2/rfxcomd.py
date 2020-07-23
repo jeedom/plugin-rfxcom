@@ -52,9 +52,23 @@ def decodePacket(message):
 		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
 	packetType = jeedom_utils.dec2hex(message[1]);
 	logging.debug("PacketType: " + str(packetType))
+	infos = None
 	if 'RfxPacket.'+str(packetType) in sys.modules:
-		logging.debug("Found decoder")
-		sys.modules['RfxPacket.'+str(packetType)].parse(message);
+		infos = sys.modules['RfxPacket.'+str(packetType)].parse(message);
+		if infos != None and 'id' in  infos:
+			logging.debug("Decoded info : " + str(infos))
+			try:
+				if infos['id'] not in globals.KNOWN_DEVICES:
+					if not globals.INCLUDE_MODE:
+						return
+					globals.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
+					globals.INCLUDE_MODE = False
+				key = 'devices::'+infos['id']+str(infos['packettype']);
+				globals.JEEDOM_COM.add_changes(key,infos)
+			except Exception as e:
+				logging.error('Error on send info to Jeedom : '+str(e))
+				logging.debug(traceback.format_exc())
+				return
 	else:
 		logging.debug("No decoder found")
 	return

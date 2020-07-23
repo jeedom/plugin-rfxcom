@@ -42,7 +42,7 @@ subtype = {
 }
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x52 : "+str(message))
+	logging.debug("Start decoding packet type 0x52")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -54,16 +54,36 @@ def parse(message):
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
 	'humidity' : message[8],
-	'humidity_status' : jeedom_utils.dec2hex(message[9]),
+	'humidity_status' : '',
 	'battery_level' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
+
+	if jeedom_utils.dec2hex(message[9]) == '0x00' :
+		data['humidity_status'] = 'normal'
+	elif jeedom_utils.dec2hex(message[9]) == '0x01' :
+		data['humidity_status'] = 'comfort'
+	elif jeedom_utils.dec2hex(message[9]) == '0x02' :
+		data['humidity_status'] = 'dry'
+	elif jeedom_utils.dec2hex(message[9]) == '0x03' :
+		data['humidity_status'] = 'wet'
 
 	if "{0:08b}".format(message[6])[7] == 1 :
 		data['temperaturesign'] = '-'
 	data['temperature'] = data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1)
 	data['id'] = (data['id1']+data['id2']).replace('0x','')
-	logging.debug("Data : "+str(data))
+
 	if data['subtype'] in subtype :
 		logging.debug("Subtype = "+subtype[data['subtype']])
-	return data
+	logging.debug("Data : "+str(data))
+	
+	return {
+	'packettype' : data['packettype'],
+	'subtype' : data['subtype'],
+	'id': data['id'],
+	'temperature': data['temperature'],
+	'humidity': data['humidity'],
+	'humidity_status': data['humidity_status'],
+	'battery_level': data['battery_level'],
+	'rssi': data['rssi']
+	}
