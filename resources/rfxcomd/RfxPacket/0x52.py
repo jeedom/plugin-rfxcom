@@ -69,7 +69,7 @@ def parse(message):
 	logging.debug("Data : "+str(data))
 
 	return {
-	'packettype' : packetype,
+	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': data['id'],
 	'temperature': data['temperature'],

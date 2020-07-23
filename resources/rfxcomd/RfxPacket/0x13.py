@@ -51,7 +51,7 @@ def parse(message):
 	logging.debug("Data : "+str(data))
 
 	return {
-	'packettype' : packetype,
+	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': data['id'],
 	'pulse': (data['pulseHigh']*256+data['pulseHigh'])*4,

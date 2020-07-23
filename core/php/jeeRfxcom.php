@@ -63,16 +63,19 @@ if (isset($result['devices'])) {
 		if (!$rfxcom->getIsEnable()) {
 			continue;
 		}
-		if (in_array($datas['packettype'],array('0x10','0x11','0x14','0x19'))) {
+		if (in_array($datas['packettype'],array('0x10','0x11','0x12','0x14','0x19'))) {
 			$logicalId = 'bt';
 			$value = $datas['cmnd'];
 			if(in_array($datas['packettype'],array('0x11')) && isset($datas['cmnd']) && in_array($datas['cmnd'],array(3,4))){
 				$logicalId = 'gr';
 				$value = $datas['level'];
 			}
-			$logicalId .= (isset($datas['unitcode'])) ? $datas['unitcode'] : '1';
-			if(isset($datas['housecode'])){
-				$logicalId .= '_'.$datas['housecode'];
+			if(isset($datas['unitcode'])){
+				$logicalId .= $datas['unitcode'];
+			}elseif(isset($datas['channel'])){
+				$logicalId .= $datas['channel'];
+			}else{
+				$logicalId .= '1';
 			}
 			if(isset($datas['groupcode'])){
 				$logicalId .= '_'.$datas['groupcode'];
