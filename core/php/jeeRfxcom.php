@@ -112,7 +112,7 @@ if (isset($result['devices'])) {
 			if ($datas['command'] == 'Group') {
 				$value = $datas['dimlevel'];
 			} else {
-				if ($datas['command'] == 'On' || $datas['command'] == 'Group_On') {
+				if ($datas['command'] == 'On' || $datas['command'] == 'Group On') {
 					$value = (isset($datas['dimlevel'])) ? $datas['dimlevel'] : 1;
 				} else {
 					$value = 0;

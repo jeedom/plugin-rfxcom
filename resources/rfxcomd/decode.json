@@ -70,7 +70,7 @@
       "0x02": "set level",
       "0x03": "Group Off",
       "0x04": "Group On",
-      "0x05": "Set group level"
+      "0x05": "Set Group level"
     }
   },
   "0x12": {
@@ -252,8 +252,8 @@
     "cmnd": {
       "0x00": "On",
       "0x01": "Off",
-      "0x02": "group On",
-      "0x03": "group Off"
+      "0x02": "Group On",
+      "0x03": "Group Off"
     },
     "groupcode": {
       "0x41": "A",
