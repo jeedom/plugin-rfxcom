@@ -36,14 +36,11 @@ def parse(message):
 	'system' : message[4],
 	'channel8_1' : jeedom_utils.dec2hex(message[5]),
     'channel10_9' : jeedom_utils.dec2hex(message[6]),
-	'cmnd' : jeedom_utils.dec2hex(message[7]),
+	'cmnd' : message[7],
 	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	'channel' : ''
 	}
-
-	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
-		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	binary_channel8_1 = "{0:08b}".format(int(data['channel8_1'], 16))
 	binary_channel10_9 = "{0:08b}".format(int(data['channel10_9'], 16))
@@ -76,7 +73,7 @@ def parse(message):
 	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'channel': data['unitcode'],
-	'command': data['cmnd'],
+	'cmnd': data['cmnd'],
 	'battery_level': data['battery_level'],
 	'rssi': data['rssi']
 	}

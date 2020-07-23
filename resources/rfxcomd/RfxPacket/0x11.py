@@ -39,16 +39,13 @@ def parse(message):
 	'id3' : jeedom_utils.dec2hex(message[6]),
 	'id4' : jeedom_utils.dec2hex(message[7]),
 	'unitcode' : message[8],
-	'cmnd' : jeedom_utils.dec2hex(message[9]),
+	'cmnd' : message[9],
 	'level' : message[10],
 	'filler2' : int("{0:08b}".format(message[11])[4:],2),
     'rssi' : int("{0:08b}".format(message[11])[:4],2),
 	}
 
 	data['id'] = (data['id1']+data['id2']+data['id3']+data['id4']).replace('0x','')
-
-	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
-		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
 		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
@@ -59,7 +56,7 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': data['id'],
 	'unitcode': data['unitcode'],
-	'command': data['cmnd'],
+	'cmnd': data['cmnd'],
 	'level': (data['level']/15)*100,
 	'rssi': data['rssi']
 	}

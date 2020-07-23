@@ -33,18 +33,12 @@ def parse(message):
 	'packettype' : jeedom_utils.dec2hex(message[1]),
 	'subtype' : jeedom_utils.dec2hex(message[2]),
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
-	'housecode' : jeedom_utils.dec2hex(message[4]),
+	'housecode' : message[4],
 	'unitcode' : jeedom_utils.dec2hex(message[5]),
 	'cmnd' : jeedom_utils.dec2hex(message[6]),
 	'filler' : int("{0:08b}".format(message[7])[4:],2),
     'rssi' : int("{0:08b}".format(message[7])[:4],2),
 	}
-
-	if data['housecode'] in globals.RFXCOM_DECODE[packetype]['housecode']:
-		data['housecode'] = globals.RFXCOM_DECODE[packetype]['housecode'][data['housecode']]
-
-	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
-		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	data['id'] = (data['housecode']+data['unitcode']).replace('0x','')
 
@@ -56,7 +50,8 @@ def parse(message):
 	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'id': data['id'],
+	'housecode': data['housecode'],
 	'unitcode': data['unitcode'],
-	'command': data['cmnd'],
+	'cmnd': data['cmnd'],
 	'rssi': data['rssi']
 	}

@@ -35,22 +35,16 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
     'id2' : jeedom_utils.dec2hex(message[5]),
-	'groupcode' : jeedom_utils.dec2hex(message[6]),
-	'unitcode' : jeedom_utils.dec2hex(message[7]),
-	'cmnd' : jeedom_utils.dec2hex(message[8]),
+	'groupcode' : message[6],
+	'unitcode' : message[7],
+	'cmnd' : message[8],
 	'cmndseqnbr' : jeedom_utils.dec2hex(message[9]),
 	'seqnbr2' : jeedom_utils.dec2hex(message[10]),
-	'filler2' : int("{0:08b}".format(message[11])[4:],2),
+	'filler' : int("{0:08b}".format(message[11])[4:],2),
     'rssi' : int("{0:08b}".format(message[11])[:4],2),
 	}
 
 	data['id'] = (data['id1']+data['id2']+data['id3']).replace('0x','')
-
-	if data['groupcode'] in globals.RFXCOM_DECODE[packetype]['groupcode']:
-		data['groupcode'] = globals.RFXCOM_DECODE[packetype]['groupcode'][data['groupcode']]
-
-	if data['cmnd'] in globals.RFXCOM_DECODE[packetype]['cmnd']:
-		data['cmnd'] = globals.RFXCOM_DECODE[packetype]['cmnd'][data['cmnd']]
 
 	if data['subtype'] in globals.RFXCOM_DECODE[packetype]['subtype']:
 		logging.debug("Subtype = "+globals.RFXCOM_DECODE[packetype]['subtype'][data['subtype']])
@@ -60,8 +54,8 @@ def parse(message):
 	'packettype' : packetype,
 	'subtype' : data['subtype'],
 	'id': data['id'],
+	'groupcode': data['groupcode'],
 	'unitcode': data['unitcode'],
-	'command': data['cmnd'],
-	'level': (data['level']/15)*100,
+	'cmnd': data['cmnd'],
 	'rssi': data['rssi']
 	}
