@@ -42,8 +42,8 @@ def parse(message):
 	'id5' : jeedom_utils.dec2hex(message[8]),
 	'id6' : jeedom_utils.dec2hex(message[9]),
 	'rfu' : message[8],
-	'battery' : message[16],
-    'rssi' : message[17],
+    'filler' : int("{0:08b}".format(message[9])[4:],2),
+    'rssi' : int("{0:08b}".format(message[9])[:4],2),
 	}
 
 	data['id'] = (data['id1']+data['id2']+data['id3']+data['id4']+data['id5']+data['id6']).replace('0x','')
@@ -56,6 +56,5 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': data['id'],
-	'battery': data['battery']*10,
 	'rssi': data['rssi']
 	}

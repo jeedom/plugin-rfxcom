@@ -48,22 +48,34 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
     'id2' : jeedom_utils.dec2hex(message[5]),
-	'id2' : jeedom_utils.dec2hex(message[6]),
-	'cmnd' : message[7],
-	'filler' : int("{0:08b}".format(message[8])[4:],2),
-    'rssi' : int("{0:08b}".format(message[8])[:4],2),
+	'id3' : jeedom_utils.dec2hex(message[6]),
+	'id4' : jeedom_utils.dec2hex(message[7]),
+	'id5' : jeedom_utils.dec2hex(message[8]),
+	'id6' : jeedom_utils.dec2hex(message[9]),
+	'id7' : jeedom_utils.dec2hex(message[10]),
+	'id8' : jeedom_utils.dec2hex(message[11]),
+	'id9' : jeedom_utils.dec2hex(message[12]),
+	'id10' : jeedom_utils.dec2hex(message[13]),
+	'id11' : jeedom_utils.dec2hex(message[14]),
+	'id12' : jeedom_utils.dec2hex(message[15]),
+	'id13' : jeedom_utils.dec2hex(message[16]),
+	'id14' : jeedom_utils.dec2hex(message[17]),
+	'id15' : jeedom_utils.dec2hex(message[18]),
+	'id16' : jeedom_utils.dec2hex(message[19]),
+	'id17' : jeedom_utils.dec2hex(message[20]),
+	'id18' : jeedom_utils.dec2hex(message[21]),
+	'id19' : jeedom_utils.dec2hex(message[22]),
+	'id20' : jeedom_utils.dec2hex(message[23]),
+	'id21' : jeedom_utils.dec2hex(message[24]),
+	'id22' : jeedom_utils.dec2hex(message[25]),
+	'id23' : jeedom_utils.dec2hex(message[26]),
+	'id24' : jeedom_utils.dec2hex(message[27]),
+	'battery' : int("{0:08b}".format(message[28])[4:],2),
+    'rssi' : int("{0:08b}".format(message[28])[:4],2),
 	}
-
-	data['id'] = (data['id1']+data['id2']+data['id3']).replace('0x','')
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
 
-	return {
-	'packettype' : data['packettype'],
-	'subtype' : data['subtype'],
-	'id': data['id'],
-	'cmnd': data['cmnd'],
-	'rssi': data['rssi']
-	}
+	return None
