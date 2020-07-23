@@ -25,8 +25,8 @@ except ImportError:
 logging.debug("Load decoder packet type 0x12 : Lighting3 (Koppla)")
 
 subtype = {
-      "0x00" : "Koppla"
-    }
+  "0x00" : "Koppla"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x12")

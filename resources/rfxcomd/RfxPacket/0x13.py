@@ -25,8 +25,8 @@ except ImportError:
 logging.debug("Load decoder packet type 0x13 : Lighting4 (PT2262)")
 
 subtype = {
-      "0x00" : "PT2262, EV1527 (433.92MHz)"
-    }
+  "0x00" : "PT2262, EV1527 (433.92MHz)"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x13")

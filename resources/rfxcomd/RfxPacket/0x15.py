@@ -25,9 +25,9 @@ except ImportError:
 logging.debug("Load decoder packet type 0x15 : Lighting6 (Blyss (AE), Cuveo)")
 
 subtype = {
-      "0x00" : "Blyss",
-      "0x01" : "Cuveo"
-    }
+  "0x00" : "Blyss",
+  "0x01" : "Cuveo"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x15")

@@ -25,20 +25,20 @@ except ImportError:
 logging.debug("Load decoder packet type 0x52 : Temperature and humidity sensors")
 
 subtype = {
-      "0x01" : "TH1 is THGN122/123, THGN132, THGR122/228/238/268",
-      "0x02" : "TH2 is THGR810, THGN800, THGN801",
-      "0x03" : "TH3 is RTGR328, THGN318, RTGR368, RTGR383",
-      "0x04" : "TH4 is THGR328",
-      "0x05" : "TH5 is WTGR800",
-      "0x06" : "TH6 is THGR918/928, THGRN228, THGN500",
-      "0x07" : "TH7 is TFA TS34C/Cresta/Honeywell TS33C",
-      "0x08" : "TH8 is WT260,WT260H,WT440H,WT450,WT450H",
-      "0x09" : "TH9 is Viking 02035,02038 (02035 has no humidity), Proove TSS320, 311501",
-      "0x0A" : "TH10 is Rubicson,IW008T,TX95,Xiron-EN6,WH5",
-      "0x0B" : "TH11 is EW109, SL109",
-      "0x0C" : "TH12 is Imagintronix/Opus XT300 Soil sensor",
-      "0x0D" : "TH13 is Alecto WS1700 and compatibles",
-      "0x0E" : "TH14 is Alecto WS3500, WS4500, Auriol H13726, Hama EWS1500, Meteoscan W155/W160,Ventus WS155"
+  "0x01" : "TH1 is THGN122/123, THGN132, THGR122/228/238/268",
+  "0x02" : "TH2 is THGR810, THGN800, THGN801",
+  "0x03" : "TH3 is RTGR328, THGN318, RTGR368, RTGR383",
+  "0x04" : "TH4 is THGR328",
+  "0x05" : "TH5 is WTGR800",
+  "0x06" : "TH6 is THGR918/928, THGRN228, THGN500",
+  "0x07" : "TH7 is TFA TS34C/Cresta/Honeywell TS33C",
+  "0x08" : "TH8 is WT260,WT260H,WT440H,WT450,WT450H",
+  "0x09" : "TH9 is Viking 02035,02038 (02035 has no humidity), Proove TSS320, 311501",
+  "0x0A" : "TH10 is Rubicson,IW008T,TX95,Xiron-EN6,WH5",
+  "0x0B" : "TH11 is EW109, SL109",
+  "0x0C" : "TH12 is Imagintronix/Opus XT300 Soil sensor",
+  "0x0D" : "TH13 is Alecto WS1700 and compatibles",
+  "0x0E" : "TH14 is Alecto WS3500, WS4500, Auriol H13726, Hama EWS1500, Meteoscan W155/W160,Ventus WS155"
 }
 
 def parse(message):

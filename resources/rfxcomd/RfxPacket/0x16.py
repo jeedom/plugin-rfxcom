@@ -25,13 +25,13 @@ except ImportError:
 logging.debug("Load decoder packet type 0x16 : Chime (Byron SX, Byron MP001, SelectPlus, Envivo, Alfawise)")
 
 subtype = {
-      "0x00" : "Byron SX",
-      "0x01" : "Byron MP001",
-      "0x02" : "SelectPlus",
-      "0x04" : "Envivo",
-      "0x03" : "Byron BY",
-      "0x05" : "Alfawise, dBell"
-    }
+  "0x00" : "Byron SX",
+  "0x01" : "Byron MP001",
+  "0x02" : "SelectPlus",
+  "0x04" : "Envivo",
+  "0x03" : "Byron BY",
+  "0x05" : "Alfawise, dBell"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x16")

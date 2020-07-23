@@ -25,19 +25,19 @@ except ImportError:
 logging.debug("Load decoder packet type 0x17 : Fan (Siemens SF01, Itho, LucciAir, SEAV,Westinghouse,Casafan,FT1211R,Novy)")
 
 subtype = {
-      "0x00" : "Siemens/Wave Design SF01 - LF959RA50/LF259RB50/LF959RB50 extractor hood (+receive)",
-      "0x01" : "Itho CVE RFT (868MHz)",
-      "0x02" : "Lucci Air fan",
-      "0x03" : "SEAV TXS4",
-      "0x04" : "Westinghouse 7226640",
-      "0x05" : "Lucci Air DC",
-      "0x06" : "Casafan",
-      "0x07" : "FT1211R fan controller",
-      "0x08" : "Falmec",
-      "0x09" : "Lucci Air DCII",
-      "0x0A" : "Itho CVE ECO RFT (868MHz + receive)",
-      "0x0B" : "Novy"
-    }
+  "0x00" : "Siemens/Wave Design SF01 - LF959RA50/LF259RB50/LF959RB50 extractor hood (+receive)",
+  "0x01" : "Itho CVE RFT (868MHz)",
+  "0x02" : "Lucci Air fan",
+  "0x03" : "SEAV TXS4",
+  "0x04" : "Westinghouse 7226640",
+  "0x05" : "Lucci Air DC",
+  "0x06" : "Casafan",
+  "0x07" : "FT1211R fan controller",
+  "0x08" : "Falmec",
+  "0x09" : "Lucci Air DCII",
+  "0x0A" : "Itho CVE ECO RFT (868MHz + receive)",
+  "0x0B" : "Novy"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x17")

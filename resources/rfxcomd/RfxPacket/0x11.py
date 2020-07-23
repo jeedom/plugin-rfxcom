@@ -25,11 +25,11 @@ except ImportError:
 logging.debug("Load decoder packet type 0x11 : Lighting2 (AC, HomeEasy EU, ANSLUT, Kambrook)")
 
 subtype = {
-      "0x00" : "AC (KlikAanKlikUit,HomeEasyUK,Chacon,NEXA,Intertechno…)",
-      "0x01" : "HomeEasy EU",
-      "0x02" : "ANSLUT",
-      "0x03" : "Kambrook RF3672 (Australia)"
-    }
+  "0x00" : "AC (KlikAanKlikUit,HomeEasyUK,Chacon,NEXA,Intertechno…)",
+  "0x01" : "HomeEasy EU",
+  "0x02" : "ANSLUT",
+  "0x03" : "Kambrook RF3672 (Australia)"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x11")

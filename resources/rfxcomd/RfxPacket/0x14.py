@@ -25,25 +25,25 @@ except ImportError:
 logging.debug("Load decoder packet type 0x14 : Lighting5 ( LightwaveRF, Siemens, EMW100, BBSB, MDREMOTE,RSL2, OTIO, Livolo, RGB, Aoke relay, Eurodomest, RGB432W, Legrand,Avantek, IT, Kangtai)")
 
 subtype = {
-      "0x00" : "LightwaveRF, Siemens (AD protocol)",
-      "0x01" : "EMW100 GAO/Everflourish (Transmit only)",
-      "0x02" : "BBSB new types",
-      "0x03" : "MDREMOTE 106 LED dimmer (Transmit only, received in X10 to get the ID)",
-      "0x04" : "Conrad RSL2, OTIO",
-      "0x05" : "Livolo Dimmer or On/Off 1-3",
-      "0x06" : "RGB TRC02 (2 batt) (Transmit only, received in Type2-LightwaveRF to get the ID)",
-      "0x07" : "Aoke Relay (Transmit only, can also be controlled by ARC)",
-      "0x08" : "RGB TRC02_2 (3 batt) (Transmit only, received in Lighting4 to get the ID)",
-      "0x09" : "Eurodomest (Transmit only)",
-      "0x0A" : "Livolo 1-10",
-      "0x0B" : "RGB432W (Transmit only, received in Lighting4 to get the ID)",
-      "0x0C" : "MDREMOTE 107 LED dimmer (Transmit only, received in X10 to get the ID)",
-      "0x0D" : "Legrand CAD",
-      "0x0E" : "Avantek (Transmit only, received in Lighting4 to get the ID)",
-      "0x0F" : "IT (FA500,PROmax…) (Transmit only)",
-      "0x10" : "MDREMOTE 108 LED dimmer (Transmit only, received in Lighting4 to get the ID)",
-      "0x11" : "Kangtai,Cotech"
-    }
+  "0x00" : "LightwaveRF, Siemens (AD protocol)",
+  "0x01" : "EMW100 GAO/Everflourish (Transmit only)",
+  "0x02" : "BBSB new types",
+  "0x03" : "MDREMOTE 106 LED dimmer (Transmit only, received in X10 to get the ID)",
+  "0x04" : "Conrad RSL2, OTIO",
+  "0x05" : "Livolo Dimmer or On/Off 1-3",
+  "0x06" : "RGB TRC02 (2 batt) (Transmit only, received in Type2-LightwaveRF to get the ID)",
+  "0x07" : "Aoke Relay (Transmit only, can also be controlled by ARC)",
+  "0x08" : "RGB TRC02_2 (3 batt) (Transmit only, received in Lighting4 to get the ID)",
+  "0x09" : "Eurodomest (Transmit only)",
+  "0x0A" : "Livolo 1-10",
+  "0x0B" : "RGB432W (Transmit only, received in Lighting4 to get the ID)",
+  "0x0C" : "MDREMOTE 107 LED dimmer (Transmit only, received in X10 to get the ID)",
+  "0x0D" : "Legrand CAD",
+  "0x0E" : "Avantek (Transmit only, received in Lighting4 to get the ID)",
+  "0x0F" : "IT (FA500,PROmax…) (Transmit only)",
+  "0x10" : "MDREMOTE 108 LED dimmer (Transmit only, received in Lighting4 to get the ID)",
+  "0x11" : "Kangtai,Cotech"
+}
 
 def parse(message):
 	logging.debug("Start decoding packet type 0x14")
