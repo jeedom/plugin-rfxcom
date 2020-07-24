@@ -19,7 +19,7 @@
       "name": "Etat",
       "type": "info",
       "subtype": "numeric",
-      "isVisible": 0,
+      "isVisible": 1,
       "isHistorized": 0,
       "unite": "",
       "logicalId": "cmnd"

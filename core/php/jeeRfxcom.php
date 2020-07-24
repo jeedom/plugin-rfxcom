@@ -82,6 +82,15 @@ if (isset($result['devices'])) {
 						$value = $datas['level'];
 					}
 				}
+			}else	if($datas['packettype'] == '0x1C'){
+				if(isset($datas['cmnd'])){
+					if(in_array($datas['cmnd'],array(3))){
+						$value = $datas['level'];
+					}
+					if(in_array($datas['cmnd'],array(8))){
+						$value = '#'.$datas['R'].$datas['G'].$datas['B'];
+					}
+				}
 			}
 			$logicalId .= (isset($datas['unitcode'])) ? $datas['unitcode'] : '1';
 			if(isset($datas['groupcode'])){

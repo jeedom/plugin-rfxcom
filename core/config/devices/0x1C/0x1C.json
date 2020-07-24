@@ -1,0 +1,17 @@
+{
+  "name": "0x1C : Edisio",
+  "subtype" : {
+    "0x00" : "Controller"
+  },
+  "commands": [
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}

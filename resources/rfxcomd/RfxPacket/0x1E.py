@@ -22,7 +22,7 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x1E : Edisio")
+logging.debug("Load decoder packet type 0x1E : FunkBus")
 
 subtype = {
   "0x00" : "Gira remote, wall switch",
