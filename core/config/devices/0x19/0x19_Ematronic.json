@@ -6,11 +6,11 @@
       "name": "Monter",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "FLAP_UP"
-      },
+      "generic_type": "FLAP_UP",
       "isVisible": 1,
-      "logicalId": "09190300 #ID# 000000",
+      "configuration": {
+        "message": "09190300 #ID# 000000"
+      },
       "display": {
         "icon": "<i class=\"fas fa-arrow-up\"><\/i>"
       }
@@ -19,39 +19,39 @@
       "name": "Stop",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "FLAP_STOP"
-      },
-      "isVisible": 1,
-      "logicalId": "09190300 #ID# 000200",
+      "generic_type": "FLAP_STOP",
       "display": {
         "icon": "<i class=\"fa fa-stop\"><\/i>"
+      },
+      "isVisible": 1,
+      "configuration": {
+        "message": "09190300 #ID# 000200"
       }
     },
     {
       "name": "Descendre",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "FLAP_DOWN"
-      },
-      "isVisible": 1,
-      "logicalId": "09190300 #ID# 000100",
+      "generic_type": "FLAP_DOWN",
       "display": {
         "icon": "<i class=\"fas fa-arrow-down\"><\/i>"
+      },
+      "isVisible": 1,
+      "configuration": {
+        "message": "09190300 #ID# 000100"
       }
     },
     {
       "name": "Reset",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "DONT"
-      },
+      "generic_type": "DONT",
       "isVisible": 0,
-      "logicalId": "09190300 #ID# 000300",
-      "updateCmdId": "Etat",
-      "updateCmdToValue": "1"
+      "configuration": {
+        "message": "09190300 #ID# 000300",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1"
+      }
     }
   ]
 }

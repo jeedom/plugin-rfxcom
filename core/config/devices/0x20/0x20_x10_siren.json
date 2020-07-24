@@ -1,5 +1,5 @@
 {
-  "name": "0x11 : Prise Chacon",
+  "name": "0x20 : X10 Sirène MD-214R ou MD-314R",
   "commands": [
     {
       "name": "On",
@@ -8,9 +8,9 @@
       "display": {
         "generic_type": "ENERGY_ON"
       },
-      "isVisible": 0,
-      "logicalId": "chacon(03,01)",
+      "isVisible": 1,
       "configuration" : {
+        "message" : "08200804 #ID# 0690",
         "updateCmdId": "Etat",
         "updateCmdToValue": "1"
       }
@@ -20,11 +20,11 @@
       "type": "action",
       "subtype": "other",
       "display": {
-        "generic_type": "ENERGY_ON"
+        "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "chacon(03,00)",
       "configuration" : {
+        "message" : "08200804 #ID# 0990",
         "updateCmdId": "Etat",
         "updateCmdToValue": "0"
       }

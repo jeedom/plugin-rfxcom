@@ -1,0 +1,47 @@
+{
+  "name": "0x14 : Prise OTIO",
+  "commands": [
+    {
+      "name": "On",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "ENERGY_ON"
+      },
+      "isVisible": 0,
+      "configuration" : {
+        "message": "0A14041D #ID# #GROUP# 010079",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "ENERGY_OFF"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0A14041E #ID# #GROUP# 000079",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "0",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "binary",
+      "display": {
+        "generic_type": "ENERGY_STATE"
+      },
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "",
+      "eventOnly": 1
+    }
+  ]
+}

@@ -9,7 +9,9 @@
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061043010100"
+      "configuration" : {
+        "message" : "0710061043010100"
+      }
     },
     {
       "name": "Off C1",
@@ -19,7 +21,9 @@
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061043010000"
+      "configuration" : {
+        "message" : "0710061043010000"
+      }
     },
     {
       "name": "On C2",
@@ -29,7 +33,9 @@
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061043020100"
+      "configuration" : {
+        "message" : "0710061043020100"
+      }
     },
     {
       "name": "Off C2",
@@ -39,7 +45,9 @@
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061043020000"
+      "configuration" : {
+        "message" : "0710061043020000"
+      }
     },
     {
       "name": "On C3",
@@ -49,7 +57,9 @@
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061043030100"
+      "configuration" : {
+        "message" : "0710061043030100"
+      }
     },
     {
       "name": "Off C3",
@@ -59,7 +69,9 @@
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061043030000"
+      "configuration" : {
+        "message" : "0710061043030000"
+      }
     },
     {
       "name": "On C4",
@@ -69,7 +81,9 @@
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061043040100"
+      "configuration" : {
+        "message" : "0710061043040100"
+      }
     },
     {
       "name": "Off C4",
@@ -79,7 +93,9 @@
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061043040000"
+      "configuration" : {
+        "message" : "0710061043040000"
+      }
     }
   ]
 }

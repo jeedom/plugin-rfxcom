@@ -1,85 +1,101 @@
 {
-  "name": "0x10 - Prise Rising Sun A",
+  "name": "0x10 : Prise Rising Sun D",
   "commands": [
     {
-      "name": "On A1",
+      "name": "On D1",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061041010100"
+      "configuration" : {
+        "message" : "0710061044010100"
+      }
     },
     {
-      "name": "Off A1",
+      "name": "Off D1",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061041010000"
+      "configuration" : {
+        "message" : "0710061044010000"
+      }
     },
     {
-      "name": "On A2",
+      "name": "On D2",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061041020100"
+      "configuration" : {
+        "message" : "0710061044020100"
+      }
     },
     {
-      "name": "Off A2",
+      "name": "Off D2",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061041020000"
+      "configuration" : {
+        "message" : "0710061044020000"
+      }
     },
     {
-      "name": "On A3",
+      "name": "On D3",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061041030100"
+      "configuration" : {
+        "message" : "0710061044030100"
+      }
     },
     {
-      "name": "Off A3",
+      "name": "Off D3",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061041030000"
+      "configuration" : {
+        "message" : "0710061044030000"
+      }
     },
     {
-      "name": "On A4",
+      "name": "On D4",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_ON"
       },
       "isVisible": 0,
-      "logicalId": "0710061041040100"
+      "configuration" : {
+        "message" : "0710061044040100"
+      }
     },
     {
-      "name": "Off A4",
+      "name": "Off D4",
       "type": "action",
       "subtype": "other",
       "display": {
         "generic_type": "ENERGY_OFF"
       },
       "isVisible": 1,
-      "logicalId": "0710061041040000"
+      "configuration" : {
+        "message" : "0710061044040000"
+      }
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "name": "0x15 : Motorisation de portail à vérins Blyss",
+  "commands": [
+    {
+      "name": "Toggle",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "configuration" : {
+        "message" : "0B150001 #ID# 410100000000&&0B150001 #ID# 410100010000&&0B150001 #ID# 410100020000&&0B150001 #ID# 410100030000&&0B150001 #ID# 410100040000"
+      }
+    }
+  ]
+}

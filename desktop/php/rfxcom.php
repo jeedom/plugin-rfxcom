@@ -172,7 +172,11 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 												if(!isset($info['name'])){
 													continue;
 												}
-												echo '<option value="' . $id . '" data-img="'.rfxcom::getImgFilePath($id).'">' . $info['name'] . '</option>';
+												if(isset($info['instruction'])){
+													echo '<option value="' . $id . '" data-img="'.rfxcom::getImgFilePath($id).'" data-instruction="'.$info['instruction'].'">' . $info['name'] . '</option>';
+												}else{
+													echo '<option value="' . $id . '" data-img="'.rfxcom::getImgFilePath($id).'">' . $info['name'] . '</option>';
+												}
 											}
 											?>
 										</select>

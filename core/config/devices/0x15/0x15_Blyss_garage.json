@@ -1,0 +1,14 @@
+{
+  "name": "0x15 : Motorisation porte de garage Blyss",
+  "commands": [
+    {
+      "name": "Toggle",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "configuration" : {
+        "message" : "0B150001 #ID# 410100000000"
+      }
+    }
+  ]
+}

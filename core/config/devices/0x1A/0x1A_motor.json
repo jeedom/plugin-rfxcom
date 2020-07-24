@@ -11,8 +11,8 @@
         "generic_type": "DONT"
       },
       "isVisible": 0,
-      "logicalId": "0C1A0000 #ID# #GROUP# 0700000000",
       "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0700000000",
         "group" : "01"
       }
     },
@@ -24,8 +24,8 @@
         "generic_type": "FLAP_UP"
       },
       "isVisible": 1,
-      "logicalId": "0C1A0000 #ID# #GROUP# 0100000000",
       "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0100000000",
         "group" : "01"
       }
     },
@@ -37,8 +37,8 @@
         "generic_type": "FLAP_DOWN"
       },
       "isVisible": 1,
-      "logicalId": "0C1A0000 #ID# #GROUP# 0300000000",
       "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0300000000",
         "group" : "01"
       }
     },
@@ -50,8 +50,8 @@
         "generic_type": "FLAP_STOP"
       },
       "isVisible": 1,
-      "logicalId": "0C1A0000 #ID# #GROUP#0000000000",
       "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP#0000000000",
         "group" : "01"
       }
     }
