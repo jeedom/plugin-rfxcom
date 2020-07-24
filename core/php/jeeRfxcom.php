@@ -39,13 +39,6 @@ if (isset($result['include_mode'])) {
 
 if (isset($result['devices'])) {
 	foreach ($result['devices'] as $key => $datas) {
-		if (!isset($datas['id'])) {
-			if (isset($datas['housecode']) && isset($datas['unitcode'])) {
-				$datas['id'] = $datas['housecode'] . $datas['unitcode'];
-			} else {
-				continue;
-			}
-		}
 		$rfxcom = rfxcom::byLogicalId($datas['id'], 'rfxcom');
 		if (!is_object($rfxcom)) {
 			$rfxcom = rfxcom::createFromDef($datas);
@@ -81,6 +74,12 @@ if (isset($result['devices'])) {
 						$value = 0;
 					}else if($datas['cmnd'] == 4){
 						$value = 1;
+					}
+				}
+			}else	if($datas['packettype'] == '0x14'){
+				if(isset($datas['cmnd'])){
+					if(in_array($datas['cmnd'],array(10))){
+						$value = $datas['level'];
 					}
 				}
 			}

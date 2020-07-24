@@ -61,8 +61,7 @@ def parse(message):
 	return {
 	'packettype' : packetype,
 	'subtype' : data['subtype'],
-	'id': (data['housecode']+data['unitcode']).replace('0x',''),
-	'housecode': data['housecode'],
+	'id': data['housecode'].replace('0x',''),
 	'unitcode': data['unitcode'],
 	'cmnd': data['cmnd'],
 	'rssi': data['rssi']
