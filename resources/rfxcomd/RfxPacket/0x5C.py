@@ -59,9 +59,9 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'voltage': data['voltage'],
-	'current': (data['currentH']+data['currentL'])*0.01,
-	'power': (data['powerH']+data['powerL'])*0.1,
-	'energy': (data['energyH']+data['energyL'])*0.01,
+	'current': round((data['currentH']+data['currentL'])*0.01,2),
+	'power': round((data['powerH']+data['powerL'])*0.1,2),
+	'energy': round((data['energyH']+data['energyL'])*0.01,2),
 	'pf': data['pf'],
 	'freq': data['freq'],
 	'rssi': data['rssi']

@@ -61,7 +61,7 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'temperature': data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1),
+	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
 	'baro': data['baro1'] + data['baro2'],

@@ -72,11 +72,11 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'temperature': data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1),
-	'chill': data['chillsign'] + str((data['chillhigh'] + data['chilllow'])*0.1),
-	'gust': (data['gusthigh'] + data['gustlow'])*0.1,
-	'av_speed': (data['av_speedhigh'] + data['av_speedlow'])*0.1,
-	'direction': (data['directionhigh'] + data['directionlow'])*0.1,
+	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
+	'chill': data['chillsign'] + str(round((data['chillhigh'] + data['chilllow'])*0.1,2)),
+	'gust': round((data['gusthigh'] + data['gustlow'])*0.1,2),
+	'av_speed': round((data['av_speedhigh'] + data['av_speedlow'])*0.1,2),
+	'direction': round((data['directionhigh'] + data['directionlow'])*0.1,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

@@ -63,7 +63,7 @@ def parse(message):
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'count': data['count'],
 	'instant': (data['instant1']+data['instant2']+data['instant3']+data['instant4']),
-	'total': (data['total1']+data['total2']+data['total3']+data['total4']+data['total5']+data['total6'])/223.666,
+	'total': round((data['total1']+data['total2']+data['total3']+data['total4']+data['total5']+data['total6'])/223.666,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

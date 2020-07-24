@@ -66,7 +66,7 @@ def parse(message):
 	'ch1': (data['ch1_high']+data['ch1_low'])*0.1,
 	'ch2': (data['ch2_high']+data['ch2_low'])*0.1,
 	'ch3': (data['ch3_high']+data['ch3_low'])*0.1,
-	'total': (data['total1']+data['total2']+data['total3']+data['total4']+data['total5']+data['total6'])/223.666,
+	'total': round((data['total1']+data['total2']+data['total3']+data['total4']+data['total5']+data['total6'])/223.666,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
