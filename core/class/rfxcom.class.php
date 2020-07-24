@@ -304,7 +304,7 @@ class rfxcom extends eqLogic {
 		if (!is_array($device)) {
 			return true;
 		}
-		$this->import($device);
+		$this->import($device,true);
 	}
 	
 	/*     * **********************Getteur Setteur*************************** */

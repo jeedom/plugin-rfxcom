@@ -51,7 +51,7 @@
       "logicalId": "humidity_status"
     },
     {
-      "name": "Signal",
+      "name": "RSSI",
       "type": "info",
       "subtype": "numeric",
       "isVisible": 0,
