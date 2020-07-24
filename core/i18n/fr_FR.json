@@ -60,14 +60,7 @@
         "Délai maximum autorisé entre 2 messages (min)": "Délai maximum autorisé entre 2 messages (min)",
         "Changement de pile": "Changement de pile",
         "Récupérer ID": "Récupérer ID",
-        "Actionneur": "Actionneur",
-        "Capteur": "Capteur",
-        "Modèle": "Modèle",
-        "Création": "Création",
-        "Date de création de l'équipement": "Date de création de l'équipement",
-        "Communication": "Communication",
-        "Date de dernière communication": "Date de dernière communication",
-        "Batterie": "Batterie",
+        "Aucun": "Aucun",
         "Ajouter une commande": "Ajouter une commande",
         "Nom": "Nom",
         "Type": "Type",
@@ -117,11 +110,9 @@
         "Nouveau module detecté": "Nouveau module detecté",
         "Le module a un id banni. Inclusion impossible": "Le module a un id banni. Inclusion impossible",
         "Information manquante pour ajouter l\\'équipement. Inclusion impossible": "Information manquante pour ajouter l\\'équipement. Inclusion impossible",
-        "Aucun sous-type trouvé pour l\\'équipement. Inclusion impossible": "Aucun sous-type trouvé pour l\\'équipement. Inclusion impossible",
         "Module inclu avec succès": "Module inclu avec succès",
         "Le port n\\'est pas configuré": "Le port n\\'est pas configuré",
-        "Veuillez vérifier la configuration": "Veuillez vérifier la configuration",
-        "Défaut": "Défaut"
+        "Veuillez vérifier la configuration": "Veuillez vérifier la configuration"
     },
     "plugins\/rfxcom\/core\/api\/rfxcom.api.php": {
         "JSONRPC object not defined": "JSONRPC object not defined",
