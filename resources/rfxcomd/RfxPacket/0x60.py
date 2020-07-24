@@ -40,7 +40,7 @@ def parse(message):
 		return parse_0x03(message)
 	return None
 
-def parse_0x01:
+def parse_0x01(message):
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -84,7 +84,7 @@ def parse_0x01:
 	'rssi': data['rssi']
 	}
 
-def parse_0x02:
+def parse_0x02(message):
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -122,7 +122,7 @@ def parse_0x02:
 	'rssi': data['rssi']
 	}
 
-def parse_0x03:
+def parse_0x03(message):
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -161,7 +161,6 @@ def parse_0x03:
 	'prodidx1': data['prodidx1_0']+data['prodidx1_1']+data['prodidx1_2']+data['prodidx1_3'],
 	'power': (data['power_H']+data['power_L']),
 	'state': data['state'],
-	'rfu': data['rfu'],
 	'av_voltage': data['av_voltage'],
 	'battery': data['battery'],
 	'rssi': data['rssi']

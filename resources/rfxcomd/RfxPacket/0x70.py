@@ -40,10 +40,10 @@ def parse(message):
 	'subtype' : jeedom_utils.dec2hex(message[2]),
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id' : jeedom_utils.dec2hex(message[4]),
-    'msg1' : message[9],
-	'msg2' : message[10],
-	'filler' : int("{0:08b}".format(message[21])[4:],2),
-    'rssi' : int("{0:08b}".format(message[21])[:4],2),
+    'msg1' : message[5],
+	'msg2' : message[6],
+	'filler' : int("{0:08b}".format(message[7])[4:],2),
+    'rssi' : int("{0:08b}".format(message[7])[:4],2),
 	}
 
 	if data['subtype'] in subtype:
