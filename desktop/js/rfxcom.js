@@ -97,9 +97,13 @@ $('body').off('change','.cmd .cmdAttr[data-l1key=type]').on('change','.cmd .cmdA
   if ($(this).value() == 'action') {
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=id]').show();
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=group]').show();
+    $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=message]').show();
+    $(this).closest('.cmd').find('.cmdAttr[data-l1key=logicalId]').hide();
   } else {
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=id]').hide();
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=group]').hide();
+    $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=message]').hide();
+    $(this).closest('.cmd').find('.cmdAttr[data-l1key=logicalId]').show();
   }
 });
 
@@ -131,7 +135,8 @@ function addCmdToTable(_cmd) {
   tr += '<span class="type" type="' + init(_cmd.type) + '">' + jeedom.cmd.availableType() + '</span>';
   tr += '<span class="subType" subType="' + init(_cmd.subType) + '"></span>';
   tr += '</td>';
-  tr += '<td><input class="cmdAttr form-control input-sm" data-l1key="logicalId" value="0" style="width : 70%; display : inline-block;" placeholder="{{Commande}}"><br/>';
+  tr += '<td><input class="cmdAttr form-control input-sm" data-l1key="logicalId" style="width : 70%; display : inline-block;" placeholder="{{Commande}}">';
+  tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="message" style="width : 70%;" placeholder="{{Commande}}">';
   
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="id" placeholder="{{ID}}" style="margin-top : 5px;margin-right:2px;width:24%;display:inline-block;">';
   tr += ' <input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="group" style="width : 20%; display : inline-block;" placeholder="{{Groupe}}">';

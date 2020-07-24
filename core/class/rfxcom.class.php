@@ -325,7 +325,7 @@ class rfxcomCmd extends cmd {
 		$eqLogic = $this->getEqlogic();
 		$device_type = explode('::', $eqLogic->getConfiguration('device'));
 		if (isset($device_type[0])) {
-			$path_file = dirname(__FILE__) . '/../config/devices/' . $device_type[0] . '/' . $device_type[0] . '.php';
+			$path_file = dirname(__FILE__) . '/../config/devices/' . explode('_',$device_type[0])[0] . '/' . $device_type[0] . '.php';
 			if (file_exists($path_file)) {
 				require_once $path_file;
 				$function = 'execCmd' . $device_type[0];
@@ -340,7 +340,7 @@ class rfxcomCmd extends cmd {
 		}
 		if ($value == '') {
 			$logicalId = ($this->getConfiguration('id') != '') ? $this->getConfiguration('id') : $eqLogic->getLogicalId();
-			$value = $this->getLogicalId();
+			$value = $this->getConfiguration('message');
 			if (preg_match("/.*chacon\(([0-9]*),([0-9]*)\).*/i", $value, $matches)) {
 				$value = "0B11002F#ID##BTN##VALUE#0F70";
 				$value = trim(str_replace("#BTN#", $matches[1], $value));
