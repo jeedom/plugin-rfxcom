@@ -63,18 +63,28 @@ if (isset($result['devices'])) {
 		if (!$rfxcom->getIsEnable()) {
 			continue;
 		}
-		if (isset($datas['unitcode']) || isset($datas['channel'])) {
+		
+		if (isset($datas['unitcode'])) {
+			$subtype = 'numeric';
 			$logicalId = 'bt';
 			$value = $datas['cmnd'];
-			if(in_array($datas['packettype'],array('0x11')) && isset($datas['cmnd']) && in_array($datas['cmnd'],array(3,4))){
-				$logicalId = 'gr';
-				$value = $datas['level'];
+			if($datas['packettype'] == '0x11'){
+				$subtype = 'binary';
+				if(isset($datas['cmnd']){
+					if(in_array($datas['cmnd'],array(3,4,5))){
+						$logicalId = 'gr';
+					}
+					if(in_array($datas['cmnd'],array(2,5))){
+						$subtype = 'numeric';
+						$value = $datas['level'];
+					}else if($datas['cmnd'] == 3){
+						$value = 0;
+					}else if($datas['cmnd'] == 4){
+						$value = 1;
+					}
+				}
 			}
-			if(isset($datas['unitcode'])){
-				$logicalId .= $datas['unitcode'];
-			}else{
-				$logicalId .= '1';
-			}
+			$logicalId .= (isset($datas['unitcode']) ? $datas['unitcode'] : '1';
 			if(isset($datas['groupcode'])){
 				$logicalId .= '_'.$datas['groupcode'];
 			}
@@ -84,7 +94,7 @@ if (isset($result['devices'])) {
 				$config = array(
 					'name' => $logicalId,
 					'type' => 'info',
-					'subtype' => 'numeric',
+					'subtype' => $subtype,
 					'isVisible' => 1,
 					'isHistorized' => 0,
 					'logicalId' => $logicalId,
