@@ -72,8 +72,6 @@ if (isset($result['devices'])) {
 			}
 			if(isset($datas['unitcode'])){
 				$logicalId .= $datas['unitcode'];
-			}elseif(isset($datas['channel'])){
-				$logicalId .= $datas['channel'];
 			}else{
 				$logicalId .= '1';
 			}
