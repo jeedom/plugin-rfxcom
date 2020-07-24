@@ -328,7 +328,7 @@ class rfxcomCmd extends cmd {
 			$path_file = dirname(__FILE__) . '/../config/devices/' . explode('_',$device_type[0])[0] . '/' . $device_type[0] . '.php';
 			if (file_exists($path_file)) {
 				require_once $path_file;
-				$function = 'execCmd' . $device_type[0];
+				$function = 'execCmd_' . $device_type[0];
 				if (function_exists($function)) {
 					$value = $function($this, $_options);
 					log::add('rfxcom', 'debug', 'Special function ' . $function . ' return  : ' . $value);
