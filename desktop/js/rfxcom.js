@@ -15,24 +15,6 @@
 * along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 */
 
-$(document).ready(function() {
-  $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
-    if($('.eqLogicAttr[data-l1key=id]').value() != ''){
-      getModelList($(this).value(),$('.eqLogicAttr[data-l1key=id]').value());
-      $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
-    }else{
-      $('#img_device').attr("src",'plugins/rfxcom/plugin_info/rfxcom_icon.png');
-    }
-  });
-  
-  $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').off('change').on('change', function () {
-    if($(this).value() != '' && $(this).value() != null){
-      $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$(this).value()+'.jpg');
-    }
-  });
-  
-});
-
 $("#md_changeBattery").dialog({
   closeText: '',
   autoOpen: false,
@@ -103,45 +85,13 @@ $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on(
   if(instruction != '' && instruction != undefined){
     $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
   }
+  if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != ''){
+    var img = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-img')
+    $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+img);
+  }else{
+    $('#img_device').attr("src",'plugins/rfxcom/plugin_info/rfxcom_icon.png');
+  }
 });
-
-function getModelList(_conf,_id) {
-  $.ajax({
-    type: "POST",
-    url: "plugins/rfxcom/core/ajax/rfxcom.ajax.php",
-    data: {
-      action: "getModelList",
-      conf: _conf,
-      id: _id,
-    },
-    dataType: 'json',
-    global: false,
-    error: function (request, status, error) {
-      handleAjaxError(request, status, error);
-    },
-    success: function (data) {
-      if (data.state != 'ok') {
-        $('#div_alert').showAlert({message: data.result, level: 'danger'});
-        return;
-      }
-      var options = '';
-      var options = '';
-      for (var i in data.result) {
-        if (data.result[i]['selected'] == 1){
-          options += '<option value="'+i+'" selected>'+data.result[i]['value']+'</option>';
-        } else {
-          options += '<option value="'+i+'">'+data.result[i]['value']+'</option>';
-        }
-      }
-      $(".modelList").show();
-      $(".listModel").html(options);
-      $icon = $('.eqLogicAttr[data-l1key=configuration][data-l2key=iconModel]').value();
-      if($icon != '' && $icon != null){
-        $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+$icon+'.jpg');
-      }
-    }
-  });
-}
 
 $('body').off('change','.cmd .cmdAttr[data-l1key=type]').on('change','.cmd .cmdAttr[data-l1key=type]',  function () {
   if ($(this).value() == 'action') {

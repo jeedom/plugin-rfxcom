@@ -70,7 +70,7 @@ if (isset($result['devices'])) {
 			$value = $datas['cmnd'];
 			if($datas['packettype'] == '0x11'){
 				$subtype = 'binary';
-				if(isset($datas['cmnd']){
+				if(isset($datas['cmnd'])){
 					if(in_array($datas['cmnd'],array(3,4,5))){
 						$logicalId = 'gr';
 					}
@@ -84,7 +84,7 @@ if (isset($result['devices'])) {
 					}
 				}
 			}
-			$logicalId .= (isset($datas['unitcode']) ? $datas['unitcode'] : '1';
+			$logicalId .= (isset($datas['unitcode'])) ? $datas['unitcode'] : '1';
 			if(isset($datas['groupcode'])){
 				$logicalId .= '_'.$datas['groupcode'];
 			}

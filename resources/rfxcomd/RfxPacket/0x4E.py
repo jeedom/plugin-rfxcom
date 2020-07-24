@@ -29,7 +29,7 @@ subtype = {
 }
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x40")
+	logging.debug("Start decoding packet type 0x4E")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),

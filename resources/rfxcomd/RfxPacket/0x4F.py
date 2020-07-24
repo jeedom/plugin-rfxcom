@@ -22,14 +22,14 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x52 : Temperature and humidity sensors")
+logging.debug("Load decoder packet type 0x4F : Temperature and humidity sensors")
 
 subtype = {
   "0x01" : "TR1 is Alecto WS1200"
 }
 
 def parse(message):
-	logging.debug("Start decoding packet type 0x52")
+	logging.debug("Start decoding packet type 0x4F")
 	data = {
 	'packetlen' : jeedom_utils.dec2hex(message[0]),
 	'packettype' : jeedom_utils.dec2hex(message[1]),
@@ -48,7 +48,7 @@ def parse(message):
 
 	if "{0:08b}".format(message[6])[7] == 1 :
 		data['temperaturesign'] = '-'
-		
+
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))

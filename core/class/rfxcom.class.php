@@ -40,7 +40,7 @@ class rfxcom extends eqLogic {
 			));
 			return false;
 		}
-		if (!isset($_def['packettype']) || !isset($_def['subtype']) || !isset($_def['id'])) {
+		if (!isset($_def['packettype']) || !isset($_def['id'])) {
 			log::add('rfxcom', 'error', 'Information manquante pour ajouter l\'équipement : ' . print_r($_def, true));
 			event::add('jeedom::alert', array(
 				'level' => 'danger',
@@ -49,17 +49,7 @@ class rfxcom extends eqLogic {
 			));
 			return false;
 		}
-		$device = self::devicesParameters($_def['packettype']);
 		
-		if (count($device['subtype']) != 1 && !isset($device['subtype'][$_def['subtype']])) {
-			log::add('rfxcom', 'info', 'Sous-type non trouvé : ' . print_r($_def, true) . ' dans : ' . print_r($device, true));
-			event::add('jeedom::alert', array(
-				'level' => 'danger',
-				'page' => 'rfxcom',
-				'message' => __('Aucun sous-type trouvé pour l\'équipement. Inclusion impossible', __FILE__),
-			));
-			return false;
-		}
 		$rfxcom = rfxcom::byLogicalId($_def['id'], 'rfxcom');
 		if (!is_object($rfxcom)) {
 			$eqLogic = new rfxcom();
@@ -69,11 +59,7 @@ class rfxcom extends eqLogic {
 		$eqLogic->setEqType_name('rfxcom');
 		$eqLogic->setIsEnable(1);
 		$eqLogic->setIsVisible(1);
-		$eqLogic->setConfiguration('device', $_def['packettype'] . '::' . $_def['subtype']);
-		$model = $eqLogic->getModelList();
-		if (count($model) > 0) {
-			$eqLogic->setConfiguration('iconModel', array_keys($model)[0]);
-		}
+		$eqLogic->setConfiguration('device', $_def['packettype']);
 		$eqLogic->save();
 		event::add('jeedom::alert', array(
 			'level' => 'warning',
@@ -94,9 +80,9 @@ class rfxcom extends eqLogic {
 			$files = ls($path, '*.json', false, array('files', 'quiet'));
 			foreach ($files as $file) {
 				try {
-					$content = file_get_contents($path . '/' . $file);
-					if (is_json($content)) {
-						$return += json_decode($content, true);
+					$content = is_json(file_get_contents($path . '/' . $file),false);
+					if ($content != false) {
+						$return[str_replace('.json','',$file)] = $content;
 					}
 				} catch (Exception $e) {
 					
@@ -112,14 +98,17 @@ class rfxcom extends eqLogic {
 		return $return;
 	}
 	
-	public static function is_valid_image($name) {
-		if (file_exists(dirname(__FILE__) . '/../config/devices/' . $name . '.jpg')) {
-			return $name . '.jpg';
-		} else if (file_exists(dirname(__FILE__) . '/../config/devices/' . substr($name, 0, strpos($name, '_')) . '.jpg')) {
-			return substr($name, 0, strpos($name, '_')) . '.jpg';
-		} else {
-			return false;
+	public static function getImgFilePath($_device) {
+		$files = ls(dirname(__FILE__) . '/../config/devices', $_device . '_*.{jpg,png}', false, array('files', 'quiet'));
+		foreach (ls(dirname(__FILE__) . '/../config/devices', '*', false, array('folders', 'quiet')) as $folder) {
+			foreach (ls(dirname(__FILE__) . '/../config/devices/' . $folder, $_device . '.{jpg,png}', false, array('files', 'quiet')) as $file) {
+				$files[] = $folder . $file;
+			}
 		}
+		if (count($files) > 0) {
+			return $files[0];
+		}
+		return false;
 	}
 	
 	public static function dependancy_info() {
@@ -249,54 +238,8 @@ class rfxcom extends eqLogic {
 	
 	/*     * *********************Methode d'instance************************* */
 	
-	public function getModelList($_conf = '') {
-		if ($_conf == '') {
-			$_conf = $this->getConfiguration('device');
-		}
-		$_conf = explode('::', $_conf)[0];
-		$modelList = array();
-		$files = array();
-		foreach (ls(dirname(__FILE__) . '/../config/devices', '*') as $dir) {
-			if (!is_dir(dirname(__FILE__) . '/../config/devices/' . $dir)) {
-				continue;
-			}
-			$files[$dir] = ls(dirname(__FILE__) . '/../config/devices/' . $dir, $_conf . '_*.jpg', false, array('files', 'quiet'));
-			if (file_exists(dirname(__FILE__) . '/../config/devices/' . $dir . $_conf . '.jpg')) {
-				$selected = 0;
-				if ($dir . $_conf == $this->getConfiguration('iconModel')) {
-					$selected = 1;
-				}
-				$modelList[$dir . $_conf] = array(
-					'value' => __('Défaut', __FILE__),
-					'selected' => $selected,
-				);
-			}
-			if (count($files[$dir]) == 0) {
-				unset($files[$dir]);
-			}
-		}
-		$replace = array(
-			$_conf => '',
-			'.jpg' => '',
-			'_' => ' ',
-		);
-		foreach ($files as $dir => $images) {
-			foreach ($images as $imgname) {
-				$selected = 0;
-				if ($dir . str_replace('.jpg', '', $imgname) == $this->getConfiguration('iconModel')) {
-					$selected = 1;
-				}
-				$modelList[$dir . str_replace('.jpg', '', $imgname)] = array(
-					'value' => ucfirst(trim(str_replace(array_keys($replace), $replace, $imgname))),
-					'selected' => $selected,
-				);
-			}
-		}
-		return $modelList;
-	}
-	
 	public function getImage() {
-		return 'plugins/rfxcom/core/config/devices/' . $this->getConfiguration('iconModel') . '.jpg';
+		return 'plugins/rfxcom/core/config/devices/' . self::getImgFilePath($this->getConfiguration('device')) . '.jpg';
 	}
 	
 	public function preRemove() {
@@ -360,17 +303,6 @@ class rfxcom extends eqLogic {
 		$device = self::devicesParameters($packettype);
 		if (!is_array($device)) {
 			return true;
-		}
-		if (isset($device['id_size']) && is_numeric($device['id_size']) && strlen($this->getLogicalId()) > $device['id_size']) {
-			$this->setLogicalId(substr($this->getLogicalId(), 0, $device['id_size']));
-		}
-		if (!isset($device['subtype'][$subtype])) {
-			if (count($device['subtype']) != 1) {
-				return true;
-			}
-			$device = reset($device['subtype']);
-		} else {
-			$device = $device['subtype'][$subtype];
 		}
 		$this->import($device);
 	}
