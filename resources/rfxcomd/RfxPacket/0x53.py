@@ -40,12 +40,9 @@ def parse(message):
     'baro1' : message[6],
 	'baro2' : message[7],
 	'forecast' : message[8],
-	'battery_level' : (int("{0:08b}".format(message[9])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[9])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[9])[:4],2),
 	}
-
-	data['baro'] = data['baro1'] + data['baro2']
-	data['id'] = (data['id1']+data['id2']).replace('0x','')
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -54,9 +51,9 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
-	'baro': data['baro'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
+	'baro': data['baro1'] + data['baro2'],
 	'forecast': data['forecast'],
-	'battery_level': data['battery_level'],
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

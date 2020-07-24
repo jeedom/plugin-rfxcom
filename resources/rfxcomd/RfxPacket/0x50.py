@@ -50,14 +50,12 @@ def parse(message):
     'temperaturehigh' : message[6] << 8,
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
-	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[9])[:4],2),
 	}
 
 	if "{0:08b}".format(message[6])[7] == 1 :
 		data['temperaturesign'] = '-'
-	data['temperature'] = data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1)
-	data['id'] = (data['id1']+data['id2']).replace('0x','')
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -66,8 +64,8 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
-	'temperature': data['temperature'],
-	'battery_level': data['battery_level'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
+	'temperature': data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1),
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

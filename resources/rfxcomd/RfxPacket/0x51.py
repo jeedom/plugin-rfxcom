@@ -41,11 +41,9 @@ def parse(message):
 	'id2' : jeedom_utils.dec2hex(message[5]),
 	'humidity' : message[6],
 	'humidity_status' : message[7],
-	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}
-
-	data['id'] = (data['id1']+data['id2']).replace('0x','')
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -54,9 +52,9 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
-	'battery_level': data['battery_level'],
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

@@ -51,8 +51,6 @@ def parse(message):
     'rssi' : message[17],
 	}
 
-	data['id'] = (data['id1']+data['id2']+data['id3']+data['id4']).replace('0x','')
-
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
@@ -60,7 +58,7 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
+	'id': (data['id1']+data['id2']+data['id3']+data['id4']).replace('0x',''),
 	'unitcode': data['unitcode'],
 	'cmnd': data['cmnd'],
 	'level': data['level'],

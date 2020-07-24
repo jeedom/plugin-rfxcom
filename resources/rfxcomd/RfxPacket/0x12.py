@@ -39,7 +39,7 @@ def parse(message):
 	'channel8_1' : jeedom_utils.dec2hex(message[5]),
     'channel10_9' : jeedom_utils.dec2hex(message[6]),
 	'cmnd' : message[7],
-	'battery_level' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	'channel' : ''
 	}
@@ -76,6 +76,6 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'channel': data['unitcode'],
 	'cmnd': data['cmnd'],
-	'battery_level': data['battery_level'],
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

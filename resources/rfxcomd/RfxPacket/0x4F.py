@@ -42,16 +42,13 @@ def parse(message):
 	'temperaturelow' : message[7],
 	'raintotal1' : message[8],
 	'raintotal2' : message[9],
-	'battery_level' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
 
 	if "{0:08b}".format(message[6])[7] == 1 :
 		data['temperaturesign'] = '-'
-	data['temperature'] = data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1)
-	data['raintotal'] = (data['raintotal1'] + data['raintotal2'])*0.1
-	data['id'] = (data['id1']+data['id2']).replace('0x','')
-
+		
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	logging.debug("Data : "+str(data))
@@ -59,9 +56,9 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
-	'temperature': data['temperature'],
-	'raintotal': data['raintotal'],
-	'battery_level': data['battery_level'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
+	'temperature': data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1),
+	'raintotal': (data['raintotal1'] + data['raintotal2'])*0.1,
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

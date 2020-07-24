@@ -46,15 +46,12 @@ def parse(message):
 	'baro1' : message[10],
 	'baro2' : message[11],
 	'forecast' : message[12],
-	'battery_level' : (int("{0:08b}".format(message[13])[4:],2)+1)*10,
+	'battery' : (int("{0:08b}".format(message[13])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[13])[:4],2),
 	}
 
 	if "{0:08b}".format(message[6])[7] == 1 :
 		data['temperaturesign'] = '-'
-	data['temperature'] = data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1)
-	data['baro'] = data['baro1'] + data['baro2']
-	data['id'] = (data['id1']+data['id2']).replace('0x','')
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -63,12 +60,12 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'],
-	'temperature': data['temperature'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
+	'temperature': data['temperaturesign'] + str((data['temperaturehigh'] + data['temperaturelow'])*0.1),
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
-	'baro': data['baro'],
+	'baro': data['baro1'] + data['baro2'],
 	'forecast': data['forecast'],
-	'battery_level': data['battery_level'],
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
