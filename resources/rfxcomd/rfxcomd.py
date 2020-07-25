@@ -120,8 +120,8 @@ def send_rfxcom(message):
 		globals.JEEDOM_SERIAL.flushOutput()
 		globals.JEEDOM_SERIAL.flushInput()
 		logging.debug("Write message to serial port")
-		globals.JEEDOM_SERIAL.write(message.decode('hex') )
-		logging.debug("Write message ok : "+ jeedom_utils.ByteToHex(message.decode('hex')))
+		globals.JEEDOM_SERIAL.write(bytes.fromhex(message) )
+		logging.debug("Write message ok : "+ str(message))
 	else:
 		logging.error("Invalid message from socket.")
 
