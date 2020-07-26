@@ -1,0 +1,44 @@
+{
+  "name": "0x59 : Courant",
+  "subtype" : {
+    "0x01" : "ELEC1 is CM113, Electrisave, cent-a-meter"
+  },
+  "commands": [
+    {
+      "name": "Canal 1",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch1"
+    },
+    {
+      "name": "Canal 2",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch2"
+    },
+    {
+      "name": "Canal 3",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch3"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}
