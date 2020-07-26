@@ -1,5 +1,5 @@
 <?php
-function execCmd_0x43_a_01($_cmd, $_options) {
+function execCmd_0x43_fan_1($_cmd, $_options) {
   $eqLogic = $_cmd->getEqLogic();
   if ($_cmd->getLogicalId() == 'bipon') {
     $eqLogic->setCache('previousValueBip', '01');
@@ -11,7 +11,7 @@ function execCmd_0x43_a_01($_cmd, $_options) {
   }
   $device_type = explode('::', $eqLogic->getConfiguration('device'));
   $return = '0C43';
-  $return .= '01';
+  $return .= '00';
   $return .= '02';
   $return .= $eqLogic->getLogicalId();
   $return .= $eqLogic->getCache('previousValueBip', '01');
@@ -19,10 +19,7 @@ function execCmd_0x43_a_01($_cmd, $_options) {
     $eqLogic->setCache('previousValueFan', '0' . $_options['slider']);
   }
   $return .= $eqLogic->getCache('previousValueFan', '01');
-  if ($_cmd->getLogicalId() == 'fan2') {
-    $eqLogic->setCache('previousValueFan2', '0' . $_options['slider']);
-  }
-  $return .= $eqLogic->getCache('previousValueFan2', '01');
+  $return .= '00';
   if ($_cmd->getLogicalId() == 'flame') {
     $eqLogic->setCache('previousValueFlame', '0' . $_options['slider']);
   }

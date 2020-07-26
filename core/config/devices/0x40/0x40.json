@@ -1,0 +1,54 @@
+{
+  "name": "0x40 : Thermostat1 (Digimax)",
+  "subtype" : {
+    "0x00" : "Digimax, TLX7506",
+    "0x01" : "Digimax with short format (no set point)"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "temperature"
+    },
+    {
+      "name": "Consigne",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "°C",
+      "logicalId": "set_point"
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "cmnd"
+    },
+    {
+      "name": "Mode",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "mode"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}
