@@ -1,0 +1,26 @@
+{
+  "name": "0x28 : Camera1 (Ninja/Robocam)",
+  "subtype" : {
+    "0x00" : "X10 Ninja"
+  },
+  "commands": [
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "cmnd"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}

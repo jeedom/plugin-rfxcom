@@ -1,0 +1,30 @@
+{
+  "name": "0x30 : Remote control and IR (ATI, Medion, PC Remote)",
+  "subtype" : {
+    "0x00" : "ATI Remote Wonder",
+    "0x01" : "ATI Remote Wonder Plus",
+    "0x02" : "Medion Remote",
+    "0x03" : "X10 PC Remote",
+    "0x04" : "ATI Remote Wonder II (receive only)"
+  },
+  "commands": [
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "cmnd"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}
