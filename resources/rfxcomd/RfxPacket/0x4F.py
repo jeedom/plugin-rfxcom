@@ -22,7 +22,7 @@ except ImportError:
 	print("Error: importing module jeedom.jeedom")
 	sys.exit(1)
 
-logging.debug("Load decoder packet type 0x4F : Temperature and humidity sensors")
+logging.debug("Load decoder packet type 0x4F : Temperature and rain sensors")
 
 subtype = {
   "0x01" : "TR1 is Alecto WS1200"
