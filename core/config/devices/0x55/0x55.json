@@ -1,0 +1,40 @@
+{
+  "name": "0x4F : Temperature et capteurs de pluie",
+  "subtype" : {
+    "0x01" : "TR1 is Alecto WS1200"
+  },
+  "commands": [
+    {
+      "name": "Taux de pluie",
+      "type": "info",
+      "subtype": "numeric",
+      "display": {
+        "generic_type": "RAIN_CURRENT"
+      },
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "rainrate"
+    },
+    {
+      "name": "Pluie",
+      "type": "info",
+      "subtype": "numeric",
+      "display": {
+        "generic_type": "RAIN_TOTAL"
+      },
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "mm",
+      "logicalId": "raintotal"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}
