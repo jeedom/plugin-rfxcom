@@ -1,0 +1,46 @@
+{
+  "name": "0x5A : Courant",
+  "subtype" : {
+    "0x01" : "ELEC2 is CM119/160",
+    "0x02" : "ELEC3 is CM180"
+  },
+  "commands": [
+    {
+      "name": "Compteur",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "count"
+    },
+    {
+      "name": "Instantané",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "generic_type" : "POWER",
+      "unite" : "W",
+      "logicalId": "instant"
+    },
+    {
+      "name": "Total",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "generic_type" : "CONSUMPTION",
+      "unite" : "Wh",
+      "logicalId": "total"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}

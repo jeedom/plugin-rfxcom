@@ -1,0 +1,62 @@
+{
+  "name": "0x5B : Courant et energie",
+  "subtype" : {
+    "0x01" : "ELEC4 is CM180i"
+  },
+  "commands": [
+    {
+      "name": "Canal 1",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch1"
+    },
+    {
+      "name": "Canal 2",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch2"
+    },
+    {
+      "name": "Canal 3",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "ch3"
+    },
+    {
+      "name": "Compteur",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "count"
+    },
+    {
+      "name": "Total",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "generic_type" : "CONSUMPTION",
+      "unite" : "Wh",
+      "logicalId": "total"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}

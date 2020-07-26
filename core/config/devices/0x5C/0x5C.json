@@ -1,0 +1,73 @@
+{
+  "name": "0x5C : Puissance",
+  "subtype" : {
+    "0x01" : "ELEC5 is Revolt"
+  },
+  "commands": [
+    {
+      "name": "Voltage",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "V",
+      "generic_type" : "VOLTAGE",
+      "logicalId": "voltage"
+    },
+    {
+      "name": "Puissance",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "W",
+      "generic_type" : "POWER",
+      "logicalId": "power"
+    },
+    {
+      "name": "Courant",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "A",
+      "logicalId": "current"
+    },
+    {
+      "name": "Consommation",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "kWh",
+      "generic_type" : "CONSUMPTION",
+      "logicalId": "energy"
+    },
+    {
+      "name": "Facteur de puissance",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "Wh",
+      "logicalId": "pf"
+    },
+    {
+      "name": "Fréquence",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "Hz",
+      "logicalId": "freq"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}
