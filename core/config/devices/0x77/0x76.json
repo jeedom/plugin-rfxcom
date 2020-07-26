@@ -1,0 +1,140 @@
+{
+  "name": "0x76 : Station météo",
+  "subtype" : {
+    "0x01" : "WEATHER1 is Alecto ACH2010 (868MHz)",
+    "0x02" : "WEATHER2 is Alecto WS5500,WH2900,Ventus W830 (868MHz)",
+    "0x03" : "WEATHER3 is ??"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "TEMPERATURE",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      
+      "logicalId": "temperature"
+    },
+    {
+      "name": "Humidité",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "HUMIDITY",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "%",
+      "logicalId": "humidity"
+    },
+    {
+      "name": "Humidité status",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "humidity_status"
+    },
+    {
+      "name": "Pression",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "HUMIDITY",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "hPa",
+      "logicalId": "baro"
+    },
+    {
+      "name": "Prévision",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "forecast"
+    },
+    {
+      "name": "Taux de pluie",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "RAIN_CURRENT",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "rainrate"
+    },
+    {
+      "name": "Pluie",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "RAIN_TOTAL",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "mm",
+      "logicalId": "raintotal"
+    },
+    {
+      "name": "Refroidissement",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "chill"
+    },
+    {
+      "name": "Rafale",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "m/s",
+      "logicalId": "gust"
+    },
+    {
+      "name": "Vitesse moyenne",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "WIND_SPEED",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "m/s",
+      "logicalId": "av_speed"
+    },
+    {
+      "name": "Direction",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "WIND_DIRECTION",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°",
+      "logicalId": "direction"
+    },
+    {
+      "name": "UV",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "UV",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "uv"
+    },
+    {
+      "name": "Intensité lumineuse",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "watt/m2",
+      "logicalId": "solar"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "unite": "",
+      "logicalId": "rssi"
+    }
+  ]
+}

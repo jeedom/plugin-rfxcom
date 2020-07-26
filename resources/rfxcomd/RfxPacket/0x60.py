@@ -161,7 +161,7 @@ def parse_0x03(message):
 	'prodidx1': data['prodidx1_0']+data['prodidx1_1']+data['prodidx1_2']+data['prodidx1_3'],
 	'power': (data['power_H']+data['power_L']),
 	'state': data['state'],
-	'av_voltage': data['av_voltage'],
+	'av_voltage': data['av_voltage']+200,
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
