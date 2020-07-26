@@ -8,9 +8,7 @@
       "name": "Taux de pluie",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "RAIN_CURRENT"
-      },
+      "generic_type": "RAIN_CURRENT",
       "isVisible": 1,
       "isHistorized": 1,
       "logicalId": "rainrate"
@@ -19,9 +17,7 @@
       "name": "Pluie",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "RAIN_TOTAL"
-      },
+      "generic_type": "RAIN_TOTAL",
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "mm",

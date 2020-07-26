@@ -8,9 +8,7 @@
       "name": "Température",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "TEMPERATURE"
-      },
+      "generic_type": "TEMPERATURE",
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "°C",
@@ -21,9 +19,7 @@
       "name": "Pluie",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "RAIN_TOTAL"
-      },
+      "generic_type": "RAIN_TOTAL",
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "mm",

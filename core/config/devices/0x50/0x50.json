@@ -18,9 +18,7 @@
       "name": "Température",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "TEMPERATURE"
-      },
+      "generic_type": "TEMPERATURE",
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "°C",

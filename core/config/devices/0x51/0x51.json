@@ -10,9 +10,7 @@
       "name": "Humidité",
       "type": "info",
       "subtype": "numeric",
-      "display": {
-        "generic_type": "HUMIDITY"
-      },
+      "generic_type": "HUMIDITY",
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "%",
