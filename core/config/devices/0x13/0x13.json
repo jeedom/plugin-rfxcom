@@ -10,7 +10,6 @@
       "subtype": "numeric",
       "isVisible": 1,
       "isHistorized": 0,
-      "unite": "",
       "logicalId": "pulse"
     },
     {
@@ -19,7 +18,6 @@
       "subtype": "numeric",
       "isVisible": 0,
       "isHistorized": 0,
-      "unite": "",
       "logicalId": "rssi"
     }
   ]

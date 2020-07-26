@@ -5,9 +5,7 @@
       "name": "On",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "ENERGY_ON"
-      },
+      "generic_type": "ENERGY_ON",
       "isVisible": 0,
       "configuration" : {
         "message" : "0B110047 #ID# 01010F70",
@@ -19,9 +17,7 @@
       "name": "Off",
       "type": "action",
       "subtype": "other",
-      "display": {
-        "generic_type": "ENERGY_OFF"
-      },
+      "generic_type": "ENERGY_OFF",
       "isVisible": 1,
       "configuration" : {
         "message" : "0B110047 #ID# 01000070",
@@ -33,12 +29,9 @@
       "name": "Etat",
       "type": "info",
       "subtype": "binary",
-      "display": {
-        "generic_type": "ENERGY_STATE"
-      },
+      "generic_type": "ENERGY_STATE",
       "isVisible": 1,
       "isHistorized": 0,
-      "unite": "",
       "configuration" : {
         "message" : "bt1"
       },

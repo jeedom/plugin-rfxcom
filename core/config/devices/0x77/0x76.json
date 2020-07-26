@@ -14,7 +14,6 @@
       "isVisible": 1,
       "isHistorized": 1,
       "unite": "°C",
-      
       "logicalId": "temperature"
     },
     {
@@ -133,7 +132,6 @@
       "subtype": "numeric",
       "isVisible": 0,
       "isHistorized": 0,
-      "unite": "",
       "logicalId": "rssi"
     }
   ]
