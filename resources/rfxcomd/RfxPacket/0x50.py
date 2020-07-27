@@ -51,7 +51,7 @@ def parse(message):
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
 	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
-    'rssi' : int("{0:08b}".format(message[9])[:4],2),
+    'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}
 
 	if "{0:08b}".format(message[6])[7] == 1 :
