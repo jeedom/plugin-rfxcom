@@ -209,6 +209,7 @@ def setprotocol(protocol,nosend = 0):
 	command = "0d000002035300%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
 	logging.debug("Command: %s" % command)
 	if nosend == 0:
+		logging.debug("Write it to serial")
 		globals.JEEDOM_SERIAL.write(bytes.fromhex(command))
 	else:
 		return command
