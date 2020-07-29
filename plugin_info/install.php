@@ -31,11 +31,14 @@ function rfxcom_update() {
 	foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 		foreach ($eqLogic->getCmd('action') as $cmd) {
 			if($cmd->getLogicalId() != ''){
-				continue;
+				$cmd->setConfiguration('message',$cmd->getLogicalId());
 			}
-			$cmd->setConfiguration('message',$cmd->getLogicalId());
+			if($cmd->getConfiguration('logicalId') != ''){
+				$cmd->setConfiguration('message',$cmd->getConfiguration('logicalId'));
+			}
+			$cmd->setConfiguration('logicalId','');
 			$cmd->setLogicalId('');
-			$cmd->save();
+			$cmd->save(true);
 		}
 		foreach ($eqLogic->getCmd('info') as $cmd) {
 			if(in_array($cmd->getLogicalId(),array('battery','signal')){
