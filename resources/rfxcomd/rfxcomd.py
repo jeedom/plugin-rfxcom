@@ -259,6 +259,7 @@ def listen():
 			setprotocol(string.split(_protocol, ','))
 		except Exception as e:
 			logging.error("Could not create protocol message")
+			logging.debug(traceback.format_exc())
 			pass
 		globals.STATUS_PENDING = 2
 		while globals.STATUS_PENDING == 2:
