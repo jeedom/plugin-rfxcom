@@ -30,6 +30,9 @@ function rfxcom_update() {
 	}
 	foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 		foreach ($eqLogic->getCmd('action') as $cmd) {
+			if($cmd->getLogicalId() == '' && $cmd->getConfiguration('logicalId') == ''){
+				continue;
+			}
 			if($cmd->getLogicalId() != ''){
 				$cmd->setConfiguration('message',$cmd->getLogicalId());
 			}
