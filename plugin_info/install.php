@@ -44,7 +44,7 @@ function rfxcom_update() {
 			$cmd->save(true);
 		}
 		foreach ($eqLogic->getCmd('info') as $cmd) {
-			if(in_array($cmd->getLogicalId(),array('battery','signal')){
+			if(in_array($cmd->getLogicalId(),array('battery','signal'))){
 				$cmd->remove();
 			}
 		}
