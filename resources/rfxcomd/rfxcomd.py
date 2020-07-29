@@ -257,7 +257,7 @@ def listen():
 	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 		logging.error("Setting protocols as we need to change it")
 		try:
-			setprotocol(string.split(_protocol, ','))
+			setprotocol(str.split(_protocol, ','))
 		except Exception as e:
 			logging.error("Could not create protocol message")
 			logging.debug(traceback.format_exc())
@@ -284,11 +284,6 @@ def listen():
 			else :
 				logging.error("Timeout waiting status")
 				shutdown()
-		if globals.STATUS_PENDING == 'Copyright RFXCOM':
-			logging.debug("All is ok, Ready for operation")
-		else:
-			logging.error("RFXCom did not respond OK, look at debug !")
-			shutdown()
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
