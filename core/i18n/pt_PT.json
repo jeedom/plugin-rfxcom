@@ -117,5 +117,8 @@
     "plugins\/rfxcom\/core\/api\/rfxcom.api.php": {
         "JSONRPC object not defined": "Objeto JSONRPC não definido",
         "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()": "Nenhum método correspondente para o plugin rfxcom: '. $ jsonrpc-> getMethod ()"
+    },
+    "info.json": {
+        "Plugin pour utiliser le RFXcom USB. Permet de piloter les équipements domotiques de type 433Mhz ( Chacon, Oregon, La Crosse, X10, DI-O, Blyss...)": "Plugin para usar o RFXcom USB. Usado para controlar equipamentos de automação residencial do tipo 433Mhz (Chacon, Oregon, La Crosse, X10, DI-O, Blyss ...)"
     }
 }
