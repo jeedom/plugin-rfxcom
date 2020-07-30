@@ -18,20 +18,6 @@
     "documentation": "https:\/\/doc.jeedom.com\/#language#\/plugins\/automation protocol\/rfxcom\/",
     "language": [
         "fr_FR",
-        "en_US",
-        "de_DE",
-        "sp_SP",
-        "ru_RU",
-        "id_ID",
-        "it_IT",
-        "en_US",
-        "es_ES",
-        "de_DE",
-        "ru_RU",
-        "id_ID",
-        "it_IT",
-        "ja_JP",
-        "pt_PT",
         "tr"
     ],
     "compatibility": [
