@@ -173,7 +173,7 @@ class rfxcom extends eqLogic {
 			}
 		}
 		$protocol = trim($protocol, ',');
-		$cmd = '/usr/bin/python3 ' . $rfxcom_path . '/rfxcomd.py';
+		$cmd = system::getCmdSudo().'/usr/bin/python3 ' . $rfxcom_path . '/rfxcomd.py';
 		$cmd .= ' --device ' . $port;
 		$cmd .= ' --loglevel ' . log::convertLogLevel(log::getLogLevel('rfxcom'));
 		$cmd .= ' --socketport ' . config::byKey('socketport', 'rfxcom');
