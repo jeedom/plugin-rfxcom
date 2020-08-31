@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
-import globals
+import shared
 import logging
 import string
 import sys
@@ -49,15 +49,15 @@ def decodePacket(message):
 		if infos != None and 'id' in  infos:
 			logging.debug("Decoded info : " + str(infos))
 			try:
-				if infos['id'] not in globals.KNOWN_DEVICES:
+				if infos['id'] not in shared.KNOWN_DEVICES:
 					logging.debug("unknown device id : " + str(infos['id']))
-					if not globals.INCLUDE_MODE:
+					if not shared.INCLUDE_MODE:
 						return
-					globals.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
-					globals.INCLUDE_MODE = False
+					shared.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
+					shared.INCLUDE_MODE = False
 				logging.debug("Device is known id : " + str(infos['id']))
 				key = 'devices::'+infos['id']+str(infos['packettype']).replace('0x','');
-				globals.JEEDOM_COM.add_changes(key,infos)
+				shared.JEEDOM_COM.add_changes(key,infos)
 			except Exception as e:
 				logging.error('Error on send info to Jeedom : '+str(e))
 				logging.debug(traceback.format_exc())
@@ -85,19 +85,19 @@ def read_socket(name):
 				if message['cmd'] == 'add':
 					logging.debug('Add device : '+str(message['device']))
 					if 'id' in message['device'] :
-						globals.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
+						shared.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
 				elif message['cmd'] == 'remove':
 					logging.debug('Remove device : '+str(message['device']))
-					if 'id' in message['device'] and message['device']['id'] in globals.KNOWN_DEVICES :
-						del globals.KNOWN_DEVICES[message['device']['id']]
+					if 'id' in message['device'] and message['device']['id'] in shared.KNOWN_DEVICES :
+						del shared.KNOWN_DEVICES[message['device']['id']]
 				elif message['cmd'] == 'include_mode':
 					if int(message['state']) == 1:
 						logging.debug('Enter in include mode')
-						globals.INCLUDE_MODE = True
+						shared.INCLUDE_MODE = True
 					else :
 						logging.debug('Leave in include mode')
-						globals.INCLUDE_MODE = False
-					globals.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
+						shared.INCLUDE_MODE = False
+					shared.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
 				elif message['cmd'] == 'send':
 					if isinstance(message['data'], list):
 						for data in message['data']:
@@ -117,10 +117,10 @@ def read_socket(name):
 
 def send_rfxcom(message):
 	if test_rfxcom(message):
-		globals.JEEDOM_SERIAL.flushOutput()
-		globals.JEEDOM_SERIAL.flushInput()
+		shared.JEEDOM_SERIAL.flushOutput()
+		shared.JEEDOM_SERIAL.flushInput()
 		logging.debug("Write message to serial port")
-		globals.JEEDOM_SERIAL.write(bytes.fromhex(message) )
+		shared.JEEDOM_SERIAL.write(bytes.fromhex(message) )
 		logging.debug("Write message ok : "+ str(message))
 	else:
 		logging.error("Invalid message from socket.")
@@ -147,7 +147,7 @@ def read_rfxcom(name):
 		time.sleep(0.02)
 		message = None
 		try:
-			byte = globals.JEEDOM_SERIAL.read()
+			byte = shared.JEEDOM_SERIAL.read()
 		except Exception as e:
 			logging.error("Error in read_rfxcom: " + str(e))
 			if str(e) == '[Errno 5] Input/output error':
@@ -155,7 +155,7 @@ def read_rfxcom(name):
 				shutdown()
 		try:
 			if byte != 0 and  byte != None :
-				message = byte + globals.JEEDOM_SERIAL.readbytes(int.from_bytes(byte,'big'))
+				message = byte + shared.JEEDOM_SERIAL.readbytes(int.from_bytes(byte,'big'))
 				logging.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
 				if jeedom_utils.dec2hex(message[0]) != "0x00":
 					if (len(message) - 1) == message[0]:
@@ -210,7 +210,7 @@ def setprotocol(protocol,nosend = 0):
 	logging.debug("Command: %s" % command)
 	if nosend == 0:
 		logging.debug("Write it to serial")
-		globals.JEEDOM_SERIAL.write(bytes.fromhex(command))
+		shared.JEEDOM_SERIAL.write(bytes.fromhex(command))
 	else:
 		return command
 
@@ -219,9 +219,9 @@ def setprotocol(protocol,nosend = 0):
 def listen():
 	logging.debug("Start listening...")
 	jeedom_socket.open()
-	globals.JEEDOM_SERIAL.open()
-	globals.JEEDOM_SERIAL.flushOutput()
-	globals.JEEDOM_SERIAL.flushInput()
+	shared.JEEDOM_SERIAL.open()
+	shared.JEEDOM_SERIAL.flushOutput()
+	shared.JEEDOM_SERIAL.flushInput()
 	try:
 		threading.Thread(target=read_socket,args=('socket',)).start()
 		logging.debug('Read Socket Thread Launched')
@@ -232,15 +232,15 @@ def listen():
 		shutdown()
 	time.sleep(1)
 	logging.debug("Send rfxcomd_reset")
-	globals.JEEDOM_SERIAL.write(bytes.fromhex('0d00000000000000000000000000'))
+	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000000000000000000000000'))
 	logging.debug("Sleep 1 sec")
 	time.sleep(1)
-	globals.JEEDOM_SERIAL.flushInput()
+	shared.JEEDOM_SERIAL.flushInput()
 	logging.debug("Send get status test")
-	globals.JEEDOM_SERIAL.write(bytes.fromhex('0d00000102000000000000000000'))
-	globals.STATUS_PENDING = 1
-	while globals.STATUS_PENDING == 1:
-		if (globals.PENDING_TIME + 29) > int(time.time()) :
+	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000102000000000000000000'))
+	shared.STATUS_PENDING = 1
+	while shared.STATUS_PENDING == 1:
+		if (shared.PENDING_TIME + 29) > int(time.time()) :
 			time.sleep(1)
 		else :
 			logging.error("Timeout waiting status ")
@@ -251,10 +251,10 @@ def listen():
 		logging.error("Could not create protocol message")
 		logging.debug(traceback.format_exc())
 		pass
-	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower())
-	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
+	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
 	logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
-	if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+	if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 		logging.error("Setting protocols as we need to change it")
 		try:
 			setprotocol(str.split(_protocol, ','))
@@ -262,24 +262,24 @@ def listen():
 			logging.error("Could not create protocol message")
 			logging.debug(traceback.format_exc())
 			pass
-		globals.STATUS_PENDING = 2
-		while globals.STATUS_PENDING == 2:
-			if (globals.PENDING_TIME + 29) > int(time.time()) :
+		shared.STATUS_PENDING = 2
+		while shared.STATUS_PENDING == 2:
+			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
 				logging.error("Timeout waiting status")
 				shutdown()
-		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower())
-		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12])
+		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
+		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
 		logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
-		if (str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(globals.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+		if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
 			shutdown()
 		logging.debug("All is ok, sending start")
-		globals.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
-		globals.STATUS_PENDING = 3
-		while globals.STATUS_PENDING == 3:
-			if (globals.PENDING_TIME + 29) > int(time.time()) :
+		shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
+		shared.STATUS_PENDING = 3
+		while shared.STATUS_PENDING == 3:
+			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
 				logging.error("Timeout waiting status")
@@ -302,7 +302,7 @@ def shutdown():
 	except:
 		pass
 	try:
-		globals.JEEDOM_SERIAL.close()
+		shared.JEEDOM_SERIAL.close()
 	except:
 		pass
 	logging.debug("Exit 0")
@@ -387,11 +387,11 @@ signal.signal(signal.SIGTERM, handler)
 
 try:
 	jeedom_utils.write_pid(str(_pidfile))
-	globals.JEEDOM_COM = jeedom_com(apikey = _apikey,url = _callback,cycle=_cycle)
-	if not globals.JEEDOM_COM.test():
+	shared.JEEDOM_COM = jeedom_com(apikey = _apikey,url = _callback,cycle=_cycle)
+	if not shared.JEEDOM_COM.test():
 		logging.error('Network communication issues. Please fixe your Jeedom network configuration.')
 		shutdown()
-	globals.JEEDOM_SERIAL = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
+	shared.JEEDOM_SERIAL = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
 	jeedom_socket = jeedom_socket(port=_socket_port,address=_socket_host)
 	listen()
 except Exception as e:

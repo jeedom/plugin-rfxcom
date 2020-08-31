@@ -14,7 +14,7 @@
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
 import logging
-import globals
+import shared
 
 try:
 	from jeedom.jeedom import *

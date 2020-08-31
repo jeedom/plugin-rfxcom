@@ -14,7 +14,7 @@
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
 import logging
-import globals
+import shared
 
 try:
 	from jeedom.jeedom import *
@@ -65,11 +65,11 @@ def parse(message):
 	if data['subtype'] in subtype :
 		logging.debug("Subtype = "+subtype[data['subtype']])
 	if data['subtype'] == '0x07':
-		globals.STATUS_PENDING = message[5:]
+		shared.STATUS_PENDING = message[5:]
 		return None
 	if data['subtype'] == '0x00':
 		subtype_00(data)
-	globals.STATUS_PENDING = message
+	shared.STATUS_PENDING = message
 	return None
 
 def subtype_00(data):
