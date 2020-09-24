@@ -239,7 +239,11 @@ class rfxcom extends eqLogic {
 	/*     * *********************Methode d'instance************************* */
 	
 	public function getImage() {
-		return 'plugins/rfxcom/core/config/devices/' . self::getImgFilePath($this->getConfiguration('device'));
+		$file = 'plugins/rfxcom/core/config/devices/' . self::getImgFilePath($this->getConfiguration('device'));
+		if(!file_exists(__DIR__.'/../../../../'.$file)){
+			return 'plugins/rfxcom/plugin_info/rfxcom_icon.png';
+		}
+		return $file;
 	}
 	
 	public function preRemove() {
