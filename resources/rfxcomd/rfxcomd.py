@@ -75,7 +75,7 @@ def read_socket(name):
 			global JEEDOM_SOCKET_MESSAGE
 			if not JEEDOM_SOCKET_MESSAGE.empty():
 				logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
-				message = json.loads(JEEDOM_SOCKET_MESSAGE.get())
+				message = json.loads(JEEDOM_SOCKET_MESSAGE.get().decode("utf-8") )
 				if message['apikey'] != _apikey:
 					logging.error("Invalid apikey from socket : " + str(message))
 					return
