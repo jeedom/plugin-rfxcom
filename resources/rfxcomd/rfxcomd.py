@@ -255,7 +255,7 @@ def listen():
 	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
 	logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
 	if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-		logging.error("Setting protocols as we need to change it")
+		logging.debug("Setting protocols as we need to change it")
 		try:
 			setprotocol(str.split(_protocol, ','))
 		except Exception as e:
