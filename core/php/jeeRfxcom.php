@@ -127,10 +127,10 @@ if (isset($result['devices'])) {
 			if (!isset($datas[$logicalId])) {
 				continue;
 			}
-			if ($logicalId == 'battery') {
-				$rfxcom->batteryStatus($datas[$logicalId]);
-			}
 			$cmd->event($datas[$logicalId]);
+		}
+		if(isset($datas['battery'])){
+			$rfxcom->batteryStatus($datas['battery']);
 		}
 	}
 }
