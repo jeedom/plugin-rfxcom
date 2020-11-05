@@ -118,9 +118,11 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 										<select class="eqLogicAttr form-control" data-l1key="object_id">
 											<option value="">Aucun</option>
 											<?php
-											foreach (jeeObject::all() as $object) {
-												echo '<option value="' . $object->getId() . '">' . $object->getName() . '</option>';
+											$options = '';
+											foreach ((jeeObject::buildTree(null, false)) as $object) {
+												$options .= '<option value="' . $object->getId() . '">' . str_repeat('&nbsp;&nbsp;', $object->getConfiguration('parentNumber')) . $object->getName() . '</option>';
 											}
+											echo $options;
 											?>
 										</select>
 									</div>
