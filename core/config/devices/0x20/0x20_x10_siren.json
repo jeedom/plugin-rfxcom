@@ -1,0 +1,38 @@
+{
+  "name": "0x20 : X10 Sirène MD-214R ou MD-314R",
+  "commands": [
+    {
+      "name": "On",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_ON",
+      "isVisible": 1,
+      "configuration" : {
+        "message" : "08200804 #ID# 0690",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1"
+      }
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_OFF",
+      "isVisible": 1,
+      "configuration" : {
+        "message" : "08200804 #ID# 0990",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "0"
+      }
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "binary",
+      "generic_type": "ENERGY_STATE",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "eventOnly": 1
+    }
+  ]
+}

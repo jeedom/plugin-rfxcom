@@ -1,0 +1,85 @@
+{
+  "name": "0x1A : Somfy RTS Venitian (EU)",
+  "id_size" : 6,
+  "instruction" : "- Couper le courant de tous vos périphériques Somfy à part celui à appairer<br/>- Maintenez le bouton programme de votre télécommande Somfy jusqu'a ce que le périphérique réponde<br/>- Dans Jeedom sur la ligne de la commande programme appuyez sur test<br/>- Groupe = unit number (RFXmngr)<br/>- Groupe 00 permets de contrôler tous les stores ayant le même ID",
+  "commands": [
+    {
+      "name": "Programme",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "DONT"
+      },
+      "isVisible": 0,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0700000000",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Angle +",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "DONT"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0F00000000",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Ouvrir",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "FLAP_UP"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 1100000000",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Angle -",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "DONT"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 1000000000",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Fermer",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "FLAP_DOWN"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 1200000000",
+        "group" : "01"
+      }
+    },
+    {
+      "name": "Stop",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "FLAP_STOP"
+      },
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0C1A0000 #ID# #GROUP# 0000000000",
+        "group" : "01"
+      }
+    }
+  ]
+}

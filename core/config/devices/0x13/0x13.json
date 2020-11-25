@@ -1,0 +1,24 @@
+{
+  "name": "0x13 : Lighting4 (PT2262)",
+  "subtype" : {
+    "0x00" : "PT2262, EV1527 (433.92MHz)"
+  },
+  "commands": [
+    {
+      "name": "Pulse",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "pulse"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

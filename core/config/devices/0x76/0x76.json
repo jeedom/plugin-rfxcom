@@ -1,0 +1,25 @@
+{
+  "name": "0x77 : SOLAR1",
+  "subtype" : {
+    "0x01" : "SOLAR1 is Davis"
+  },
+  "commands": [
+    {
+      "name": "Intensité lumineuse",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "watt/m2",
+      "logicalId": "solar"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

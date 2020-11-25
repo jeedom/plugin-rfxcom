@@ -17,7 +17,6 @@
 import time
 import logging
 import threading
-import thread
 import requests
 import datetime
 import collections
@@ -25,9 +24,9 @@ import serial
 import os
 from os.path import join
 import socket
-from Queue import Queue
-import SocketServer
-from SocketServer import (TCPServer, StreamRequestHandler)
+from queue import Queue
+import socketserver
+from socketserver import (TCPServer, StreamRequestHandler)
 import signal
 import unicodedata
 import pyudev
@@ -49,7 +48,7 @@ class jeedom_com():
 		try:
 			if len(self.changes) == 0:
 				resend_changes = threading.Timer(self.cycle, self.send_changes_async)
-				resend_changes.start() 
+				resend_changes.start()
 				return
 			start_time = datetime.datetime.now()
 			changes = self.changes
@@ -74,12 +73,12 @@ class jeedom_com():
 			if timer_duration > self.cycle:
 				timer_duration = self.cycle
 			resend_changes = threading.Timer(timer_duration, self.send_changes_async)
-			resend_changes.start() 
+			resend_changes.start()
 		except Exception as error:
 			logging.error('Critical error on  send_changes_async %s' % (str(error),))
 			resend_changes = threading.Timer(self.cycle, self.send_changes_async)
-			resend_changes.start() 
-		
+			resend_changes.start()
+
 	def add_changes(self,key,value):
 		if key.find('::') != -1:
 			tmp_changes = {}
@@ -101,7 +100,7 @@ class jeedom_com():
 				self.changes[key] = value
 
 	def send_change_immediate(self,change):
-		thread.start_new_thread( self.thread_change, (change,))
+		threading.Thread( target=self.thread_change,args=(change,)).start()
 
 	def thread_change(self,change):
 		logging.debug('Send to jeedom :  %s' % (str(change),))
@@ -114,7 +113,7 @@ class jeedom_com():
 			except Exception as error:
 				logging.error('Error on send request to jeedom ' + str(error)+' retry : '+str(i)+'/'+str(self.retry))
 			i = i + 1
-		
+
 	def set_change(self,changes):
 		self.changes = changes
 
@@ -124,7 +123,7 @@ class jeedom_com():
 	def merge_dict(self,d1, d2):
 	    for k,v2 in d2.items():
 	        v1 = d1.get(k) # returns None if v1 has no value for this key
-	        if ( isinstance(v1, collections.Mapping) and 
+	        if ( isinstance(v1, collections.Mapping) and
 	             isinstance(v2, collections.Mapping) ):
 	            self.merge_dict(v1, v2)
 	        else:
@@ -179,11 +178,11 @@ class jeedom_utils():
 
 	@staticmethod
 	def stripped(str):
-		return "".join([i for i in str if ord(i) in range(32, 127)])
+		return "".join([i for i in str if i in range(32, 127)])
 
 	@staticmethod
 	def ByteToHex( byteStr ):
-		return ''.join( [ "%02X " % ord( x ) for x in str(byteStr) ] ).strip()
+		return byteStr.hex()
 
 	@staticmethod
 	def dec2bin(x, width=8):
@@ -192,8 +191,8 @@ class jeedom_utils():
 	@staticmethod
 	def dec2hex(dec):
 		if dec is None:
-			return 0
-		return hex(dec)[2:]
+			return '0x00'
+		return "0x{:02X}".format(dec)
 
 	@staticmethod
 	def testBit(int_type, offset):
@@ -213,8 +212,8 @@ class jeedom_utils():
 	def write_pid(path):
 		pid = str(os.getpid())
 		logging.debug("Writing PID " + pid + " to " + str(path))
-		file(path, 'w').write("%s\n" % pid)
-		
+		open(path, 'w').write("%s\n" % pid)
+
 	@staticmethod
 	def remove_accents(input_str):
 		nkfd_form = unicodedata.normalize('NFKD', unicode(input_str))
@@ -238,9 +237,9 @@ class jeedom_serial():
 			logging.error("Device name missing.")
 			return False
 		logging.debug("Open Serialport")
-		try:  
+		try:
 			self.port = serial.Serial(self.device,self.rate,timeout=self.timeout)
-		except serial.SerialException, e:
+		except serial.SerialException as e:
 			logging.error("Error: Failed to connect on device " + self.device + " Details : " + str(e))
 			return False
 		if not self.port.isOpen():
@@ -277,13 +276,13 @@ class jeedom_serial():
 		return None
 
 	def readbytes(self,number):
-		buf = ''
+		buf = b''
 		for i in range(number):
 			try:
 				byte = self.port.read()
-			except IOError, e:
+			except IOError as e:
 				logging.error("Error: " + str(e))
-			except OSError, e:
+			except OSError as e:
 				logging.error("Error: " + str(e))
 			buf += byte
 		return buf
@@ -298,7 +297,7 @@ class jeedom_socket_handler(StreamRequestHandler):
 		logging.debug("Client connected to [%s:%d]" % self.client_address)
 		lg = self.rfile.readline()
 		JEEDOM_SOCKET_MESSAGE.put(lg)
-		logging.debug("Message read from socket: " + lg.strip())
+		logging.debug("Message read from socket: " + str(lg.strip()))
 		self.netAdapterClientConnected = False
 		logging.debug("Client disconnected from [%s:%d]" % self.client_address)
 
@@ -307,7 +306,7 @@ class jeedom_socket():
 	def __init__(self,address='localhost', port=55000):
 		self.address = address
 		self.port = port
-		SocketServer.TCPServer.allow_reuse_address = True
+		socketserver.TCPServer.allow_reuse_address = True
 
 	def open(self):
 		self.netAdapter = TCPServer((self.address, self.port), jeedom_socket_handler)

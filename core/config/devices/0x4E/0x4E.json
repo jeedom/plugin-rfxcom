@@ -1,0 +1,34 @@
+{
+  "name": "0x4E : BBQ Temperature sensors (BBQ1)",
+  "subtype" : {
+    "0x01" : "BBQ1 is Maverick ET-732"
+  },
+  "commands": [
+    {
+      "name": "Capteur 1",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "sensor1"
+    },
+    {
+      "name": "Capteur 2",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "°C",
+      "logicalId": "sensor2"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

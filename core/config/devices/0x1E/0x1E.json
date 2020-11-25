@@ -1,0 +1,17 @@
+{
+  "name": "0x1E : FunkBus",
+  "subtype" : {
+    "0x00" : "Gira remote, wall switch",
+    "0x01" : "Insta remote, wall switch"
+  },
+  "commands": [
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

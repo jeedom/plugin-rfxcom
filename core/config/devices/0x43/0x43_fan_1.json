@@ -1,0 +1,70 @@
+{
+  "name": "0x43 : Poele MCZ 1 Ventilateur",
+  
+  "commands": [
+    {
+      "name": "Ventilateur",
+      "type": "action",
+      "subtype": "slider",
+      "configuration" : {
+        "minValue" : 1,
+        "maxValue" : 6
+      },
+      "isVisible": 1,
+      "logicalId": "fan"
+    },
+    {
+      "name": "Flamme",
+      "type": "action",
+      "subtype": "slider",
+      "configuration" : {
+        "minValue" : 1,
+        "maxValue" : 6
+      },
+      "isVisible": 1,
+      "logicalId": "flame"
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "logicalId": "off"
+    },
+    {
+      "name": "Manuel",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "logicalId": "manual"
+    },
+    {
+      "name": "Auto",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "logicalId": "auto"
+    },
+    {
+      "name": "Eco",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 1,
+      "logicalId": "eco"
+    },
+    {
+      "name": "Bip on",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 0,
+      "logicalId": "bipon"
+    },
+    {
+      "name": "Bip off",
+      "type": "action",
+      "subtype": "other",
+      "isVisible": 0,
+      "logicalId": "bipoff"
+    }
+  ]
+}

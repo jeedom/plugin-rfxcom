@@ -1,0 +1,37 @@
+{
+  "name": "0x57 : Temperature et UV",
+  "subtype" : {
+    "0x01" : "UV1 is UVN128, UV138, Davis",
+    "0x02" : "UV2 is UVN800",
+    "0x03" : "UV3 is TFA"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "TEMPERATURE",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "temperature"
+    },
+    {
+      "name": "UV",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "UV",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "uv"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

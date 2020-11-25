@@ -1,0 +1,41 @@
+{
+  "name": "0x11 : Prise/Volet DIO",
+  "commands": [
+    {
+      "name": "On",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_ON",
+      "isVisible": 0,
+      "configuration" : {
+        "message" : "0B110047 #ID# 01010F70",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1"
+      }
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_OFF",
+      "isVisible": 1,
+      "configuration" : {
+        "message" : "0B110047 #ID# 01000070",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "0"
+      }
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "binary",
+      "generic_type": "ENERGY_STATE",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "configuration" : {
+        "message" : "bt1"
+      },
+      "eventOnly": 1
+    }
+  ]
+}

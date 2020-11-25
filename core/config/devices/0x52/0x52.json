@@ -1,0 +1,57 @@
+{
+  "name": "0x52 : Temperature et capteurs d'humidité",
+  "subtype" : {
+    "0x01" : "THGN122/123, THGN132, THGR122/228/238/268",
+    "0x02" : "THGR810, THGN800, THGN801",
+    "0x03" : "RTGR328, THGN318, RTGR368, RTGR383",
+    "0x04" : "THGR328",
+    "0x05" : "WTGR800",
+    "0x06" : "THGR918/928, THGRN228, THGN500",
+    "0x07" : "TFA TS34C/Cresta/Honeywell TS33C",
+    "0x08" : "WT260,WT260H,WT440H,WT450,WT450H",
+    "0x09" : "Viking 02035,02038 (02035 has no humidity), Proove TSS320, 311501",
+    "0x0A" : "Rubicson,IW008T,TX95,Xiron-EN6,WH5",
+    "0x0B" : "EW109, SL109",
+    "0x0C" : "Imagintronix/Opus XT300 Soil sensor",
+    "0x0D" : "Alecto WS1700 and compatibles",
+    "0x0E" : "Alecto WS3500, WS4500, Auriol H13726, Hama EWS1500, Meteoscan W155/W160,Ventus WS155"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "TEMPERATURE",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "temperature"
+    },
+    {
+      "name": "Humidité",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "HUMIDITY",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "%",
+      "logicalId": "humidity"
+    },
+    {
+      "name": "Humidité status",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "humidity_status"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "0x60 : CARTELECTRONIC",
+  "subtype" : {
+    "0x01" : "TIC",
+    "0x02" : "Encoder",
+    "0x03" : "Linky"
+  },
+  "commands": [
+    {
+      "name": "Compteur 1",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "counter1"
+    },
+    {
+      "name": "Compteur 2",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "counter2"
+    },
+    {
+      "name": "puissance",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "W",
+      "generic_type" : "POWER",
+      "logicalId": "power"
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "state"
+    },
+    {
+      "name": "Contrat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "contract_type"
+    },
+    {
+      "name": "Index",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "runidx"
+    },
+    {
+      "name": "Index production",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "prodidx1"
+    },
+    {
+      "name": "Voltage",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "generic_type" : "VOLTAGE",
+      "unite" : "V",
+      "logicalId": "av_voltage"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

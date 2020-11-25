@@ -1,0 +1,35 @@
+{
+  "name": "0x53 :Barométrique",
+  "subtype" : {
+    "0x01" : "THB1 is BTHR918, BTHGN129",
+    "0x02" : "THB2 is BTHR918N, BTHR968"
+  },
+  "commands": [
+    {
+      "name": "Pression",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "HUMIDITY",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "hPa",
+      "logicalId": "baro"
+    },
+    {
+      "name": "Prévision",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "forecast"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

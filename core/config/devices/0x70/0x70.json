@@ -1,0 +1,27 @@
+{
+  "name": "0x70 : RFXsensor",
+  "subtype" : {
+    "0x00" : "RFXSensor temperature",
+    "0x01" : "RFXSensor A/D",
+    "0x02" : "RFXSensor voltage",
+    "0x03" : "RFXSensor message"
+  },
+  "commands": [
+    {
+      "name": "Valeur",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "logicalId": "value"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

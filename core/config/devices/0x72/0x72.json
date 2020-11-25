@@ -1,0 +1,34 @@
+{
+  "name": "0x72 : FS20 (FS20, FHT 8V, FHT80)",
+  "subtype" : {
+    "0x00" : "FS20",
+    "0x01" : "FHT8V valve",
+    "0x02" : "FHT80 door/window sensor"
+  },
+  "commands": [
+    {
+      "name": "Commande 1",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "cmd1"
+    },
+    {
+      "name": "Commande 2",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "cmd2"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "0x17 : Chime (Byron SX, Byron MP001, SelectPlus, Envivo, Alfawise)",
+  "subtype" : {
+    "0x00" : "Siemens/Wave Design SF01 - LF959RA50/LF259RB50/LF959RB50 extractor hood (+receive)",
+    "0x01" : "Itho CVE RFT (868MHz)",
+    "0x02" : "Lucci Air fan",
+    "0x03" : "SEAV TXS4",
+    "0x04" : "Westinghouse 7226640",
+    "0x05" : "Lucci Air DC",
+    "0x06" : "Casafan",
+    "0x07" : "FT1211R fan controller",
+    "0x08" : "Falmec",
+    "0x09" : "Lucci Air DCII",
+    "0x0A" : "Itho CVE ECO RFT (868MHz + receive)",
+    "0x0B" : "Novy"
+  },
+  "commands": [
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "cmnd"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

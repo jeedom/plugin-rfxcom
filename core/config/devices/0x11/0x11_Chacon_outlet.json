@@ -1,0 +1,38 @@
+{
+  "name": "0x11 : Prise Chacon",
+  "commands": [
+    {
+      "name": "On",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_ON",
+      "isVisible": 0,
+      "configuration" : {
+        "message": "chacon(03,01)",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1"
+      }
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_ON",
+      "isVisible": 1,
+      "configuration" : {
+        "message": "chacon(03,00)",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "0"
+      }
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "binary",
+      "generic_type": "ENERGY_STATE",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "eventOnly": 1
+    }
+  ]
+}

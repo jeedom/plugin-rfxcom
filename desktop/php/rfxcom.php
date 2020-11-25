@@ -55,19 +55,18 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 		<div class="eqLogicThumbnailContainer">
 			<?php
 			foreach ($eqLogics as $eqLogic) {
-				$device_id = substr($eqLogic->getConfiguration('device'), 0, strpos($eqLogic->getConfiguration('device'), ':'));
-				$id_full = str_replace('::', '_', $eqLogic->getConfiguration('device'));
 				$opacity = ($eqLogic->getIsEnable()) ? '' : 'disableCard';
-				echo '<div class="eqLogicDisplayCard cursor '.$opacity.'" data-eqLogic_id="' . $eqLogic->getId() . '">';
-				$alternateImg = $eqLogic->getConfiguration('iconModel');
-				if (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $alternateImg . '.jpg')) {
-					echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $alternateImg . '.jpg"/>';
-				} elseif (file_exists(dirname(__FILE__) . '/../../core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg')) {
-					echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . $eqLogic->getConfiguration('device') . '.jpg"/>';
-				} else {
-					echo '<img src="' . $plugin->getPathImgIcon() . '"/>';
+				echo '<div class="eqLogicDisplayCard cursor '.$opacity.'" data-eqLogic_id="' . $eqLogic->getId() . '" >';
+				if ($eqLogic->getConfiguration('device') != ""){
+					if (rfxcom::getImgFilePath($eqLogic->getConfiguration('device')) !== false) {
+						echo '<img class="lazy" src="plugins/rfxcom/core/config/devices/' . rfxcom::getImgFilePath($eqLogic->getConfiguration('device')) . '"/>';
+					} else {
+						echo '<img src="' . $plugin->getPathImgIcon() . '" />';
+					}
+				}else{
+					echo '<img src="' . $plugin->getPathImgIcon() . '" />';
 				}
-				echo '<br/>';
+				echo "<br/>";
 				echo '<span class="name">' . $eqLogic->getHumanName(true, true) . '</span>';
 				echo '</div>';
 			}
@@ -119,9 +118,11 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 										<select class="eqLogicAttr form-control" data-l1key="object_id">
 											<option value="">Aucun</option>
 											<?php
-											foreach (jeeObject::all() as $object) {
-												echo '<option value="' . $object->getId() . '">' . $object->getName() . '</option>';
+											$options = '';
+											foreach ((jeeObject::buildTree(null, false)) as $object) {
+												$options .= '<option value="' . $object->getId() . '">' . str_repeat('&nbsp;&nbsp;', $object->getConfiguration('parentNumber')) . $object->getName() . '</option>';
 											}
+											echo $options;
 											?>
 										</select>
 									</div>
@@ -167,72 +168,25 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 									<label class="col-sm-3 control-label">{{Equipement}}</label>
 									<div class="col-sm-6">
 										<select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
-											<option value="">Aucun</option>
+											<option value="">{{Aucun}}</option>
 											<?php
-											$actuators = array();
-											$sensors = array();
-											
-											foreach (rfxcom::devicesParameters() as $packettype => $info) {
-												if (isset($info['actuator']) && $info['actuator'] == 1) {
-													$actuators[$packettype] = $info;
-												} else {
-													$sensors[$packettype] = $info;
+											foreach (rfxcom::devicesParameters() as $id => $info) {
+												if(!isset($info['name'])){
+													continue;
+												}
+												if(isset($info['instruction'])){
+													echo '<option value="' . $id . '" data-img="'.rfxcom::getImgFilePath($id).'" data-instruction="'.$info['instruction'].'">' . $info['name'] . '</option>';
+												}else{
+													echo '<option value="' . $id . '" data-img="'.rfxcom::getImgFilePath($id).'">' . $info['name'] . '</option>';
 												}
 											}
-											uasort($sensors, 'sortByOption');
-											uasort($actuators, 'sortByOption');
-											echo '<optgroup label="{{Actionneur}}">';
-											foreach ($actuators as $packettype => $info) {
-												$instruction = '';
-												if (isset($info['instruction'])) {
-													$instruction = $info['instruction'];
-												}
-												foreach ($info['subtype'] as $subtype => $subInfo) {
-													echo '<option value="' . $packettype . '::' . $subtype . '" data-instruction="' . $instruction . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
-												}
-											}
-											echo '</optgroup>';
-											echo '<optgroup label="{{Capteur}}">';
-											foreach ($sensors as $packettype => $info) {
-												$instruction = '';
-												if (isset($info['instruction'])) {
-													$instruction = $info['instruction'];
-												}
-												foreach ($info['subtype'] as $subtype => $subInfo) {
-													echo '<option value="' . $packettype . '::' . $subtype . '" data-instruction="' . $instruction . '">' . $info['name'] . ' - ' . $subInfo['name'] . '</option>';
-												}
-											}
-											echo '</optgroup>';
 											?>
 										</select>
 									</div>
 								</div>
-								<div class="form-group modelList" style="display:none;">
-									<label class="col-sm-3 control-label">{{Modèle}}</label>
-									<div class="col-sm-6">
-										<select class="eqLogicAttr form-control listModel" data-l1key="configuration" data-l2key="iconModel">
-										</select>
-									</div>
-								</div>
 								<div id="div_instruction"></div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Création}}</label>
-									<div class="col-sm-3">
-										<span class="eqLogicAttr label label-default" data-l1key="configuration" data-l2key="createtime" title="{{Date de création de l'équipement}}" style="font-size : 1em;cursor : default;"></span>
-									</div>
-									<label class="col-sm-3 control-label">{{Communication}}</label>
-									<div class="col-sm-3">
-										<span class="eqLogicAttr label label-default" data-l1key="status" data-l2key="lastCommunication" title="{{Date de dernière communication}}" style="font-size : 1em;cursor : default;"></span>
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label hasBatterie">{{Batterie}}</label>
-									<div class="col-sm-3 hasBatterie">
-										<span class="eqLogicAttr label label-default" style="font-size : 1em;cursor : default;" data-l1key="status" data-l2key="battery"></span> %
-									</div>
-								</div>
 								<center>
-									<img src="core/img/no_image.gif" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/plugin_info/rfxcom_icon.png'"/>
+									<img src="plugins/rfxcom/plugin_info/rfxcom_icon.png" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;"  onerror="this.src='plugins/rfxcom/plugin_info/rfxcom_icon.png'"/>
 								</center>
 							</fieldset>
 						</form>

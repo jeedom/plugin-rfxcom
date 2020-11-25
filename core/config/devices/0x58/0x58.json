@@ -1,0 +1,72 @@
+{
+  "name": "0x58 : Date et heure",
+  "subtype" : {
+    "0x01" : "DT1 is RTGR328N, RTGR383"
+  },
+  "commands": [
+    {
+      "name": "Année",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "yy"
+    },
+    {
+      "name": "Mois",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "mm"
+    },
+    {
+      "name": "Jour",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "dd"
+    },
+    {
+      "name": "Jour de la semaine",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "dow"
+    },
+    {
+      "name": "Heure",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "hr"
+    },
+    {
+      "name": "Minute",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "min"
+    },
+    {
+      "name": "Seconde",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "sec"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

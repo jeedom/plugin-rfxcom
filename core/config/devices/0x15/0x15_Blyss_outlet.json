@@ -1,0 +1,38 @@
+{
+  "name": "0x15 : Prise Blyss",
+  "commands": [
+    {
+      "name": "On",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_ON",
+      "isVisible": 0,
+      "configuration" : {
+        "message": "0B150000 #ID# 470100000000",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "1"
+      }
+    },
+    {
+      "name": "Off",
+      "type": "action",
+      "subtype": "other",
+      "generic_type": "ENERGY_OFF",
+      "isVisible": 1,
+      "configuration" : {
+        "message": "0B150000 #ID# 470101010000",
+        "updateCmdId": "Etat",
+        "updateCmdToValue": "0"
+      }
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "binary",
+      "generic_type": "ENERGY_STATE",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "eventOnly": 1
+    }
+  ]
+}

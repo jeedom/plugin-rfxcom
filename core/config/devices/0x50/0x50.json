@@ -1,0 +1,36 @@
+{
+  "name": "0x50 : Température",
+  "subtype" : {
+    "0x01" : "TEMP1 is THR128/138, THC138, Davis",
+    "0x02" : "TEMP2 is THC238/268,THN132,THWR288,THRN122,THN122,AW129/131,THN129",
+    "0x03" : "TEMP3 is THWR800",
+    "0x04" : "TEMP4 is RTHN318",
+    "0x05" : "TEMP5 is La Crosse TX2, TX3, TX4, TX17",
+    "0x06" : "TEMP6 is TS15C. UPM temp only",
+    "0x07" : "TEMP7 is Viking 02811/02813, Proove TSS330, 311346",
+    "0x08" : "TEMP8 is La Crosse WS2300",
+    "0x09" : "TEMP9 is Rubicson, Auriol Z31055B-TX, WSD10",
+    "0x0A" : "TEMP10 is TFA 30.3133, 30.3056, 30.3160 pool sensor",
+    "0x0B" : "TEMP11 is WT0122"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "TEMPERATURE",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "temperature"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

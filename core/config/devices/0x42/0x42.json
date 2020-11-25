@@ -1,0 +1,56 @@
+{
+  "name": "0x42 : Thermostat3 (Mertik-Maxitrol G6R-H4 type)",
+  "subtype" : {
+    "0x00" : "Mertik G6R-H4T1",
+    "0x01" : "Mertik G6R-H4TB / G6-H4T / G6R-H4T21-Z22",
+    "0x02" : "Mertik G6R-H4TD / G6R-H4T16",
+    "0x03" : "Mertik G6R-H4S (transmit only)",
+    "0x04" : "Mertik G6R-H3T1"
+  },
+  "commands": [
+    {
+      "name": "Température",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "THERMOSTAT_TEMPERATURE",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "°C",
+      "logicalId": "temperature"
+    },
+    {
+      "name": "Consigne",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "THERMOSTAT_SETPOINT",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "unite": "°C",
+      "logicalId": "set_point"
+    },
+    {
+      "name": "Etat",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "cmnd"
+    },
+    {
+      "name": "Mode",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 0,
+      "logicalId": "mode"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

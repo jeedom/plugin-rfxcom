@@ -1,0 +1,26 @@
+{
+  "name": "0x5D : Balance",
+  "subtype" : {
+    "0x01" : "WEIGHT1 – BWR101/102",
+    "0x02" : "WEIGHT2 – GR101"
+  },
+  "commands": [
+    {
+      "name": "Poids",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite" : "kg",
+      "logicalId": "weight"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}

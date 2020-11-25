@@ -1,0 +1,36 @@
+{
+  "name": "0x52 : Capteurs d'humidité",
+  "subtype" : {
+    "0x01" : "HUM1 is LaCrosse TX3, Davis, Alecto ACH2010",
+    "0x02" : "HUM2 is LaCrosse WS2300",
+    "0x03" : "HUM3 is Inovalley S80 plant humidity sensor"
+  },
+  "commands": [
+    {
+      "name": "Humidité",
+      "type": "info",
+      "subtype": "numeric",
+      "generic_type": "HUMIDITY",
+      "isVisible": 1,
+      "isHistorized": 1,
+      "unite": "%",
+      "logicalId": "humidity"
+    },
+    {
+      "name": "Humidité status",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "humidity_status"
+    },
+    {
+      "name": "RSSI",
+      "type": "info",
+      "subtype": "numeric",
+      "isVisible": 0,
+      "isHistorized": 0,
+      "logicalId": "rssi"
+    }
+  ]
+}
