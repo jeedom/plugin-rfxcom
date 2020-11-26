@@ -40,7 +40,7 @@ subtype = {
   "0x0C" : "MDREMOTE 107 LED dimmer Transmit only, received in X10 to get the ID",
   "0x0D" : "Legrand CAD",
   "0x0E" : "Avantek Transmit only, received in Lighting4 to get the ID",
-  "0x0F" : "IT FA500,PROmax… Transmit only",
+  "0x0F" : "IT FA500,PROmax Transmit only",
   "0x10" : "MDREMOTE 108 LED dimmer Transmit only, received in Lighting4 to get the ID",
   "0x11" : "Kangtai,Cotech"
 }
