@@ -51,7 +51,7 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'weight': round(data['weight']*0.1,2),
+	'weight': round(data['weight']/10,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

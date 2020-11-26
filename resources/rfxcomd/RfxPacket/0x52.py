@@ -70,7 +70,7 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'temperature': data['temperaturesign'] + str(data['temperature']*0.1),
+	'temperature': data['temperaturesign'] + str(data['temperature']/10),
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
 	'battery': data['battery'],
