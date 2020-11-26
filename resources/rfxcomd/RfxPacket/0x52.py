@@ -58,7 +58,7 @@ def parse(message):
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
 
-	if "{0:08b}".format(message[6])[0] == 1 :
+	if "{0:08b}".format(message[6])[0] == '1' :
 		data['temperaturesign'] = '-'
 		data['temperature'] -= 32768
 
