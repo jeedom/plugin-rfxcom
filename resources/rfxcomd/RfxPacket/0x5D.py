@@ -38,8 +38,7 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
-    'weighthigh' : message[6],
-	'weightlow' : message[7],
+    'weight' : int.from_bytes(message[6:8], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}
@@ -52,7 +51,7 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'weight': round((data['weighthigh']+data['weightlow'])*0.1,2),
+	'weight': round(data['weight']*0.1,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
