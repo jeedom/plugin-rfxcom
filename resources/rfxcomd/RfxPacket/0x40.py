@@ -26,7 +26,7 @@ logging.debug("Load decoder packet type 0x40 : Thermostat1 (Digimax)")
 
 subtype = {
 	"0x00" : "Digimax, TLX7506",
-	"0x01" : "Digimax with short format (no set point)"
+	"0x01" : "Digimax with short format no set point"
 }
 
 def parse(message):

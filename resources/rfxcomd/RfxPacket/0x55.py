@@ -45,11 +45,8 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
-    'rainratehigh' : message[6],
-	'rainratelow' : message[7],
-	'raintotal1' : message[8],
-	'raintotal2' : message[9],
-	'raintotal3' : message[10],
+    'rainrate' :int.from_bytes(message[6:8], byteorder="big"),
+	'raintotal' : int.from_bytes(message[8:11], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[11])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[11])[:4],2),
 	}
@@ -62,8 +59,8 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'rainrate': data['rainratehigh'] + data['rainratelow'],
-	'raintotal': data['raintotal1']+data['raintotal1']+data['raintotal1'],
+	'rainrate': data['rainrate'],
+	'raintotal': data['raintotal']*0.1,
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

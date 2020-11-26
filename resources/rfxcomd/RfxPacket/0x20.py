@@ -27,15 +27,15 @@ logging.debug("Load decoder packet type 0x20 : Security1 (X10, KD101, Visonic, M
 subtype = {
 	"0x00" : "X10 security door/window sensor",
 	"0x01" : "X10 security motion sensor",
-	"0x02" : "X10 security remote (no alive packets)",
-	"0x03" : "KD101 (no alive packets)",
-	"0x04" : "Visonic PowerCode door/window sensor – primary contact (with alive packets)",
-	"0x05" : "Visonic PowerCode motion sensor (with alive packets)",
-	"0x06" : "Visonic CodeSecure (no alive packets)",
-	"0x07" : "Visonic PowerCode door/window sensor – auxiliary contact (no alive packets)",
+	"0x02" : "X10 security remote no alive packets",
+	"0x03" : "KD101 no alive packets",
+	"0x04" : "Visonic PowerCode door/window sensor – primary contact with alive packets",
+	"0x05" : "Visonic PowerCode motion sensor with alive packets",
+	"0x06" : "Visonic CodeSecure no alive packets",
+	"0x07" : "Visonic PowerCode door/window sensor – auxiliary contact no alive packets",
 	"0x08" : "Meiantech,Atlantic",
-	"0x09" : "SA30, SA33 (no alive packets)",
-	"0x0A" : "RM174RF,RM175RF (no alive packets)",
+	"0x09" : "SA30, SA33 no alive packets",
+	"0x0A" : "RM174RF,RM175RF no alive packets",
 	"0x0B" : "Ferport TAC"
 }
 

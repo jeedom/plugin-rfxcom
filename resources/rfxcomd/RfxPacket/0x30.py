@@ -29,7 +29,7 @@ subtype = {
 	"0x01" : "ATI Remote Wonder Plus",
 	"0x02" : "Medion Remote",
 	"0x03" : "X10 PC Remote",
-	"0x04" : "ATI Remote Wonder II (receive only)"
+	"0x04" : "ATI Remote Wonder II receive only"
 }
 
 def parse(message):

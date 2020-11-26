@@ -25,7 +25,7 @@ except ImportError:
 logging.debug("Load decoder packet type 0x5A : Current sensors")
 
 subtype = {
-	"0x01" : "ELEC2 is CM119/160",
+	"0x01" : "ELEC2 is CM119160",
 	"0x02" : "ELEC3 is CM180"
 }
 
