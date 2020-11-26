@@ -57,7 +57,7 @@ def parse(message):
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'voltage': data['voltage'],
 	'current': round(data['current']*0.01,2),
-	'power': round(data['power']*0.1,2),
+	'power': round(data['power']/10,2),
 	'energy': round(data['energy']*0.01,2),
 	'pf': data['pf'],
 	'freq': data['freq'],

@@ -55,9 +55,9 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'count': data['count'],
-	'ch1': data['ch1']*0.1,
-	'ch2': data['ch2']*0.1,
-	'ch3': data['ch3']*0.1,
+	'ch1': data['ch1']/10,
+	'ch2': data['ch2']/10,
+	'ch3': data['ch3']/10,
 	'total': round(data['total']/223.666,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']

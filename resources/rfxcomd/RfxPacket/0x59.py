@@ -57,9 +57,9 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'count': data['count'],
-	'ch1': round((data['ch1_high']+data['ch1_low'])*0.1,2),
-	'ch2': round((data['ch2_high']+data['ch2_low'])*0.1,2),
-	'ch3': round((data['ch3_high']+data['ch3_low'])*0.1,2),
+	'ch1': round((data['ch1_high']+data['ch1_low'])/10,2),
+	'ch2': round((data['ch2_high']+data['ch2_low'])/10,2),
+	'ch3': round((data['ch3_high']+data['ch3_low'])/10,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
