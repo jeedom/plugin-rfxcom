@@ -31,8 +31,8 @@ subtype = {
 '0x03' : 'List RFY remotes',
 '0x04' : 'List ASA remotes',
 '0x07' : 'start RFXtrx receiver',
-'0x0B' : 'read TRX – reserved for internal use by RFXCOM',
-'0x0C' : 'write TRX – reserved for internal use by RFXCOM',
+'0x0B' : 'read TRX reserved for internal use by RFXCOM',
+'0x0C' : 'write TRX reserved for internal use by RFXCOM',
 '0xFF' : 'wrong command received from the application'
 }
 
