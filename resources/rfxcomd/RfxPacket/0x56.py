@@ -46,20 +46,20 @@ def parse(message):
     'direction' : int.from_bytes(message[6:8], byteorder="big"),
 	'av_speed' : int.from_bytes(message[8:10], byteorder="big"),
 	'gust' : int.from_bytes(message[10:12], byteorder="big"),
-	'temperaturehigh' : message[12] << 8,
 	'temperaturesign' : '' ,
-	'temperaturelow' : message[13],
-	'chillhigh' : message[14] << 8,
+	'temperature' :int.from_bytes(message[12:14], byteorder="big"),
 	'chillsign' : '' ,
-	'chilllow' : message[15],
+	'chill' : int.from_bytes(message[14:16], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[16])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[16])[:4],2),
 	}
 
-	if "{0:08b}".format(message[12])[7] == 1 :
+	if "{0:08b}".format(message[12])[0] == 1 :
 		data['temperaturesign'] = '-'
-	if "{0:08b}".format(message[14])[7] == 1 :
+		data['temperature'] -= 32768
+	if "{0:08b}".format(message[14])[0] == 1 :
 		data['chillsign'] = '-'
+		data['chill'] -= 32768
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -69,8 +69,8 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
-	'chill': data['chillsign'] + str(round((data['chillhigh'] + data['chilllow'])*0.1,2)),
+	'temperature': data['temperaturesign'] + str(data['temperature']*0.1),
+	'chill': data['chillsign'] + str(data['chill']*0.1),
 	'gust': data['gust']*0.1,
 	'av_speed': data['av_speed']*0.1,
 	'direction': data['direction']*0.1,
