@@ -37,16 +37,16 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
-    'temperaturehigh' : message[6] << 8,
 	'temperaturesign' : '' ,
-	'temperaturelow' : message[7],
+	'temperature' :int.from_bytes(message[6:8], byteorder="big"),
 	'raintotal' : int.from_bytes(message[8:9], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
 
-	if "{0:08b}".format(message[6])[7] == 1 :
+	if "{0:08b}".format(message[6])[0] == 1 :
 		data['temperaturesign'] = '-'
+		data['temperature'] -= 32768
 
 	if data['subtype'] in subtype:
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -56,8 +56,8 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
-	'raintotal': round(data['raintotal']*0.1,2),
+	'temperature': data['temperaturesign'] + str(data['temperature']*0.1),
+	'raintotal': data['raintotal']*0.1,
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
