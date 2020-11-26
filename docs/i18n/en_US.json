@@ -2,6 +2,12 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text",
+        "26\/11\/2020": "11\/26\/2020",
+        "Refonte complete du demon du plugin": "Complete overhaul of the plugin daemon",
+        "Passage en python3": "Passage in python3",
+        "Support complet de tous les modules RFXcom": "Full support of all RFXcom modules",
+        "Cette mise à jour est importante et impose de relancer l'installation des dépendances": "This update is important and requires restarting the installation of dependencies",
+        "Il est aussi possible qu'il faille refaire l'inclusion de certain capteur": "It is also possible that it is necessary to redo the inclusion of certain sensors",
         "27\/05\/2019": "05\/27\/2019",
         "Correction de bugs": "Bugfix",
         "02\/10\/2019": "10\/02\/2019",
@@ -35,7 +41,14 @@
         " IMPORTANT]": " Important]",
         "[IMPORTANT]": "[Important]",
         "*IMPORTANT*": "*Important*",
-        " IMPORTANT*": " Important*"
+        " IMPORTANT*": " Important*",
+        " ATTENTION.": " Be careful.",
+        " ATTENTION?": " Be careful?",
+        "ATTENTION ": "Be careful ",
+        " ATTENTION]": " Be careful]",
+        "[ATTENTION]": "[Be careful]",
+        "*ATTENTION*": "*Be careful*",
+        " ATTENTION*": " Be careful*"
     },
     "index.md": {
         "Plugin RFXcom": "RFXcom plugin",
