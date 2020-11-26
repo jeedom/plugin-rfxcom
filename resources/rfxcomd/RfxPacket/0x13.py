@@ -25,7 +25,7 @@ except ImportError:
 logging.debug("Load decoder packet type 0x13 : Lighting4 (PT2262)")
 
 subtype = {
-  "0x00" : "PT2262, EV1527 (433.92MHz)"
+  "0x00" : "PT2262, EV1527 433.92MHz"
 }
 
 def parse(message):
@@ -38,8 +38,7 @@ def parse(message):
 	'cmd1' : jeedom_utils.dec2hex(message[4]),
 	'cmd2' : jeedom_utils.dec2hex(message[5]),
     'cmd3' : jeedom_utils.dec2hex(message[6]),
-	'pulseHigh' : message[7],
-	'pulseLow' : message[8],
+	'pulse' : int.from_bytes(message[7:9], byteorder="big"),
 	'filler' : int("{0:08b}".format(message[9])[4:],2),
     'rssi' : int("{0:08b}".format(message[9])[:4],2),
 	}
@@ -52,6 +51,6 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['cmd1']+data['cmd2']+data['cmd3']).replace('0x',''),
-	'pulse': (data['pulseHigh']*256+data['pulseHigh'])*4,
+	'pulse': data['pulse']*4,
 	'rssi': data['rssi']
 	}

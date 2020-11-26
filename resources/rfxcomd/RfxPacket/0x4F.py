@@ -40,8 +40,7 @@ def parse(message):
     'temperaturehigh' : message[6] << 8,
 	'temperaturesign' : '' ,
 	'temperaturelow' : message[7],
-	'raintotal1' : message[8],
-	'raintotal2' : message[9],
+	'raintotal' : int.from_bytes(message[8:9], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
@@ -58,7 +57,7 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
-	'raintotal': round((data['raintotal1'] + data['raintotal2'])*0.1,2),
+	'raintotal': round(data['raintotal']*0.1,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

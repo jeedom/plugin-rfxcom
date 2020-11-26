@@ -33,7 +33,7 @@ subtype = {
   "0x06" : "TH6 is THGR918/928, THGRN228, THGN500",
   "0x07" : "TH7 is TFA TS34C/Cresta/Honeywell TS33C",
   "0x08" : "TH8 is WT260,WT260H,WT440H,WT450,WT450H",
-  "0x09" : "TH9 is Viking 02035,02038 (02035 has no humidity), Proove TSS320, 311501",
+  "0x09" : "TH9 is Viking 02035,02038 02035 has no humidity, Proove TSS320, 311501",
   "0x0A" : "TH10 is Rubicson,IW008T,TX95,Xiron-EN6,WH5",
   "0x0B" : "TH11 is EW109, SL109",
   "0x0C" : "TH12 is Imagintronix/Opus XT300 Soil sensor",

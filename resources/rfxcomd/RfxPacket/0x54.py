@@ -43,8 +43,7 @@ def parse(message):
 	'temperaturelow' : message[7],
 	'humidity' : message[8],
 	'humidity_status' : message[9],
-	'baro1' : message[10],
-	'baro2' : message[11],
+	'baro' : int.from_bytes(message[10:12], byteorder="big"),
 	'forecast' : message[12],
 	'battery' : (int("{0:08b}".format(message[13])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[13])[:4],2),
@@ -64,7 +63,7 @@ def parse(message):
 	'temperature': data['temperaturesign'] + str(round((data['temperaturehigh'] + data['temperaturelow'])*0.1,2)),
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
-	'baro': data['baro1'] + data['baro2'],
+	'baro': data['baro'],
 	'forecast': data['forecast'],
 	'battery': data['battery'],
 	'rssi': data['rssi']

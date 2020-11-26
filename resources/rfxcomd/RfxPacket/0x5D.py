@@ -25,8 +25,8 @@ except ImportError:
 logging.debug("Load decoder packet type 0x5D : Weighting scale")
 
 subtype = {
-	"0x01" : "WEIGHT1 – BWR101/102",
-	"0x02" : "WEIGHT2 – GR101"
+	"0x01" : "WEIGHT1 BWR101 102",
+	"0x02" : "WEIGHT2 GR101"
 }
 
 def parse(message):

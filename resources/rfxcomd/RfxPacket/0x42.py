@@ -28,7 +28,7 @@ subtype = {
 	"0x00" : "Mertik G6R-H4T1",
 	"0x01" : "Mertik G6R-H4TB / G6-H4T / G6R-H4T21-Z22",
 	"0x02" : "Mertik G6R-H4TD / G6R-H4T16",
-	"0x03" : "Mertik G6R-H4S (transmit only)",
+	"0x03" : "Mertik G6R-H4S transmit only",
 	"0x04" : "Mertik G6R-H3T1"
 }
 
