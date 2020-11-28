@@ -54,7 +54,7 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': (data['id1']+data['id2']+data['id3']).replace('0x',''),
+	'id': (data['id1']+data['id2']).replace('0x',''),
 	'groupcode': data['groupcode'],
 	'unitcode': data['unitcode'],
 	'cmnd': data['cmnd'],
