@@ -27,7 +27,7 @@ logging.debug("Load decoder packet type 0x72 : FS20 (FS20, FHT 8V, FHT80)")
 subtype = {
 	"0x00" : "FS20",
 	"0x01" : "FHT8V valve",
-	"0x02" : "FHT80 door/window sensor"
+	"0x02" : "FHT80 door window sensor"
 }
 
 def parse(message):
