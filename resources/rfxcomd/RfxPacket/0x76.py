@@ -27,7 +27,7 @@ logging.debug("Load decoder packet type 0x76 : Weather stations (WEATHER1-WEATHE
 subtype = {
 	"0x01" : "WEATHER1 is Alecto ACH2010 868MHz",
 	"0x02" : "WEATHER2 is Alecto WS5500,WH2900,Ventus W830 868MHz",
-	"0x03" : "WEATHER3 is ??"
+	"0x03" : "WEATHER3"
 }
 
 def parse(message):

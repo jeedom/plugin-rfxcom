@@ -27,7 +27,7 @@ logging.debug("Load decoder packet type 0x71 : RFXMeter")
 subtype = {
 	"0x00" : "normal data packet",
 	"0x01" : "new interval time set.",
-	"0x02" : "calibrate value in <count> in µsec. count2, 2 high bits indicated the channel",
+	"0x02" : "calibrate value in count in µsec. count2, 2 high bits indicated the channel",
 	"0x03" : "new address set",
 	"0x04" : "counter value reset mode within 5 seconds count2, 2 high bits indicated the channel",
 	"0x0B" : "counter value reset executed",
