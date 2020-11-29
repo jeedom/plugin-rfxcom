@@ -1,5 +1,5 @@
 <?php
-function execCmd_0x43_fan($_cmd, $_options) {
+function execCmd_0x43_fan_2($_cmd, $_options) {
   $eqLogic = $_cmd->getEqLogic();
   if ($_cmd->getLogicalId() == 'bipon') {
     $eqLogic->setCache('previousValueBip', '01');
