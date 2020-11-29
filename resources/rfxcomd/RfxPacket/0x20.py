@@ -63,6 +63,6 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']+data['id3']).replace('0x',''),
 	'status': data['status'],
-	'battery': data['battery']*10,
+	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
