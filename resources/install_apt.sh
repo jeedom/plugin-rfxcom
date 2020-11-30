@@ -17,7 +17,7 @@ echo 50 > ${PROGRESS_FILE}
 rm -rf ${BASEDIR}/rfxcomd/__pycache__
 apt-get install -y python3-pip python3 python3-requests python3-pyudev
 echo 58 > ${PROGRESS_FILE}
-sudo pip3 install --upgrade pyserial
+sudo python3 -m pip install --force-reinstall  --ignore-installed --no-cache-dir pyserial
 echo 100 > ${PROGRESS_FILE}
 echo "********************************************************"
 echo "*             Installation terminée                    *"
