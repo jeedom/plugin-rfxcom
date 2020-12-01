@@ -39,7 +39,7 @@ def parse(message):
 	'packettype' : jeedom_utils.dec2hex(message[1]),
 	'subtype' : jeedom_utils.dec2hex(message[2]),
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
-	'id' : message[4],
+	'id' : jeedom_utils.dec2hex(message[4]),
     'cmnd' : message[5],
 	'toggle' : int("{0:08b}".format(message[6])[7:],2),
 	'cmndtype' : int("{0:08b}".format(message[6])[4:7],2),
