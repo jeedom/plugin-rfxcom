@@ -35,7 +35,7 @@ def parse(message):
 	'packettype' : jeedom_utils.dec2hex(message[1]),
 	'subtype' : jeedom_utils.dec2hex(message[2]),
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
-	'housecode' : message[4],
+	'housecode' : jeedom_utils.dec2hex(message[4]),
     'cmnd' : message[5],
 	'filler' : int("{0:08b}".format(message[6])[4:],2),
     'rssi' : int("{0:08b}".format(message[6])[:4],2),
