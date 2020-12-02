@@ -2,10 +2,11 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text",
+        "01\/12\/2020": "12\/01\/2020",
+        "Corrections de bugs": "Bug fixes",
         "29\/11\/2020": "11\/29\/2020",
         "Correction de bugs sur la remonté des batteries": "Correction of bugs on battery recovery",
         "Correction de bugs sur le pilotage des poele mcz 2 fan": "Bug fixing on mcz 2 fan stove control",
-        "Corrections de bugs": "Bug fixes",
         "26\/11\/2020": "11\/26\/2020",
         "Refonte complete du demon du plugin": "Complete overhaul of the plugin daemon",
         "Passage en python3": "Passage in python3",
