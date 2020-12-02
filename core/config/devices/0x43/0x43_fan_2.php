@@ -38,6 +38,7 @@ function execCmd_0x43_fan_2($_cmd, $_options) {
   }
   $return .= $eqLogic->getCache('previousValueCommand', '00');
   $return .= '00';
+  log::add('rfxcom','debug','MCZ trame : '.$return);
   return $return;
 }
 ?>
