@@ -73,7 +73,7 @@ def parse(message):
 	'chill': data['chillsign'] + str(data['chill']/10),
 	'gust': data['gust']/10,
 	'av_speed': data['av_speed']/10,
-	'direction': data['direction']/10,
+	'direction': data['direction'],
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}

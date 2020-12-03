@@ -30,7 +30,7 @@ function rfxcom_update() {
 	}
 	foreach (eqLogic::byType('rfxcom') as $eqLogic) {
 		foreach ($eqLogic->getCmd('action') as $cmd) {
-			if($cmd->getLogicalId() == '' && $cmd->getConfiguration('logicalId') == ''){
+			if($cmd->getLogicalId() == '' && $cmd->getConfiguration('logicalId') == '' || $cmd->getConfiguration('message') != '' ){
 				continue;
 			}
 			if($cmd->getLogicalId() != ''){
@@ -40,13 +40,7 @@ function rfxcom_update() {
 				$cmd->setConfiguration('message',$cmd->getConfiguration('logicalId'));
 			}
 			$cmd->setConfiguration('logicalId','');
-			$cmd->setLogicalId('');
 			$cmd->save(true);
-		}
-		foreach ($eqLogic->getCmd('info') as $cmd) {
-			if(in_array($cmd->getLogicalId(),array('battery','signal'))){
-				$cmd->remove();
-			}
 		}
 	}
 }

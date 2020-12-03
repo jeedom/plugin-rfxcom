@@ -75,7 +75,7 @@ def parse(message):
 	'chill': data['chillsign'] + str(round((data['chillhigh'] + data['chilllow'])/10,2)),
 	'gust': data['gust']/10,
 	'av_speed': data['av_speed']/10,
-	'direction': data['direction']/10,
+	'direction': data['direction'],
 	'humidity': data['humidity'],
 	'humidity_status': data['humidity_status'],
 	'uv': data['uv'],
