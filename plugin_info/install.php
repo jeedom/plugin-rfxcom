@@ -40,13 +40,7 @@ function rfxcom_update() {
 				$cmd->setConfiguration('message',$cmd->getConfiguration('logicalId'));
 			}
 			$cmd->setConfiguration('logicalId','');
-			$cmd->setLogicalId('');
 			$cmd->save(true);
-		}
-		foreach ($eqLogic->getCmd('info') as $cmd) {
-			if(in_array($cmd->getLogicalId(),array('battery','signal'))){
-				$cmd->remove();
-			}
 		}
 	}
 }
