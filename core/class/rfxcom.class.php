@@ -99,7 +99,7 @@ class rfxcom extends eqLogic {
 	}
 	
 	public static function getImgFilePath($_device) {
-		foreach (ls(dirname(__FILE__) . '/../config/devices', '*', false, array('folders', 'quiet')) as $folder) {
+		foreach (ls(dirname(__FILE__) . '/../config/devices', explode('_', $_device)[0], false, array('folders', 'quiet')) as $folder) {
 			foreach (ls(dirname(__FILE__) . '/../config/devices/' . $folder, $_device . '.{jpg,png}', false, array('files', 'quiet')) as $file) {
 				return $folder . $file;
 			}
