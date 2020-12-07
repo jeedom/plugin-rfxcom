@@ -99,7 +99,7 @@ class rfxcom extends eqLogic {
 	}
 	
 	public static function getImgFilePath($_device) {
-		foreach (ls(dirname(__FILE__) . '/../config/devices', '*', false, array('folders', 'quiet')) as $folder) {
+		foreach (ls(dirname(__FILE__) . '/../config/devices', explode('_', $_device)[0], false, array('folders', 'quiet')) as $folder) {
 			foreach (ls(dirname(__FILE__) . '/../config/devices/' . $folder, $_device . '.{jpg,png}', false, array('files', 'quiet')) as $file) {
 				return $folder . $file;
 			}
@@ -297,13 +297,13 @@ class rfxcom extends eqLogic {
 		if ($this->getConfiguration('device') == '') {
 			return true;
 		}
-		if (isset($device['id_size']) && is_numeric($device['id_size']) && strlen($this->getLogicalId()) > $device['id_size']) {
-			$this->setLogicalId(substr($this->getLogicalId(), 0, $device['id_size']));
-		}
 		$device_type = explode('::', $this->getConfiguration('device'));
 		$packettype = $device_type[0];
 		$subtype = $device_type[1];
 		$device = self::devicesParameters($packettype);
+		if (isset($device['id_size']) && is_numeric($device['id_size']) && strlen($this->getLogicalId()) > $device['id_size']) {
+			$this->setLogicalId(substr($this->getLogicalId(), 0, $device['id_size']));
+		}
 		if (!is_array($device)) {
 			return true;
 		}

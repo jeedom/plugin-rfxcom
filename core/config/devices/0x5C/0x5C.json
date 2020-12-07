@@ -15,12 +15,12 @@
       "logicalId": "voltage"
     },
     {
-      "name": "Puissance",
+      "name": "Puissance apparente",
       "type": "info",
       "subtype": "numeric",
       "isVisible": 1,
       "isHistorized": 1,
-      "unite" : "W",
+      "unite" : "VA",
       "generic_type" : "POWER",
       "logicalId": "power"
     },
