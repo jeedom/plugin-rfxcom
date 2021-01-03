@@ -52,7 +52,7 @@ def parse(message):
 	'msg6' : jeedom_utils.dec2hex(message[10]),
 	'msg7' : jeedom_utils.dec2hex(message[11]),
 	'msg8' : jeedom_utils.dec2hex(message[12]),
-	'msg9' : jeedom_utils.dec2hex(message[13]),
+	'msg9' : message[13],
 	'msg10' : jeedom_utils.dec2hex(message[14]),
 	'msg11' : jeedom_utils.dec2hex(message[15]),
 	'msg12' : jeedom_utils.dec2hex(message[16]),
@@ -94,7 +94,7 @@ def subtype_00(data):
 		logging.debug("RFXtrx433 operating at 434.50MHz")
 	logging.debug("Hardware major version = " + str(data['msg7']))
 	logging.debug("Hardware minor version = " + str(data['msg8']))
-	logging.debug("Output power = " + str(data['msg9']))
+	logging.debug("Output power = " + str(int(data['msg9'])-18)+" dBm")
 	if data['msg10'] == '0x00':
 		logging.debug("Firmware Type1 RFXrec receive only firmware")
 	elif data['msg10'] == '0x01':
