@@ -11,6 +11,7 @@
       "generic_type": "RAIN_CURRENT",
       "isVisible": 1,
       "isHistorized": 1,
+      "unite": "mm/h",
       "logicalId": "rainrate"
     },
     {

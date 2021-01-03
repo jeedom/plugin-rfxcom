@@ -59,7 +59,7 @@ def parse(message):
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
-	'rainrate': data['rainrate'],
+	'rainrate': data['rainrate']/100,
 	'raintotal': data['raintotal']/10,
 	'battery': data['battery'],
 	'rssi': data['rssi']
