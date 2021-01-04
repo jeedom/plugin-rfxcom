@@ -20,7 +20,7 @@
         "ID": "Identifikation",
         "Statut": "Status",
         "Batterie": "Batterie",
-        "Signal": "Signal",
+        "Signal": "",
         "Dernière communication": "Letzte Mitteilung",
         "Date création": "Erstellungsdatum",
         "OK": "OK",
