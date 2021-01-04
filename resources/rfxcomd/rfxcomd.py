@@ -267,7 +267,7 @@ def listen():
 			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
-				logging.error("Timeout waiting status")
+				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 				shutdown()
 		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
 		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
@@ -282,7 +282,7 @@ def listen():
 			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
-				logging.error("Timeout waiting status")
+				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 				shutdown()
 # ----------------------------------------------------------------------------
 
