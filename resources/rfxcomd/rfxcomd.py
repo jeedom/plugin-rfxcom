@@ -243,7 +243,7 @@ def listen():
 		if (shared.PENDING_TIME + 29) > int(time.time()) :
 			time.sleep(1)
 		else :
-			logging.error("Timeout waiting status ")
+			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 			shutdown()
 	try:
 		wantedprotocol = setprotocol(str.split(_protocol, ','),1)
