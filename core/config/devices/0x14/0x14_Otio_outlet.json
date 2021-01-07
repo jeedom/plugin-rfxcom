@@ -1,5 +1,6 @@
 {
   "name": "0x14 : Prise OTIO",
+  "id_size" : 6,
   "commands": [
     {
       "name": "On",

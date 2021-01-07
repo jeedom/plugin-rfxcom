@@ -54,6 +54,18 @@
         "message": "0C1A0000 #ID# #GROUP#0000000000",
         "group" : "01"
       }
+    },
+    {
+      "name": "Info memoire",
+      "type": "action",
+      "subtype": "other",
+      "display": {
+        "generic_type": "DONT"
+      },
+      "isVisible": 0,
+      "configuration" : {
+        "message": "0C1A0000 #ID# 000600000000",
+      }
     }
   ]
 }

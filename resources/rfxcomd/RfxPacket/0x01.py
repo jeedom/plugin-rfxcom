@@ -52,7 +52,7 @@ def parse(message):
 	'msg6' : jeedom_utils.dec2hex(message[10]),
 	'msg7' : jeedom_utils.dec2hex(message[11]),
 	'msg8' : jeedom_utils.dec2hex(message[12]),
-	'msg9' : jeedom_utils.dec2hex(message[13]),
+	'msg9' : message[13],
 	'msg10' : jeedom_utils.dec2hex(message[14]),
 	'msg11' : jeedom_utils.dec2hex(message[15]),
 	'msg12' : jeedom_utils.dec2hex(message[16]),
@@ -94,7 +94,7 @@ def subtype_00(data):
 		logging.debug("RFXtrx433 operating at 434.50MHz")
 	logging.debug("Hardware major version = " + str(data['msg7']))
 	logging.debug("Hardware minor version = " + str(data['msg8']))
-	logging.debug("Output power = " + str(data['msg9']))
+	logging.debug("Output power = " + str(int(data['msg9'])-18)+" dBm")
 	if data['msg10'] == '0x00':
 		logging.debug("Firmware Type1 RFXrec receive only firmware")
 	elif data['msg10'] == '0x01':
@@ -116,38 +116,39 @@ def subtype_00(data):
 	logging.debug("Noise level (only used in special firmware) = " + str(data['msg11']))
 
 	binary_3 = "{0:08b}".format(int(data['msg3'], 16))
-	logging.debug("AE Blyss : "+str(binary_3[0]))
-	logging.debug("Rubicson,Alecto,Banggood/Davis AU : "+str(binary_3[1]))
-	logging.debug("FineOffset,Viking/Davis US : "+str(binary_3[2]))
-	logging.debug("Lighting4/Davis EU : "+str(binary_3[3]))
-	logging.debug("RSL,Revolt/La Crosse : "+str(binary_3[4]))
-	logging.debug("Byron SX,SelectPlus/Alecto5500 : "+str(binary_3[5]))
-	logging.debug("Imagintronix,Opus/Alecto2010/Alecto : "+str(binary_3[6]))
-	logging.debug("undec on : "+str(binary_3[7]))
+	logging.debug("undec on : "+str(binary_3[0]))
+	logging.debug("Imagintronix,Opus/Alecto2010/Alecto : "+str(binary_3[1]))
+	logging.debug("Byron SX,SelectPlus/Alecto5500 : "+str(binary_3[2]))
+	logging.debug("RSL,Revolt/La Crosse : "+str(binary_3[3]))
+	logging.debug("Lighting4/Davis EU : "+str(binary_3[4]))
+	logging.debug("FineOffset,Viking/Davis US : "+str(binary_3[5]))
+	logging.debug("Rubicson,Alecto,Banggood/Davis AU : "+str(binary_3[6]))
+	logging.debug("AE Blyss : "+str(binary_3[7]))
 
 	binary_4 = "{0:08b}".format(int(data['msg4'], 16))
-	logging.debug("Mertik/Edisio : "+str(binary_4[0]))
-	logging.debug("AD LightwaveRF : "+str(binary_4[1]))
-	logging.debug("Hideki,TFA,Cresta,UPM/FS20 : "+str(binary_4[2]))
-	logging.debug("La Crosse : "+str(binary_4[3]))
-	logging.debug("Legrand CAD : "+str(binary_4[4]))
-	logging.debug("BlindsT0 : "+str(binary_4[6]))
-	logging.debug("BlindsTx : "+str(binary_4[7]))
+	logging.debug("BlindsTx : "+str(binary_4[0]))
+	logging.debug("BlindsT0 : "+str(binary_4[1]))
+	logging.debug("Proguard : "+str(binary_4[2]))
+	logging.debug("Legrand CAD : "+str(binary_4[3]))
+	logging.debug("La Crosse : "+str(binary_4[4]))
+	logging.debug("Hideki,TFA,Cresta,UPM/FS20 : "+str(binary_4[5]))
+	logging.debug("AD LightwaveRF : "+str(binary_4[6]))
+	logging.debug("Mertik/Edisio : "+str(binary_4[7]))
 
 	binary_5 = "{0:08b}".format(int(data['msg5'], 16))
-	logging.debug("X10 : "+str(binary_5[0]))
-	logging.debug("ARC : "+str(binary_5[1]))
-	logging.debug("AC : "+str(binary_5[2]))
-	logging.debug("HomeEasy EU : "+str(binary_5[3]))
-	logging.debug("Meiantech,Atlantic/Proguard : "+str(binary_5[4]))
-	logging.debug("Oregon Scientific/Keeloq : "+str(binary_5[5]))
-	logging.debug("ATI/cartelectronic/Meiantech,Atlantic : "+str(binary_5[6]))
-	logging.debug("Visonic : "+str(binary_5[7]))
+	logging.debug("Visonic : "+str(binary_5[0]))
+	logging.debug("ATI/cartelectronic/Meiantech,Atlantic : "+str(binary_5[1]))
+	logging.debug("Oregon Scientific/Keeloq : "+str(binary_5[2]))
+	logging.debug("Meiantech,Atlantic/Proguard : "+str(binary_5[3]))
+	logging.debug("HomeEasy EU : "+str(binary_5[4]))
+	logging.debug("AC : "+str(binary_5[5]))
+	logging.debug("ARC : "+str(binary_5[6]))
+	logging.debug("X10 : "+str(binary_5[7]))
 
 	binary_6 = "{0:08b}".format(int(data['msg6'], 16))
-	logging.debug("Keeloq : "+str(binary_6[0]))
-	logging.debug("HomeConfort,Fan : "+str(binary_6[1]))
-	logging.debug("Honeywell Chime : "+str(binary_6[5]))
-	logging.debug("MCZ 434.50/Itho CVE ECO RFT : "+str(binary_6[6]))
-	logging.debug("FunkBus 433.42/Itho CVE RFT : "+str(binary_6[7]))
+	logging.debug("FunkBus 433.42/Itho CVE RFT : "+str(binary_6[0]))
+	logging.debug("MCZ 434.50/Itho CVE ECO RFT : "+str(binary_6[1]))
+	logging.debug("Honeywell Chime : "+str(binary_6[2]))
+	logging.debug("HomeConfort,Fan : "+str(binary_6[6]))
+	logging.debug("Keeloq : "+str(binary_6[7]))
 	return None

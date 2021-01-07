@@ -39,7 +39,7 @@ def parse(message):
 	'id2' : jeedom_utils.dec2hex(message[5]),
 	'temperaturesign' : '' ,
 	'temperature' :int.from_bytes(message[6:8], byteorder="big"),
-	'raintotal' : int.from_bytes(message[8:9], byteorder="big"),
+	'raintotal' : int.from_bytes(message[8:10], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[10])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}

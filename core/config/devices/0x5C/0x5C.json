@@ -49,7 +49,6 @@
       "subtype": "numeric",
       "isVisible": 1,
       "isHistorized": 1,
-      "unite" : "Wh",
       "logicalId": "pf"
     },
     {

@@ -2,6 +2,8 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de alterações RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como lembrete, se não houver informações sobre a atualização, isso significa que se trata apenas da atualização da documentação, tradução ou texto",
+        "07\/12\/2020": "12\/07\/2020",
+        "Correction d'un bug sur les équipements Somfy (ID de 8 au lieu de 6": "Correção de um bug no equipamento Somfy (ID de 8 em vez de 6",
         "03\/12\/2020": "12\/03\/2020",
         "Correction de bugs sur le processus de mise à jour": "Bugs corrigidos no processo de atualização",
         "Correction de la direction du vent (division par 10 en trop": "Correção da direção do vento (divisão por 10 demais",

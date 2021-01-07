@@ -206,7 +206,7 @@ def setprotocol(protocol,nosend = 0):
 	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
 	logging.debug("msg5: %s / %s" % (str(msg5), msg5_hex))
 	logging.debug("msg6: %s / %s" % (str(msg6), msg6_hex))
-	command = "0d000002035300%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
+	command = "0d00000203531C%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
 	logging.debug("Command: %s" % command)
 	if nosend == 0:
 		logging.debug("Write it to serial")
@@ -243,7 +243,7 @@ def listen():
 		if (shared.PENDING_TIME + 29) > int(time.time()) :
 			time.sleep(1)
 		else :
-			logging.error("Timeout waiting status ")
+			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 			shutdown()
 	try:
 		wantedprotocol = setprotocol(str.split(_protocol, ','),1)
@@ -267,7 +267,7 @@ def listen():
 			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
-				logging.error("Timeout waiting status")
+				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 				shutdown()
 		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
 		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
@@ -282,7 +282,7 @@ def listen():
 			if (shared.PENDING_TIME + 29) > int(time.time()) :
 				time.sleep(1)
 			else :
-				logging.error("Timeout waiting status")
+				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
 				shutdown()
 # ----------------------------------------------------------------------------
 
