@@ -2,17 +2,17 @@
     "plugins\/rfxcom\/plugin_info\/configuration.php": {
         "401 - Accès non autorisé": "401 - Несанкционированный доступ",
         "Général": "Главная",
-        "Bannir les IDs suivants": "",
+        "Bannir les IDs suivants": "Bannir les IDs suivants",
         "Démon": "Демон",
-        "Port RFXcom": "",
+        "Port RFXcom": "Port RFXcom",
         "Aucun": "Нет",
         "Auto": "Автомобиль",
-        "Vitesse de communication (bauds)": "",
+        "Vitesse de communication (bauds)": "Vitesse de communication (bauds)",
         "Port socket interne": "Порт внутренний разъем",
         "Cycle (s)": "Цикл (ы)",
-        "Protocoles": "",
-        "Gestion des protocoles RFXcom": "",
-        "Gestion des protocoles RFXCOM": ""
+        "Protocoles": "Protocoles",
+        "Gestion des protocoles RFXcom": "Gestion des protocoles RFXcom",
+        "Gestion des protocoles RFXCOM": "Gestion des protocoles RFXcom"
     },
     "plugins\/rfxcom\/desktop\/modal\/health.php": {
         "Image": "Изображение",
@@ -20,19 +20,19 @@
         "ID": "Идентификатор",
         "Statut": "статус",
         "Batterie": "Аккумулятор",
-        "Signal": "",
+        "Signal": "Signal",
         "Dernière communication": "Последнее сообщение",
         "Date création": "дата создания",
         "OK": "Ок",
         "NOK": "Неактивен",
-        "Secteur": ""
+        "Secteur": "Secteur"
     },
     "plugins\/rfxcom\/desktop\/modal\/manage.protocole.php": {
-        "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "",
+        "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles": "Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles",
         "Protocole": "Протокол",
         "Nom": "Имя",
         "Actif": "активы",
-        "Sauvegarde réussie. Le démon va être relancé": ""
+        "Sauvegarde réussie. Le démon va être relancé": "Sauvegarde réussie. Le démon va être relancé"
     },
     "plugins\/rfxcom\/desktop\/php\/rfxcom.php": {
         "Vous etes en mode inclusion. Recliquez sur le bouton d\\'inclusion pour sortir de ce mode": "Вы в режиме включение. Нажмите еще раз на кнопку включения для выхода из этого режима",
@@ -42,7 +42,7 @@
         "Mode inclusion": "Режим включения",
         "Configuration": "Конфигурация",
         "Santé": "Здоровье",
-        "Mes équipements RFXcom": "",
+        "Mes équipements RFXcom": "Mes équipements RFXcom",
         "Rechercher": "поиск",
         "Configuration avancée": "Расширенные настройки",
         "Dupliquer": "дубликат",
@@ -50,7 +50,7 @@
         "Supprimer": "удаление",
         "Equipement": "Оборудование",
         "Commandes": "Команды",
-        "Nom de l'équipement RFXcom": "",
+        "Nom de l'équipement RFXcom": "Nom de l'équipement RFXcom",
         "ID": "Идентификатор",
         "Activer": "активировать",
         "Visible": "Видимый",
@@ -59,7 +59,7 @@
         "Ne pas verifier la batterie": "Не проверяйте аккумулятор",
         "Délai maximum autorisé entre 2 messages (min)": "Максимально допустимое время между 2 сообщениями (мин)",
         "Changement de pile": "Замена батареи",
-        "Récupérer ID": "",
+        "Récupérer ID": "Récupérer ID",
         "Aucun": "Нет",
         "Ajouter une commande": "Добавить команду",
         "Nom": "Имя",
@@ -67,16 +67,16 @@
         "Logical ID": "Локальный идентификатор",
         "Paramètres": "настройки",
         "Options": "Опции",
-        "Changement de batterie": "",
-        "Attention le changement de batterie va copier l'ID de votre équipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER<\/strong> votre équipement source": "",
+        "Changement de batterie": "Changement de batterie",
+        "Attention le changement de batterie va copier l'ID de votre équipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER<\/strong> votre équipement source": "Attention le changement de batterie va copier l'ID de votre équipement source vers l'ID de votre équipement cible. Et surtout <strong>SUPPRIMER<\/strong> votre équipement source",
         "Source": "Источник",
-        "Cible": "",
+        "Cible": "Cible",
         "Aucune": "нет",
         "Valider": "Validate",
         "Annuler": "Отменить"
     },
     "plugins\/rfxcom\/desktop\/js\/rfxcom.js": {
-        "Santé Rfxcom": "",
+        "Santé Rfxcom": "Santé Rfxcom",
         "Icône": "Иконка",
         "Commande": "Команда",
         "ID": "Идентификатор",
@@ -86,8 +86,8 @@
         "Min": "Мин",
         "Max": "Макс",
         "Unité": "Устройство",
-        "Liste de valeur|texte séparé par ;": "",
-        "Liste": "",
+        "Liste de valeur|texte séparé par ;": "Liste de valeur|texte séparé par ;",
+        "Liste": "Liste",
         "Afficher": "дисплей",
         "Historiser": "История",
         "Inverser": "Обратный",
@@ -98,27 +98,27 @@
         "Un périphérique vient d\\'être inclu\/exclu. Veuillez réactualiser la page": "Устройство было включено \/ исключено. Пожалуйста, перезагрузите страницу"
     },
     "plugins\/rfxcom\/core\/php\/jeeRfxcom.php": {
-        "Vous n\\'etes pas autorisé à effectuer cette action": "",
-        "Aucun équipement trouvé pour : ": ""
+        "Vous n\\'etes pas autorisé à effectuer cette action": "Vous n\\'etes pas autorisé à effectuer cette action",
+        "Aucun équipement trouvé pour : ": "Aucun équipement trouvé pour :"
     },
     "plugins\/rfxcom\/core\/ajax\/rfxcom.ajax.php": {
-        "La source ne peut etre la cible": "",
-        "Equipement source non trouvé": "",
-        "Equipement cible non trouvé": ""
+        "La source ne peut etre la cible": "La source ne peut etre la cible",
+        "Equipement source non trouvé": "Equipement source non trouvé",
+        "Equipement cible non trouvé": "Equipement cible non trouvé"
     },
     "plugins\/rfxcom\/core\/class\/rfxcom.class.php": {
-        "Nouveau module detecté": "",
-        "Le module a un id banni. Inclusion impossible": "",
-        "Information manquante pour ajouter l\\'équipement. Inclusion impossible": "",
-        "Module inclu avec succès": "",
-        "Le port n\\'est pas configuré": "",
-        "Veuillez vérifier la configuration": ""
+        "Nouveau module detecté": "Nouveau module detecté",
+        "Le module a un id banni. Inclusion impossible": "Le module a un id banni. Inclusion impossible",
+        "Information manquante pour ajouter l\\'équipement. Inclusion impossible": "Information manquante pour ajouter l\\'équipement. Inclusion impossible",
+        "Module inclu avec succès": "Module inclu avec succès",
+        "Le port n\\'est pas configuré": "Le port n\\'est pas configuré",
+        "Veuillez vérifier la configuration": "Veuillez vérifier la configuration"
     },
     "plugins\/rfxcom\/core\/api\/rfxcom.api.php": {
-        "JSONRPC object not defined": "",
-        "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()": ""
+        "JSONRPC object not defined": "JSONRPC object not defined",
+        "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()": "Aucune methode correspondante pour le plugin rfxcom : ' . $jsonrpc->getMethod()"
     },
     "info.json": {
-        "Plugin pour utiliser le RFXcom USB. Permet de piloter les équipements domotiques de type 433Mhz ( Chacon, Oregon, La Crosse, X10, DI-O, Blyss...)": ""
+        "Plugin pour utiliser le RFXcom USB. Permet de piloter les équipements domotiques de type 433Mhz ( Chacon, Oregon, La Crosse, X10, DI-O, Blyss...)": "Plugin pour utiliser le RFXcom USB. Permet de piloter les équipements domotiques de type 433Mhz ( Chacon, Oregon, La Crosse, X10, DI-O, Blyss...)"
     }
 }
