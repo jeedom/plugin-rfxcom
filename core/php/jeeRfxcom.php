@@ -60,6 +60,9 @@ if (isset($result['devices'])) {
 		if (!$rfxcom->getIsEnable()) {
 			continue;
 		}
+		if($rfxcom->getConfiguration('packettype::allow') != '' && strpos($rfxcom->getConfiguration('packettype::allow'),$datas['packettype']) === false){
+			continue;
+		}
 		
 		if (isset($datas['unitcode'])) {
 			$subtype = 'numeric';
@@ -122,6 +125,7 @@ if (isset($result['devices'])) {
 				$cmd->event($value);
 			}
 		}
+		
 		foreach ($rfxcom->getCmd('info') as $cmd) {
 			$logicalId = $cmd->getLogicalId();
 			if (!isset($datas[$logicalId])) {
