@@ -57,7 +57,7 @@
         "Objet parent": "Родительский объект",
         "Catégorie": "категория",
         "Ne pas verifier la batterie": "Не проверяйте аккумулятор",
-        "Délai maximum autorisé entre 2 messages (min)": "Максимально допустимое время между 2 сообщениями (мин)",
+        "Autoriser seulement les type (ex  : 0x56,0x55)": "Autoriser seulement les type (ex  : 0x56,0x55)",
         "Changement de pile": "Замена батареи",
         "Récupérer ID": "Récupérer ID",
         "Aucun": "Нет",

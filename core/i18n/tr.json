@@ -57,7 +57,7 @@
         "Objet parent": "Üst nesne",
         "Catégorie": "Kategori",
         "Ne pas verifier la batterie": "Bataryayı kontrol etmeyin",
-        "Délai maximum autorisé entre 2 messages (min)": "2 mesaj arası maksimum izinli süre",
+        "Autoriser seulement les type (ex  : 0x56,0x55)": "Autoriser seulement les type (ex  : 0x56,0x55)",
         "Changement de pile": "Changement de pile",
         "Récupérer ID": "Récupérer ID",
         "Aucun": "Hiçbir",
