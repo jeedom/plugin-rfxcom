@@ -4,6 +4,8 @@
 >
 >Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto
 
+- Posibilidad de autorizar solo un cierto tipo de paquete en el procesamiento de información del equipo (caso raro)
+
 # 01/07/2020
 
 - Corrección de errores y optimización (gracias @Doubledom)

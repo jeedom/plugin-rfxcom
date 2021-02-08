@@ -4,6 +4,8 @@
 >
 >As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text
 
+- Possibility of authorizing only a certain type of packet in the processing of equipment information (rare case)
+
 # 01/07/2020
 
 - Bug fixes and optimization (thanks @Doubledom)

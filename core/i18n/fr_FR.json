@@ -57,7 +57,7 @@
         "Objet parent": "Objet parent",
         "Catégorie": "Catégorie",
         "Ne pas verifier la batterie": "Ne pas verifier la batterie",
-        "Délai maximum autorisé entre 2 messages (min)": "Délai maximum autorisé entre 2 messages (min)",
+        "Autoriser seulement les type (ex  : 0x56,0x55)": "Autoriser seulement les type (ex  : 0x56,0x55)",
         "Changement de pile": "Changement de pile",
         "Récupérer ID": "Récupérer ID",
         "Aucun": "Aucun",

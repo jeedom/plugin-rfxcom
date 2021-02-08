@@ -57,7 +57,7 @@
         "Objet parent": "Objeto pai",
         "Catégorie": "Categoria",
         "Ne pas verifier la batterie": "Não verificar a bateria",
-        "Délai maximum autorisé entre 2 messages (min)": "Tempo máximo permitido entre 2 mensagens (min)",
+        "Autoriser seulement les type (ex  : 0x56,0x55)": "Permitir apenas o tipo (ex: 0x56,0x55)",
         "Changement de pile": "Troca de bateria",
         "Récupérer ID": "Recuperar ID",
         "Aucun": "Nemhum",
