@@ -147,9 +147,9 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 									</div>
 								</div>
 								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Délai maximum autorisé entre 2 messages (min)}}</label>
+									<label class="col-sm-3 control-label">{{Autoriser seulement les type (ex  : 0x56,0x55)}}</label>
 									<div class="col-sm-4">
-										<input class="eqLogicAttr form-control" data-l1key="timeout" />
+										<input class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="packettype::allow" />
 									</div>
 								</div>
 							</fieldset>

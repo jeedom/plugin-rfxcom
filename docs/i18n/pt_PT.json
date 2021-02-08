@@ -2,6 +2,9 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de alterações RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como lembrete, se não houver informações sobre a atualização, isso significa que se trata apenas da atualização da documentação, tradução ou texto",
+        "Possibilité de n'autoriser que certain type de packet dans le traitement des informations d'un équipements (cas rare": "Possibilidade de autorizar apenas um determinado tipo de pacote no processamento de informações do equipamento (caso raro",
+        "07\/01\/2020": "01\/07\/2020",
+        "Correction de bugs et optimisation (merci @Doubledom": "Correções de bugs e otimização (obrigado @Doubledom",
         "07\/12\/2020": "12\/07\/2020",
         "Correction d'un bug sur les équipements Somfy (ID de 8 au lieu de 6": "Correção de um bug no equipamento Somfy (ID de 8 em vez de 6",
         "03\/12\/2020": "12\/03\/2020",

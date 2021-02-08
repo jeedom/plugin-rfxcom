@@ -57,7 +57,7 @@
         "Objet parent": "Objek induk",
         "Catégorie": "Kategori",
         "Ne pas verifier la batterie": "Jangan periksa Status baterai",
-        "Délai maximum autorisé entre 2 messages (min)": "Jangka waktu maksimum 2 pesan",
+        "Autoriser seulement les type (ex  : 0x56,0x55)": "Autoriser seulement les type (ex  : 0x56,0x55)",
         "Changement de pile": "Changement de pile",
         "Récupérer ID": "Récupérer ID",
         "Aucun": "Tak ada",
