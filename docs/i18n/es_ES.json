@@ -2,7 +2,10 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de cambios RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto",
+        "08\/02\/2021": "02\/08\/2021",
         "Possibilité de n'autoriser que certain type de packet dans le traitement des informations d'un équipements (cas rare": "Posibilidad de autorizar solo un cierto tipo de paquete en el procesamiento de información del equipo (caso raro",
+        "Correction d'un bug sur la conf 0x1A": "Corrección de un error en conf 0x1A",
+        "Somfy RTS Moteur qui pouvait ne pas apparaitre dans certain cas": "Motor Somfy RTS que puede no aparecer en determinados casos",
         "07\/01\/2020": "01\/07\/2020",
         "Correction de bugs et optimisation (merci @Doubledom": "Corrección de errores y optimización (gracias @Doubledom",
         "07\/12\/2020": "12\/07\/2020",
