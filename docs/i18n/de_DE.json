@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Zur Erinnerung: Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich nur um die Aktualisierung von Dokumentation, Übersetzung oder Text handelt",
+        "Correction de bug sur les modules de type 0x71 (merci @Doubledom": "Fehlerbehebung bei Modulen vom Typ 0x71 (danke @Doubledom",
         "08\/02\/2021": "02\/08\/2021",
         "Possibilité de n'autoriser que certain type de packet dans le traitement des informations d'un équipements (cas rare": "Möglichkeit, nur einen bestimmten Pakettyp bei der Verarbeitung von Geräteinformationen zu autorisieren (seltener Fall)",
         "Correction d'un bug sur la conf 0x1A": "Korrektur eines Fehlers auf conf 0x1A",
