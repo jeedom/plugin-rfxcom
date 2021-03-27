@@ -75,8 +75,7 @@ $('#bt_valideChangeBattery').off('click').on('click',function(){
 });
 
 $('#bt_healthrfx').off('click').on('click', function () {
-  $('#md_modal').dialog({title: "{{Santé Rfxcom}}"});
-  $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
+  $('#md_modal').dialog({title: "{{Santé Rfxcom}}"}).load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
