@@ -53,7 +53,7 @@ if (isset($result['devices'])) {
 			));
 			event::add('rfxcom::includeDevice', $rfxcom->getId());
 		}
-		if($rfxcom->getConfiguration('device') != $datas['packettype']){
+		if($rfxcom->getConfiguration('device') == '' && $rfxcom->getConfiguration('device') != $datas['packettype']){
 			$rfxcom->setConfiguration('device',$datas['packettype']);
 			$rfxcom->save();
 		}
