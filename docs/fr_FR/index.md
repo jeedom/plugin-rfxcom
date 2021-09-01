@@ -102,10 +102,9 @@ En haut de votre page de configuration pour l’équipement, vous avez 3 boutons
 
 L’ajout d’un équipement RFXcom est très simple, il faut juste passer en mode inclusion et attendre que l’équipement envoi un message, quand ca sera le cas Jeedom vous indiquera qu’il a inclus un nouvel équipement et créera celui-ci automatiquement.
 
-# Liste des modules compatibles
+## Compatibilité
 
-Vous trouverez la liste non exhaustive des modules compatibles
-[ici](https://doc.jeedom.com/fr_FR/rfxcom/equipement.compatible)
+Vous pouvez trouver [ici](https://compatibility.jeedom.com/index.php?v=d&p=home&plugin=rfxcom) la liste des modules compatible avec le plugin
 
 # Ajouter une prise
 
