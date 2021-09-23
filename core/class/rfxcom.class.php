@@ -163,7 +163,7 @@ class rfxcom extends eqLogic {
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../resources/rfxcomd');
 		$protocol = '';
-		for ($i = 0; $i < 25; $i++) {
+		for ($i = 0; $i < 31; $i++) {
 			if (config::byKey('protocol::' . $i, 'rfxcom')) {
 				$protocol .= $i . ',';
 			}
@@ -381,5 +381,3 @@ class rfxcomCmd extends cmd {
 	
 	/*     * **********************Getteur Setteur*************************** */
 }
-
-?>
