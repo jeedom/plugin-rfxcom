@@ -21,7 +21,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 ?>
 <div id='div_rfxProtocoleAlert' style="display: none;"></div>
 <div class="alert alert-info">{{Attention à ne pas activer tous les protocoles en même temps, certains sont incompatibles entre eux ou peuvent diminuer les performances d'autres protocoles}}</div>
-<a class="btn btn-success pull-right" id="bt_saveRfxProtocole"><i class="fas fa-check-circle"></i> Enregistrer</a><br/><br/><br/>
+<a class="btn btn-success pull-right" id="bt_saveRfxProtocole"><i class="fas fa-check-circle"></i> Enregistrer</a><br /><br /><br />
 
 <table id="table_rfxcomProtocole" class="table table-bordered table-condensed tablesorter">
 	<thead>
@@ -44,7 +44,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 		</tr>
 		<tr>
 			<td>2</td>
-			<td>ByronSX	(Byron SXchime)</td>
+			<td>ByronSX (Byron SXchime)</td>
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::2" /></td>
 		</tr>
 		<tr>
@@ -114,7 +114,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 		</tr>
 		<tr>
 			<td>16</td>
-			<td>Visonic	(Visonic PowerCode)</td>
+			<td>Visonic (Visonic PowerCode)</td>
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::16" /></td>
 		</tr>
 		<tr>
@@ -153,50 +153,62 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::23" /></td>
 		</tr>
 		<tr>
-			<td>24</td>
+			<td>30</td>
 			<td>HomeConfort</td>
-			<td><input type="checkbox" class="configKey" data-l1key="protocol::24" /></td>
+			<td><input type="checkbox" class="configKey" data-l1key="protocol::30" /></td>
 		</tr>
 	</tbody>
 </table>
 
 <script>
-initTableSorter();
-jeedom.config.load({
-	configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
-	plugin: 'rfxcom',
-	error: function (error) {
-		$('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-	},
-	success: function (data) {
-		$('#table_rfxcomProtocole').setValues(data, '.configKey');
-		modifyWithoutSave = false;
-	}
-});
-
-
-$("#bt_saveRfxProtocole").on('click', function (event) {
-	$.hideAlert();
-	jeedom.config.save({
+	initTableSorter();
+	jeedom.config.load({
 		configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
 		plugin: 'rfxcom',
-		error: function (error) {
-			$('#div_rfxProtocoleAlert').showAlert({message: error.message, level: 'danger'});
-		},
-		success: function () {
-			$('#div_rfxProtocoleAlert').showAlert({message: '{{Sauvegarde réussie. Le démon va être relancé}}', level: 'success'});
-			jeedom.plugin.deamonStart({
-				id : 'rfxcom',
-				slave_id: 0,
-				forceRestart: 1,
-				error: function (error) {
-					$('#div_alert').showAlert({message: error.message, level: 'danger'});
-				},
-				success: function (data) {
-					$("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id='+plugin_id);
-				}
+		error: function(error) {
+			$('#div_rfxProtocoleAlert').showAlert({
+				message: error.message,
+				level: 'danger'
 			});
+		},
+		success: function(data) {
+			$('#table_rfxcomProtocole').setValues(data, '.configKey');
+			modifyWithoutSave = false;
 		}
 	});
-});
+
+
+	$("#bt_saveRfxProtocole").on('click', function(event) {
+		$.hideAlert();
+		jeedom.config.save({
+			configuration: $('#table_rfxcomProtocole').getValues('.configKey')[0],
+			plugin: 'rfxcom',
+			error: function(error) {
+				$('#div_rfxProtocoleAlert').showAlert({
+					message: error.message,
+					level: 'danger'
+				});
+			},
+			success: function() {
+				$('#div_rfxProtocoleAlert').showAlert({
+					message: '{{Sauvegarde réussie. Le démon va être relancé}}',
+					level: 'success'
+				});
+				jeedom.plugin.deamonStart({
+					id: 'rfxcom',
+					slave_id: 0,
+					forceRestart: 1,
+					error: function(error) {
+						$('#div_alert').showAlert({
+							message: error.message,
+							level: 'danger'
+						});
+					},
+					success: function(data) {
+						$("#div_plugin_deamon").load('index.php?v=d&modal=plugin.deamon&plugin_id=' + plugin_id);
+					}
+				});
+			}
+		});
+	});
 </script>
