@@ -21,9 +21,9 @@ require_once dirname(__FILE__) . '/../../../../core/php/core.inc.php';
 
 class rfxcom extends eqLogic {
 	/*     * *************************Attributs****************************** */
-	
+
 	/*     * ***********************Methode static*************************** */
-	
+
 	public static function createFromDef($_def) {
 		event::add('jeedom::alert', array(
 			'level' => 'warning',
@@ -49,7 +49,7 @@ class rfxcom extends eqLogic {
 			));
 			return false;
 		}
-		
+
 		$rfxcom = rfxcom::byLogicalId($_def['id'], 'rfxcom');
 		if (!is_object($rfxcom)) {
 			$eqLogic = new rfxcom();
@@ -69,7 +69,7 @@ class rfxcom extends eqLogic {
 		sleep(2);
 		return $eqLogic;
 	}
-	
+
 	public static function devicesParameters($_device = '') {
 		$return = array();
 		foreach (ls(dirname(__FILE__) . '/../config/devices', '*') as $dir) {
@@ -80,12 +80,11 @@ class rfxcom extends eqLogic {
 			$files = ls($path, '*.json', false, array('files', 'quiet'));
 			foreach ($files as $file) {
 				try {
-					$content = is_json(file_get_contents($path . '/' . $file),false);
+					$content = is_json(file_get_contents($path . '/' . $file), false);
 					if ($content != false) {
-						$return[str_replace('.json','',$file)] = $content;
+						$return[str_replace('.json', '', $file)] = $content;
 					}
 				} catch (Exception $e) {
-					
 				}
 			}
 		}
@@ -97,7 +96,7 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
-	
+
 	public static function getImgFilePath($_device) {
 		foreach (ls(dirname(__FILE__) . '/../config/devices', explode('_', $_device)[0], false, array('folders', 'quiet')) as $folder) {
 			foreach (ls(dirname(__FILE__) . '/../config/devices/' . $folder, $_device . '.{jpg,png}', false, array('files', 'quiet')) as $file) {
@@ -106,7 +105,7 @@ class rfxcom extends eqLogic {
 		}
 		return false;
 	}
-	
+
 	public static function dependancy_info() {
 		$return = array();
 		$return['progress_file'] = jeedom::getTmpFolder('rfxcom') . '/dependance';
@@ -117,12 +116,12 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
-	
+
 	public static function dependancy_install() {
 		log::remove(__CLASS__ . '_update');
 		return array('script' => dirname(__FILE__) . '/../../resources/install_#stype#.sh ' . jeedom::getTmpFolder('rfxcom') . '/dependance', 'log' => log::getPathToLog(__CLASS__ . '_update'));
 	}
-	
+
 	public static function deamon_info() {
 		$return = array();
 		$return['log'] = 'rfxcom';
@@ -150,7 +149,7 @@ class rfxcom extends eqLogic {
 		}
 		return $return;
 	}
-	
+
 	public static function deamon_start() {
 		self::deamon_stop();
 		$deamon_info = self::deamon_info();
@@ -163,7 +162,7 @@ class rfxcom extends eqLogic {
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../resources/rfxcomd');
 		$protocol = '';
-		for ($i = 0; $i < 31; $i++) {
+		for ($i = 0; $i < 32; $i++) {
 			if (config::byKey('protocol::' . $i, 'rfxcom')) {
 				$protocol .= $i . ',';
 			}
@@ -201,7 +200,7 @@ class rfxcom extends eqLogic {
 		log::add('rfxcom', 'info', 'Démon RFXcom lancé');
 		return true;
 	}
-	
+
 	public static function deamon_stop() {
 		$pid_file = jeedom::getTmpFolder('rfxcom') . '/deamon.pid';
 		if (file_exists($pid_file)) {
@@ -216,14 +215,14 @@ class rfxcom extends eqLogic {
 		}
 		sleep(1);
 	}
-	
+
 	public static function sendIdToDeamon() {
 		foreach (self::byType('rfxcom') as $eqLogic) {
 			$eqLogic->allowDevice();
 			usleep(300);
 		}
 	}
-	
+
 	public static function changeIncludeState($_state) {
 		$value = json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'include_mode', 'state' => $_state));
 		$socket = socket_create(AF_INET, SOCK_STREAM, 0);
@@ -231,21 +230,21 @@ class rfxcom extends eqLogic {
 		socket_write($socket, $value, strlen($value));
 		socket_close($socket);
 	}
-	
+
 	/*     * *********************Methode d'instance************************* */
-	
+
 	public function getImage() {
 		$file = 'plugins/rfxcom/core/config/devices/' . self::getImgFilePath($this->getConfiguration('device'));
-		if(!file_exists(__DIR__.'/../../../../'.$file)){
+		if (!file_exists(__DIR__ . '/../../../../' . $file)) {
 			return 'plugins/rfxcom/plugin_info/rfxcom_icon.png';
 		}
 		return $file;
 	}
-	
+
 	public function preRemove() {
 		$this->disallowDevice();
 	}
-	
+
 	public function preInsert() {
 		if ($this->getLogicalId() == '') {
 			for ($i = 0; $i < 20; $i++) {
@@ -259,7 +258,7 @@ class rfxcom extends eqLogic {
 			$this->allowDevice();
 		}
 	}
-	
+
 	public function postSave() {
 		if ($this->getConfiguration('applyDevice') != $this->getConfiguration('device')) {
 			$this->applyModuleConfiguration();
@@ -267,7 +266,7 @@ class rfxcom extends eqLogic {
 			$this->allowDevice();
 		}
 	}
-	
+
 	public function allowDevice() {
 		$value = array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'add');
 		$value['device'] = array(
@@ -279,7 +278,7 @@ class rfxcom extends eqLogic {
 		socket_write($socket, $value, strlen($value));
 		socket_close($socket);
 	}
-	
+
 	public function disallowDevice() {
 		if ($this->getLogicalId() == '') {
 			return;
@@ -290,7 +289,7 @@ class rfxcom extends eqLogic {
 		socket_write($socket, $value, strlen($value));
 		socket_close($socket);
 	}
-	
+
 	public function applyModuleConfiguration() {
 		$this->setConfiguration('applyDevice', $this->getConfiguration('device'));
 		$this->save();
@@ -307,19 +306,19 @@ class rfxcom extends eqLogic {
 		if (!is_array($device)) {
 			return true;
 		}
-		$this->import($device,true);
+		$this->import($device, true);
 	}
-	
+
 	/*     * **********************Getteur Setteur*************************** */
 }
 
 class rfxcomCmd extends cmd {
 	/*     * *************************Attributs****************************** */
-	
+
 	/*     * ***********************Methode static*************************** */
-	
+
 	/*     * *********************Methode d'instance************************* */
-	
+
 	public function execute($_options = null) {
 		if ($this->getType() != 'action') {
 			return;
@@ -328,7 +327,7 @@ class rfxcomCmd extends cmd {
 		$eqLogic = $this->getEqlogic();
 		$device_type = explode('::', $eqLogic->getConfiguration('device'));
 		if (isset($device_type[0])) {
-			$path_file = dirname(__FILE__) . '/../config/devices/' . explode('_',$device_type[0])[0] . '/' . $device_type[0] . '.php';
+			$path_file = dirname(__FILE__) . '/../config/devices/' . explode('_', $device_type[0])[0] . '/' . $device_type[0] . '.php';
 			if (file_exists($path_file)) {
 				require_once $path_file;
 				$function = 'execCmd_' . $device_type[0];
@@ -362,14 +361,14 @@ class rfxcomCmd extends cmd {
 		}
 		switch ($this->getSubType()) {
 			case 'slider':
-			$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
-			break;
+				$value = str_replace('#slider#', strtoupper(dechex(intval($_options['slider']))), $value);
+				break;
 			case 'color':
-			$value = str_replace('#color#', $_options['color'], $value);
-			break;
+				$value = str_replace('#color#', $_options['color'], $value);
+				break;
 			case 'message':
-			$value = str_replace('#message#', $_options['message'], $value);
-			break;
+				$value = str_replace('#message#', $_options['message'], $value);
+				break;
 		}
 		$values = explode('&&', str_replace(' ', '', $value));
 		$message = trim(json_encode(array('apikey' => jeedom::getApiKey('rfxcom'), 'cmd' => 'send', 'data' => $values)));
@@ -378,6 +377,6 @@ class rfxcomCmd extends cmd {
 		socket_write($socket, trim($message), strlen(trim($message)));
 		socket_close($socket);
 	}
-	
+
 	/*     * **********************Getteur Setteur*************************** */
 }

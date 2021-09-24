@@ -153,9 +153,24 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::23" /></td>
 		</tr>
 		<tr>
+			<td>24</td>
+			<td>FunkBus 443.42 MHZ ATTENTION FIRMWARE SPECIAL</td>
+			<td><input type="checkbox" class="configKey" data-l1key="protocol::24" /></td>
+		</tr>
+		<tr>
+			<td>25</td>
+			<td>MCZ 434.50 MHZ ATTENTION FIRMWARE SPECIAL</td>
+			<td><input type="checkbox" class="configKey" data-l1key="protocol::25" /></td>
+		</tr>
+		<tr>
 			<td>30</td>
 			<td>HomeConfort</td>
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::30" /></td>
+		</tr>
+		<tr>
+			<td>31</td>
+			<td>Keelog</td>
+			<td><input type="checkbox" class="configKey" data-l1key="protocol::31" /></td>
 		</tr>
 	</tbody>
 </table>
