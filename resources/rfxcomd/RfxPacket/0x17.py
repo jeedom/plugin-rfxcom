@@ -50,8 +50,8 @@ def parse(message):
     'id2' : jeedom_utils.dec2hex(message[5]),
 	'id3' : jeedom_utils.dec2hex(message[6]),
 	'cmnd' : message[7],
-	'filler' : int("{0:08b}".format(message[28])[4:],2),
-    'rssi' : int("{0:08b}".format(message[28])[:4],2),
+	'filler' : int("{0:08b}".format(message[8])[4:],2),
+    'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}
 
 	if data['subtype'] in subtype:
