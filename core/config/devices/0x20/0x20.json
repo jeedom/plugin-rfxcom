@@ -23,7 +23,9 @@
       "isHistorized": 0,
       "logicalId": "status",
       "configuration": {
-              "repeatEventManagement": "always"
+              "repeatEventManagement": "always",
+              "returnStateValue" : 0,
+              "returnStateTime" : 1
        }
     },
     {
