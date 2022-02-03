@@ -75,8 +75,7 @@ $('#bt_valideChangeBattery').off('click').on('click',function(){
 });
 
 $('#bt_healthrfx').off('click').on('click', function () {
-  $('#md_modal').dialog({title: "{{Santé Rfxcom}}"});
-  $('#md_modal').load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
+  $('#md_modal').dialog({title: "{{Santé Rfxcom}}"}).load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
@@ -196,7 +195,7 @@ $('.changeIncludeState').off('click').on('click', function () {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 0);
         $('.changeIncludeState.card span').text('{{Arrêter l\'inclusion}}');
-        $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
+        $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning',ttl:0});
       } else {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 1);
@@ -233,7 +232,7 @@ $('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_even
       $.hideAlert();
       $('.include').attr('data-state', 0);
       $('.include.card span').text('{{Arrêter l\'inclusion}}');
-      $('#div_inclusionAlert').showAlert({message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning'});
+      $('#div_inclusionAlert').showAlert({message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning',ttl:0});
     }
   } else if($('.include').attr('data-state') != 1){
     $.hideAlert();

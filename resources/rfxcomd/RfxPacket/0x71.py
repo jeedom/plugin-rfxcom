@@ -47,10 +47,7 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
-    'count1' : message[6],
-	'count2' : message[7],
-	'count3' : message[8],
-	'count4' : message[9],
+    'count' : int.from_bytes(message[6:10], byteorder="big"),
 	'filler' : int("{0:08b}".format(message[10])[4:],2),
     'rssi' : int("{0:08b}".format(message[10])[:4],2),
 	}
@@ -62,7 +59,7 @@ def parse(message):
 	return {
 	'packettype' : data['packettype'],
 	'subtype' : data['subtype'],
-	'id': data['id'].replace('0x',''),
-	'count': data['count1']+data['count2']+data['count3']+data['count4'],
+	'id': (data['id1']+data['id2']).replace('0x',''),
+	'count' : data['count'],
 	'rssi': data['rssi']
 	}

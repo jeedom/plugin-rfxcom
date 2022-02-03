@@ -21,7 +21,12 @@
       "subtype": "numeric",
       "isVisible": 1,
       "isHistorized": 0,
-      "logicalId": "status"
+      "logicalId": "status",
+      "configuration": {
+              "repeatEventManagement": "always",
+              "returnStateValue" : 0,
+              "returnStateTime" : 1
+       }
     },
     {
       "name": "RSSI",
