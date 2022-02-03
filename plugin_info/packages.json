@@ -9,9 +9,9 @@
     "python3-setuptool" : {}
   },
   "pip3" : {
-    "requests" : {},
-    "setuptools" : {},
-    "pyudev" : {},
-    "pyserial" : {}
+    "requests" : {"reinstall" : true},
+    "setuptools" : {"reinstall" : true},
+    "pyudev" : {"reinstall" : true},
+    "pyserial" : {"reinstall" : true}
   }
 }
