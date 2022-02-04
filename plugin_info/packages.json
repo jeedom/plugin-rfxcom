@@ -9,6 +9,7 @@
     "python3-setuptools" : {}
   },
   "pip3" : {
+    "six" : {"reinstall" : true},
     "requests" : {"reinstall" : true},
     "setuptools" : {"reinstall" : true},
     "pyudev" : {"reinstall" : true},
