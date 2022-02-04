@@ -2,6 +2,8 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de alterações RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como lembrete, se não houver informações sobre a atualização, isso significa que se trata apenas da atualização da documentação, tradução ou texto",
+        "03\/02\/2022": "02\/03\/2022",
+        "Correction du soucis d'installation des dépendances sous jeedom 4.2": "Corrigido problema ao instalar dependências no jeedom 4.2",
         "Correction de bug sur les modules de type 0x71 (merci @Doubledom": "Correção de bug em módulos do tipo 0x71 (obrigado @Doubledom",
         "08\/02\/2021": "08\/02\/2021",
         "Possibilité de n'autoriser que certain type de packet dans le traitement des informations d'un équipements (cas rare": "Possibilidade de autorizar apenas um determinado tipo de pacote no processamento de informações do equipamento (caso raro",
