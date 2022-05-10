@@ -39,7 +39,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 		</tr>
 		<tr>
 			<td>1</td>
-			<td>RFU (Opus XT300 /Imagintronix Soil sensor)</td>
+			<td>RFU (Imagintronix Soil sensor)</td>
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::1" /></td>
 		</tr>
 		<tr>
@@ -59,7 +59,7 @@ sendVarToJs('manageProtocol_slaveId', init('slave_id'));
 		</tr>
 		<tr>
 			<td>5</td>
-			<td>FineOffset (Viking- 02035, 02038, 02811/WT0122 pool sensor)</td>
+			<td>FineOffset (Viking- 02035, 02038, 02811/WT0122 pool sensor/Opus XT300)</td>
 			<td><input type="checkbox" class="configKey" data-l1key="protocol::5" /></td>
 		</tr>
 		<tr>
