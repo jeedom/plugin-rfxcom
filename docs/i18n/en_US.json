@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text",
+        "Correction d'un soucis si l'utilisateur à mis en dur dans la rom du rfxcom l'activation des protocoles": "Fixed a problem if the user has hard-coded the activation of the protocols in the rfxcom rom",
         "07\/02\/2022": "02\/07\/2022",
         "Correction du soucis d'installation des dépendances sous jeedom 4.2": "Fixed issue installing dependencies under jeedom 4.2",
         "03\/02\/2022": "02\/03\/2022",
