@@ -275,15 +275,15 @@ def listen():
 		if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
 			shutdown()
-		logging.debug("All is ok, sending start")
-		shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
-		shared.STATUS_PENDING = 3
-		while shared.STATUS_PENDING == 3:
-			if (shared.PENDING_TIME + 29) > int(time.time()) :
-				time.sleep(1)
-			else :
-				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-				shutdown()
+	logging.debug("All is ok, sending start")
+	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
+	shared.STATUS_PENDING = 3
+	while shared.STATUS_PENDING == 3:
+		if (shared.PENDING_TIME + 29) > int(time.time()) :
+			time.sleep(1)
+		else :
+			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
+			shutdown()
 # ----------------------------------------------------------------------------
 
 def handler(signum=None, frame=None):
