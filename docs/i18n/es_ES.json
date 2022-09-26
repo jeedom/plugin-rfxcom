@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de cambios RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto",
+        "26\/09\/2022": "26\/09\/2022",
         "Correction d'un soucis si l'utilisateur à mis en dur dans la rom du rfxcom l'activation des protocoles": "Se solucionó un problema si el usuario ha codificado la activación de los protocolos en la rom rfxcom",
         "07\/02\/2022": "07\/02\/2022",
         "Correction du soucis d'installation des dépendances sous jeedom 4.2": "Se solucionó el problema de instalación de dependencias en jeedom 4.2",
