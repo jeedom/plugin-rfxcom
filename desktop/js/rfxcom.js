@@ -21,28 +21,28 @@ $("#md_changeBattery").dialog({
   modal: true,
   height: 400,
   width: 600,
-  position: {my: 'center', at: 'center', of: window},
+  position: { my: 'center', at: 'center', of: window },
   open: function () {
-    $("body").css({overflow: 'hidden'});
+    $("body").css({ overflow: 'hidden' });
   },
   beforeClose: function (event, ui) {
-    $("body").css({overflow: 'inherit'});
+    $("body").css({ overflow: 'inherit' });
   }
 });
 
-$('#bt_changeBatteryTo').off('click').on('click',function(){
+$('#bt_changeBatteryTo').off('click').on('click', function () {
   $('#span_eqLogicFromId').value($('.eqLogicAttr[data-l1key=id]').value());
   $('#span_eqLogicFromName').value($('.eqLogicAttr[data-l1key=name]').value());
   $('#sel_eqLogicToId option').show();
-  $('#sel_eqLogicToId option[value='+$('.eqLogicAttr[data-l1key=id]').value()+']').hide();
+  $('#sel_eqLogicToId option[value=' + $('.eqLogicAttr[data-l1key=id]').value() + ']').hide();
   $("#md_changeBattery").dialog('open');
 });
 
-$('#bt_cancelChangeBattery').off('click').on('click',function(){
+$('#bt_cancelChangeBattery').off('click').on('click', function () {
   $("#md_changeBattery").dialog('close');
 });
 
-$('#bt_valideChangeBattery').off('click').on('click',function(){
+$('#bt_valideChangeBattery').off('click').on('click', function () {
   $("#md_changeBattery").dialog('close');
   $.ajax({
     type: "POST",
@@ -50,7 +50,7 @@ $('#bt_valideChangeBattery').off('click').on('click',function(){
     data: {
       action: "changeBattery",
       from: $('#span_eqLogicFromId').value(),
-      to:  $('#sel_eqLogicToId').value(),
+      to: $('#sel_eqLogicToId').value(),
     },
     dataType: 'json',
     error: function (request, status, error) {
@@ -58,7 +58,7 @@ $('#bt_valideChangeBattery').off('click').on('click',function(){
     },
     success: function (data) {
       if (data.state != 'ok') {
-        $('#div_alert').showAlert({message: data.result, level: 'danger'});
+        $('#div_alert').showAlert({ message: data.result, level: 'danger' });
         return;
       }
       var vars = getUrlVars();
@@ -68,31 +68,31 @@ $('#bt_valideChangeBattery').off('click').on('click',function(){
           url += i + '=' + vars[i].replace('#', '') + '&';
         }
       }
-      url += 'id=' +  $('#sel_eqLogicToId').value();
+      url += 'id=' + $('#sel_eqLogicToId').value();
       window.location.href = url;
     }
   });
 });
 
 $('#bt_healthrfx').off('click').on('click', function () {
-  $('#md_modal').dialog({title: "{{Santé Rfxcom}}"}).load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
+  $('#md_modal').dialog({ title: "{{Santé Rfxcom}}" }).load('index.php?v=d&plugin=rfxcom&modal=health').dialog('open');
 });
 
 $('.eqLogicAttr[data-l1key=configuration][data-l2key=device]').off('change').on('change', function () {
   var instruction = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-instruction');
   $('#div_instruction').empty();
-  if(instruction != '' && instruction != undefined){
-    $('#div_instruction').html('<div class="alert alert-info">'+instruction+'</div>');
+  if (instruction != '' && instruction != undefined) {
+    $('#div_instruction').html('<div class="alert alert-info">' + instruction + '</div>');
   }
-  if($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != ''){
+  if ($('.li_eqLogic.active').attr('data-eqlogic_id') != '' && $(this).value() != '') {
     var img = $('.eqLogicAttr[data-l1key=configuration][data-l2key=device] option:selected').attr('data-img')
-    $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/'+img);
-  }else{
-    $('#img_device').attr("src",'plugins/rfxcom/plugin_info/rfxcom_icon.png');
+    $('#img_device').attr("src", 'plugins/rfxcom/core/config/devices/' + img);
+  } else {
+    $('#img_device').attr("src", 'plugins/rfxcom/plugin_info/rfxcom_icon.png');
   }
 });
 
-$('body').off('change','.cmd .cmdAttr[data-l1key=type]').on('change','.cmd .cmdAttr[data-l1key=type]',  function () {
+$('body').off('change', '.cmd .cmdAttr[data-l1key=type]').on('change', '.cmd .cmdAttr[data-l1key=type]', function () {
   if ($(this).value() == 'action') {
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=id]').show();
     $(this).closest('.cmd').find('.cmdAttr[data-l1key=configuration][data-l2key=group]').show();
@@ -107,27 +107,23 @@ $('body').off('change','.cmd .cmdAttr[data-l1key=type]').on('change','.cmd .cmdA
 });
 
 
-$("#table_cmd").sortable({axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true});
+$("#table_cmd").sortable({ axis: "y", cursor: "move", items: ".cmd", placeholder: "ui-state-highlight", tolerance: "intersect", forcePlaceholderSize: true });
 
 
 function addCmdToTable(_cmd) {
   if (!isset(_cmd)) {
-    var _cmd = {configuration: {}};
+    var _cmd = { configuration: {} };
   }
   var tr = '<tr class="cmd" data-cmd_id="' + init(_cmd.id) + '">';
   tr += '<td>';
-  tr += '<div class="row">';
-  tr += '<div class="col-sm-6">';
-  tr += '<a class="cmdAction btn btn-default btn-sm" data-l1key="chooseIcon"><i class="fa fa-flag"></i> {{Icône}}</a>';
-  tr += '<span class="cmdAttr" data-l1key="display" data-l2key="icon" style="margin-left : 10px;"></span>';
-  tr += '</div>';
-  tr += '<div class="col-sm-6">';
-  tr += '<input class="cmdAttr form-control input-sm" data-l1key="name">';
-  tr += '</div>';
-  tr += '</div>';
-  tr += '<select class="cmdAttr form-control input-sm" data-l1key="value" style="display : none;margin-top : 5px;" title="La valeur de la commande vaut par défaut la commande">';
-  tr += '<option value="">Aucune</option>';
-  tr += '</select>';
+  tr += '<div class="input-group">'
+  tr += '<input class="cmdAttr form-control input-sm roundedLeft" data-l1key="name" placeholder="{{Nom de la commande}}">'
+  tr += '<span class="input-group-btn"><a class="cmdAction btn btn-sm btn-default" data-l1key="chooseIcon" title="{{Choisir une icône}}"><i class="fas fa-icons"></i></a></span>'
+  tr += '<span class="cmdAttr input-group-addon roundedRight" data-l1key="display" data-l2key="icon" style="font-size:19px;padding:0 5px 0 0!important;"></span>'
+  tr += '</div>'
+  tr += '<select class="cmdAttr form-control input-sm" data-l1key="value" style="display:none;margin-top:5px;" title="{{Commande info liée}}">'
+  tr += '<option value="">{{Aucune}}</option>'
+  tr += '</select>'
   tr += '</td>';
   tr += '<td>';
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="id" style="display : none;">';
@@ -136,12 +132,12 @@ function addCmdToTable(_cmd) {
   tr += '</td>';
   tr += '<td><input class="cmdAttr form-control input-sm" data-l1key="logicalId" style="width : 70%; display : inline-block;" placeholder="{{Commande}}">';
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="message" style="width : 70%;" placeholder="{{Commande}}">';
-  
+
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="id" placeholder="{{ID}}" style="margin-top : 5px;margin-right:2px;width:24%;display:inline-block;">';
   tr += ' <input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="group" style="width : 20%; display : inline-block;" placeholder="{{Groupe}}">';
   tr += '</td>';
   tr += '<td>';
-  
+
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="returnStateValue" placeholder="{{Valeur retour d\'état}}" style="width:48%;display:inline-block;">';
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="returnStateTime" placeholder="{{Durée avant retour d\'état (min)}}" style="width:48%;display:inline-block;margin-left:2px;">';
   tr += '<select class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="updateCmdId" style="display : none;" title="Commande d\'information à mettre à jour">';
@@ -150,31 +146,33 @@ function addCmdToTable(_cmd) {
   tr += '<input class="cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="updateCmdToValue" placeholder="Valeur de l\'information" style="display : none;margin-top : 5px;">';
   tr += '</td>';
   tr += '<td>';
-  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="minValue" placeholder="{{Min}}" title="{{Min}}" style="width:30%;display:inline-block;">';
-  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="maxValue" placeholder="{{Max}}" title="{{Max}}" style="width:30%;display:inline-block;">';
-  tr += '<input class="cmdAttr form-control input-sm" data-l1key="unite" placeholder="Unité" title="{{Unité}}" style="width:30%;display:inline-block;margin-left:2px;">';
-  tr += '<input class="tooltips cmdAttr form-control input-sm expertModeVisible" data-l1key="configuration" data-l2key="listValue" placeholder="{{Liste de valeur|texte séparé par ;}}" title="{{Liste}}">';
-  tr += '<span><label class="checkbox-inline"><input type="checkbox" class="cmdAttr checkbox-inline" data-l1key="isVisible" checked/>{{Afficher}}</label></span> ';
-  tr += '<span><label class="checkbox-inline"><input type="checkbox" class="cmdAttr checkbox-inline" data-l1key="isHistorized" checked/>{{Historiser}}</label></span> ';
-  tr += '<span><label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="display" data-l2key="invertBinary"/>{{Inverser}}</label></span> ';
+  tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="isVisible" checked/>{{Afficher}}</label> '
+  tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="isHistorized" checked/>{{Historiser}}</label> '
+  tr += '<label class="checkbox-inline"><input type="checkbox" class="cmdAttr" data-l1key="display" data-l2key="invertBinary"/>{{Inverser}}</label> '
+  tr += '<div style="margin-top:7px;">'
+  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="minValue" placeholder="{{Min}}" title="{{Min}}" style="width:30%;max-width:80px;display:inline-block;margin-right:2px;">'
+  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="maxValue" placeholder="{{Max}}" title="{{Max}}" style="width:30%;max-width:80px;display:inline-block;margin-right:2px;">'
+  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="unite" placeholder="Unité" title="{{Unité}}" style="width:30%;max-width:80px;display:inline-block;margin-right:2px;">'
+  tr += '<input class="tooltips cmdAttr form-control input-sm" data-l1key="configuration" data-l2key="listValue" placeholder="{{Liste de valeur|texte séparé par ;}}" title="{{Liste}}">';
+  tr += '</div>'
   tr += '</td>';
   tr += '<td>';
-  tr += '<span class="cmdAttr" data-l1key="htmlstate"></span>'; 
+  tr += '<span class="cmdAttr" data-l1key="htmlstate"></span>';
   tr += '</td>';
   tr += '<td>';
   if (is_numeric(_cmd.id)) {
     tr += '<a class="btn btn-default btn-xs cmdAction" data-action="configure"><i class="fas fa-cogs"></i></a> ';
     tr += '<a class="btn btn-default btn-xs cmdAction" data-action="test"><i class="fas fa-rss"></i> {{Tester}}</a>';
   }
-  tr += '<i class="fas fa-minus-circle pull-right cmdAction cursor" data-action="remove"></i></td>';
+  tr += '<i class="fas fa-minus-circle pull-right cmdAction cursor" data-action="remove" title="{{Supprimer la commande}}"></i></td>'
   tr += '</tr>';
   $('#table_cmd tbody').append(tr);
   var tr = $('#table_cmd tbody tr').last();
   jeedom.eqLogic.builSelectCmd({
-    id:  $('.eqLogicAttr[data-l1key=id]').value(),
-    filter: {type: 'info'},
+    id: $('.eqLogicAttr[data-l1key=id]').value(),
+    filter: { type: 'info' },
     error: function (error) {
-      $('#div_alert').showAlert({message: error.message, level: 'danger'});
+      $('#div_alert').showAlert({ message: error.message, level: 'danger' });
     },
     success: function (result) {
       tr.find('.cmdAttr[data-l1key=value]').append(result);
@@ -188,17 +186,17 @@ function addCmdToTable(_cmd) {
 $('.changeIncludeState').off('click').on('click', function () {
   var el = $(this);
   jeedom.config.save({
-    plugin : 'rfxcom',
-    configuration: {autoDiscoverEqLogic: el.attr('data-state')},
+    plugin: 'rfxcom',
+    configuration: { autoDiscoverEqLogic: el.attr('data-state') },
     error: function (error) {
-      $('#div_alert').showAlert({message: error.message, level: 'danger'});
+      $('#div_alert').showAlert({ message: error.message, level: 'danger' });
     },
     success: function () {
       if (el.attr('data-state') == 1) {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 0);
         $('.changeIncludeState.card span').text('{{Arrêter l\'inclusion}}');
-        $('#div_inclusionAlert').showAlert({message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning',ttl:0});
+        $('#div_inclusionAlert').showAlert({ message: '{{Vous êtes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning', ttl: 0 });
       } else {
         $.hideAlert();
         $('.changeIncludeState').attr('data-state', 1);
@@ -220,7 +218,7 @@ $('.changeIncludeState').off('click').on('click', function () {
     },
     success: function (data) {
       if (data.state != 'ok') {
-        $('#div_alert').showAlert({message: data.result, level: 'danger'});
+        $('#div_alert').showAlert({ message: data.result, level: 'danger' });
         return;
       }
     }
@@ -229,24 +227,24 @@ $('.changeIncludeState').off('click').on('click', function () {
 
 
 
-$('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_event,_options) {
+$('body').off('rfxcom::include_mode').on('rfxcom::include_mode', function (_event, _options) {
   if (_options['state'] == 1) {
-    if($('.include').attr('data-state') != 0){
+    if ($('.include').attr('data-state') != 0) {
       $.hideAlert();
       $('.include').attr('data-state', 0);
       $('.include.card span').text('{{Arrêter l\'inclusion}}');
-      $('#div_inclusionAlert').showAlert({message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning',ttl:0});
+      $('#div_inclusionAlert').showAlert({ message: '{{Vous etes en mode inclusion. Recliquez sur le bouton d\'inclusion pour sortir de ce mode}}', level: 'warning', ttl: 0 });
     }
-  } else if($('.include').attr('data-state') != 1){
+  } else if ($('.include').attr('data-state') != 1) {
     $.hideAlert();
     $('.include').attr('data-state', 1);
     $('.include.card span').text('{{Mode inclusion}}');
   }
 });
 
-$('body').off('rfxcom::includeDevice').on('rfxcom::includeDevice', function (_event,_options) {
+$('body').off('rfxcom::includeDevice').on('rfxcom::includeDevice', function (_event, _options) {
   if (modifyWithoutSave) {
-    $('#div_inclusionAlert').showAlert({message: '{{Un périphérique vient d\'être inclu/exclu. Veuillez réactualiser la page}}', level: 'warning'});
+    $('#div_inclusionAlert').showAlert({ message: '{{Un périphérique vient d\'être inclu/exclu. Veuillez réactualiser la page}}', level: 'warning' });
   } else {
     if (_options == '') {
       window.location.reload();
