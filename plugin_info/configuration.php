@@ -86,5 +86,6 @@ if (!isConnect('admin')) {
 $('#bt_manageRfxComProtocole').on('click', function () {
 	$('#md_modal2').dialog({title: "{{Gestion des protocoles RFXCOM}}"});
 	$('#md_modal2').load('index.php?v=d&plugin=rfxcom&modal=manage.protocole').dialog('open');
+	$('#md_modal2').css('zIndex',9999);
 });
 </script>
