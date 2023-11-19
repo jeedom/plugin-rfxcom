@@ -37,10 +37,10 @@ def parse(message):
 	'seqnbr' : jeedom_utils.dec2hex(message[3]),
 	'id1' : jeedom_utils.dec2hex(message[4]),
 	'id2' : jeedom_utils.dec2hex(message[5]),
-    'level' : int.from_bytes(message[6:9], byteorder="big"),
-    'temperature' : int.from_bytes(message[9:11], byteorder="big"),
+	'level' : int.from_bytes(message[6:9], byteorder="big"),
+	'temperature' : int.from_bytes(message[9:11], byteorder="big"),
 	'battery' : (int("{0:08b}".format(message[13])[4:],2)+1)*10,
-    'rssi' : int("{0:08b}".format(message[13])[:4],2),
+	'rssi' : int("{0:08b}".format(message[13])[:4],2),
 	}
 
 	if data['subtype'] in subtype:
@@ -52,7 +52,7 @@ def parse(message):
 	'subtype' : data['subtype'],
 	'id': (data['id1']+data['id2']).replace('0x',''),
 	'level': data['level'],
-    'temperature': round(data['weight']/10,2),
+	'temperature': round(data['temperature']/10,2),
 	'battery': data['battery'],
 	'rssi': data['rssi']
 	}
