@@ -54,7 +54,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 		<div class="input-group" style="margin:5px;">
 			<input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchEqlogic" />
 			<div class="input-group-btn">
-				<a id="bt_resetSearch" class="btn roundedRight" style="width:30px"><i class="fas fa-times"></i></a>
+				<a id="bt_resetSearch" class="btn" style="width:30px"><i class="fas fa-times"></i></a>
 				<a class="btn roundedRight hidden" id="bt_pluginDisplayAsTable" data-coreSupport="1" data-state="0"><i class="fas fa-grip-lines"></i></a>
 			</div>
 		</div>
@@ -74,6 +74,9 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 				}
 				echo "<br/>";
 				echo '<span class="name">' . $eqLogic->getHumanName(true, true) . '</span>';
+				echo '<span class="hiddenAsCard displayTableRight hidden">';
+				echo ($eqLogic->getIsVisible() == 1) ? '<i class="fas fa-eye" title="{{Equipement visible}}"></i>' : '<i class="fas fa-eye-slash" title="{{Equipement non visible}}"></i>';
+				echo '</span>';
 				echo '</div>';
 			}
 			?>
@@ -89,115 +92,113 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 		<ul class="nav nav-tabs" role="tablist">
 			<li role="presentation"><a class="eqLogicAction cursor" aria-controls="home" role="tab" data-action="returnToThumbnailDisplay"><i class="fas fa-arrow-circle-left"></i></a></li>
 			<li role="presentation" class="active"><a href="#eqlogictab" aria-controls="home" role="tab" data-toggle="tab"><i class="fas fa-tachometer-alt"></i> {{Equipement}}</a></li>
-			<li role="presentation"><a href="#commandtab" aria-controls="profile" role="tab" data-toggle="tab"><i class="fas fa-list-alt"></i> {{Commandes}}</a></li>
+			<li role="presentation"><a href="#commandtab" aria-controls="profile" role="tab" data-toggle="tab"><i class="fas fa-list"></i> {{Commandes}}</a></li>
 		</ul>
 		<div class="tab-content" style="height:calc(100% - 50px);overflow:auto;overflow-x: hidden;">
 			<div role="tabpanel" class="tab-pane active" id="eqlogictab">
-				<br />
-				<div class="row">
-					<div class="col-sm-6">
-						<form class="form-horizontal">
-							<fieldset>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Nom de l'équipement RFXcom}}</label>
-									<div class="col-sm-4">
-										<input type="text" class="eqLogicAttr form-control" data-l1key="id" style="display : none;" />
-										<input type="text" class="eqLogicAttr form-control" data-l1key="name" placeholder="Nom de l'équipement RFXcom" />
-									</div>
+				<form class="form-horizontal">
+					<fieldset>
+						<div class="col-sm-6">
+							<legend><i class="fas fa-wrench"></i> {{Paramètres généraux}}</legend>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Nom de l'équipement}}</label>
+								<div class="col-sm-6">
+									<input type="text" class="eqLogicAttr form-control" data-l1key="id" style="display: none;" />
+									<input type="text" class="eqLogicAttr form-control" data-l1key="name" placeholder="Nom de l'équipement" />
 								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{ID}}</label>
-									<div class="col-sm-4">
-										<input type="text" class="eqLogicAttr form-control" data-l1key="logicalId" placeholder="Logical ID" />
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label"></label>
-									<div class="col-sm-9">
-										<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked />{{Activer}}</label>
-										<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked />{{Visible}}</label>
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Objet parent}}</label>
-									<div class="col-sm-4">
-										<select class="eqLogicAttr form-control" data-l1key="object_id">
-											<option value="">Aucun</option>
-											<?php
-											$options = '';
-											foreach ((jeeObject::buildTree(null, false)) as $object) {
-												$options .= '<option value="' . $object->getId() . '">' . str_repeat('&nbsp;&nbsp;', $object->getConfiguration('parentNumber')) . $object->getName() . '</option>';
-											}
-											echo $options;
-											?>
-										</select>
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Catégorie}}</label>
-									<div class="col-sm-9">
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Objet parent}}</label>
+								<div class="col-sm-6">
+									<select class="eqLogicAttr form-control" data-l1key="object_id">
+										<option value="">Aucun</option>
 										<?php
-										foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
-											echo '<label class="checkbox-inline">';
-											echo '<input type="checkbox" class="eqLogicAttr" data-l1key="category" data-l2key="' . $key . '" />' . $value['name'];
-											echo '</label>';
+										$options = '';
+										foreach ((jeeObject::buildTree(null, false)) as $object) {
+											$options .= '<option value="' . $object->getId() . '">' . str_repeat('&nbsp;&nbsp;', $object->getConfiguration('parentNumber')) . $object->getName() . '</option>';
+										}
+										echo $options;
+										?>
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Catégorie}}</label>
+								<div class="col-sm-8">
+									<?php
+									foreach (jeedom::getConfiguration('eqLogic:category') as $key => $value) {
+										echo '<label class="checkbox-inline">';
+										echo '<input type="checkbox" class="eqLogicAttr" data-l1key="category" data-l2key="' . $key . '" />' . $value['name'];
+										echo '</label>';
+									}
+									?>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Options}}</label>
+								<div class="col-sm-6">
+									<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isEnable" checked>{{Activer}}</label>
+									<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="isVisible" checked>{{Visible}}</label>
+								</div>
+							</div>
+
+							<legend><i class="fas fa-cogs"></i> {{Paramètres spécifiques}}</legend>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{ID}}</label>
+								<div class="col-sm-6">
+									<input type="text" class="eqLogicAttr form-control" data-l1key="logicalId" placeholder="Logical ID" />
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Batterie}}</label>
+								<div class="col-sm-6">
+									<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck" />{{Ne pas verifier la batterie}}</label>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Autoriser seulement les type (ex  : 0x56,0x55)}}</label>
+								<div class="col-sm-6">
+									<input class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="packettype::allow" />
+								</div>
+							</div>
+
+						</div>
+						<div class="col-sm-6">
+							<legend><i class="fas fa-info"></i> {{Informations}}</legend>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Changement de pile}}</label>
+								<div class="col-sm-6">
+									<a id="bt_changeBatteryTo" class="btn btn-default"><i class="fa fa-bolt"></i> {{Récupérer ID}}</a>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">{{Equipement}}</label>
+								<div class="col-sm-6">
+									<select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
+										<option value="">{{Aucun}}</option>
+										<?php
+										foreach (rfxcom::devicesParameters() as $id => $info) {
+											if (!isset($info['name'])) {
+												continue;
+											}
+											if (isset($info['instruction'])) {
+												echo '<option value="' . $id . '" data-img="' . rfxcom::getImgFilePath($id) . '" data-instruction="' . $info['instruction'] . '">' . $info['name'] . '</option>';
+											} else {
+												echo '<option value="' . $id . '" data-img="' . rfxcom::getImgFilePath($id) . '">' . $info['name'] . '</option>';
+											}
 										}
 										?>
+									</select>
+								</div>
+							</div>
+							<div id="div_instruction"></div>
+							<center>
+								<img src="plugins/rfxcom/plugin_info/rfxcom_icon.png" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;" onerror="this.src='plugins/rfxcom/plugin_info/rfxcom_icon.png'" />
+							</center>
 
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label"></label>
-									<div class="col-sm-9">
-										<label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="noBatterieCheck" />{{Ne pas verifier la batterie}}</label>
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Autoriser seulement les type (ex  : 0x56,0x55)}}</label>
-									<div class="col-sm-4">
-										<input class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="packettype::allow" />
-									</div>
-								</div>
-							</fieldset>
-						</form>
-					</div>
-					<div class="col-sm-6">
-						<form class="form-horizontal">
-							<fieldset>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Changement de pile}}</label>
-									<div class="col-sm-6">
-										<a id="bt_changeBatteryTo" class="btn btn-default"><i class="fa fa-bolt"></i> {{Récupérer ID}}</a>
-									</div>
-								</div>
-								<div class="form-group">
-									<label class="col-sm-3 control-label">{{Equipement}}</label>
-									<div class="col-sm-6">
-										<select class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="device">
-											<option value="">{{Aucun}}</option>
-											<?php
-											foreach (rfxcom::devicesParameters() as $id => $info) {
-												if (!isset($info['name'])) {
-													continue;
-												}
-												if (isset($info['instruction'])) {
-													echo '<option value="' . $id . '" data-img="' . rfxcom::getImgFilePath($id) . '" data-instruction="' . $info['instruction'] . '">' . $info['name'] . '</option>';
-												} else {
-													echo '<option value="' . $id . '" data-img="' . rfxcom::getImgFilePath($id) . '">' . $info['name'] . '</option>';
-												}
-											}
-											?>
-										</select>
-									</div>
-								</div>
-								<div id="div_instruction"></div>
-								<center>
-									<img src="plugins/rfxcom/plugin_info/rfxcom_icon.png" data-original=".jpg" id="img_device" class="img-responsive" style="max-height : 250px;" onerror="this.src='plugins/rfxcom/plugin_info/rfxcom_icon.png'" />
-								</center>
-							</fieldset>
-						</form>
-					</div>
-				</div>
+						</div>
+					</fieldset>
+				</form>
 			</div>
 			<div role="tabpanel" class="tab-pane" id="commandtab">
 
@@ -211,7 +212,7 @@ if (config::byKey('include_mode', 'rfxcom', 0) == 1) {
 							<th>{{Paramètres}}</th>
 							<th style="width:300px;">{{Options}}</th>
 							<th>{{Etat}}</th>
-							<th style="width: 150px;">{{Action}}</th>
+							<th style="min-width:80px;width:140px;">{{Actions}}</th>
 						</tr>
 					</thead>
 					<tbody>
