@@ -244,7 +244,6 @@ def listen():
 			time.sleep(1)
 		else :
 			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-			shutdown()
 	try:
 		wantedprotocol = setprotocol(str.split(_protocol, ','),1)
 	except Exception as e:
@@ -268,13 +267,11 @@ def listen():
 				time.sleep(1)
 			else :
 				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-				shutdown()
 		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
 		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
 		logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
 		if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
 			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
-			shutdown()
 	logging.debug("All is ok, sending start")
 	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
 	shared.STATUS_PENDING = 3
