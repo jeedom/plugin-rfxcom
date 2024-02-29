@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de alterações RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como lembrete, se não houver informações sobre a atualização, isso significa que se trata apenas da atualização da documentação, tradução ou texto",
+        "Le plugin est moins strict sur le firmware du rfxcom (autorisation de firmware non à jour": "O plugin é menos rigoroso no firmware rfxcom (autorização de firmware não atualizada",
         "03\/01\/2024": "01\/03\/2024",
         "Préparation pour jeedom 4.4": "Preparando-se para Jeedom 4.4",
         "26\/09\/2022": "26\/09\/2022",
