@@ -16,6 +16,7 @@
     "requests" : {"reinstall" : true},
     "setuptools" : {"reinstall" : true},
     "pyudev" : {"reinstall" : true},
-    "pyserial" : {"reinstall" : true}
+    "pyserial" : {"reinstall" : true},
+    "jeedomdaemon": {"reinstall": true}
   }
 }

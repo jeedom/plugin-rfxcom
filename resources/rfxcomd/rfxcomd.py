@@ -13,385 +13,277 @@
 # You should have received a copy of the GNU General Public License
 # along with Jeedom. If not, see <http://www.gnu.org/licenses/>.
 
+import asyncio
 import shared
-import logging
-import string
 import sys
-import os
 import time
-import argparse
-import datetime
-import binascii
-import re
-import signal
 import traceback
-from optparse import OptionParser
-from os.path import join
-import json
+import threading
 
-try:
-	from jeedom.jeedom import *
-except ImportError:
-	print("Error: importing module jeedom.jeedom")
-	sys.exit(1)
+from jeedomdaemon.base_config import BaseConfig
+from jeedomdaemon.base_daemon import BaseDaemon
 
-def decodePacket(message):
-	logging.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
-	if not test_rfxcom(jeedom_utils.ByteToHex(message)):
-		logging.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
-	packetType = jeedom_utils.dec2hex(message[1]);
-	length = message[0]+1;
-	logging.debug("PacketType: " + str(packetType))
-	logging.debug("Length: " + str(length))
-	infos = None
-	if 'RfxPacket.'+str(packetType) in sys.modules:
-		infos = sys.modules['RfxPacket.'+str(packetType)].parse(message);
-		if infos != None and 'id' in  infos:
-			logging.debug("Decoded info : " + str(infos))
-			try:
-				if infos['id'] not in shared.KNOWN_DEVICES:
-					logging.debug("unknown device id : " + str(infos['id']))
-					if not shared.INCLUDE_MODE:
-						return
-					shared.JEEDOM_COM.send_change_immediate({'include_mode' : 0});
-					shared.INCLUDE_MODE = False
-				logging.debug("Device is known id : " + str(infos['id']))
-				key = 'devices::'+infos['id']+str(infos['packettype']).replace('0x','');
-				shared.JEEDOM_COM.add_changes(key,infos)
-			except Exception as e:
-				logging.error('Error on send info to Jeedom : '+str(e))
-				logging.debug(traceback.format_exc())
-				return
-	else:
-		logging.debug("No decoder found")
-	return
+from jeedom.jeedom import jeedom_utils, jeedom_serial
 
-# ----------------------------------------------------------------------------
+class RFXComConfig(BaseConfig):
+    def __init__(self):
+        super().__init__()
 
-def read_socket(name):
-	while 1:
-		time.sleep(0.02)
-		try:
-			global JEEDOM_SOCKET_MESSAGE
-			if not JEEDOM_SOCKET_MESSAGE.empty():
-				logging.debug("Message received in socket JEEDOM_SOCKET_MESSAGE")
-				message = json.loads(JEEDOM_SOCKET_MESSAGE.get().decode("utf-8") )
-				if message['apikey'] != _apikey:
-					logging.error("Invalid apikey from socket : " + str(message))
-					return
-				if message['apikey'] != _apikey:
-						logging.error("Invalid apikey from socket : " + str(message))
-						return
-				if message['cmd'] == 'add':
-					logging.debug('Add device : '+str(message['device']))
-					if 'id' in message['device'] :
-						shared.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
-				elif message['cmd'] == 'remove':
-					logging.debug('Remove device : '+str(message['device']))
-					if 'id' in message['device'] and message['device']['id'] in shared.KNOWN_DEVICES :
-						del shared.KNOWN_DEVICES[message['device']['id']]
-				elif message['cmd'] == 'include_mode':
-					if int(message['state']) == 1:
-						logging.debug('Enter in include mode')
-						shared.INCLUDE_MODE = True
-					else :
-						logging.debug('Leave in include mode')
-						shared.INCLUDE_MODE = False
-					shared.JEEDOM_COM.send_change_immediate({'include_mode' : message['state']});
-				elif message['cmd'] == 'send':
-					if isinstance(message['data'], list):
-						for data in message['data']:
-							try:
-								send_rfxcom(data)
-							except Exception as e:
-								logging.error('Send command to rfxcom error : '+str(e))
-					else:
-						try:
-							send_rfxcom(message['data'])
-						except Exception as e:
-							logging.error('Send command to rfxcom error : '+str(e))
-		except Exception as e:
-			logging.error('Error on read socket : '+str(e))
+        self.add_argument("--device", help="Device", type=str, default='auto')
+        self.add_argument("--protocol", help="Protocol to enable", type=str, default=None)
+        self.add_argument("--serialrate", help="Device serial rate", type=int, default=38400)
 
-# ----------------------------------------------------------------------------
+    @property
+    def device(self):
+        return str(self._args.device)
 
-def send_rfxcom(message):
-	if test_rfxcom(message):
-		shared.JEEDOM_SERIAL.flushOutput()
-		shared.JEEDOM_SERIAL.flushInput()
-		logging.debug("Write message to serial port")
-		shared.JEEDOM_SERIAL.write(bytes.fromhex(message) )
-		logging.debug("Write message ok : "+ str(message))
-	else:
-		logging.error("Invalid message from socket.")
+    @property
+    def protocol(self):
+        return str(self._args.protocol)
 
-# ----------------------------------------------------------------------------
+    @property
+    def serialrate(self):
+        return int(self._args.serialrate)
 
-def test_rfxcom( message ):
-	logging.debug("Test message: " + message)
-	if len(message) % 2:
-		logging.debug("Error: Packet length not even")
-		return False
-	if message == 0:
-		logging.debug("Error: Packet first byte is 00")
-		return False
-	if not len(message) > 1:
-		logging.debug("Error: Packet is not longer than one byte")
-		return False
-	return True
+class RFXComDaemon(BaseDaemon):
+    def __init__(self) -> None:
+        self._config = RFXComConfig()
+        super().__init__(self._config, self.on_start, self.on_message, self.on_stop)
 
-# ----------------------------------------------------------------------------
+        self._device = self._config.device
+        if self._device == 'auto':
+            self._device = jeedom_utils.find_tty_usb('0403','6001','rfx')
+            if self._device is None:
+                self._device = jeedom_utils.find_tty_usb('0403','6015','rfx')
 
-def read_rfxcom(name):
-	while 1:
-		time.sleep(0.02)
-		message = None
-		try:
-			byte = shared.JEEDOM_SERIAL.read()
-		except Exception as e:
-			logging.error("Error in read_rfxcom: " + str(e))
-			if str(e) == '[Errno 5] Input/output error':
-				logging.error("Exit 1 because this exeption is fatal")
-				shutdown()
-		try:
-			if byte != 0 and  byte != None :
-				message = byte + shared.JEEDOM_SERIAL.readbytes(int.from_bytes(byte,'big'))
-				logging.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
-				if jeedom_utils.dec2hex(message[0]) != "0x00":
-					if (len(message) - 1) == message[0]:
-						try:
-							decodePacket(message)
-						except Exception as e:
-							logging.error("Error: unrecognizable packet (" + jeedom_utils.ByteToHex(message) + ")"+' : '+str(e))
-							logging.debug(traceback.format_exc())
-					else:
-						logging.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
-		except OSError as e:
-			logging.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
+        if self._device is None:
+            self._logger.error('No device found')
+            raise ValueError('No device found')
 
-# ----------------------------------------------------------------------------
+        self._logger.info('Find device : %s', self._device)
 
-def setprotocol(protocol,nosend = 0):
-	msg = []
-	msg3 = []
-	msg4 = []
-	msg5 = []
-	msg6 = []
-	for i in range(33):
-		if str(i) in protocol:
-			msg.insert(i, 1)
-		else:
-			msg.insert(i, 0)
-	msg3 = msg[0:8]
-	msg4 = msg[8:16]
-	msg5 = msg[16:24]
-	msg6 = msg[24:32]
-	try:
-		msg3_bin = str(msg[0]) + str(msg[1]) + str(msg[2]) + str(msg[3]) + str(msg[4]) + str(msg[5]) + str(msg[6]) + str(msg[7])
-		msg3_int = int(msg3_bin,2)
-		msg3_hex = hex(msg3_int)[2:].zfill(2)
-		msg4_bin = str(msg[8]) + str(msg[9]) + str(msg[10]) + str(msg[11]) + str(msg[12]) + str(msg[13]) + str(msg[14]) + str(msg[15])
-		msg4_int = int(msg4_bin,2)
-		msg4_hex = hex(msg4_int)[2:].zfill(2)
-		msg5_bin = str(msg[16]) + str(msg[17]) + str(msg[18]) + str(msg[19]) + str(msg[20]) + str(msg[21]) + str(msg[22]) + str(msg[23])
-		msg5_int = int(msg5_bin,2)
-		msg5_hex = hex(msg5_int)[2:].zfill(2)
-		msg6_bin = str(msg[24]) + str(msg[25]) + str(msg[26]) + str(msg[27]) + str(msg[28]) + str(msg[29]) + str(msg[30]) + str(msg[31])
-		msg6_int = int(msg6_bin,2)
-		msg6_hex = hex(msg6_int)[2:].zfill(2)
-	except Exception as e:
-		logging.error("Error: %s" % str(e))
-		sys.exit(1)
-	logging.debug("msg3: %s / %s" % (str(msg3), msg3_hex))
-	logging.debug("msg4: %s / %s" % (str(msg4), msg4_hex))
-	logging.debug("msg5: %s / %s" % (str(msg5), msg5_hex))
-	logging.debug("msg6: %s / %s" % (str(msg6), msg6_hex))
-	command = "0d00000203531C%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
-	logging.debug("Command: %s" % command)
-	if nosend == 0:
-		logging.debug("Write it to serial")
-		shared.JEEDOM_SERIAL.write(bytes.fromhex(command))
-	else:
-		return command
+        self._serial = jeedom_serial(device=self._device, rate=self._config.serialrate, timeout=9)
+        self._should_stop = False
 
-# ----------------------------------------------------------------------------
+    async def on_start(self):
+        self._logger.debug("Start...")
+        self._serial.open()
 
-def listen():
-	logging.debug("Start listening...")
-	jeedom_socket.open()
-	shared.JEEDOM_SERIAL.open()
-	shared.JEEDOM_SERIAL.flushOutput()
-	shared.JEEDOM_SERIAL.flushInput()
-	try:
-		threading.Thread(target=read_socket,args=('socket',)).start()
-		logging.debug('Read Socket Thread Launched')
-		threading.Thread(target=read_rfxcom,args=('read',)).start()
-		logging.debug('Read Device Thread Launched')
-	except KeyboardInterrupt:
-		logging.error("KeyboardInterrupt, shutdown")
-		shutdown()
-	time.sleep(1)
-	logging.debug("Send rfxcomd_reset")
-	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000000000000000000000000'))
-	logging.debug("Sleep 1 sec")
-	time.sleep(1)
-	shared.JEEDOM_SERIAL.flushInput()
-	logging.debug("Send get status test")
-	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000102000000000000000000'))
-	shared.STATUS_PENDING = 1
-	while shared.STATUS_PENDING == 1:
-		if (shared.PENDING_TIME + 29) > int(time.time()) :
-			time.sleep(1)
-		else :
-			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-	try:
-		wantedprotocol = setprotocol(str.split(_protocol, ','),1)
-	except Exception as e:
-		logging.error("Could not create protocol message")
-		logging.debug(traceback.format_exc())
-		pass
-	logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
-	logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
-	logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
-	if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-		logging.debug("Setting protocols as we need to change it")
-		try:
-			setprotocol(str.split(_protocol, ','))
-		except Exception as e:
-			logging.error("Could not create protocol message")
-			logging.debug(traceback.format_exc())
-			pass
-		shared.STATUS_PENDING = 2
-		while shared.STATUS_PENDING == 2:
-			if (shared.PENDING_TIME + 29) > int(time.time()) :
-				time.sleep(1)
-			else :
-				logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-		logging.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
-		logging.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
-		logging.debug("Wanted protocol " + wantedprotocol[14:22].lower())
-		if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
-			logging.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
-	logging.debug("All is ok, sending start")
-	shared.JEEDOM_SERIAL.write(bytes.fromhex('0d00000207000000000000000000'))
-	shared.STATUS_PENDING = 3
-	while shared.STATUS_PENDING == 3:
-		if (shared.PENDING_TIME + 29) > int(time.time()) :
-			time.sleep(1)
-		else :
-			logging.error("Timeout waiting status, is your rfxcom firmware up to date ?")
-			shutdown()
-# ----------------------------------------------------------------------------
+        threading.Thread(target=self.read_rfxcom,args=('read',), daemon=True).start()
+        self._logger.debug('Read Device Thread Launched')
 
-def handler(signum=None, frame=None):
-	logging.debug("Signal %i caught, exiting..." % int(signum))
-	shutdown()
+        await asyncio.sleep(1)
+        self._logger.debug("Send rfxcomd_reset")
+        self._serial.write(bytes.fromhex('0d00000000000000000000000000'))
+        self._logger.debug("Sleep 1 sec")
+        await asyncio.sleep(1)
+        self._serial.flushInput()
+        self._logger.debug("Send get status test")
+        self._serial.write(bytes.fromhex('0d00000102000000000000000000'))
+        shared.STATUS_PENDING = 1
+        while shared.STATUS_PENDING == 1:
+            if (shared.PENDING_TIME + 29) > int(time.time()) :
+                await asyncio.sleep(1)
+            else :
+                self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
+        try:
+            wantedprotocol = self.setprotocol(str.split(self._config.protocol, ','),1)
+        except Exception as e:
+            self._logger.error("Could not create protocol message: %s", e)
+            self._logger.debug(traceback.format_exc())
+            pass
+        self._logger.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
+        self._logger.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
+        self._logger.debug("Wanted protocol " + wantedprotocol[14:22].lower())
+        if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+            self._logger.debug("Setting protocols as we need to change it")
+            try:
+                self.setprotocol(str.split(self._config.protocol, ','))
+            except Exception as e:
+                self._logger.error("Could not create protocol message")
+                self._logger.debug(traceback.format_exc())
+                pass
+            shared.STATUS_PENDING = 2
+            while shared.STATUS_PENDING == 2:
+                if (shared.PENDING_TIME + 29) > int(time.time()) :
+                    await asyncio.sleep(1)
+                else :
+                    self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
+            self._logger.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
+            self._logger.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
+            self._logger.debug("Wanted protocol " + wantedprotocol[14:22].lower())
+            if (str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower() != wantedprotocol[14:22].lower()) or str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12] != '53':
+                self._logger.error("Issue setting protocol or frequency maybe incompatible protocols choosen or too old firmware, shutdown")
+        self._logger.debug("All is ok, sending start")
+        self._serial.write(bytes.fromhex('0d00000207000000000000000000'))
+        shared.STATUS_PENDING = 3
+        while shared.STATUS_PENDING == 3:
+            if (shared.PENDING_TIME + 29) > int(time.time()) :
+                await asyncio.sleep(1)
+            else :
+                self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
+                asyncio.create_task(self.stop())
 
-def shutdown():
-	logging.debug("Shutdown")
-	logging.debug("Removing PID file " + str(_pidfile))
-	try:
-		os.remove(_pidfile)
-	except:
-		pass
-	try:
-		jeedom_socket.close()
-	except:
-		pass
-	try:
-		shared.JEEDOM_SERIAL.close()
-	except:
-		pass
-	logging.debug("Exit 0")
-	sys.stdout.flush()
-	os._exit(0)
+    async def on_message(self, message: list):
+        if message['cmd'] == 'add':
+            self._logger.debug('Add device : %s', message['device'])
+            if 'id' in message['device'] :
+                shared.KNOWN_DEVICES[message['device']['id']] = message['device']['id']
+        elif message['cmd'] == 'remove':
+            self._logger.debug('Remove device : %s', message['device'])
+            if 'id' in message['device'] and message['device']['id'] in shared.KNOWN_DEVICES :
+                del shared.KNOWN_DEVICES[message['device']['id']]
+        elif message['cmd'] == 'include_mode':
+            if int(message['state']) == 1:
+                self._logger.debug('Enter in include mode')
+                shared.INCLUDE_MODE = True
+            else :
+                self._logger.debug('Leave in include mode')
+                shared.INCLUDE_MODE = False
+            self.create_task_send_to_jeedom({'include_mode' : message['state']})
+        elif message['cmd'] == 'send':
+            if isinstance(message['data'], list):
+                for data in message['data']:
+                    try:
+                        self.send_rfxcom(data)
+                    except Exception as e:
+                        self._logger.error('Send command to rfxcom error : %s', e)
+            else:
+                try:
+                    self.send_rfxcom(message['data'])
+                except Exception as e:
+                    self._logger.error('Send command to rfxcom error : %s', e)
 
-# ----------------------------------------------------------------------------
+    async def on_stop(self):
+        self._should_stop = True
+        self._serial.close()
 
-_log_level = "error"
-_socket_port = 55000
-_socket_host = '127.0.0.1'
-_device = 'auto'
-_pidfile = '/tmp/rfxcomd.pid'
-_apikey = ''
-_callback = ''
-_serial_rate = 38400
-_serial_timeout = 9
-_cycle = 0.3
-_protocol = None
+    def read_rfxcom(self, name):
+        time.sleep(0.02)
+        while not self._should_stop:
+            message = None
+            try:
+                byte = self._serial.read()
+            except Exception as e:
+                self._logger.error("Error in read_rfxcom: %s", e)
+                if str(e) == '[Errno 5] Input/output error':
+                    self._logger.error("Exit 1 because this exeption is fatal")
+                    asyncio.create_task(self.stop())
+            try:
+                if byte != 0 and  byte != None :
+                    message = byte + self._serial.readbytes(int.from_bytes(byte,'big'))
+                    self._logger.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
+                    if jeedom_utils.dec2hex(message[0]) != "0x00":
+                        if (len(message) - 1) == message[0]:
+                            try:
+                                self.decodePacket(message)
+                            except Exception as e:
+                                self._logger.error("Error: unrecognizable packet (" + jeedom_utils.ByteToHex(message) + ")"+' : '+str(e))
+                                self._logger.debug(traceback.format_exc())
+                        else:
+                            self._logger.error("Error: Incoming packet not valid length (" + jeedom_utils.ByteToHex(message) + ")." )
+            except OSError as e:
+                self._logger.error("Error in read_rfxcom on decode message : " + str(jeedom_utils.ByteToHex(message))+" => "+str(e))
+            time.sleep(0.02)
+        self._logger.debug("Read Device Thread stopped")
 
-parser = argparse.ArgumentParser(description='Rfxcom Daemon for Jeedom plugin')
-parser.add_argument("--device", help="Device", type=str)
-parser.add_argument("--socketport", help="Socketport for server", type=str)
-parser.add_argument("--loglevel", help="Log Level for the daemon", type=str)
-parser.add_argument("--callback", help="Callback", type=str)
-parser.add_argument("--apikey", help="Apikey", type=str)
-parser.add_argument("--cycle", help="Cycle to send event", type=str)
-parser.add_argument("--protocol", help="Protocol to enable", type=str)
-parser.add_argument("--serialrate", help="Device serial rate", type=str)
-parser.add_argument("--pid", help="Pid file", type=str)
-args = parser.parse_args()
+    def setprotocol(self, protocol,nosend = 0):
+        msg = []
+        msg3 = []
+        msg4 = []
+        msg5 = []
+        msg6 = []
+        for i in range(33):
+            if str(i) in protocol:
+                msg.insert(i, 1)
+            else:
+                msg.insert(i, 0)
+        msg3 = msg[0:8]
+        msg4 = msg[8:16]
+        msg5 = msg[16:24]
+        msg6 = msg[24:32]
+        try:
+            msg3_bin = str(msg[0]) + str(msg[1]) + str(msg[2]) + str(msg[3]) + str(msg[4]) + str(msg[5]) + str(msg[6]) + str(msg[7])
+            msg3_int = int(msg3_bin,2)
+            msg3_hex = hex(msg3_int)[2:].zfill(2)
+            msg4_bin = str(msg[8]) + str(msg[9]) + str(msg[10]) + str(msg[11]) + str(msg[12]) + str(msg[13]) + str(msg[14]) + str(msg[15])
+            msg4_int = int(msg4_bin,2)
+            msg4_hex = hex(msg4_int)[2:].zfill(2)
+            msg5_bin = str(msg[16]) + str(msg[17]) + str(msg[18]) + str(msg[19]) + str(msg[20]) + str(msg[21]) + str(msg[22]) + str(msg[23])
+            msg5_int = int(msg5_bin,2)
+            msg5_hex = hex(msg5_int)[2:].zfill(2)
+            msg6_bin = str(msg[24]) + str(msg[25]) + str(msg[26]) + str(msg[27]) + str(msg[28]) + str(msg[29]) + str(msg[30]) + str(msg[31])
+            msg6_int = int(msg6_bin,2)
+            msg6_hex = hex(msg6_int)[2:].zfill(2)
+        except Exception as e:
+            self._logger.error("Error: %s", e)
+            sys.exit(1)
+        self._logger.debug("msg3: %s / %s", msg3, msg3_hex)
+        self._logger.debug("msg4: %s / %s", msg4, msg4_hex)
+        self._logger.debug("msg5: %s / %s", msg5, msg5_hex)
+        self._logger.debug("msg6: %s / %s", msg6, msg6_hex)
+        command = "0d00000203531C%s%s%s%s000000" % (msg3_hex, msg4_hex, msg5_hex, msg6_hex)
+        self._logger.debug("Command: %s" % command)
+        if nosend == 0:
+            self._logger.debug("Write it to serial")
+            self._serial.write(bytes.fromhex(command))
+        else:
+            return command
 
-if args.device:
-	_device = args.device
-if args.socketport:
-	_socket_port = int(args.socketport)
-if args.loglevel:
-	_log_level = args.loglevel
-if args.callback:
-	_callback = args.callback
-if args.apikey:
-	_apikey = args.apikey
-if args.pid:
-	_pidfile = args.pid
-if args.protocol:
-	_protocol = args.protocol
-if args.serialrate:
-	_serial_rate = int(args.serialrate)
-if args.cycle:
-	_cycle = float(args.cycle)
+    def send_rfxcom(self, message):
+        if self.test_rfxcom(message):
+            self._serial.flushOutput()
+            self._serial.flushInput()
+            self._logger.debug("Write message to serial port")
+            self._serial.write(bytes.fromhex(message))
+            self._logger.debug("Write message ok: %s", message)
+        else:
+            self._logger.error("Invalid message from socket.")
 
-jeedom_utils.set_log_level(_log_level)
+    def test_rfxcom(self, message):
+        self._logger.debug("Test message: " + message)
+        if len(message) % 2:
+            self._logger.debug("Error: Packet length not even")
+            return False
+        if message == 0:
+            self._logger.debug("Error: Packet first byte is 00")
+            return False
+        if not len(message) > 1:
+            self._logger.debug("Error: Packet is not longer than one byte")
+            return False
+        return True
 
-logging.info('Start rfxcomd')
-logging.info('Log level : '+str(_log_level))
-logging.info('Socket port : '+str(_socket_port))
-logging.info('Socket host : '+str(_socket_host))
-logging.info('PID file : '+str(_pidfile))
-logging.info('Device : '+str(_device))
-logging.info('Apikey : '+str(_apikey))
-logging.info('Callback : '+str(_callback))
-logging.info('Cycle : '+str(_cycle))
-logging.info('Serial rate : '+str(_serial_rate))
-logging.info('Serial timeout : '+str(_serial_timeout))
-logging.info('Protocol : '+str(_protocol))
+    def decodePacket(self, message):
+        self._logger.debug("Decode : " + str(jeedom_utils.ByteToHex(message)))
+        if not self.test_rfxcom(jeedom_utils.ByteToHex(message)):
+            self._logger.error("The incoming message is invalid (" + jeedom_utils.ByteToHex(message) + ")")
+        packetType = jeedom_utils.dec2hex(message[1])
+        length = message[0]+1
+        self._logger.debug("PacketType: %s", packetType)
+        self._logger.debug("Length: %s", length)
+        infos = None
+        if 'RfxPacket.'+str(packetType) in sys.modules:
+            infos = sys.modules['RfxPacket.'+str(packetType)].parse(message)
+            if infos != None and 'id' in  infos:
+                self._logger.debug("Decoded info : %s", infos)
+                try:
+                    if infos['id'] not in shared.KNOWN_DEVICES:
+                        self._logger.debug("unknown device id : %s", infos['id'])
+                        if not shared.INCLUDE_MODE:
+                            return
+                        self.create_task_send_to_jeedom({'include_mode' : 0})
+                        shared.INCLUDE_MODE = False
+                    self._logger.debug("Device is known id : %s", infos['id'])
+                    key = 'devices::'+infos['id']+str(infos['packettype']).replace('0x','')
+                    self.create_task_add_change(key,infos)
+                except Exception as e:
+                    self._logger.error('Error on send info to Jeedom : %s', e)
+                    self._logger.debug(traceback.format_exc())
+                    return
+        else:
+            self._logger.debug("No decoder found")
+        return
 
-if _device == 'auto':
-	_device = jeedom_utils.find_tty_usb('0403','6001','rfx')
-	if _device is None:
-		_device = jeedom_utils.find_tty_usb('0403','6015','rfx')
-
-if _device is None:
-	logging.error('No device found')
-	shutdown()
-
-logging.info('Find device : '+str(_device))
-
-from RfxPacket import *
-
-signal.signal(signal.SIGINT, handler)
-signal.signal(signal.SIGTERM, handler)
-
-try:
-	jeedom_utils.write_pid(str(_pidfile))
-	shared.JEEDOM_COM = jeedom_com(apikey = _apikey,url = _callback,cycle=_cycle)
-	if not shared.JEEDOM_COM.test():
-		logging.error('Network communication issues. Please fixe your Jeedom network configuration.')
-		shutdown()
-	shared.JEEDOM_SERIAL = jeedom_serial(device=_device,rate=_serial_rate,timeout=_serial_timeout)
-	jeedom_socket = jeedom_socket(port=_socket_port,address=_socket_host)
-	listen()
-except Exception as e:
-	logging.error('Fatal error : '+str(e))
-	logging.debug(traceback.format_exc())
-	shutdown()
+daemon = RFXComDaemon()
+from RfxPacket import * # keep import here due to usage of logging or daemon logs won't be visible
+daemon.run()
