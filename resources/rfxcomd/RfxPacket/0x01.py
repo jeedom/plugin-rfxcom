@@ -52,15 +52,17 @@ def parse(message):
 	'msg6' : jeedom_utils.dec2hex(message[10]),
 	'msg7' : jeedom_utils.dec2hex(message[11]),
 	'msg8' : jeedom_utils.dec2hex(message[12]),
-	'msg9' : message[13],
-	'msg10' : jeedom_utils.dec2hex(message[14]),
-	'msg11' : jeedom_utils.dec2hex(message[15]),
-	'msg12' : jeedom_utils.dec2hex(message[16]),
-	'msg13' : jeedom_utils.dec2hex(message[17]),
-	'msg14' : jeedom_utils.dec2hex(message[18]),
-	'msg15' : jeedom_utils.dec2hex(message[19]),
-	'msg16' : jeedom_utils.dec2hex(message[20])
-	}
+	'msg9' : message[13]
+    }
+	if len(message) == 20 :
+		data['msg10'] = jeedom_utils.dec2hex(message[14])
+		data['msg11'] = jeedom_utils.dec2hex(message[15])
+		data['msg12'] = jeedom_utils.dec2hex(message[16])
+		data['msg13'] = jeedom_utils.dec2hex(message[17])
+		data['msg14'] = jeedom_utils.dec2hex(message[18])
+		data['msg15'] = jeedom_utils.dec2hex(message[19])
+		data['msg16'] = jeedom_utils.dec2hex(message[20])
+        
 	logging.debug("Data : "+str(data))
 	if data['subtype'] in subtype :
 		logging.debug("Subtype = "+subtype[data['subtype']])
@@ -95,25 +97,28 @@ def subtype_00(data):
 	logging.debug("Hardware major version = " + str(data['msg7']))
 	logging.debug("Hardware minor version = " + str(data['msg8']))
 	logging.debug("Output power = " + str(int(data['msg9'])-18)+" dBm")
-	if data['msg10'] == '0x00':
-		logging.debug("Firmware Type1 RFXrec receive only firmware")
-	elif data['msg10'] == '0x01':
-		logging.debug("Firmware Type1")
-	if data['msg10'] == '0x02':
-		logging.debug("Firmware Type2")
-	if data['msg10'] == '0x03':
-		logging.debug("Firmware Ext")
-	if data['msg10'] == '0x04':
-		logging.debug("Firmware Ext2")
-	if data['msg10'] == '0x05':
-		logging.debug("Firmware Pro1")
-	if data['msg10'] == '0x06':
-		logging.debug("Firmware Pro2")
-	if data['msg10'] == '0x10':
-		logging.debug("Firmware ProXL1")
-	if data['msg10'] == '0x11':
-		logging.debug("Firmware for internal use")
-	logging.debug("Noise level (only used in special firmware) = " + str(data['msg11']))
+	try: 
+		if data['msg10'] == '0x00':
+			logging.debug("Firmware Type1 RFXrec receive only firmware")
+		elif data['msg10'] == '0x01':
+			logging.debug("Firmware Type1")
+		if data['msg10'] == '0x02':
+			logging.debug("Firmware Type2")
+		if data['msg10'] == '0x03':
+			logging.debug("Firmware Ext")
+		if data['msg10'] == '0x04':
+			logging.debug("Firmware Ext2")
+		if data['msg10'] == '0x05':
+			logging.debug("Firmware Pro1")
+		if data['msg10'] == '0x06':
+			logging.debug("Firmware Pro2")
+		if data['msg10'] == '0x10':
+			logging.debug("Firmware ProXL1")
+		if data['msg10'] == '0x11':
+			logging.debug("Firmware for internal use")
+		logging.debug("Noise level (only used in special firmware) = " + str(data['msg11']))
+	except KeyError:
+		pass
 
 	binary_3 = "{0:08b}".format(int(data['msg3'], 16))
 	logging.debug("undec on : "+str(binary_3[0]))

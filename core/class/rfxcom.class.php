@@ -179,7 +179,7 @@ class rfxcom extends eqLogic {
 		$cmd .= ' --cycle ' . config::byKey('cycle', 'rfxcom');
 		$cmd .= ' --pid ' . jeedom::getTmpFolder('rfxcom') . '/deamon.pid';
 		log::add('rfxcom', 'info', 'Lancement démon rfxcomd : ' . $cmd);
-		exec($cmd . ' >> ' . log::getPathToLog('rfxcom') . ' 2>&1 &');
+		exec($cmd . ' >> ' . log::getPathToLog('rfxcomd') . ' 2>&1 &');
 		$i = 0;
 		while ($i < 30) {
 			$deamon_info = self::deamon_info();
