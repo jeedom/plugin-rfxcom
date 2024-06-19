@@ -56,6 +56,11 @@ class RFXComDaemon(BaseDaemon):
             if self._device is None:
                 self._device = jeedom_utils.find_tty_usb('0403','6015','rfx')
 
+        self._should_stop = False
+
+    async def on_start(self):
+        self._logger.debug("Start...")
+
         if self._device is None:
             self._logger.error('No device found')
             raise ValueError('No device found')
@@ -63,10 +68,7 @@ class RFXComDaemon(BaseDaemon):
         self._logger.info('Find device : %s', self._device)
 
         self._serial = jeedom_serial(device=self._device, rate=self._config.serialrate, timeout=9)
-        self._should_stop = False
 
-    async def on_start(self):
-        self._logger.debug("Start...")
         self._serial.open()
 
         threading.Thread(target=self.read_rfxcom,args=('read',), daemon=True).start()
@@ -168,7 +170,7 @@ class RFXComDaemon(BaseDaemon):
                 self._logger.error("Error in read_rfxcom: %s", e)
                 if str(e) == '[Errno 5] Input/output error':
                     self._logger.error("Exit 1 because this exeption is fatal")
-                    asyncio.create_task(self.stop())
+                    self._loop.create_task(self.stop())
             try:
                 if byte != 0 and  byte != None :
                     message = byte + self._serial.readbytes(int.from_bytes(byte,'big'))
