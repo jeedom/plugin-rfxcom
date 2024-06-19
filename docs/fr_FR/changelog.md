@@ -6,7 +6,7 @@
 
 # 19/06/2024
 
-- Ajout compatibilité Debian 12
+- Ajout compatibilité Debian 12 (version Jeedom 4.4.7 requise pour Debian 12)
 - Correction sur la gestion de l'arrêt du démon en cas de problème de configuration ou de connexion avec le rfxcom
 
 # 11/06/2024
