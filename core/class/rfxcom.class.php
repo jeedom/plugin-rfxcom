@@ -138,6 +138,7 @@ class rfxcom extends eqLogic {
 	}
 
 	private static function getPython3() {
+		// TODO: to be remove when core min version is >= 4.4.7, then we can directly use system::getCmdPython3(__CLASS__)
 		if (method_exists('system', 'getCmdPython3')) {
 			return system::getCmdPython3(__CLASS__);
 		}
