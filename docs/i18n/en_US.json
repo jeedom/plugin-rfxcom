@@ -2,6 +2,10 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text",
+        "19\/06\/2024": "06\/19\/2024",
+        "Ajout compatibilité Debian 12 (version Jeedom 4.4": "Added Debian 12 compatibility (Jeedom 4.4 version)",
+        "7 requise pour Debian 12": "7 required for Debian 12",
+        "Correction sur la gestion de l'arrêt du démon en cas de problème de configuration ou de connexion avec le rfxcom": "Correction to the management of daemon shutdown in the event of a configuration or connection problem with rfxcom",
         "11\/06\/2024": "06\/11\/2024",
         "Le plugin est moins strict sur le firmware du rfxcom (autorisation de firmware non à jour": "The plugin is less strict on the rfxcom firmware (firmware authorization not up to date",
         "Refonte du démon pour corriger un soucis de fuite mémoire sur debian 11 (merci @Mips2648": "Redesigned the daemon to correct a memory leak issue on Debian 11 (thanks @Mips2648",
