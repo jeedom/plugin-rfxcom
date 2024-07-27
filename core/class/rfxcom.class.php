@@ -106,22 +106,6 @@ class rfxcom extends eqLogic {
 		return false;
 	}
 
-	public static function dependancy_info() {
-		$return = array();
-		$return['progress_file'] = jeedom::getTmpFolder('rfxcom') . '/dependance';
-		if (exec(system::getCmdSudo() . system::get('cmd_check') . '-E "python3\-requests|python3\-pyudev" | wc -l') >= 2) {
-			$return['state'] = 'ok';
-		} else {
-			$return['state'] = 'nok';
-		}
-		return $return;
-	}
-
-	public static function dependancy_install() {
-		log::remove(__CLASS__ . '_update');
-		return array('script' => dirname(__FILE__) . '/../../resources/install_#stype#.sh ' . jeedom::getTmpFolder('rfxcom') . '/dependance', 'log' => log::getPathToLog(__CLASS__ . '_update'));
-	}
-
 	public static function deamon_info() {
 		$return = array();
 		$return['log'] = 'rfxcom';
@@ -136,8 +120,11 @@ class rfxcom extends eqLogic {
 			}
 		}
 		$return['launchable'] = 'ok';
-		$port = config::byKey('port', 'rfxcom');
-		if ($port != 'auto') {
+		$port = config::byKey('port', 'rfxcom', 'none');
+		if ($port === 'none') {
+			$return['launchable'] = 'nok';
+			$return['launchable_message'] = __('Le port n\'est pas configuré', __FILE__);
+		} elseif ($port != 'auto') {
 			$port = jeedom::getUsbMapping($port);
 			if (is_string($port)) {
 				if (@!file_exists($port)) {
@@ -150,14 +137,22 @@ class rfxcom extends eqLogic {
 		return $return;
 	}
 
+	private static function getPython3() {
+		// TODO: to be remove when core min version is >= 4.4.7, then we can directly use system::getCmdPython3(__CLASS__)
+		if (method_exists('system', 'getCmdPython3')) {
+			return system::getCmdPython3(__CLASS__);
+		}
+		return 'python3 ';
+	}
+
 	public static function deamon_start() {
 		self::deamon_stop();
 		$deamon_info = self::deamon_info();
 		if ($deamon_info['launchable'] != 'ok') {
 			throw new Exception(__('Veuillez vérifier la configuration', __FILE__));
 		}
-		$port = config::byKey('port', 'rfxcom');
-		if ($port != 'auto') {
+		$port = config::byKey('port', 'rfxcom', 'none');
+		if (!in_array($port, ['auto', 'none'])) {
 			$port = jeedom::getUsbMapping($port);
 		}
 		$rfxcom_path = realpath(dirname(__FILE__) . '/../../resources/rfxcomd');
@@ -168,7 +163,7 @@ class rfxcom extends eqLogic {
 			}
 		}
 		$protocol = trim($protocol, ',');
-		$cmd = '/usr/bin/python3 ' . $rfxcom_path . '/rfxcomd.py';
+		$cmd = self::getPython3() . $rfxcom_path . '/rfxcomd.py';
 		$cmd .= ' --device ' . $port;
 		$cmd .= ' --loglevel ' . log::convertLogLevel(log::getLogLevel('rfxcom'));
 		$cmd .= ' --socketport ' . config::byKey('socketport', 'rfxcom');
@@ -209,14 +204,15 @@ class rfxcom extends eqLogic {
 		}
 		system::kill('rfxcomd.py');
 		system::fuserk(config::byKey('socketport', 'rfxcom'));
-		$port = config::byKey('port', 'rfxcom');
-		if ($port != 'auto') {
+		$port = config::byKey('port', 'rfxcom', 'none');
+		if (!in_array($port, ['auto', 'none'])) {
 			system::fuserk(jeedom::getUsbMapping($port));
 		}
 		sleep(1);
 	}
 
 	public static function sendIdToDeamon() {
+		/** @var rfxcom */
 		foreach (self::byType('rfxcom') as $eqLogic) {
 			$eqLogic->allowDevice();
 			usleep(300);
