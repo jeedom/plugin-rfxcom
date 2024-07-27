@@ -2,7 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Registro de cambios RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Como recordatorio si no hay información sobre la actualización, significa que solo se refiere a la actualización de documentación, traducción o texto",
-        "19\/06\/2024": "19\/06\/2024",
+        "27\/07\/2024": "27\/07\/2024",
         "Ajout compatibilité Debian 12 (version Jeedom 4.4": "Se agregó compatibilidad con Debian 12 (versión Jeedom 4.4)",
         "7 requise pour Debian 12": "7 requeridos para Debian 12",
         "Correction sur la gestion de l'arrêt du démon en cas de problème de configuration ou de connexion avec le rfxcom": "Corrección de la gestión del apagado del demonio en caso de problema de configuración o conexión con rfxcom",
