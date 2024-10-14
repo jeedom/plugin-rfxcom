@@ -84,8 +84,9 @@ class RFXComDaemon(BaseDaemon):
         self._serial.write(bytes.fromhex('0d00000102000000000000000000'))
         shared.STATUS_PENDING = 1
         while shared.STATUS_PENDING == 1:
-            if (shared.PENDING_TIME + 29) > int(time.time()) :
+            if (shared.PENDING_TIME + 59) > int(time.time()) :
                 await asyncio.sleep(1)
+                shared.PENDING_TIME = int(time.time())
             else :
                 self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
         try:
@@ -107,8 +108,9 @@ class RFXComDaemon(BaseDaemon):
                 pass
             shared.STATUS_PENDING = 2
             while shared.STATUS_PENDING == 2:
-                if (shared.PENDING_TIME + 29) > int(time.time()) :
+                if (shared.PENDING_TIME + 59) > int(time.time()) :
                     await asyncio.sleep(1)
+                    shared.PENDING_TIME = int(time.time())
                 else :
                     self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
             self._logger.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
@@ -120,8 +122,9 @@ class RFXComDaemon(BaseDaemon):
         self._serial.write(bytes.fromhex('0d00000207000000000000000000'))
         shared.STATUS_PENDING = 3
         while shared.STATUS_PENDING == 3:
-            if (shared.PENDING_TIME + 29) > int(time.time()) :
+            if (shared.PENDING_TIME + 59) > int(time.time()) :
                 await asyncio.sleep(1)
+                shared.PENDING_TIME = int(time.time())
             else :
                 self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
                 asyncio.create_task(self.stop())
