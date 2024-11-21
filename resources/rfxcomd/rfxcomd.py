@@ -83,10 +83,12 @@ class RFXComDaemon(BaseDaemon):
         self._logger.debug("Send get status test")
         self._serial.write(bytes.fromhex('0d00000102000000000000000000'))
         shared.STATUS_PENDING = 1
+        error_log = False
         while shared.STATUS_PENDING == 1:
-            if (shared.PENDING_TIME + 29) > int(time.time()) :
+            if (error_log) :
                 await asyncio.sleep(1)
             else :
+                error_log = True
                 self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
         try:
             wantedprotocol = self.setprotocol(str.split(self._config.protocol, ','),1)
@@ -106,10 +108,12 @@ class RFXComDaemon(BaseDaemon):
                 self._logger.debug(traceback.format_exc())
                 pass
             shared.STATUS_PENDING = 2
+            error_log = False
             while shared.STATUS_PENDING == 2:
-                if (shared.PENDING_TIME + 29) > int(time.time()) :
+                if (error_log) :
                     await asyncio.sleep(1)
                 else :
+                    error_log = True
                     self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
             self._logger.debug("Protocol actually activated " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[14:22].lower())
             self._logger.debug("Actual Frequency " + str(jeedom_utils.ByteToHex(shared.STATUS_PENDING)).replace(' ','')[10:12])
@@ -120,8 +124,8 @@ class RFXComDaemon(BaseDaemon):
         self._serial.write(bytes.fromhex('0d00000207000000000000000000'))
         shared.STATUS_PENDING = 3
         while shared.STATUS_PENDING == 3:
-            if (shared.PENDING_TIME + 29) > int(time.time()) :
-                await asyncio.sleep(1)
+            if (shared.PENDING_TIME + 59) > int(time.time()) :
+                shared.PENDING_TIME = int(time.time())
             else :
                 self._logger.error("Timeout waiting status, is your rfxcom firmware up to date ?")
                 asyncio.create_task(self.stop())
