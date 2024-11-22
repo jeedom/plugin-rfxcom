@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, translation or text",
+        "21\/11\/2024": "11\/21\/2024",
         "Correction d'un bug pouvant remplir les logs": "Fixed a bug that could fill up logs",
         "27\/07\/2024": "07\/27\/2024",
         "Ajout compatibilité Debian 12 (version Jeedom 4.4": "Added Debian 12 compatibility (Jeedom 4.4 version)",
