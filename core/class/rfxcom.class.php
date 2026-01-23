@@ -137,14 +137,6 @@ class rfxcom extends eqLogic {
 		return $return;
 	}
 
-	private static function getPython3() {
-		// TODO: to be remove when core min version is >= 4.4.7, then we can directly use system::getCmdPython3(__CLASS__)
-		if (method_exists('system', 'getCmdPython3')) {
-			return system::getCmdPython3(__CLASS__);
-		}
-		return 'python3 ';
-	}
-
 	public static function deamon_start() {
 		self::deamon_stop();
 		$deamon_info = self::deamon_info();
@@ -163,7 +155,7 @@ class rfxcom extends eqLogic {
 			}
 		}
 		$protocol = trim($protocol, ',');
-		$cmd = self::getPython3() . $rfxcom_path . '/rfxcomd.py';
+		$cmd = system::getCmdPython3(__CLASS__) . $rfxcom_path . '/rfxcomd.py';
 		$cmd .= ' --device ' . $port;
 		$cmd .= ' --loglevel ' . log::convertLogLevel(log::getLogLevel('rfxcom'));
 		$cmd .= ' --socketport ' . config::byKey('socketport', 'rfxcom');
