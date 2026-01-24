@@ -2,6 +2,7 @@
     "changelog.md": {
         "Changelog RFXcom": "Changelog RFXcom",
         "Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte": "Zur Erinnerung: Wenn keine Informationen zum Update vorhanden sind, bedeutet dies, dass es sich nur um die Aktualisierung von Dokumentation, Übersetzung oder Text handelt",
+        "Code cleanning": "",
         "21\/11\/2024": "21.11.2024",
         "Correction d'un bug pouvant remplir les logs": "Es wurde ein Fehler behoben, der Protokolle füllen konnte",
         "27\/07\/2024": "27.07.2024",
