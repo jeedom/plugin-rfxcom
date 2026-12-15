@@ -18,8 +18,8 @@
 	"category": "automation protocol",
 	"hasDependency": true,
 	"hasOwnDeamon": true,
-	"changelog": "https://doc.jeedom.com/#language#/plugins/automation protocol/rfxcom/changelog",
-	"documentation": "https://doc.jeedom.com/#language#/plugins/automation protocol/rfxcom/",
+	"changelog": "https://doc.jeedom.com/plugins/automation protocol/rfxcom/#language#/changelog",
+	"documentation": "https://doc.jeedom.com/plugins/automation protocol/rfxcom/#language#/",
 	"language": [
 		"de_DE",
 		"en_US",
@@ -36,6 +36,6 @@
 		"diy",
 		"v4"
 	],
-	"changelog_beta": "https://doc.jeedom.com/#language#/plugins/automation protocol/rfxcom/beta/changelog",
-	"documentation_beta": "https://doc.jeedom.com/#language#/plugins/automation protocol/rfxcom/beta"
+	"changelog_beta": "https://doc.jeedom.com/plugins/automation protocol/rfxcom/beta/#language#/changelog",
+	"documentation_beta": "https://doc.jeedom.com/plugins/automation protocol/rfxcom/beta/#language#/"
 }
