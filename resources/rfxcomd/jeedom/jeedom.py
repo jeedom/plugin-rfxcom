@@ -282,8 +282,10 @@ class jeedom_serial():
 				byte = self.port.read()
 			except IOError as e:
 				logging.error("Error: " + str(e))
+				break
 			except OSError as e:
 				logging.error("Error: " + str(e))
+				break
 			buf += byte
 		return buf
 
