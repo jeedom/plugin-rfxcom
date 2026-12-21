@@ -168,6 +168,7 @@ class RFXComDaemon(BaseDaemon):
         time.sleep(0.02)
         while not self._should_stop:
             message = None
+            byte = None
             try:
                 byte = self._serial.read()
             except Exception as e:
@@ -175,8 +176,10 @@ class RFXComDaemon(BaseDaemon):
                 if str(e) == '[Errno 5] Input/output error':
                     self._logger.error("Exit 1 because this exeption is fatal")
                     self._loop.create_task(self.stop())
+                time.sleep(0.02)
+                continue
             try:
-                if byte != 0 and  byte != None :
+                if byte != 0 and byte != None and len(byte) > 0:
                     message = byte + self._serial.readbytes(int.from_bytes(byte,'big'))
                     self._logger.debug("Message: " + str(jeedom_utils.ByteToHex(message)))
                     if jeedom_utils.dec2hex(message[0]) != "0x00":
