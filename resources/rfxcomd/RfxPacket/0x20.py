@@ -50,7 +50,7 @@ def parse(message):
     'id2' : jeedom_utils.dec2hex(message[5]),
 	'id3' : jeedom_utils.dec2hex(message[6]),
 	'status' : message[7],
-	'battery' : int("{0:08b}".format(message[8])[4:],2),
+	'battery' : (int("{0:08b}".format(message[8])[4:],2)+1)*10,
     'rssi' : int("{0:08b}".format(message[8])[:4],2),
 	}
 
